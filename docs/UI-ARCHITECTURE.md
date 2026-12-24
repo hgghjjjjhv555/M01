@@ -34,6 +34,10 @@ The check mode verifies all template tokens, parses each classic script without 
 
 Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The measured portrait mat projected about 6px beyond the viewport edges, and the landscape mat projected about 10px into the hand row. r6 scales only the portrait mat by 3%, lifts the landscape mat by 22px in stage padding, moving its centered projection up about 11px, and adds regression assertions for viewport containment and no mat/hand overlap.
 
+## Settings control ownership extraction
+
+`tools/refactor-settings-control-css.mjs` removes switch/music selectors from CSS 14 and 15 and retains those controls in CSS 17 only. Mixed selector groups keep unrelated selectors. Reduced-motion behavior is re-declared in CSS 17. The workflow commits these source changes together with the rebuilt standalone HTML, then reruns browser checks.
+
 ## CSS ownership audit
 
 `tests/ui-css-ownership.mjs` parses every manifest stylesheet and records selector/property ownership by file, cascade layer, and at-rule context. It reports conflicting values separately from exact repeated declarations, and uploads `artifacts/css-ownership-report.json`. The report is diagnostic: repeated selectors are not automatically deleted because responsive contexts, layer priority, and state selectors can make apparently duplicated declarations intentional.
@@ -49,8 +53,9 @@ Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The mea
 - CSS 00-04: cascade declaration, foundations, responsive primitives, controls, theme and backgrounds.
 - CSS 05-10: board foundation, icons, screen adjustments, touch behavior, duel presentation and orientation frame.
 - CSS 11-13: control base, navigation/screen behavior, setup layout and motion.
-- CSS 14: legacy consolidated override block. It is frozen for new work; it remains the largest source of overlapping selectors.
-- CSS 15-16: later theme/control/camera/board overrides. These still need consolidation into component-owned rules.
+- CSS 14: legacy consolidated override block. The switch/music control selectors are now retired from it; remaining declarations still need component-by-component consolidation.
+- CSS 15-16: theme/camera/board overrides. CSS 15 no longer owns switch/music controls; board/camera and theme ownership still need consolidation.
+- CSS 17: sole owner for settings switches and music controls, including touch target, visible track, icon geometry, and reduced-motion behavior.
 - JavaScript 00-08: icons, pointer routing, navigation, catalogue, deck views, application state/actions, navigation listeners, duel presentation and orientation.
 - JavaScript 09-10: custom control/language helpers and localization.
 
