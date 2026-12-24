@@ -11,6 +11,7 @@ const deckSurfaceRuleCounts = new Map();
 const filterGeometryOwners = new Map();
 const hudSurfaceRuleCounts = new Map();
 const themeSurfaceRuleCounts = new Map();
+const themeBackgroundCounts = new Map();
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
@@ -92,6 +93,13 @@ for (const asset of assets) {
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
       rule.walkDecls(decl => {
+        if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+            ['#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
+             '#app[data-theme="amoled"]','body:has(#app[data-theme="amoled"])','html:has(#app[data-theme="amoled"])'].includes(normalized(selector)) &&
+            decl.prop.toLowerCase() === 'background') {
+          const key=normalized(selector);
+          themeBackgroundCounts.set(key,(themeBackgroundCounts.get(key)||0)+1);
+        }
         if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
             ['html[data-theme="dark"]','html[data-theme="amoled"]'].includes(normalized(selector))) {
           const key = [normalized(selector), decl.prop.toLowerCase()].join('\u001f');
@@ -191,6 +199,15 @@ for (const selector of canonicalDeckSurfaceSelectors) {
   if(count!==1)throw new Error('deck surface selector must have one CSS14 owner rule: '+selector+' count='+count);
 }
 
+const expectedThemeBackgrounds = [
+  '#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
+  '#app[data-theme="amoled"]','body:has(#app[data-theme="amoled"])','html:has(#app[data-theme="amoled"])'
+];
+for (const selector of expectedThemeBackgrounds) {
+  const count=themeBackgroundCounts.get(selector)||0;
+  if(count!==1)throw new Error('theme background must have exactly one CSS14 owner: '+selector+' count='+count);
+}
+
 const rootThemeProperties = [
   '--surface-0','--surface-1','--surface-2','--surface-3',
   '--surface-card','--surface-art','--surface-border','--surface-border-strong',
@@ -263,6 +280,7 @@ const report = {
   filterGeometryOwners: Object.fromEntries([...filterGeometryOwners].map(([key,value]) => [key,[...value]])),
   hudSurfaceRuleCounts: Object.fromEntries([...hudSurfaceRuleCounts].map(([key,value]) => [key,value])),
   themeSurfaceRuleCounts: Object.fromEntries([...themeSurfaceRuleCounts].map(([key,value]) => [key,value])),
+  themeBackgroundCounts: Object.fromEntries([...themeBackgroundCounts].map(([key,value]) => [key,value])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors
