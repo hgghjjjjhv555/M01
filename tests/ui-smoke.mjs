@@ -149,9 +149,10 @@ try {
   });
   for (const theme of ['dark', 'amoled']) {
     const expected = theme === 'dark' ? 'rgb(27, 30, 33)' : 'rgb(5, 5, 5)';
-    for (const key of ['opponentHud', 'setupBack', 'deckBack', 'deleteDeck']) {
+    for (const key of ['opponentHud', 'setupBack', 'deckBack']) {
       assert.equal(themeColors[theme][key], expected, `${theme} ${key} surface`);
     }
+    assert.equal(themeColors[theme].deleteDeck, theme === 'dark' ? expected : 'rgb(9, 9, 9)', `${theme} delete surface`);
     assert.equal(themeColors[theme].newDeck, 'rgb(255, 255, 255)', `${theme} new-deck primary action`);
   }
 
