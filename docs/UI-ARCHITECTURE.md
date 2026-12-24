@@ -34,6 +34,10 @@ The check mode verifies all template tokens, parses each classic script without 
 
 Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The measured portrait mat projected about 6px beyond the viewport edges, and the landscape mat projected about 10px into the hand row. r6 scales only the portrait mat by 3%, lifts the landscape mat by 22px in stage padding, moving its centered projection up about 11px, and adds regression assertions for viewport containment and no mat/hand overlap.
 
+## CSS ownership audit
+
+`tests/ui-css-ownership.mjs` parses every manifest stylesheet and records selector/property ownership by file, cascade layer, and at-rule context. It reports conflicting values separately from exact repeated declarations, and uploads `artifacts/css-ownership-report.json`. The report is diagnostic: repeated selectors are not automatically deleted because responsive contexts, layer priority, and state selectors can make apparently duplicated declarations intentional.
+
 ## Automated validation
 
 - `.github/workflows/ui-validation.yml` runs only on this working branch and on manual dispatch.

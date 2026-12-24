@@ -46,6 +46,9 @@ jobs:
       - name: Parse every source stylesheet
         run: node tests/ui-css-parse.mjs
 
+      - name: Audit CSS ownership and repeated declarations
+        run: node tests/ui-css-ownership.mjs
+
       - name: Run Chromium portrait and landscape tests
         run: node tests/ui-smoke.mjs
 
