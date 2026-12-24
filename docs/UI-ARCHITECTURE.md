@@ -155,3 +155,19 @@ The r16 character-template geometry consolidation passed GitHub Actions run `515
 The geometry cleanup merged the final 0.65:1 tile and 1:1 artwork values into the original component rules and removed two superseded override groups. CSS14 reduced from 73,761 to 72,466 characters (1,295 fewer), from 429 to 421 rules, and from 2,148 to 2,121 declarations. The full stylesheet audit changed from 270 to 258 conflicting selector/property groups and from 329 to 326 exact repeated groups; unlayered rules remain at zero.
 
 The current CSS14 cleanup is partial, not a full rewrite. Other historical cascade conflicts remain and need to be separated into proven, obsolete, and intentional categories before any further removal. Chromium remains device emulation; physical Android validation is still outstanding.
+
+## Validation record — 24 December 2026 (r17)
+
+The r17 theme-token deduplication passed GitHub Actions run `51506349340` on source commit `6954b203acc596cfee7b95be483ba2653021b808`; the workflow then synchronized the standalone HTML in commit `017aadd919b9fe4301cc8d7ff35b89d8d21d6937`.
+
+- All source CSS consolidation steps passed.
+- Standalone HTML build and `node tools/build-ui.mjs --check` passed.
+- All 22 stylesheets parsed; unlayered rules remain zero.
+- CSS ownership assertions passed for CSS18/CSS21 components, character tile geometry, and root theme tokens.
+- Chromium portrait/landscape and touchscreen smoke tests passed.
+
+The duplicated standalone dark/AMOLED root-token blocks were removed from CSS14. `color-scheme:dark` now lives in the original root theme contract for both themes, with one definition per root token. The new audit assertion checks the root variables individually for both `html[data-theme="dark"]` and `html[data-theme="amoled"]`.
+
+Compared with r16, CSS14 reduced from 72,466 to 71,742 characters (724 fewer), from 421 to 419 rules, and from 2,121 to 2,095 declarations. Across the 22 stylesheets, total size is 235,461 characters, 1,682 rules and 7,661 declarations; conflicting selector/property groups remain 258, exact repeated groups reduced from 326 to 299, and unlayered rules remain zero.
+
+This pass only removes duplicate token declarations. It does not resolve the remaining 258 conflicting selector/property groups; several are intentional responsive/theme overrides and must be classified individually before further removal. Physical Android validation remains open; Chromium mobile/touch emulation is not a substitute for a hardware-device pass.
