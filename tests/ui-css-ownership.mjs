@@ -185,6 +185,46 @@ for (const asset of assets) {
   fileStats.push({ file: asset.path, chars: source.length, rules, declarations, important, unlayeredRules });
 }
 
+const css14ExactSingleContracts = [
+  {selector:'#app .catalog-panel',properties:['color','background','border-color']},
+  {selector:'#app .catalog-selection-bar',properties:['color','background','border-color']},
+  {selector:'#app .catalog-filter-drawer',properties:['color','background','border-color']},
+  {selector:'#app .filter-popover',properties:['color','background','border-color']},
+  {selector:'#app .deck-tile-art',properties:['color','background']},
+  {selector:'#app .character-portrait',properties:['color','background']},
+  {selector:'#app .library-item .character-portrait',properties:['color','background']},
+  {selector:'#app .deck-tile-copy small',properties:['color']},
+  {selector:'#app .deck-list-tools>span',properties:['color']},
+  {selector:'#app .deck-list-title small',properties:['color']},
+  {selector:'#app #context-orb',properties:['left','right']},
+  {selector:'#app .center-chip',properties:['color','border-color','background']},
+  {selector:'#app .lp-readout',properties:['color']},
+  {selector:'#app .arena-mat',properties:['background','box-shadow']},
+  {selector:'#app .arena-mat .corner-pile',properties:['background','border','box-shadow']},
+  {selector:'#app .arena-mat .facedown',properties:['background','border','box-shadow']},
+  {selector:'#setup-screen .setup-bottom > .selected-opponent-card',properties:['display']},
+  {selector:'#settings-screen .settings-grid',properties:['gap']},
+  {selector:'#settings-screen .setting-row > div:first-child',properties:['flex']},
+  {selector:'#action-overlay.overlay',properties:['background','backdrop-filter','-webkit-backdrop-filter']},
+  {selector:'#app #character-library-screen .library-list',properties:['grid-template-columns']},
+  {selector:'#app #decks-screen .preset-section .deck-tile-grid',properties:['grid-template-columns']},
+  {selector:'#setup-screen .opponent-row',properties:['grid-template-columns','gap']},
+  {selector:'body:has(#detail-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
+  {selector:'body:has(#action-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
+  {selector:'#app #decks-screen .deck-add-button',properties:['background-image']},
+  {selector:'html[data-theme="dark"] #action-overlay .sheet',properties:['background','color','border-color']},
+  {selector:'html[data-theme="amoled"] #action-overlay .sheet',properties:['background','color','border-color']},
+  {selector:'html[data-theme="dark"] #action-overlay .sheet-action',properties:['background','border-color','color']},
+  {selector:'html[data-theme="amoled"] #action-overlay .sheet-action',properties:['background','border-color','color']}
+];
+for (const contract of css14ExactSingleContracts) {
+  for (const property of contract.properties) {
+    const count=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+      item.selector===contract.selector && item.property===property && item.conditions==='').length;
+    if(count!==1)throw new Error('CSS14 duplicate property should have one remaining declaration: '+contract.selector+' '+property+' count='+count);
+  }
+}
+
 const expectedOwners = {
   customSelect:'src/ui/styles/21-custom-select-components.css',
   gameMenuCard:'src/ui/styles/18-game-settings-dialog.css',
@@ -411,6 +451,7 @@ const report = {
   canonicalSurfaceRuleCounts: Object.fromEntries([...canonicalSurfaceRuleCounts].map(([key,value]) => [key,value])),
   duelCascadeOwnerCounts: Object.fromEntries([...duelCascadeOwnerCounts].map(([key,value]) => [key,value])),
   supplementalCascadeOwnerCounts: Object.fromEntries([...supplementalCascadeOwnerCounts].map(([key,value]) => [key,value])),
+  css14ExactSingleContracts: css14ExactSingleContracts.map(contract => ({selector:contract.selector,properties:contract.properties})),
   themeBackgroundCounts: Object.fromEntries([...themeBackgroundCounts].map(([key,value]) => [key,value])),
   deckEmptySlotPropertyCounts: Object.fromEntries([...deckEmptySlotPropertyCounts].map(([key,value]) => [key,value])),
   newDeckSurfaceCounts: Object.fromEntries([...newDeckSurfaceCounts].map(([key,value]) => [key,value])),
