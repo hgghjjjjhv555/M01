@@ -1455,8 +1455,7 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
 .deck-card-thumb img { object-fit:contain !important; }
 /* Keep native select arrows clear of text in RTL. */
 .catalog-advanced-filters { grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr)) !important; }
-.catalog-advanced-filters label { min-width:0; }
-.catalog-advanced-filters .advanced-select { width:100%; max-width:none; min-width:0; padding-inline:10px 26px; direction:rtl; }
+.catalog-advanced-filters .advanced-select { max-width:none; padding-inline:10px 26px; direction:rtl; }
 /* Filter trigger geometry is owned by CSS13; only this icon glyph size is specific to the legacy override. */
 .filter-trigger-icon .icon { width:18px; height:18px; }
 .catalog-filter-drawer { max-height:45cqh !important; overflow-y:auto; }
@@ -1775,7 +1774,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #settings-screen .music-volume-row output { min-width:40px; text-align:end; color:#f3f5f6; font-size:11px; font-variant-numeric:tabular-nums; }
   #settings-screen .setting-note { display:none; }
   #settings-screen .setting-select:focus-visible, #settings-screen input[type="range"]:focus-visible { outline:2px solid #fff; outline-offset:3px; }
-  .screen.active { animation:ux-screen-enter .28s cubic-bezier(.2,.72,.22,1) both; backface-visibility:hidden; transform-origin:50% 50%; }
+  .screen.active { animation:ux-screen-enter .28s cubic-bezier(.2,.72,.22,1) both; transform-origin:50% 50%; }
   @keyframes ux-screen-enter { from { opacity:0; transform:translate3d(0,10px,0) scale(.996); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
   @media (max-width:380px) { #settings-screen .setting-row { gap:8px; } #settings-screen .setting-select { min-width:108px; width:46%; font-size:10px; } #settings-screen .music-volume-row { grid-template-columns:1fr 40px; gap:4px 10px; } #settings-screen .music-volume-row span { grid-column:1/-1; } }
   @media (prefers-reduced-motion:reduce) { .screen.active { animation:none !important; } }
@@ -2211,10 +2210,10 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
  html[data-theme="amoled"] #app #setup-screen .screen-head>[data-back] {background:#050505!important;background-image:none!important;color:#f5f5f5!important;border:1px solid #292929!important;box-shadow:none!important;}
  #app #decks-screen .deck-library-head>[data-back] .icon,
  #app #setup-screen .screen-head>[data-back] .icon {color:inherit!important;stroke:currentColor!important;}
- html[data-theme="dark"] #app #decks-screen .deck-add-button,
- html[data-theme="dark"] #app #decks-screen .delete-decks-icon {background:#1b1e21!important;background-image:none!important;color:#f2f3f4!important;border:1px solid #454b50!important;box-shadow:none!important;}
- html[data-theme="amoled"] #app #decks-screen .deck-add-button,
- html[data-theme="amoled"] #app #decks-screen .delete-decks-icon {background:#050505!important;background-image:none!important;color:#f5f5f5!important;border:1px solid #292929!important;box-shadow:none!important;}
+ html[data-theme="dark"] #app #decks-screen .deck-add-button {background:#1b1e21!important;background-image:none!important;color:#f2f3f4!important;border:1px solid #454b50!important;box-shadow:none!important;}
+ html[data-theme="dark"] #app #decks-screen .delete-decks-icon {border:1px solid #454b50!important;}
+ html[data-theme="amoled"] #app #decks-screen .deck-add-button {background:#050505!important;background-image:none!important;color:#f5f5f5!important;border:1px solid #292929!important;box-shadow:none!important;}
+ html[data-theme="amoled"] #app #decks-screen .delete-decks-icon {border:1px solid #292929!important;}
  #app #decks-screen .delete-decks-icon {width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;}
  #app #decks-screen .delete-decks-icon:disabled {opacity:.35!important;cursor:default!important;}
  #app #decks-screen .delete-decks-icon .icon {width:19px;height:19px;stroke:currentColor!important;}
@@ -2247,10 +2246,10 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 /* Compact landscape uses a full-width header so the gear, turn count, and opponent HUD stay together at top-left. */
 @container app-frame (orientation:landscape) and (max-height:520px) {
  #app #duel-screen .duel-shell {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;}
- #app #duel-screen .duel-top {grid-area:1/1!important;width:100%!important;flex-direction:row!important;align-items:center!important;}
+ #app #duel-screen .duel-top {grid-area:1/1!important;width:100%!important;align-items:center!important;}
  #app #duel-screen .board-stage {grid-area:2/1!important;min-width:0!important;}
  #app #duel-screen .hand-row {grid-area:3/1!important;}
- #app #duel-screen .duel-bottom {grid-area:4/1!important;align-items:flex-end!important;justify-content:flex-start!important;}
+ #app #duel-screen .duel-bottom {grid-area:4/1!important;align-items:flex-end!important;}
 }
 }
 </style>
