@@ -264,3 +264,31 @@ The first run `51619252507` exposed one stale assertion from r22 that still expe
 The r25 audit reports 22 stylesheets, 234,853 characters, 1,677 rules, 7,599 declarations, 3,481 important declarations, zero unlayered rules, 240 conflicting selector/property groups, and 279 exact repeated groups. Compared with r24, this removes two conflict groups and four exact repeats. CSS14 is 71,134 characters, 414 rules, and 2,033 declarations (44 fewer characters and nine fewer declarations than r24). The report's `newDeckSurfaceCounts` confirms CSS14 owns only one box-shadow declaration and CSS17 owns each of the six theme surface declarations for normal/hover states.
 
 The user's group creation button remains verified as white with dark text in the theme smoke checks. Standalone build and browser validation passed; no merge to main was performed.
+
+
+## Validation record — 24 December 2026 (r26–r28)
+
+### r26 — canonical active surfaces and HUD ownership
+
+Commit `5bf0ec240b524b4045cd4b578b8cd4b90a8b6f2c` removed four superseded CSS14 rules for active filter/subfilter tabs, active duel phase, home-action icons, and generic player/own HUD surfaces. CSS17 already contains the later canonical rules for these exact selectors and values. The audit was changed to require CSS17 as the sole rule owner for all seven selectors and to reject a CSS14 duplicate. The initial source change passed all CSS/Chromium checks in run `51640313256`.
+
+Audit snapshot from that run: 22 stylesheets, 234,305 characters, 1,673 rules, 7,580 declarations, 3,462 important declarations, zero unlayered rules, 237 conflicting selector/property groups, and 263 exact repeated groups. CSS14: 70,586 characters, 410 rules, 2,014 declarations, 1,135 important declarations; 137 conflict groups and 120 exact repeated groups.
+
+### r27 — filter trigger theme surface ownership
+
+Commit `93395e9b5986e116c3494af766d340d3c19001ee` removed `#app .filter-trigger` from the legacy CSS14 surface group. Its general background, text color and border now come from the canonical CSS17 neutral-chrome rule; the CSS14 `[aria-expanded="true"]` state remains because it is a separate expanded-state treatment. The owner assertion was moved from CSS14 to CSS17. Run `51640905515` passed the full build, CSS audit and Chromium portrait/landscape checks.
+
+Audit snapshot: 22 stylesheets, 234,283 characters, 1,673 rules, 7,577 declarations, 3,459 important declarations, zero unlayered rules, 236 conflicts and 261 exact repeated groups. CSS14: 70,564 characters, 410 rules and 2,011 declarations. The conflict count decreased by one; exact repeats decreased by two.
+
+### r28 — exact duel-header duplicates
+
+Source commit `87222d4d7b303770dc24cc1d2535fd9ed81a3f3e` removes only declarations that were byte-for-byte equivalent in later source stylesheets:
+- Base duel-top `display`, `grid-template-rows`, `align-items`, and `direction` now come from CSS15. The differing grid column width and gap declarations remain in CSS14.
+- The duel gear's `padding`, `margin`, `background`, `border`, and `box-shadow` come from CSS17. Grid placement declarations remain in CSS14.
+- The duel-turn-info placement, direction, minimum width and font size, plus the clock label's `display:none`, come from CSS15.
+
+The first run `51641295760` failed in the new ownership test because its counter merged rules with different `@container` contexts. The failure exposed an assertion scoping issue, not a runtime style regression: a separate horizontal-container `align-items` declaration in CSS14 is intentionally retained. Test-only commit `839cccc9bc0c46fb721eb555613c759fd1bdeabf` made the ownership key include the full container-condition path. It does not remove that separate horizontal override. Run `51641961705` then passed every step, including Chromium portrait/landscape.
+
+r28 audit snapshot: 22 stylesheets, 233,787 characters, 1,671 rules, 7,560 declarations, 3,442 important declarations, zero unlayered rules, 236 conflict groups and 244 exact repeated groups. CSS14: 70,068 characters, 408 rules, 1,994 declarations and 1,115 important declarations. Compared with r27, this removes 17 exact-repeat groups, two CSS14 rules, and 17 declarations; the number of conflicting groups is unchanged.
+
+The duelCascadeOwnerCounts report records the owner file and container condition separately, so base-layout ownership assertions cannot mask retained horizontal-container rules. No merge to `main` was performed.
