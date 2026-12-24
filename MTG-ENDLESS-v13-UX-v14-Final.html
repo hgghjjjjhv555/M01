@@ -1654,13 +1654,11 @@ html[data-theme="amoled"] .custom-select-option[aria-selected="true"] { backgrou
 
 @layer app-overrides {
 /* Theme-aware create/edit dialogs live outside #app; select their palette from the root theme. */
-html[data-theme="dark"] #modal-backdrop .modal-card,
-html[data-theme="dark"] #detail-overlay .detail-panel {
+html[data-theme="dark"] #modal-backdrop .modal-card {
   background:#141618 !important;color:#f2f3f4 !important;border:1px solid #3a4045 !important;
   box-shadow:0 24px 70px #000d !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
 }
-html[data-theme="amoled"] #modal-backdrop .modal-card,
-html[data-theme="amoled"] #detail-overlay .detail-panel {
+html[data-theme="amoled"] #modal-backdrop .modal-card {
   background:#000 !important;color:#f5f5f5 !important;border:1px solid #292929 !important;
   box-shadow:0 24px 70px #000 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
 }
@@ -1678,25 +1676,6 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
 #modal-backdrop .modal-actions .btn:not(.primary) {background:var(--surface-2,#1b1e21) !important;color:var(--text-main,#f2f3f4) !important;border:1px solid var(--surface-border,#3a4045) !important;}
 
 /* Card details are a centred, wide sheet, never a tall narrow strip. Player LP is not card metadata. */
-#detail-overlay {display:none;position:fixed;inset:0;z-index:var(--z-detail);align-items:center;justify-content:center;padding:12px;pointer-events:none !important;background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
-#detail-overlay.open {display:flex !important;}
-#detail-overlay .detail-panel {
-  position:relative !important;inset:auto !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;
-  transform:none !important;width:min(590px,calc(100vw - 28px)) !important;max-width:590px !important;
-  max-height:min(82dvh,680px) !important;overflow:auto !important;margin:auto;padding:18px !important;
-  display:block;border-radius:24px !important;direction:inherit;pointer-events:auto;
-  animation:mtgDetailIn .22s cubic-bezier(.2,.85,.2,1) both;
-}
-#detail-overlay .detail-top {display:grid !important;grid-template-columns:clamp(100px,27%,142px) minmax(0,1fr);align-items:start;gap:16px;}
-#detail-overlay .detail-art {width:100% !important;height:auto !important;min-height:0;aspect-ratio:59/86;flex:none !important;align-self:start;overflow:hidden;border-radius:14px;background:var(--surface-art,#25292d) !important;border:1px solid var(--surface-border-strong,#687078) !important;}
-#detail-overlay .detail-art img {width:100%;height:100%;object-fit:contain !important;display:block;}
-#detail-overlay .detail-copy {min-width:0;overflow-wrap:anywhere;}
-#detail-overlay .detail-copy b {font-size:clamp(16px,3.7vw,21px);line-height:1.4;margin:2px 34px 8px 0;}
-#detail-overlay .detail-copy small {font-size:12px;color:var(--text-muted,#aab0b5) !important;}
-#detail-overlay .detail-copy p {font-size:clamp(12px,2.8vw,14px);line-height:1.8;color:var(--text-main,#f2f3f4) !important;margin-top:10px;}
-#detail-overlay .detail-footer {display:none !important;}
-#detail-overlay .detail-close {position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;}
-@keyframes mtgDetailIn {from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes mtgDialogIn {from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 
 /* Character templates are image-first: a large square reserved for future local portraits, name below. */
@@ -1774,15 +1753,13 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
  #setup-screen .character .character-name {font-size:9px;}
  #setup-screen .character .character-deck {display:none;}
  #setup-screen .opponent-row .dice-btn {min-height:88px;height:88px;}
- #detail-overlay .detail-panel {width:min(620px,calc(100vw - 36px)) !important;max-height:calc(100dvh - 20px) !important;padding:12px !important;}
- #detail-overlay .detail-top {grid-template-columns:clamp(88px,18vh,118px) minmax(0,1fr);gap:12px;}
  #app #character-library-screen .library-list {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
 }
 @media (max-width:359px) {
  #setup-screen .character {flex-basis:94px;width:94px;min-width:94px;}
 }
 @media (prefers-reduced-motion:reduce) {
- #detail-overlay .detail-panel,#modal-backdrop .modal-card {animation:none !important;}
+ #modal-backdrop .modal-card {animation:none !important;}
 }
 }
 
@@ -1835,10 +1812,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   /* Card interaction menus stay local: the duel field is no longer darkened or blurred. */
   #action-overlay.overlay { background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
   #action-overlay .sheet { background:var(--surface-1,#141618); background-image:none; border:1px solid var(--surface-border-strong,#687078); box-shadow:0 12px 38px #0009; }
-  #detail-overlay { background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; pointer-events:none; }
-  #detail-overlay .detail-panel { pointer-events:auto; max-width:calc(100vw - 16px); max-height:min(72dvh,460px); }
-  #detail-overlay .detail-art { overflow:hidden; background:var(--surface-art,#25292d); }
-  #detail-overlay .detail-art img { width:100%; height:100%; object-fit:contain !important; display:block; }
 
   /* Clear, high-contrast play/pause mark. */
 
@@ -2157,26 +2130,16 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   html[data-theme="amoled"] #action-overlay .sheet-action { background:#090909 !important; border-color:#292929 !important; color:#f5f5f5 !important; }
 
   /* Card details remain independent from the player HUD behind them. */
-  html[data-theme="dark"] #detail-overlay .detail-panel { background:#141618 !important; border-color:#3a4045 !important; color:#f2f3f4 !important; }
-  html[data-theme="amoled"] #detail-overlay .detail-panel { background:#000 !important; border-color:#292929 !important; color:#f5f5f5 !important; }
-  #detail-overlay .detail-panel { width:min(540px,calc(100vw - 28px)) !important; max-height:min(80dvh,640px) !important; padding:16px !important; border-radius:24px !important; }
-  #detail-overlay .detail-top { grid-template-columns:clamp(104px,24vw,136px) minmax(0,1fr) !important; gap:14px !important; }
-  #detail-overlay .detail-copy { padding-inline-end:30px; }
-  #detail-overlay .detail-copy b { margin:0 0 8px !important; }
   body:has(#detail-overlay.open) #duel-screen .own-hud,
   body:has(#action-overlay.open) #duel-screen .own-hud { visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
   @media (orientation:portrait) {
     #action-overlay.overlay { padding:12px !important; }
     #action-overlay .sheet { width:min(500px,calc(100vw - 24px)) !important; max-height:min(74dvh,620px) !important; border-radius:24px !important; padding:14px !important; }
     #action-overlay .sheet-actions { grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-height:46dvh !important; }
-    #detail-overlay .detail-panel { width:min(500px,calc(100vw - 24px)) !important; max-height:min(78dvh,650px) !important; }
-    #detail-overlay .detail-top { grid-template-columns:clamp(94px,29vw,126px) minmax(0,1fr) !important; gap:12px !important; }
   }
   @media (orientation:landscape) {
     #action-overlay .sheet { width:min(600px,calc(100vw - 32px)) !important; max-height:min(84dvh,560px) !important; }
     #action-overlay .sheet-actions { grid-template-columns:repeat(3,minmax(0,1fr)) !important; max-height:55dvh !important; }
-    #detail-overlay .detail-panel { width:min(600px,calc(100vw - 32px)) !important; max-height:min(86dvh,620px) !important; }
-    #detail-overlay .detail-top { grid-template-columns:clamp(100px,18vh,128px) minmax(0,1fr) !important; }
   }
   @media (prefers-reduced-motion:reduce) { #action-overlay .sheet { animation:none !important; } }
   @keyframes mtgActionSheetIn { from { opacity:0; transform:translateY(12px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
@@ -2210,11 +2173,11 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   /* Canonical theme contract for every portal, including dialogs outside #app. */
   html[data-theme="dark"] #modal-backdrop { background:rgba(0,0,0,.68) !important; backdrop-filter:blur(4px) !important; }
   html[data-theme="amoled"] #modal-backdrop { background:rgba(0,0,0,.82) !important; backdrop-filter:none !important; }
-  html[data-theme="dark"] #modal-backdrop .modal-card, html[data-theme="dark"] #action-overlay .sheet, html[data-theme="dark"] #detail-overlay .detail-panel {
+  html[data-theme="dark"] #modal-backdrop .modal-card, html[data-theme="dark"] #action-overlay .sheet {
     background:#141618 !important; background-image:none !important; color:#f2f3f4 !important;
     border-color:#3a4045 !important; box-shadow:0 18px 56px #000a !important;
   }
-  html[data-theme="amoled"] #modal-backdrop .modal-card, html[data-theme="amoled"] #action-overlay .sheet, html[data-theme="amoled"] #detail-overlay .detail-panel {
+  html[data-theme="amoled"] #modal-backdrop .modal-card, html[data-theme="amoled"] #action-overlay .sheet {
     background:#000 !important; background-image:none !important; color:#f5f5f5 !important;
     border-color:#292929 !important; box-shadow:0 18px 56px #000 !important;
   }
@@ -2280,11 +2243,9 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   @media (max-width:420px) and (orientation:portrait) {
     #action-overlay .sheet { width:calc(100vw - 20px) !important; max-height:82dvh !important; padding:12px !important; border-radius:22px !important; }
     #action-overlay .sheet-actions { grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-height:54dvh !important; }
-    #detail-overlay .detail-panel { width:calc(100vw - 20px) !important; max-height:84dvh !important; padding:13px !important; border-radius:22px !important; }
   }
   @media (orientation:landscape) and (max-height:520px) {
     #action-overlay .sheet { width:min(640px,calc(100vw - 24px)) !important; max-height:88dvh !important; }
-    #detail-overlay .detail-panel { width:min(640px,calc(100vw - 24px)) !important; max-height:88dvh !important; }
   }
 }
 @layer app-overrides {
@@ -2328,17 +2289,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
  #app #deck-detail-screen .deck-slot-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))!important;gap:10px!important;align-content:start;justify-items:stretch;}
  #app #deck-detail-screen .deck-card-thumb{width:100%;height:auto;max-height:none!important;aspect-ratio:59/86;align-self:start;}
  @media(max-width:420px){#app #deck-detail-screen .deck-slot-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))!important;gap:7px!important;}}
- #detail-overlay{justify-content:flex-start!important;align-items:center!important;padding:12px!important;}
- #detail-overlay .detail-panel{position:fixed!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;margin:0!important;width:min(410px,calc(44vw - 12px),calc(100vw - 24px))!important;max-width:none!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px!important;}
- #detail-overlay .detail-top{grid-template-columns:clamp(84px,28%,126px) minmax(0,1fr)!important;gap:12px!important;align-items:start!important;}
- #detail-overlay .detail-copy{min-width:0;overflow-wrap:anywhere;word-break:normal;}
- #detail-overlay .detail-copy p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;}
- #detail-overlay .detail-close{position:sticky!important;float:right;top:0!important;right:auto!important;left:0!important;z-index:8!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;margin:0 0 0 auto!important;background:var(--surface-2)!important;background-image:none!important;color:var(--text-main)!important;border:1px solid var(--surface-border-strong)!important;box-shadow:none!important;}
- #detail-overlay .detail-close .icon{stroke:currentColor!important;color:inherit!important;}
- html[data-theme="dark"] #detail-overlay .detail-close{background:#1b1e21!important;color:#f2f3f4!important;border-color:#454b50!important;}
- html[data-theme="amoled"] #detail-overlay .detail-close{background:#050505!important;color:#f5f5f5!important;border-color:#292929!important;}
- @media(orientation:portrait){#detail-overlay .detail-panel{width:min(360px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;}}
- @media(orientation:landscape){#detail-overlay .detail-panel{width:min(420px,46vw,calc(100vw - 24px))!important;max-height:calc(100dvh - 20px)!important;}}
  #app .duel-gear{padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}
  #app .duel-gear .icon-btn{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;background:transparent!important;background-image:none!important;color:var(--text-main)!important;border:1px solid transparent!important;box-shadow:none!important;}
  #app .duel-gear .icon-btn .icon{stroke:currentColor!important;}
@@ -2372,9 +2322,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
  #app #decks-screen .deck-add-button {background-image:none!important;}
  /* Keep the 4,000 / 8,000 choices on their own row and the start action beneath them in portrait and landscape. */
  /* The detail-sheet close button uses the same dark/AMOLED surfaces as other overlay controls. */
- html[data-theme="dark"] #app #detail-overlay .detail-panel>.detail-close {background:#1b1e21!important;background-image:none!important;color:#f2f3f4!important;border:1px solid #454b50!important;box-shadow:none!important;}
- html[data-theme="amoled"] #app #detail-overlay .detail-panel>.detail-close {background:#050505!important;background-image:none!important;color:#f5f5f5!important;border:1px solid #292929!important;box-shadow:none!important;}
- #app #detail-overlay .detail-panel>.detail-close .icon {color:inherit!important;stroke:currentColor!important;}
  /* Duel header: gear at the far left, turn count immediately to its right, opponent HUD after it. */
  #app #duel-screen .duel-top {display:grid!important;grid-template-columns:44px 62px minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:center!important;gap:7px!important;direction:ltr!important;}
  #app #duel-screen .duel-top .duel-gear {grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:start!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;}
@@ -3437,7 +3384,191 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   }
 }
 </style>
-<meta name="m01-ui-revision" content="m01-ui-20261224-r9"/>
+<style data-file="19-card-detail-overlay.css">/* M01 card-detail overlay.
+   This file owns card detail panel geometry, art/copy layout, close target and theme.
+   Duel HUD visibility while details are open remains in the duel presentation layer. */
+@layer base {
+  #detail-overlay {
+    display:none!important;
+    position:fixed!important;
+    inset:0!important;
+    z-index:var(--z-detail)!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    padding:12px!important;
+    pointer-events:none!important;
+    background:transparent!important;
+    background-image:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  #detail-overlay.open {display:flex!important;}
+  #detail-overlay .detail-panel {
+    position:fixed!important;
+    left:max(12px,env(safe-area-inset-left))!important;
+    right:auto!important;
+    top:50%!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    margin:0!important;
+    width:min(360px,calc(100vw - 24px))!important;
+    max-width:calc(100vw - 24px)!important;
+    max-height:calc(100dvh - 24px)!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    padding:16px!important;
+    border-radius:22px!important;
+    color:#f2f2f2!important;
+    background:#141414!important;
+    background-image:none!important;
+    border:1px solid #3a3a3a!important;
+    box-shadow:0 14px 42px #0009!important;
+    display:block!important;
+    direction:inherit!important;
+    pointer-events:auto!important;
+    animation:mtgDetailIn .22s cubic-bezier(.2,.85,.2,1) both!important;
+  }
+  #detail-overlay .detail-top {
+    display:grid!important;
+    grid-template-columns:clamp(94px,29vw,126px) minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:12px!important;
+  }
+  #detail-overlay .detail-art {
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:59/86!important;
+    flex:none!important;
+    align-self:start!important;
+    overflow:hidden!important;
+    border-radius:14px!important;
+    background:var(--surface-art,#25292d)!important;
+    border:1px solid var(--surface-border-strong,#687078)!important;
+  }
+  #detail-overlay .detail-art img {
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    display:block!important;
+    pointer-events:none!important;
+  }
+  #detail-overlay .detail-copy {
+    min-width:0!important;
+    padding-inline-end:30px!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+  }
+  #detail-overlay .detail-copy b {
+    display:block!important;
+    font-size:clamp(16px,3.7vw,21px)!important;
+    line-height:1.4!important;
+    margin:0 0 8px!important;
+    color:var(--text-main)!important;
+  }
+  #detail-overlay .detail-copy small {
+    font-size:12px!important;
+    color:var(--text-muted)!important;
+  }
+  #detail-overlay .detail-copy p {
+    font-size:clamp(12px,2.8vw,14px)!important;
+    line-height:1.75!important;
+    color:var(--text-main)!important;
+    margin-top:10px!important;
+    white-space:pre-wrap!important;
+    overflow-wrap:anywhere!important;
+  }
+  #detail-overlay .detail-footer {display:none!important;}
+  #detail-overlay .detail-close {
+    position:sticky!important;
+    float:right!important;
+    top:0!important;
+    right:auto!important;
+    left:0!important;
+    z-index:8!important;
+    display:grid!important;
+    place-items:center!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:0 0 0 auto!important;
+    padding:0!important;
+    border-radius:50%!important;
+    color:#f2f2f2!important;
+    background:#1b1e21!important;
+    background-image:none!important;
+    border:1px solid #454b50!important;
+    box-shadow:none!important;
+    pointer-events:auto!important;
+    touch-action:manipulation!important;
+  }
+  #detail-overlay .detail-close .icon {
+    color:currentColor!important;
+    stroke:currentColor!important;
+  }
+  html[data-theme="dark"] #detail-overlay .detail-panel,
+  body:has(#app[data-theme="dark"]) #detail-overlay .detail-panel {
+    color:#f2f2f2!important;
+    background:#141618!important;
+    background-image:none!important;
+    border-color:#3a4045!important;
+    box-shadow:0 14px 42px #0009!important;
+  }
+  html[data-theme="dark"] #detail-overlay .detail-close,
+  body:has(#app[data-theme="dark"]) #detail-overlay .detail-close {
+    color:#f2f3f4!important;
+    background:#1b1e21!important;
+    border-color:#454b50!important;
+  }
+  html[data-theme="amoled"] #detail-overlay .detail-panel,
+  body:has(#app[data-theme="amoled"]) #detail-overlay .detail-panel {
+    color:#f5f5f5!important;
+    background:#000!important;
+    background-image:none!important;
+    border-color:#292929!important;
+    box-shadow:0 18px 56px #000!important;
+  }
+  html[data-theme="amoled"] #detail-overlay .detail-close,
+  body:has(#app[data-theme="amoled"]) #detail-overlay .detail-close {
+    color:#f5f5f5!important;
+    background:#050505!important;
+    border-color:#292929!important;
+  }
+  @supports not (height:100dvh) {
+    #detail-overlay .detail-panel {max-height:calc(100vh - 24px)!important;}
+  }
+  @media (orientation:landscape) {
+    #detail-overlay .detail-panel {
+      width:min(420px,46vw,calc(100vw - 24px))!important;
+      max-height:calc(100dvh - 20px)!important;
+    }
+    #detail-overlay .detail-top {
+      grid-template-columns:clamp(100px,18vh,128px) minmax(0,1fr)!important;
+    }
+  }
+  @media (orientation:portrait) {
+    #detail-overlay .detail-panel {
+      width:min(360px,calc(100vw - 24px))!important;
+      max-height:calc(100dvh - 24px)!important;
+    }
+  }
+  @media (max-width:390px) {
+    #detail-overlay .detail-panel {width:calc(100vw - 20px)!important;left:10px!important;}
+    #detail-overlay .detail-top {grid-template-columns:clamp(84px,28vw,116px) minmax(0,1fr)!important;gap:10px!important;}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #detail-overlay .detail-panel {animation:none!important;transition:none!important;}
+  }
+}
+@keyframes mtgDetailIn {
+  from {opacity:0;transform:translateY(-48%) scale(.985);}
+  to {opacity:1;transform:translateY(-50%) scale(1);}
+}
+</style>
+<meta name="m01-ui-revision" content="m01-ui-20261224-r10"/>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M10 3h4l.5 2.6 2 1.1 2.4-.8 2 3.4-1.9 1.7v2l1.9 1.7-2 3.4-2.4-.8-2 1.1L14 21h-4l-.5-2.6-2-1.1-2.4.8-2-3.4L5 13v-2L3.100 9.300l2-3.400 2.400.8 2-1.100zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-sword" viewBox="0 0 24 24"><path d="M5 4l11 11M19 4L8 15M5 4v3M5 4h3M19 4v3M19 4h-3M13 18l5-5M6 13l5 5M16 16l4 4M8 16l-4 4"/></symbol><symbol id="i-deck" viewBox="0 0 24 24"><path d="M8 3h11v15H8zM5 6v15h11"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.500v.1"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8v.1M16 8v.1M12 12v.1M8 16v.1M16 16v.1"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol><symbol id="i-load" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12"/></symbol><symbol id="i-grave" viewBox="0 0 24 24"><path d="M6 20V10a6 6 0 0 1 12 0v10M3 20h18M12 8v6M9 10h6"/></symbol><symbol id="i-field" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9zM12 8l4 4-4 4-4-4z"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M5 9a8 8 0 0 1 14-2M19 3v4h-4M19 15a8 8 0 0 1-14 2M5 21v-4h4"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM12 8l3 4-3 4-3-4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 17l-5.400 2.800 1.100-6.100-4.500-4.300 6.100-.8z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-12h-6z"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></symbol><symbol id="i-swaph" viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6v8H9z"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol></svg>

@@ -118,6 +118,12 @@
       "path": "src/ui/styles/18-game-settings-dialog.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:19 -->",
+      "tag": "style",
+      "attributes": "data-file=\"19-card-detail-overlay.css\"",
+      "path": "src/ui/styles/19-card-detail-overlay.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:js:00 -->",
       "tag": "script",
       "attributes": "data-file=\"icons.js\"",
