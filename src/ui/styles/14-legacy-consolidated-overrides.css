@@ -111,10 +111,11 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .home-action-icon { background:var(--surface-2) !important; color:var(--text-main) !important; }
 #app .match-action { border-color:var(--surface-border-strong) !important; }
 #app button:focus-visible { outline-color:var(--text-main) !important; }
-#app .btn.primary, #app #decks-screen #new-deck, #app #new-character-deck {
+#app .btn.primary, #app #new-character-deck {
   color:#111315 !important; background:#f4f5f6 !important; border:1px solid #fff !important;
   box-shadow:0 4px 12px #0006 !important;
 }
+#app #decks-screen #new-deck { box-shadow:0 4px 12px #0006 !important; }
 #app .btn.primary:hover, #app #new-character-deck:hover { background:#fff !important; }
 #app #decks-screen .deck-library-head .add-deck-icon {
   color:var(--text-main) !important; background:var(--surface-2) !important; border:1px solid var(--surface-border-strong) !important;
@@ -203,7 +204,7 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 /* Deck manager header actions stay fully in-bounds; the import/download affordance is circular. */
 #app #decks-screen #add-deck-open { width:46px !important; min-width:46px !important; height:46px !important; min-height:46px !important; border-radius:50% !important; margin:0 !important; transform:translateY(-1px) !important; align-self:flex-start !important; }
 #app #decks-screen .deck-library-head > [data-back] { transform:translateY(-2px) !important; }
-#app #decks-screen #new-deck, #app #decks-screen #new-deck:hover { background:#fff !important; color:#111 !important; border-color:#fff !important; }
+/* New-deck background, text and border are owned by CSS17. */
 
 @media (orientation:landscape) and (max-height:520px) {
   #app #settings-screen .screen-scroll { padding-block:5px 10px; gap:6px; }

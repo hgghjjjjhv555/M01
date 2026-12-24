@@ -13,6 +13,7 @@ const hudSurfaceRuleCounts = new Map();
 const themeSurfaceRuleCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
+const newDeckSurfaceCounts = new Map();
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
@@ -111,6 +112,12 @@ for (const asset of assets) {
             ['color','border-color'].includes(decl.prop.toLowerCase())) {
           const key=decl.prop.toLowerCase();
           deckEmptySlotPropertyCounts.set(key,(deckEmptySlotPropertyCounts.get(key)||0)+1);
+        }
+        if (['#app #decks-screen #new-deck','#app #decks-screen #new-deck:hover'].includes(normalized(selector)) &&
+            ['src/ui/styles/14-legacy-consolidated-overrides.css','src/ui/styles/17-cascade-ownership-and-component-fixes.css'].includes(asset.path) &&
+            ['background','color','border-color','box-shadow'].includes(decl.prop.toLowerCase())) {
+          const key=[asset.path,normalized(selector),decl.prop.toLowerCase()].join('\u001f');
+          newDeckSurfaceCounts.set(key,(newDeckSurfaceCounts.get(key)||0)+1);
         }
         declarations++;
         if (decl.important) important++;
@@ -211,6 +218,16 @@ for (const property of ['color','border-color']) {
   if(count!==1)throw new Error('deck empty slot must have one CSS14 '+property+' declaration; count='+count);
 }
 
+for (const selector of ['#app #decks-screen #new-deck','#app #decks-screen #new-deck:hover']) {
+  for (const property of ['background','color','border-color']) {
+    const css14=newDeckSurfaceCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css',selector,property].join('\u001f'))||0;
+    const css17=newDeckSurfaceCounts.get(['src/ui/styles/17-cascade-ownership-and-component-fixes.css',selector,property].join('\u001f'))||0;
+    if(css14!==0||css17!==1)throw new Error('new-deck '+property+' must be owned only by CSS17 for '+selector+'; CSS14='+css14+' CSS17='+css17);
+  }
+}
+const newDeckShadowCount=newDeckSurfaceCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css','#app #decks-screen #new-deck','box-shadow'].join('\u001f'))||0;
+if(newDeckShadowCount!==1)throw new Error('new-deck shadow must remain one CSS14 declaration; found '+newDeckShadowCount);
+
 const expectedThemeBackgrounds = [
   '#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
   '#app[data-theme="amoled"]','body:has(#app[data-theme="amoled"])','html:has(#app[data-theme="amoled"])'
@@ -294,6 +311,7 @@ const report = {
   themeSurfaceRuleCounts: Object.fromEntries([...themeSurfaceRuleCounts].map(([key,value]) => [key,value])),
   themeBackgroundCounts: Object.fromEntries([...themeBackgroundCounts].map(([key,value]) => [key,value])),
   deckEmptySlotPropertyCounts: Object.fromEntries([...deckEmptySlotPropertyCounts].map(([key,value]) => [key,value])),
+  newDeckSurfaceCounts: Object.fromEntries([...newDeckSurfaceCounts].map(([key,value]) => [key,value])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors
