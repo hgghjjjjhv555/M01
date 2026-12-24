@@ -5,7 +5,7 @@ const bg=stage.insertBefore(document.createElement('canvas'),mat),mc=mat.insertB
 function ctx(c){const w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight),cap=w<700?1.5:2,d=settings.quality==='low'?1:settings.quality==='medium'?1.25:Math.min(devicePixelRatio||1,cap),pw=Math.max(1,Math.round(w*d)),ph=Math.max(1,Math.round(h*d));if(c.width!==pw)c.width=pw;if(c.height!==ph)c.height=ph;const x=c.getContext('2d',{alpha:false});x.setTransform(d,0,0,d,0,0);return[x,w,h]}
 const grad=(x,y0,y1,...c)=>{const g=x.createLinearGradient(0,y0,0,y1);c.forEach((v,i)=>g.addColorStop(i/(c.length-1),v));return g};
 const poly=(x,p,f)=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fillStyle=f;x.fill()};
-function paint(){if(!shell.clientWidth||!shell.offsetParent)return;shell.classList.toggle('tall',shell.clientHeight>shell.clientWidth);
+function paint(){if(!shell.clientWidth||!shell.offsetParent)return;syncTallClass();
 const amoled=app.dataset.theme==='amoled';
 const palette=amoled?{bg:['#000000','#000000','#000000'],grid:'#ffffff0a',mat:['#050505','#020202','#000000'],frame:'#55595d',frameSoft:'#25282b',line:'#777d82',zoneOwn:'#25292d88',zoneOpp:'#171a1d88',glow:'#ffffff10'}:{bg:['#16191c','#0d0f11','#08090a'],grid:'#ffffff10',mat:['#222629','#141719','#0b0d0f'],frame:'#858c92',frameSoft:'#41474c',line:'#aab0b5',zoneOwn:'#292e3288',zoneOpp:'#1d212588',glow:'#ffffff16'};
 let[x,w,h]=ctx(bg);x.fillStyle=grad(x,0,h,...palette.bg);x.fillRect(0,0,w,h);
@@ -23,7 +23,15 @@ x.beginPath();x.roundRect(l,t,a,b,6);x.fillStyle=grad(x,t,t+b,'#000a',own?palett
 x.strokeStyle=c;x.lineWidth=2;const k=Math.min(a,b)*.18;for(const[px,py,dx,dy]of[[l,t,1,1],[l+a,t,-1,1],[l,t+b,1,-1],[l+a,t+b,-1,-1]]){x.beginPath();x.moveTo(px+dx*k,py);x.lineTo(px,py);x.lineTo(px,py+dy*k);x.stroke()}x.lineWidth=1}
 if(settings.hologram&&settings.effects){const g=x.createLinearGradient(0,0,w,h);g.addColorStop(.35,'#fff0');g.addColorStop(.5,palette.glow);g.addColorStop(.65,'#fff0');x.fillStyle=g;x.fillRect(0,0,w,h)}
 /* Its position is now controlled by the mat grid. */}
-let q=0,boardObserved=false;const later=()=>{if(document.hidden||currentScreen!=='duel')return;cancelAnimationFrame(q);q=requestAnimationFrame(paint)};window.addEventListener('mtg:themechange',later,{passive:true});
+let q=0,boardObserved=false;
+function syncTallClass(target=app.dataset.layoutOrientation){
+  const portrait=target==='portrait'?true:target==='landscape'?false:shell.clientHeight>shell.clientWidth;
+  shell.classList.toggle('tall',portrait);
+}
+const later=()=>{if(document.hidden||currentScreen!=='duel')return;cancelAnimationFrame(q);q=requestAnimationFrame(paint)};
+window.addEventListener('mtg:themechange',later,{passive:true});
+window.addEventListener('mtg:orientation-layout',event=>{syncTallClass(event.detail?.target);later();},{passive:true});
+syncTallClass();
 const resizeObserver=new ResizeObserver(later);
 function setBoardObserved(active){if(active&&!boardObserved){resizeObserver.observe(shell);boardObserved=true;later();}else if(!active&&boardObserved){resizeObserver.unobserve(shell);boardObserved=false;cancelAnimationFrame(q);q=0;}}
 setBoardObserved(currentScreen==='duel');
