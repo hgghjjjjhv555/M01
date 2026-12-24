@@ -13,6 +13,7 @@ const hudSurfaceRuleCounts = new Map();
 const themeSurfaceRuleCounts = new Map();
 const canonicalSurfaceRuleCounts = new Map();
 const duelCascadeOwnerCounts = new Map();
+const supplementalCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
@@ -141,6 +142,22 @@ for (const asset of assets) {
             duelCascadeContract.properties.includes(decl.prop.toLowerCase())) {
           const key=[asset.path,normalized(selector),decl.prop.toLowerCase(),conditions.join(' / ')].join('\u001f');
           duelCascadeOwnerCounts.set(key,(duelCascadeOwnerCounts.get(key)||0)+1);
+        }
+        const supplementalCascadeOwners = {
+          '.catalog-advanced-filters label': {owner:'src/ui/styles/01-foundation-and-components.css',conditions:'',properties:['min-width']},
+          '.catalog-advanced-filters .advanced-select': {owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width']},
+          '.screen.active': {owner:'src/ui/styles/13-setup-layout-and-motion.css',conditions:'',properties:['backface-visibility']},
+          '#app #duel-screen .duel-top': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',properties:['flex-direction']},
+          '#app #duel-screen .duel-bottom': {owner:'src/ui/styles/16-duel-board-sizing.css',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',properties:['justify-content']},
+          'html[data-theme="dark"] #app #decks-screen .delete-decks-icon': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
+          'html[data-theme="amoled"] #app #decks-screen .delete-decks-icon': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']}
+        };
+        const supplementalContract=supplementalCascadeOwners[normalized(selector)];
+        if (supplementalContract && ['src/ui/styles/14-legacy-consolidated-overrides.css',supplementalContract.owner].includes(asset.path) &&
+            supplementalContract.conditions===conditions.join(' / ') &&
+            supplementalContract.properties.includes(decl.prop.toLowerCase())) {
+          const key=[asset.path,normalized(selector),decl.prop.toLowerCase(),conditions.join(' / ')].join('\u001f');
+          supplementalCascadeOwnerCounts.set(key,(supplementalCascadeOwnerCounts.get(key)||0)+1);
         }
         declarations++;
         if (decl.important) important++;
@@ -276,6 +293,24 @@ for (const contract of duelCascadeOwnership) {
   }
 }
 
+const supplementalCascadeOwnership = [
+  {selector:'.catalog-advanced-filters label',owner:'src/ui/styles/01-foundation-and-components.css',conditions:'',properties:['min-width']},
+  {selector:'.catalog-advanced-filters .advanced-select',owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width']},
+  {selector:'.screen.active',owner:'src/ui/styles/13-setup-layout-and-motion.css',conditions:'',properties:['backface-visibility']},
+  {selector:'#app #duel-screen .duel-top',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',properties:['flex-direction']},
+  {selector:'#app #duel-screen .duel-bottom',owner:'src/ui/styles/16-duel-board-sizing.css',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',properties:['justify-content']},
+  {selector:'html[data-theme="dark"] #app #decks-screen .delete-decks-icon',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
+  {selector:'html[data-theme="amoled"] #app #decks-screen .delete-decks-icon',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']}
+];
+for (const contract of supplementalCascadeOwnership) {
+  for (const property of contract.properties) {
+    const context=contract.conditions||'';
+    const legacy=supplementalCascadeOwnerCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css',contract.selector,property,context].join('\u001f'))||0;
+    const owner=supplementalCascadeOwnerCounts.get([contract.owner,contract.selector,property,context].join('\u001f'))||0;
+    if(legacy!==0||owner!==1)throw new Error('supplemental CSS declaration must be owned only by '+contract.owner+': '+contract.selector+' '+property+' CSS14='+legacy+' owner='+owner+' conditions='+context);
+  }
+}
+
 const expectedThemeBackgrounds = [
   '#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
   '#app[data-theme="amoled"]','body:has(#app[data-theme="amoled"])','html:has(#app[data-theme="amoled"])'
@@ -359,6 +394,7 @@ const report = {
   themeSurfaceRuleCounts: Object.fromEntries([...themeSurfaceRuleCounts].map(([key,value]) => [key,value])),
   canonicalSurfaceRuleCounts: Object.fromEntries([...canonicalSurfaceRuleCounts].map(([key,value]) => [key,value])),
   duelCascadeOwnerCounts: Object.fromEntries([...duelCascadeOwnerCounts].map(([key,value]) => [key,value])),
+  supplementalCascadeOwnerCounts: Object.fromEntries([...supplementalCascadeOwnerCounts].map(([key,value]) => [key,value])),
   themeBackgroundCounts: Object.fromEntries([...themeBackgroundCounts].map(([key,value]) => [key,value])),
   deckEmptySlotPropertyCounts: Object.fromEntries([...deckEmptySlotPropertyCounts].map(([key,value]) => [key,value])),
   newDeckSurfaceCounts: Object.fromEntries([...newDeckSurfaceCounts].map(([key,value]) => [key,value])),
