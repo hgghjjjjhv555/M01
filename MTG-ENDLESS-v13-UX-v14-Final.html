@@ -1903,17 +1903,16 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 /* Native Android select popups are replaced by in-page themed listboxes. */
 
 /* Neutral dark and true black AMOLED appearances. */
-#app[data-theme="dark"] { background:#0b0c0e; }
+/* Dark app background is owned by the root theme contract above. */
 #app[data-theme="dark"]::before { opacity:.12 !important; background:radial-gradient(ellipse at 50% 0,#ffffff0a,transparent 60%) !important; }
-body:has(#app[data-theme="dark"]) { background:#0b0c0e !important; }
 #app[data-theme="dark"] .glass { background:linear-gradient(145deg,#17191b,#101214) !important; border-color:#ffffff1b; box-shadow:0 12px 32px #0006,inset 0 1px #ffffff08; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 #app[data-theme="dark"] #duel-screen { background:linear-gradient(180deg,#111315,#08090a) !important; }
 #app[data-theme="dark"] .catalog-selection-bar,
 #app[data-theme="dark"] .catalog-filter-drawer,
 #app[data-theme="dark"] .opponent-panel { background:#141618 !important; }
-#app[data-theme="amoled"] { background:#000 !important; color:#f6f6f6; }
+#app[data-theme="amoled"] { color:#f6f6f6; }
 #app[data-theme="amoled"]::before { display:none !important; }
-body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { background:#000 !important; }
+html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 #app[data-theme="amoled"] .screen,
 #app[data-theme="amoled"] #duel-screen,
 #app[data-theme="amoled"] .screen-scroll { background:#000 !important; }
@@ -1939,9 +1938,9 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
 
 @layer app-overrides {
 /* Neutral, genuinely dark surfaces without the former blue ambient wash. */
-  #app[data-theme="dark"] { --bg:#0b0c0e; --bg2:#101214; --panel:#17191b; --panel2:#1c1e20; --panel3:#24272a; --line:#ffffff20; --line2:#ffffff30; background:#0b0c0e !important; }
+  #app[data-theme="dark"] { --bg:#0b0c0e; --bg2:#101214; --panel:#17191b; --panel2:#1c1e20; --panel3:#24272a; --line:#ffffff20; --line2:#ffffff30; }
   #app[data-theme="dark"]::before { display:block !important; background:none !important; animation:appAmbientFade 28s ease-in-out infinite alternate !important; will-change:opacity; }
-  body:has(#app[data-theme="dark"]), html:has(#app[data-theme="dark"]) { background:#0b0c0e !important; }
+  html:has(#app[data-theme="dark"]) { background:#0b0c0e !important; }
   #app[data-theme="dark"] .screen:not(#duel-screen) { background:#0b0c0e !important; }
   #app[data-theme="dark"] .glass { background:#17191b !important; border-color:#ffffff20 !important; }
   #app[data-theme="dark"] .setting-row, #app[data-theme="dark"] .settings-audio { background:transparent !important; }
