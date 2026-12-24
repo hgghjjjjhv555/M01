@@ -3024,6 +3024,48 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
     #app #duel-screen .hand-row {--hw:clamp(30px,5.4cqw,42px)!important;}
   }
 }
+
+/* Landscape: reclaim the board's vertical room by sharing one bottom band
+   between the player's HUD (left) and the hand (right). Portrait keeps the
+   stacked hand/HUD layout above. */
+@container app-frame (orientation:landscape) and (max-height:520px) {
+  #app #duel-screen .duel-shell {
+    grid-template-areas:
+      "top top"
+      "stage stage"
+      "me hand"!important;
+    grid-template-columns:minmax(128px,25%) minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+    align-content:stretch!important;
+  }
+  #app #duel-screen .duel-top {grid-area:top!important;}
+  #app #duel-screen .board-stage {grid-area:stage!important;min-height:0!important;}
+  #app #duel-screen .duel-bottom {
+    grid-area:me!important;display:flex!important;align-items:center!important;
+    justify-content:flex-start!important;width:100%!important;min-width:0!important;
+  }
+  #app #duel-screen .own-hud {
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    min-height:40px!important;padding:4px 6px!important;gap:5px!important;
+  }
+  #app #duel-screen .own-hud .player-avatar {
+    width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+  }
+  #app #duel-screen .own-hud .lp-readout {
+    font-size:clamp(14px,2.6vw,18px)!important;
+  }
+  #app #duel-screen .hand-row {
+    grid-area:hand!important;display:flex!important;align-items:flex-end!important;
+    justify-content:center!important;min-width:0!important;width:100%!important;
+    --hw:clamp(32px,5.3cqw,44px)!important;
+    height:calc(var(--hw) * 1.458 + 3px)!important;
+    padding:0!important;overflow:visible!important;
+  }
+  #app #duel-screen .hand-card {
+    flex:0 1 var(--hw)!important;width:var(--hw)!important;
+    height:calc(var(--hw) * 1.458)!important;margin-inline:-2px!important;
+  }
+}
 </style>
 <meta name="m01-ui-revision" content="a26e08951db886bcda684d19f4ab7941e0f41ab0"/>
 </head>
