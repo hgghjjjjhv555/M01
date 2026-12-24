@@ -71,18 +71,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #game-settings-overlay .game-menu-row { color:var(--text-main,#f2f3f4) !important; border-color:var(--surface-border,#3a4045) !important; background:transparent !important; }
 #game-settings-overlay .game-menu-action { color:var(--text-main,#f2f3f4) !important; background:var(--surface-2,#1b1e21) !important; border:1px solid var(--surface-border,#3a4045) !important; }
 #game-settings-overlay .custom-select-trigger { color:var(--text-main,#f2f3f4) !important; background:var(--surface-2,#1b1e21) !important; border-color:var(--surface-border-strong,#687078) !important; }
-#game-settings-overlay button.toggle { appearance:none !important; -webkit-appearance:none !important; position:relative !important; display:block !important;
-  flex:0 0 72px !important; width:72px !important; min-width:72px !important; height:44px !important; min-height:44px !important;
-  padding:0 !important; margin:0 !important; border:0 !important; border-radius:999px !important; background:transparent !important;
-  box-shadow:none !important; overflow:visible !important; transform:none !important; opacity:1 !important; }
-#game-settings-overlay button.toggle::before { content:"" !important; position:absolute !important; top:5px !important; right:2px !important; bottom:5px !important; left:2px !important;
-  width:auto !important; height:auto !important; border:1px solid #596168 !important; border-radius:999px !important;
-  background:#292e32 !important; box-shadow:inset 0 1px 3px #000b !important; transform:none !important; }
-#game-settings-overlay button.toggle::after { content:"" !important; position:absolute !important; top:9px !important; left:7px !important; right:auto !important;
-  inset-inline:auto !important; width:26px !important; height:26px !important; border:0 !important; border-radius:50% !important;
-  background:#f4f5f6 !important; box-shadow:0 1px 5px #0009 !important; transform:none !important; transition:left .18s ease,background .18s ease !important; }
-#game-settings-overlay button.toggle.on::before { background:#f2f3f4 !important; border-color:#fff !important; }
-#game-settings-overlay button.toggle.on::after { left:39px !important; right:auto !important; background:#3d454c !important; }
 
 #app[data-theme="dark"] *, #app[data-theme="amoled"] * { scrollbar-color:var(--surface-border-strong) transparent; }
 #app[data-theme="dark"] .screen, #app[data-theme="dark"] .duel-shell,
@@ -188,21 +176,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #game-settings-overlay .game-music-head small { color:var(--text-muted) !important; }
 #game-settings-overlay .game-menu-action { min-height:48px; color:var(--text-main) !important; background:var(--surface-2) !important; border:1px solid var(--surface-border) !important; border-radius:14px !important; }
 #game-settings-overlay .setting-select, #game-settings-overlay .custom-select-trigger { color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border-strong) !important; }
-#game-settings-overlay .music-play-toggle { min-width:150px !important; min-height:52px !important; border-radius:15px !important; }
-#app button.toggle { appearance:none !important; -webkit-appearance:none !important; position:relative !important; display:block !important;
-  flex:0 0 72px !important; width:72px !important; min-width:72px !important; height:44px !important; min-height:44px !important;
-  padding:0 !important; margin:0 !important; border:0 !important; border-radius:999px !important; background:transparent !important;
-  box-shadow:none !important; overflow:visible !important; transform:none !important; opacity:1 !important; }
-#app button.toggle::before { content:"" !important; position:absolute !important; top:5px !important; right:2px !important; bottom:5px !important; left:2px !important;
-  width:auto !important; height:auto !important; border:1px solid #596168 !important; border-radius:999px !important;
-  background:#292e32 !important; box-shadow:inset 0 1px 3px #000b !important; transform:none !important; }
-#app button.toggle::after { content:"" !important; position:absolute !important; top:9px !important; left:7px !important; right:auto !important;
-  inset-inline:auto !important; width:26px !important; height:26px !important; border:0 !important; border-radius:50% !important;
-  background:#f4f5f6 !important; box-shadow:0 1px 5px #0009 !important; transform:none !important;
-  transition:left .18s ease,background .18s ease !important; }
-#app button.toggle.on::before { background:#f2f3f4 !important; border-color:#fff !important; box-shadow:inset 0 1px 2px #0002 !important; }
-#app button.toggle.on::after { left:39px !important; right:auto !important; background:#3d454c !important; }
-#app button.toggle:focus-visible { outline:2px solid var(--text-main) !important; outline-offset:3px !important; }
 body:has(#app[data-theme="dark"]) .custom-select-menu { background:#17191b !important; color:#f2f3f4 !important; border-color:#555d63 !important; }
 body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; color:#f5f5f5 !important; border-color:#383838 !important; }
 body:has(#app[data-theme="dark"]) #game-settings-overlay .game-menu-card { background:#141618 !important; border-color:#454b50 !important; }
@@ -305,7 +278,6 @@ html[data-theme="amoled"] #game-settings-overlay .game-audio-group { border-colo
   #app #context-orb { width:48px !important; height:48px !important; }
   #app .deck-library-head .add-deck-icon { transform:translateY(-1px) !important; margin-top:0 !important; }
 }
-@media (prefers-reduced-motion:reduce) { #app button.toggle::after { transition:none !important; } }
 }
 
 @layer app-overrides {
@@ -460,11 +432,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #settings-screen .setting-row b, #settings-screen .music-control b { color:#f2f5f6; font-size:12px; font-weight:800; line-height:1.35; }
   #settings-screen .setting-row small, #settings-screen .music-control small { display:block; padding:0; margin:0; border:0; background:none; color:#95a5ad; font-size:9px; font-weight:500; line-height:1.35; }
   #settings-screen .setting-select { width:min(48%,170px); min-width:120px; max-width:52%; height:40px; min-height:40px; padding:0 13px; border:1px solid rgba(229,242,244,.24); border-radius:11px; background:rgba(255,255,255,.055); color:#f5f7f8; font-size:11px; box-shadow:none; }
-  #settings-screen .toggle { position:relative; display:inline-block; flex:0 0 54px; width:54px; min-width:54px; height:32px; min-height:32px; padding:0; border:1px solid #5c6870; border-radius:999px; background:#303a42; box-shadow:none; opacity:1; transform:none; }
-  #settings-screen .toggle::before { content:""; position:absolute; inset:0; border:0; border-radius:inherit; background:transparent; }
-  #settings-screen .toggle::after { content:""; position:absolute; inset-inline-start:4px; top:4px; width:22px; height:22px; border:0; border-radius:50%; background:#e7ecee; box-shadow:0 1px 4px #0005; transform:none; transition:transform .2s ease,background .2s ease; }
-  #settings-screen .toggle.on { border-color:#fff; background:#f7f8f9; }
-  #settings-screen .toggle.on::after { background:#56616a; transform:translateX(-22px); }
   #settings-screen .settings-audio, #settings-screen .settings-audio * { box-sizing:border-box; }
   #settings-screen .settings-audio { width:100%; margin-top:4px; padding:10px 0 3px; border-top:1px solid rgba(224,239,241,.18); background:transparent; }
   #settings-screen .settings-audio h2 { margin:0 0 4px; color:#f5f7f8; font-size:14px; font-weight:900; }
@@ -472,33 +439,21 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #settings-screen .music-control { width:100%; padding:8px 2px 4px; border-bottom:1px solid rgba(224,239,241,.13); }
   #settings-screen .music-control-head { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; }
   #settings-screen .music-control-head > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
-  #settings-screen .music-play-toggle { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:126px; min-height:42px; padding:0 13px; border:1px solid rgba(255,255,255,.28); border-radius:999px; background:rgba(255,255,255,.07); color:#f1f4f5; font-size:10px; font-weight:800; transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease; touch-action:manipulation; }
-  #settings-screen .music-play-toggle.on { background:#f6f8f9; color:#172027; border-color:#fff; }
-  #settings-screen .music-play-toggle:active { transform:scale(.97); }
-  #settings-screen .music-play-icon { display:grid; place-items:center; width:18px; height:18px; font-size:17px; line-height:1; }
   #settings-screen .music-volume-row { display:grid; grid-template-columns:auto minmax(80px,1fr) 42px; align-items:center; gap:12px; min-height:50px; margin-top:6px; color:#d9e1e4; font-size:10px; font-weight:700; }
   #settings-screen input[type="range"] { width:100%; min-width:0; min-height:44px; margin:0; accent-color:#fff; cursor:pointer; direction:ltr; touch-action:pan-y; }
   #settings-screen .music-volume-row output { min-width:40px; text-align:end; color:#f3f5f6; font-size:11px; font-variant-numeric:tabular-nums; }
   #settings-screen .setting-note { display:none; }
-  #settings-screen .setting-select:focus-visible, #settings-screen .toggle:focus-visible, #settings-screen .music-play-toggle:focus-visible, #settings-screen input[type="range"]:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+  #settings-screen .setting-select:focus-visible, #settings-screen input[type="range"]:focus-visible { outline:2px solid #fff; outline-offset:3px; }
   .screen.active { animation:ux-screen-enter .28s cubic-bezier(.2,.72,.22,1) both; backface-visibility:hidden; transform-origin:50% 50%; }
   @keyframes ux-screen-enter { from { opacity:0; transform:translate3d(0,10px,0) scale(.996); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
-  @media (pointer:coarse) { #settings-screen .toggle { min-width:56px; width:56px; min-height:44px; height:44px; } #settings-screen .toggle::after { top:10px; } #settings-screen .toggle.on::after { transform:translateX(-24px); } #settings-screen .music-play-toggle { min-height:44px; } #game-settings-overlay .game-menu-row .toggle { flex-basis:56px; min-width:56px; width:56px; min-height:44px; height:44px; } #game-settings-overlay .game-menu-row .toggle::after { top:10px; } #game-settings-overlay .game-menu-row .toggle.on::after { transform:translateX(-24px); } #game-settings-overlay .game-audio-group .music-play-toggle { min-height:44px; } }
   @media (max-width:380px) { #settings-screen .setting-row { gap:8px; } #settings-screen .setting-select { min-width:108px; width:46%; font-size:10px; } #settings-screen .music-volume-row { grid-template-columns:1fr 40px; gap:4px 10px; } #settings-screen .music-volume-row span { grid-column:1/-1; } }
   #game-settings-overlay { overflow-y:auto; overscroll-behavior:contain; }
   #game-settings-overlay .game-menu-card { max-height:calc(100dvh - 28px); overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; scrollbar-width:thin; }
   @supports not (height:100dvh) { #game-settings-overlay .game-menu-card { max-height:calc(100vh - 28px); } }
   #game-settings-overlay .game-menu-row { border:0; border-bottom:1px solid rgba(224,239,241,.13); border-radius:0; background:transparent; box-shadow:none; padding:5px 0; }
-  #game-settings-overlay .game-menu-row .toggle { position:relative; flex:0 0 54px; width:54px; min-width:54px; height:32px; min-height:32px; padding:0; border:1px solid #5c6870; border-radius:999px; background:#303a42; box-shadow:none; transform:none; opacity:1; }
-  #game-settings-overlay .game-menu-row .toggle::before { content:""; position:absolute; inset:0; border:0; border-radius:inherit; background:transparent; }
-  #game-settings-overlay .game-menu-row .toggle::after { content:""; position:absolute; inset-inline-start:4px; top:4px; width:22px; height:22px; border:0; border-radius:50%; background:#e7ecee; box-shadow:0 1px 4px #0005; transform:none; transition:transform .2s ease,background .2s ease; }
-  #game-settings-overlay .game-menu-row .toggle.on { border-color:#fff; background:#f7f8f9; }
-  #game-settings-overlay .game-menu-row .toggle.on::after { background:#56616a; transform:translateX(-22px); }
   #game-settings-overlay .game-audio-group { display:flex; flex-direction:column; gap:4px; width:100%; padding:7px 0; border-block:1px solid rgba(224,239,241,.16); background:transparent; }
   #game-settings-overlay .game-audio-group > b { color:#f3f6f7; font-size:11px; font-weight:900; }
   #game-settings-overlay .game-audio-group .game-menu-row { min-height:38px; }
-  #game-settings-overlay .game-audio-group .music-play-toggle { min-width:116px; min-height:42px; padding:0 10px; border:1px solid rgba(255,255,255,.28); border-radius:999px; background:rgba(255,255,255,.07); color:#f1f4f5; font-size:9px; font-weight:800; touch-action:manipulation; }
-  #game-settings-overlay .game-audio-group .music-play-toggle.on { background:#f6f8f9; color:#172027; border-color:#fff; }
   #game-settings-overlay .game-music-head { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
   #game-settings-overlay .game-music-head > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
   #game-settings-overlay .game-music-head strong { color:#f2f5f6; font-size:10px; }
@@ -506,7 +461,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #game-settings-overlay .game-music-volume { display:grid; grid-template-columns:auto minmax(72px,1fr) 36px; align-items:center; gap:7px; min-height:44px; color:#d9e1e4; font-size:9px; font-weight:700; }
   #game-settings-overlay .game-music-volume input { width:100%; min-width:0; min-height:44px; margin:0; accent-color:#fff; direction:ltr; touch-action:pan-y; }
   #game-settings-overlay .game-music-volume output { text-align:end; color:#f3f5f6; font-size:10px; font-variant-numeric:tabular-nums; }
-  @media (prefers-reduced-motion:reduce) { .screen.active { animation:none !important; } #settings-screen .toggle::after, #settings-screen .music-play-toggle { transition:none !important; } }
+  @media (prefers-reduced-motion:reduce) { .screen.active { animation:none !important; } }
 }
 
 @layer app-overrides {
@@ -537,32 +492,8 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #detail-overlay .detail-art img { width:100%; height:100%; object-fit:contain !important; display:block; }
 
   /* Clear, high-contrast play/pause mark. */
-  #settings-screen .music-play-icon, #game-settings-overlay .music-play-icon { display:grid; place-items:center; width:22px; height:22px; flex:0 0 22px; }
-  #settings-screen .music-play-icon .icon, #game-settings-overlay .music-play-icon .icon { width:19px; height:19px; stroke-width:2.25; }
-  #settings-screen .music-play-toggle, #game-settings-overlay .music-play-toggle { gap:8px; min-height:44px; border-radius:14px; }
-  #settings-screen .music-play-toggle:not(.on), #game-settings-overlay .music-play-toggle:not(.on) { background:rgba(255,255,255,.045); border-color:rgba(255,255,255,.2); color:#e2e8eb; }
-  #settings-screen .music-play-toggle.on, #game-settings-overlay .music-play-toggle.on { background:#f7f9fa; border-color:#fff; color:#121a20; box-shadow:0 4px 14px #0004,inset 0 1px 0 #fff; }
 
   /* One consistent switch track and thumb for all on/off preferences. */
-  #settings-screen .toggle, #game-settings-overlay .toggle {
-    position:relative; display:inline-block; flex:0 0 56px; width:56px; min-width:56px;
-    height:36px; min-height:36px; padding:0; border:0; border-radius:999px;
-    background:transparent !important; box-shadow:none !important; transform:none !important;
-    opacity:1; appearance:none; -webkit-appearance:none;
-  }
-  #settings-screen .toggle::before, #game-settings-overlay .toggle::before {
-    content:""; position:absolute; inset:4px 1px; border:1px solid #65727a;
-    border-radius:999px; background:#303a42; box-shadow:inset 0 1px 3px #0007;
-    transition:background .18s ease,border-color .18s ease;
-  }
-  #settings-screen .toggle::after, #game-settings-overlay .toggle::after {
-    content:""; position:absolute; width:22px; height:22px; top:7px; inset-inline-start:7px;
-    border:0; border-radius:50%; background:#f4f6f7; box-shadow:0 1px 4px #0008;
-    transform:none; transition:transform .2s cubic-bezier(.2,.75,.2,1),background .18s ease;
-  }
-  #settings-screen .toggle.on::before, #game-settings-overlay .toggle.on::before { background:#f4f6f7; border-color:#fff; }
-  #settings-screen .toggle.on::after, #game-settings-overlay .toggle.on::after { background:#43515a; transform:translateX(-20px); }
-  #settings-screen .toggle:focus-visible, #game-settings-overlay .toggle:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 
   /* Slider has an actual disabled state, not just a visual dimming. */
   #settings-screen .music-volume-row, #game-settings-overlay .game-music-volume { transition:opacity .18s ease; }
@@ -620,22 +551,9 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
     #settings-screen .setting-row { min-height:46px; }
     #settings-screen .settings-audio { padding-top:7px; }
   }
-  @media (pointer:coarse) {
-    #settings-screen .toggle, #game-settings-overlay .toggle { min-height:44px; height:44px; }
-    #settings-screen .toggle::before, #game-settings-overlay .toggle::before { inset:6px 1px; }
-    #settings-screen .toggle::after, #game-settings-overlay .toggle::after { top:11px; }
-    #settings-screen .toggle.on::after, #game-settings-overlay .toggle.on::after { transform:translateX(-20px); }
-  }
   @media (max-width:380px) {
     #settings-screen .music-control-head { gap:7px; }
-    #settings-screen .music-play-toggle { min-width:112px; padding-inline:9px; }
     #game-settings-overlay .game-music-head { gap:6px; }
-    #game-settings-overlay .game-audio-group .music-play-toggle { min-width:108px; padding-inline:8px; }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    #settings-screen .toggle::before, #settings-screen .toggle::after,
-    #game-settings-overlay .toggle::before, #game-settings-overlay .toggle::after,
-    #settings-screen .music-play-toggle, #game-settings-overlay .music-play-toggle { transition:none !important; }
   }
 }
 
@@ -794,19 +712,11 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
   #settings-screen .setting-row .custom-select-trigger { min-height:56px; padding-inline:17px 42px; border-radius:19px; font-size:16px; }
   #settings-screen .setting-row .custom-select-chevron { width:10px; height:10px; inset-inline-end:16px; }
 
-  #settings-screen .toggle { flex-basis:74px !important; width:74px !important; min-width:74px !important; height:46px !important; min-height:46px !important; }
-  #settings-screen .toggle::before { inset:4px 2px !important; }
-  #settings-screen .toggle::after { width:30px !important; height:30px !important; top:7px !important; inset-inline-start:7px !important; }
-  #settings-screen .toggle.on::after { transform:translateX(-29px) !important; }
-
   #settings-screen .settings-audio { margin-top:8px; padding:18px 0 8px; }
   #settings-screen .settings-audio h2 { font-size:21px; margin-bottom:8px; }
   #settings-screen .audio-sound-row { min-height:80px; }
   #settings-screen .music-control { padding:14px 6px 10px; }
   #settings-screen .music-control-head { gap:14px; }
-  #settings-screen .music-play-toggle { min-width:min(46%,240px); min-height:66px; padding:0 18px; border-radius:20px; font-size:16px; }
-  #settings-screen .music-play-icon { width:26px; height:26px; flex-basis:26px; }
-  #settings-screen .music-play-icon .icon { width:23px; height:23px; }
   #settings-screen .music-volume-row { min-height:68px; margin-top:9px; grid-template-columns:auto minmax(90px,1fr) 50px; gap:14px; font-size:15px; }
   #settings-screen .music-volume-row output { font-size:15px; }
   #settings-screen .music-volume-row input[type=range] { min-height:48px; }
@@ -824,7 +734,6 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
     #settings-screen .settings-audio { padding-top:12px; }
     #settings-screen .settings-audio h2 { font-size:18px; }
     #settings-screen .audio-sound-row { min-height:64px; }
-    #settings-screen .music-play-toggle { min-height:52px; }
     #settings-screen .music-volume-row { min-height:54px; font-size:13px; }
   }
   @media (max-width:420px) {
@@ -835,7 +744,6 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
     #settings-screen .setting-row .custom-select-shell { width:46%; min-width:0; flex-basis:46%; }
     #settings-screen .setting-row .custom-select-trigger { min-height:50px; padding-inline:12px 34px; font-size:14px; }
     #settings-screen .setting-row .custom-select-chevron { inset-inline-end:12px; }
-    #settings-screen .music-play-toggle { min-width:44%; min-height:58px; font-size:14px; }
     #settings-screen .music-volume-row { grid-template-columns:auto minmax(70px,1fr) 42px; gap:8px; font-size:13px; }
   }
 }
@@ -850,65 +758,8 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 @layer base {
 
 /* A single, direction-independent switch geometry for every settings surface. */
-#app #settings-screen button.toggle,
-#game-settings-overlay button.toggle {
-  appearance:none !important; -webkit-appearance:none !important;
-  position:relative !important; display:block !important; box-sizing:border-box !important;
-  flex:0 0 76px !important; width:76px !important; min-width:76px !important;
-  height:46px !important; min-height:46px !important; padding:0 !important; margin:0 !important;
-  border:0 !important; border-radius:999px !important; background:transparent !important;
-  box-shadow:none !important; transform:none !important; opacity:1 !important;
-  overflow:visible !important; cursor:pointer !important;
-}
-#app #settings-screen button.toggle::before,
-#game-settings-overlay button.toggle::before {
-  content:"" !important; display:block !important; position:absolute !important;
-  top:4px !important; right:2px !important; bottom:4px !important; left:2px !important;
-  width:auto !important; height:auto !important;
-  border:1px solid #68727a !important; border-radius:999px !important;
-  background:#30373d !important; box-shadow:inset 0 1px 3px #0009 !important;
-  transition:background .18s ease,border-color .18s ease !important;
-}
-#app #settings-screen button.toggle::after,
-#game-settings-overlay button.toggle::after {
-  content:"" !important; display:block !important; position:absolute !important;
-  inset-inline-start:auto !important; inset-inline-end:auto !important;
-  top:9px !important; left:7px !important; right:auto !important;
-  width:28px !important; height:28px !important; border:0 !important; border-radius:50% !important;
-  background:#f2f4f5 !important; box-shadow:0 1px 5px #0009,0 0 0 1px #ffffff24 !important;
-  transform:none !important; transition:left .2s cubic-bezier(.2,.75,.2,1),right .2s cubic-bezier(.2,.75,.2,1),background .18s ease !important;
-}
-#app #settings-screen button.toggle.on::before,
-#game-settings-overlay button.toggle.on::before {
-  background:#f4f6f7 !important; border-color:#fff !important; box-shadow:inset 0 1px 2px #0002 !important;
-}
-#app #settings-screen button.toggle.on::after,
-#game-settings-overlay button.toggle.on::after {
-  left:auto !important; right:7px !important; background:#46515a !important;
-}
-#app #settings-screen button.toggle:focus-visible,
-#game-settings-overlay button.toggle:focus-visible { outline:2px solid #f5f6f7 !important; outline-offset:3px !important; }
-#app #settings-screen button.toggle:active,
-#game-settings-overlay button.toggle:active { filter:brightness(1.08); }
 
 /* Music is a dedicated play/pause action; its appearance is consistent in both menus. */
-#app #settings-screen .music-play-toggle,
-#game-settings-overlay .music-play-toggle {
-  min-width:clamp(150px,34vw,220px) !important; min-height:58px !important;
-  padding:0 18px !important; border:1px solid #d9dde0 !important;
-  border-radius:18px !important; background:#f4f6f7 !important; color:#171b1f !important;
-  box-shadow:0 5px 15px #0005,inset 0 1px 0 #fff !important;
-  font-size:clamp(12px,1.8vw,15px) !important; font-weight:800 !important;
-}
-#app #settings-screen .music-play-toggle:not(.on),
-#game-settings-overlay .music-play-toggle:not(.on) {
-  background:#171a1d !important; border-color:#545b61 !important; color:#eef0f2 !important;
-  box-shadow:inset 0 1px 2px #0008 !important;
-}
-#app #settings-screen .music-play-toggle .music-play-icon,
-#game-settings-overlay .music-play-toggle .music-play-icon { color:currentColor !important; }
-#app #settings-screen .music-play-toggle .music-play-icon svg,
-#game-settings-overlay .music-play-toggle .music-play-icon svg { width:22px !important; height:22px !important; stroke:currentColor !important; }
 
 /* Remove the repeated opponent identity card beside life points. The carousel above remains the selector. */
 #setup-screen .setup-bottom > .selected-opponent-card { display:none !important; }
@@ -957,15 +808,7 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 #game-settings-overlay .custom-select-trigger { background:#191c1f !important; color:#f2f4f5 !important; border-color:#555d63 !important; }
 body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-card { background:#050505 !important; border-color:#303030 !important; box-shadow:0 20px 60px #000 !important; }
 body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { background:#111 !important; border-color:#333 !important; }
-
-@media (orientation:landscape) and (max-height:520px) {
-  #app #settings-screen button.toggle, #game-settings-overlay button.toggle { width:68px !important; min-width:68px !important; flex-basis:68px !important; height:42px !important; min-height:42px !important; }
-  #app #settings-screen button.toggle::after, #game-settings-overlay button.toggle::after { top:7px !important; }
-  #app #settings-screen .music-play-toggle, #game-settings-overlay .music-play-toggle { min-height:48px !important; border-radius:15px !important; }
-}
 @media (prefers-reduced-motion:reduce) {
-  #app #settings-screen button.toggle::before, #app #settings-screen button.toggle::after,
-  #game-settings-overlay button.toggle::before, #game-settings-overlay button.toggle::after,
   #app .screen-head > button[data-back].icon-btn { transition:none !important; }
 }
 

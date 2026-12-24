@@ -397,3 +397,19 @@
     transform-origin:50% 50%!important;
   }
 }
+
+@layer base {
+  /* Central owner for switch/music motion preferences after legacy extraction. */
+  @media (prefers-reduced-motion: reduce) {
+    #app #settings-screen button.toggle::before,
+    #app #settings-screen button.toggle::after,
+    #app #game-settings-overlay button.toggle::before,
+    #app #game-settings-overlay button.toggle::after,
+    #game-settings-overlay button.toggle::before,
+    #game-settings-overlay button.toggle::after,
+    #app #settings-screen .music-play-toggle,
+    #game-settings-overlay .music-play-toggle {
+      transition:none!important;
+    }
+  }
+}

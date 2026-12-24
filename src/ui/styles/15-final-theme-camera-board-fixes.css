@@ -62,38 +62,7 @@
   #app #setup-screen .opponent-row .dice-btn:hover,#app #setup-screen .opponent-row .dice-btn:active {background:transparent!important;box-shadow:none!important;filter:none!important;}
 
   /* One compact switch geometry for settings and the in-duel settings sheet. */
-  #app #settings-screen button.toggle,#app #game-settings-overlay button.toggle,#game-settings-overlay button.toggle {
-    appearance:none!important;-webkit-appearance:none!important;position:relative!important;display:block!important;
-    box-sizing:border-box!important;overflow:visible!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;
-    height:24px!important;min-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:999px!important;
-    background:transparent!important;background-image:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;
-  }
-  #app #settings-screen button.toggle::before,#app #game-settings-overlay button.toggle::before,#game-settings-overlay button.toggle::before {
-    content:""!important;position:absolute!important;inset:2px!important;width:auto!important;height:auto!important;
-    border:1px solid #596168!important;border-radius:999px!important;background:#292e32!important;
-    box-shadow:inset 0 1px 3px #000b!important;transform:none!important;
-  }
-  #app #settings-screen button.toggle::after,#app #game-settings-overlay button.toggle::after,#game-settings-overlay button.toggle::after {
-    content:""!important;position:absolute!important;top:4px!important;left:4px!important;right:auto!important;
-    width:16px!important;height:16px!important;border:0!important;border-radius:50%!important;background:#e9ecef!important;
-    box-shadow:0 1px 4px #0008!important;transform:none!important;transition:left .16s ease!important;
-  }
-  #app #settings-screen button.toggle.on::before,#app #game-settings-overlay button.toggle.on::before,#game-settings-overlay button.toggle.on::before {
-    background:#454c52!important;border-color:#aeb5bb!important;
-  }
-  #app #settings-screen button.toggle.on::after,#app #game-settings-overlay button.toggle.on::after,#game-settings-overlay button.toggle.on::after {
-    left:22px!important;background:#f5f5f5!important;
-  }
   /* Icon-only round music control: pause bars while enabled, right-facing play triangle while disabled. */
-  #settings-screen .music-play-toggle,#game-settings-overlay .music-play-toggle {
-    appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;
-    width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important;
-    padding:0!important;margin:0!important;border-radius:50%!important;aspect-ratio:1/1!important;gap:0!important;
-    background:var(--surface-2)!important;color:var(--text-main)!important;border:1px solid var(--surface-border-strong)!important;box-shadow:none!important;line-height:1!important;
-  }
-  #settings-screen .music-play-icon,#game-settings-overlay .music-play-icon {display:grid!important;place-items:center!important;width:22px!important;height:22px!important;flex:0 0 22px!important;font-size:0!important;line-height:1!important;color:currentColor!important;}
-  #settings-screen .music-play-icon svg,#game-settings-overlay .music-play-icon svg {display:block!important;width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
-  #settings-screen .music-play-label,#game-settings-overlay .music-play-label {display:none!important;}
 
   #app #duel-screen .player-avatar .default-profile-avatar {display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden!important;background:#1d3558!important;}
   #app #duel-screen .player-avatar .default-profile-avatar svg {display:block!important;width:100%!important;height:100%!important;fill:none!important;}
