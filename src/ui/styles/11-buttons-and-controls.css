@@ -1,0 +1,125 @@
+
+@layer base {
+button{color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+button:disabled{opacity:.38;cursor:not-allowed}
+.btn{padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:13px}
+.btn:hover{background:rgba(255,255,255,.13)}
+.btn.primary{box-shadow:0 8px 24px rgba(255,255,255,.12)}
+.btn.primary:hover{background:#fff;box-shadow:0 10px 28px rgba(255,255,255,.2)}
+.btn.subtle{background:rgba(11,15,20,.55)}
+.btn.danger{border-color:rgba(214,46,72,.42);color:#ffb6c1;background:rgba(111,14,31,.25)}
+.btn.small{border-radius:12px}
+.btn.pill{border-radius:999px;padding-inline:22px}
+.strip-arrow{height:74px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center}
+.filter-option{padding:9px 12px;min-height:38px;border-radius:10px;background:transparent;text-align:right;font-size:12px;color:#d6dbe1;display:flex;justify-content:space-between;align-items:center}
+.filter-option.active,.filter-option:hover{background:rgba(255,255,255,.13);color:white}
+.filter-option:first-child{font-weight:900}
+.lp-choice{border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:900;direction:ltr}
+.lp-choice.selected{background:#f3f5f7;color:#11161c;border-color:white;box-shadow:0 6px 20px rgba(255,255,255,.12)}
+.search-wrap input{background:transparent;border:0;outline:0;color:white;width:100%;min-width:0;font-size:12px}
+.filter-tabs,.subfilter-tabs{padding-bottom:2px}
+.deck-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.deck-tabs::-webkit-scrollbar{display:none}
+.filter-tab,.subfilter-tab{background:rgba(255,255,255,.045);border:1px solid var(--line);font-weight:800;color:#bac3cd}
+.deck-tab{white-space:nowrap;min-height:35px;padding:7px 13px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:10px;font-weight:800;color:#bac3cd}
+.deck-tab.active{background:#f0f2f4;color:#11161c;border-color:#fff}
+.duel-tools .icon-btn{height:36px;min-width:36px;border-radius:10px}
+.sheet-actions{align-items:stretch}
+.sheet-action{display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 11px;font-weight:800}
+.sheet-action .icon{width:18px;height:18px;color:#e3e8ed}
+.sheet-action:hover{background:rgba(255,255,255,.14);border-color:var(--line2)}
+.sheet-action.danger{color:#ffc0c8;border-color:rgba(214,46,72,.34)}
+.toggle{padding:3px;display:flex;align-items:center}
+.toggle:after{content:"";transition:transform .18s}
+button,select,input{font:inherit}
+.icon-btn{padding:0}
+.icon-btn:hover{background:rgba(255,255,255,.14)}
+.icon-btn:active,.circle-btn:active{transform:scale(.94)}
+.btn:active,.filter-tab:active,.subfilter-tab:active,.deck-tab:active,.sheet-action:active{transform:scale(.975)}
+.field-select{height:38px;min-width:0;border:1px solid var(--line2);background:#111820;color:#f5f7f9;padding:0 11px;font-size:11px;outline:none}
+.setting-select{height:38px;border:1px solid var(--line2);background:#111820;color:#f5f7f9;padding:0 11px;font-size:11px;outline:none}
+.advanced-select{border:1px solid var(--line2);outline:none}
+.field-select:focus,.setting-select:focus,.advanced-select:focus{border-color:#ffffff77}
+.character.selected{border-color:#ffffffbb;background:linear-gradient(145deg,#ffffff21,#ffffff08);box-shadow:0 0 0 2px #ffffff12,0 6px 18px #0006}
+.selected-opponent-card{padding:9px 12px;min-height:58px;border-radius:15px;display:flex;align-items:center;gap:10px}
+.selected-opponent-card .character-portrait{width:36px;height:36px;flex:none}
+.selected-opponent-card b{font-size:10px}
+.selected-opponent-card small{display:block;color:var(--quiet);font-size:8px}
+.lp-choice{min-width:84px;min-height:38px;border-radius:999px;font-size:15px}
+.deck-edit-button{border-radius:999px}
+.filter-tabs::-webkit-scrollbar,.subfilter-tabs::-webkit-scrollbar{display:none}
+.filter-tab,.subfilter-tab{font-size:10px}
+.advanced-select{max-width:145px;padding-inline:8px}
+.card-pager button{min-width:74px;font-size:9px}
+.card-pager button:disabled{opacity:.28}
+.editor-add-target select{height:29px}
+.library-item.selected{border-color:#fff;background:#ffffff1b}
+.game-menu-row .toggle{transform:scale(.82);transform-origin:left center}
+.exit-actions button{flex:1;font-size:10px;font-weight:800}
+.setting-row .toggle{flex:none}
+.setting-row .setting-select{font-size:9px}
+.toggle{justify-content:flex-start}
+.btn{min-height:40px}
+.icon-btn{width:38px;height:38px;min-width:38px;display:grid;place-items:center}
+.btn.small{min-height:32px;padding:7px 14px;font-size:10px}
+.filter-tabs{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.filter-tab,.subfilter-tab{white-space:nowrap}
+.subfilter-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;min-height:25px}
+.card-pager button{min-height:29px;padding:4px 13px;background:#1a2931;border:1px solid #c9e6e32b;color:#e2efed}
+.setting-row .setting-select{max-width:50%}
+.toggle{position:relative;flex:0 0 auto}
+.toggle:after{box-shadow:0 1px 3px #0007}
+.toggle.on{justify-content:flex-end}
+.sheet-actions{scrollbar-width:thin}
+.deck-list-search input{width:100%;min-width:0}
+.icon-btn.add-deck-icon{width:40px;height:40px}
+.target-select-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#91a5a5}
+.target-select-label select{min-width:90px}
+.catalog-category-tabs .filter-tab{flex:1}
+.catalog-filter-drawer .subfilter-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.catalog-advanced-filters .advanced-select{width:100%;min-width:0}
+.catalog-card.is-selected{filter:brightness(1.07)}
+.catalog-card.is-selected:after{content:"✓";position:absolute;top:5px;right:5px;width:21px;height:21px;border-radius:50%;background:#d8eee7;color:#0b1e1c;display:grid;place-items:center;font-size:12px;font-weight:900;box-shadow:0 2px 8px #0008}
+.catalog-selection-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:15px;border:1px solid #d0eae329;background:linear-gradient(145deg,#1b3037ee,#0d191ff2);box-shadow:0 -7px 24px #0004}
+.catalog-selection-bar>div{display:flex;flex-direction:column;gap:2px}
+.catalog-selection-bar b{font-size:10px}
+.catalog-selection-bar small{font-size:8px;color:#8ea5a3}
+.catalog-selection-bar .btn{min-height:35px;padding:7px 16px}
+.modal-field-label input{height:40px;border:1px solid #d4ebe533;border-radius:10px;background:#071219;color:#eff7f4;padding:0 12px;outline:none}
+.modal-field-label input:focus{border-color:#d6f0e8a0}
+html,body,#app,button,input,select,textarea{font-family:var(--ui-font)}
+.btn{border-radius:999px;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.icon-btn,.filter-tab,.subfilter-tab{transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.deck-tab{border-radius:999px;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.sheet-action,.game-menu-action{transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.setting-select,.advanced-select,.field-select,.card-pager button{border-radius:999px;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn{border:1px solid rgba(218,238,239,.20);background:linear-gradient(140deg,#ffffff16,#ffffff08);box-shadow:0 5px 18px #0003}
+.btn.primary,.btn.pill{background:linear-gradient(135deg,#f6fbfb,#d5e7e5);color:#101a20;border-color:#ffffff}
+.btn:hover,.icon-btn:hover,.filter-tab:hover,.subfilter-tab:hover{border-color:#9bd9d188;box-shadow:0 6px 22px #0005,0 0 0 2px #9bd9d10d}
+.icon-btn{border-radius:50%;background:linear-gradient(145deg,#263945,#111a22);border:1px solid #d8eeee33}
+.filter-tab,.subfilter-tab{min-height:29px;padding:5px 14px;border-radius:999px}
+.filter-tab.active,.subfilter-tab.active{background:#e8f4f2;color:#0e1a20;border-color:#fff;box-shadow:0 4px 15px #bde6df22}
+.advanced-select{height:30px;min-width:100px;padding:4px 11px;background:#111d26;border-color:#d5eeee2b;color:#dcebea;font-size:9px}
+.setting-row .setting-select{width:118px;height:34px;border-radius:999px;background:#09151c;color:#e2efec;border:1px solid #d1eae833;padding:4px 10px}
+.toggle{width:43px;height:25px;border-radius:999px;background:#35414a;opacity:1;border:1px solid #ffffff28}
+.toggle:after{width:17px;height:17px;border-radius:50%;background:#8f9aa1}
+.toggle.on{background:#a5d5ce;border-color:#d8f4ee}
+.toggle.on:after{background:#15323a;transform:none}
+.toggle[aria-pressed="false"]{background:#303a42;opacity:1}
+.sheet-actions{display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:3px 1px 7px}
+.sheet-action{flex:1 0 120px;min-height:43px;border:1px solid #d3ebe82f;font-size:10px}
+.sheet-action:first-child{border-color:#c8e9e1a0}
+.exit-actions button{min-height:41px;border-radius:999px}
+.deck-edit-button{min-width:150px;min-height:36px}
+.icon-btn.add-deck-icon{border-radius:50%;background:linear-gradient(145deg,#e7f4f0,#91b8b2);color:#102322;font-size:24px;border:0}
+.target-select-label select{height:33px}
+.btn.danger-soft{background:#823b451e;border-color:#c75a644a;color:#f4b9be}
+.catalog-category-tabs .filter-tab{border-radius:999px;min-height:32px;font-size:10px}
+.catalog-filter-drawer .subfilter-tab{min-height:27px;padding:5px 10px;border-radius:999px;font-size:9px}
+.catalog-advanced-filters .advanced-select{height:31px;font-size:9px}
+.catalog-card.is-selected{outline:2px solid #d7f6ed;outline-offset:2px}
+.sheet-action{background:linear-gradient(145deg,#d5ece71a,#8aaea90c);border-color:#cce9e52d;border-radius:13px}
+.sheet-action:first-child{background:linear-gradient(145deg,#d4f2e71f,#8eb9ad0f)}
+.setting-select{min-width:112px}
+}

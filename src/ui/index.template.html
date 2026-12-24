@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#07090c" name="theme-color"/>
+<meta content="MTG ENDLESS — واجهة مبارزة أفقية وتجربة محرر مجموعات، الإصدار 13" name="description"/>
+<title>MTG ENDLESS — UI v13 UX</title>
+
+<!-- MTG_ASSET:css:00 -->
+<!-- MTG_ASSET:css:01 -->
+<!-- MTG_ASSET:css:02 -->
+<!-- MTG_ASSET:css:03 -->
+<!-- MTG_ASSET:css:04 -->
+<!-- MTG_ASSET:css:05 -->
+<!-- MTG_ASSET:css:06 -->
+<!-- MTG_ASSET:css:07 -->
+<!-- MTG_ASSET:css:08 -->
+<!-- MTG_ASSET:css:09 -->
+<!-- MTG_ASSET:css:10 -->
+<!-- MTG_ASSET:css:11 -->
+<!-- MTG_ASSET:css:12 -->
+<!-- MTG_ASSET:css:13 -->
+
+
+
+
+
+
+<!-- MTG_ASSET:css:14 -->
+
+<!-- MTG_ASSET:css:15 -->
+
+<!-- MTG_ASSET:css:16 -->
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M10 3h4l.5 2.6 2 1.1 2.4-.8 2 3.4-1.9 1.7v2l1.9 1.7-2 3.4-2.4-.8-2 1.1L14 21h-4l-.5-2.6-2-1.1-2.4.8-2-3.4L5 13v-2L3.100 9.300l2-3.400 2.400.8 2-1.100zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-sword" viewBox="0 0 24 24"><path d="M5 4l11 11M19 4L8 15M5 4v3M5 4h3M19 4v3M19 4h-3M13 18l5-5M6 13l5 5M16 16l4 4M8 16l-4 4"/></symbol><symbol id="i-deck" viewBox="0 0 24 24"><path d="M8 3h11v15H8zM5 6v15h11"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.500v.1"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8v.1M16 8v.1M12 12v.1M8 16v.1M16 16v.1"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol><symbol id="i-load" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12"/></symbol><symbol id="i-grave" viewBox="0 0 24 24"><path d="M6 20V10a6 6 0 0 1 12 0v10M3 20h18M12 8v6M9 10h6"/></symbol><symbol id="i-field" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9zM12 8l4 4-4 4-4-4z"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M5 9a8 8 0 0 1 14-2M19 3v4h-4M19 15a8 8 0 0 1-14 2M5 21v-4h4"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM12 8l3 4-3 4-3-4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 17l-5.400 2.800 1.100-6.100-4.500-4.300 6.100-.8z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-12h-6z"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></symbol><symbol id="i-swaph" viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6v8H9z"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol></svg>
+<div data-holo="on" data-quality="high" id="app">
+<section aria-label="اللوبي الرئيسي" class="screen active" id="home-screen">
+<div class="home-layout">
+<nav aria-label="القائمة الرئيسية" class="home-nav">
+<button class="btn home-action match-action" data-go="setup"><span class="home-action-icon"><svg class="icon" aria-hidden="true"><use href="#i-sword"></use></svg></span><span>مباراة</span><i>ابدأ المبارزة</i></button>
+<button class="btn home-action" data-go="decks"><span class="home-action-icon"><svg class="icon" aria-hidden="true"><use href="#i-deck"></use></svg></span><span>محرر المجموعات</span><i>أنشئ وعدّل مجموعاتك</i></button>
+<button class="btn home-action" data-go="about"><span class="home-action-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span><span>حول اللعبة</span><i>عن MTG ENDLESS</i></button>
+</nav>
+<div class="home-brand">
+<div class="brand-seal"><span class="seal-symbol">ME</span></div>
+<div aria-label="MTG ENDLESS" class="wordmark">MTG ENDLESS</div>
+<div class="wordmark-sub">THE ENDLESS DUEL EXPERIENCE</div>
+<p class="home-caption">اصنع مجموعتك، اختر خصمك، وادخل إلى ساحة المبارزة.</p>
+</div>
+<div class="home-foot"><span class="status-dot"></span><span>MTG ENDLESS</span><span>·</span><span>LANDSCAPE INTERFACE</span></div>
+<button aria-label="الإعدادات" class="home-settings-gear" data-go="settings" id="home-settings-gear" title="الإعدادات"><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg></button></div>
+</section>
+<section aria-label="إعداد المبارزة" class="screen" id="setup-screen">
+<div class="screen-scroll setup-shell">
+<header class="screen-head"><button aria-label="رجوع" class="icon-btn" data-back=""><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button><div class="head-copy"><div class="eyebrow">DUEL SETUP</div><h1 class="section-title">إعداد المبارزة</h1><p class="section-sub">اختر مجموعتك أولاً، ثم حدد خصمك ونقاط الحياة.</p></div><button class="btn small" data-go="decks">إدارة المجموعات</button></header>
+<div class="you-panel glass">
+<div class="you-copy you-identity"><b>أنت</b><div class="you-avatar" id="you-avatar"><span class="you-avatar-monogram">ME</span></div><small id="you-deck-meta">مجموعتك الحالية</small></div>
+<select aria-label="اختر مجموعتك" class="field-select" id="user-deck-select"></select>
+<button aria-label="مكتبة مجموعات الشخصيات" class="circle-btn" id="open-character-library" title="مكتبة مجموعات الشخصيات"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg></button>
+</div>
+<section class="opponent-panel glass">
+<div class="opponent-head"><div><b>خصم</b><small id="character-count">اختر شخصية</small></div></div>
+<div class="opponent-row"><button type="button" class="dice-btn" id="random-opponent" title="اختيار خصم عشوائي" aria-label="اختيار خصم عشوائي"><span class="dice-face" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-dice"></use></svg></span><span>عشوائي</span></button><div aria-label="شخصيات الخصوم" class="character-track" id="character-track" tabindex="0"></div></div>
+</section>
+<div class="setup-bottom" aria-label="خيارات بدء المبارزة">
+<div class="lp-panel glass"><div class="eyebrow" style="margin-bottom:6px">نقاط الحياة</div><div class="lp-options" role="group" aria-label="اختيار نقاط الحياة الابتدائية"><button type="button" class="lp-choice selected" data-lp="4000" aria-pressed="true">4,000</button><button type="button" class="lp-choice" data-lp="8000" aria-pressed="false">8,000</button></div></div>
+<div class="start-wrap"><button type="button" class="btn primary pill start-duel" id="start-duel"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> ابدأ المبارزة</button></div>
+</div>
+</div>
+</section>
+<section aria-label="محرر المجموعات" class="screen" id="decks-screen">
+<div class="screen-scroll decks-shell deck-library-shell">
+<header class="screen-head deck-library-head">
+<button aria-label="رجوع" class="icon-btn" data-back=""><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+<div class="head-copy"><div class="eyebrow">DECK STUDIO</div><h1 class="section-title">محرر المجموعات</h1><p class="section-sub">مجموعاتك وقوالب الشخصيات في مكان واحد.</p></div>
+<label class="search-wrap deck-list-search"><input autocomplete="off" id="deck-list-search" placeholder="ابحث عن مجموعة أو شخصية..."/><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></label>
+<button aria-label="استيراد مجموعة YDK" class="icon-btn add-deck-icon" id="add-deck-open" title="استيراد YDK"><svg class="icon" aria-hidden="true"><use href="#i-load"></use></svg></button>
+</header>
+<section class="deck-list-section user-decks-section"><div class="deck-list-title">
+<div class="deck-list-title-copy"><h2>مجموعاتك</h2><small>مجموعات محفوظة محلياً وقابلة للتصدير</small><span id="user-decks-count" class="user-decks-count">مجموعاتك · 1</span></div>
+<div class="user-deck-controls"><button type="button" class="btn small subtle" id="select-all-user-decks" aria-pressed="false">تحديد الكل</button><button type="button" class="icon-btn danger-soft delete-decks-icon" id="delete-selected-user-decks" aria-label="ابدأ تحديد المجموعات للحذف" title="حذف المجموعات المحددة"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button><button type="button" aria-label="إنشاء مجموعة جديدة" title="إنشاء مجموعة جديدة" class="icon-btn deck-add-button" id="new-deck"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button></div>
+</div><div class="deck-tile-grid" id="user-deck-grid"></div></section>
+<section class="deck-list-section preset-section"><div class="deck-list-title"><h2>مجموعات الشخصيات</h2><small>41 قالب شخصية يمكنك تخصيصه وإضافة البطاقات إليه</small></div><div class="deck-tile-grid character-deck-grid" id="preset-deck-grid"></div></section>
+<input accept=".ydk,text/plain,application/octet-stream" hidden="" id="ydk-import-file" type="file"/>
+</div>
+</section><section aria-label="تفاصيل المجموعة" class="screen" id="deck-detail-screen">
+<div class="screen-scroll deck-detail-shell">
+<header class="screen-head deck-detail-head">
+<button aria-label="رجوع" class="icon-btn" data-back=""><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+<div class="head-copy"><div class="eyebrow">DECK CONTENT</div><div class="deck-name-line"><h1 class="section-title" id="detail-deck-name">مجموعتك</h1><button aria-label="تعديل اسم المجموعة" class="mini-icon-btn" id="rename-deck" title="تعديل الاسم"><svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button></div><p class="section-sub" id="detail-deck-meta">0 بطاقة</p></div>
+<button class="btn small subtle deck-export-button" id="open-export-menu">تصدير <span class="deck-export-icon"><svg class="icon" aria-hidden="true"><use href="#i-share"></use></svg></span></button>
+</header>
+<div class="deck-management-actions">
+<button class="btn small subtle" id="empty-deck">إفراغ المجموعة</button>
+<button class="btn primary small" id="open-full-catalog">قائمة البطاقات الكاملة</button>
+</div>
+<section class="deck-slot-section"><div class="deck-slot-head"><h2>المجموعة الرئيسية</h2><strong id="detail-main-count">0 / 60</strong></div><div class="deck-slot-grid" id="detail-main-grid"></div></section>
+<section class="deck-slot-section"><div class="deck-slot-head"><h2>المجموعة الإضافية <small>Fusion / Synchro / Xyz / Link</small></h2><strong id="detail-extra-count">0 / 15</strong></div><div class="deck-slot-grid" id="detail-extra-grid"></div></section>
+<section class="deck-slot-section"><div class="deck-slot-head"><h2>المجموعة الجانبية</h2><strong id="detail-side-count">0 / 15</strong></div><div class="deck-slot-grid" id="detail-side-grid"></div></section>
+</div>
+</section>
+<section aria-label="قائمة البطاقات الكاملة" class="screen" id="editor-screen">
+<div class="screen-scroll catalog-page-shell">
+<header class="screen-head catalog-page-head">
+<button aria-label="رجوع" class="icon-btn" data-back=""><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+<div class="head-copy"><div class="eyebrow">CARD DATABASE</div><h1 class="section-title">قائمة البطاقات الكاملة</h1><p class="section-sub" id="editor-deck-name">اختر البطاقات لإضافتها إلى مجموعتك.</p></div>
+<span class="catalog-target-pill" id="catalog-target-label">الرئيسية</span>
+</header>
+<div class="catalog-search-row">
+<label class="search-wrap editor-search"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input autocomplete="off" id="card-search" placeholder="ابحث باسم البطاقة أو نص التأثير..."/></label>
+<button type="button" aria-expanded="false" class="filter-trigger" id="filter-toggle"><span class="filter-trigger-icon" aria-hidden="true"><svg class="icon"><use href="#i-filter"></use></svg></span><span class="filter-trigger-label">الفلاتر</span><span class="filter-count" id="active-filter-count">0</span></button>
+<button class="btn small subtle reset-filter-btn" id="reset-filters">مسح</button>
+</div>
+<div class="catalog-category-tabs filter-tabs" id="type-filters">
+<button class="filter-tab active" data-type="all">الكل</button><button class="filter-tab" data-type="monster">وحوش</button><button class="filter-tab" data-type="spell">سحر</button><button class="filter-tab" data-type="trap">فخ</button>
+</div>
+<div class="catalog-filter-drawer" id="catalog-filter-drawer">
+<div class="subfilter-tabs" id="subtype-filters"></div>
+<div class="advanced-filters catalog-advanced-filters">
+<label><span>الخاصية</span><select class="advanced-select" id="filter-attribute"><option value="">أي خاصية</option></select></label>
+<label><span>المستوى</span><select class="advanced-select" id="filter-level"><option value="">أي مستوى</option><option value="1-4">1–4</option><option value="5-6">5–6</option><option value="7+">7+</option></select></label>
+<label><span>النوع</span><select class="advanced-select" id="filter-race"><option value="">أي نوع</option></select></label>
+<label><span>Archetype</span><select class="advanced-select" id="filter-archetype"><option value="">كل المجموعات</option></select></label>
+<label><span>الترتيب</span><select class="advanced-select" id="sort-order"><option value="name">الاسم</option><option value="atk">الهجوم</option><option value="def">الدفاع</option><option value="level">المستوى</option><option value="race">النوع</option></select></label>
+</div>
+</div>
+<div class="catalog-meta"><span id="catalog-count">جارٍ تحميل قاعدة البطاقات...</span><span id="catalog-source">قاعدة البطاقات</span></div>
+<div class="catalog-results-scroll" id="catalog-scroll"><div aria-live="polite" class="card-grid" id="catalog-grid"></div><div class="catalog-end-note" id="catalog-end-note">اسحب إلى الأسفل لعرض المزيد من البطاقات.</div></div>
+<footer class="catalog-selection-bar"><div><b id="selected-card-count">0 بطاقة محددة</b><small>يتم حفظ الاختيارات داخل المجموعة الحالية.</small></div><button class="btn primary" disabled="" id="save-selected-cards">حفظ الاختيارات</button></footer>
+</div>
+</section>
+<section aria-label="مكتبة مجموعات الشخصيات" class="screen" id="character-library-screen">
+<div class="screen-scroll library-shell">
+<header class="screen-head"><button aria-label="رجوع" class="icon-btn" data-back=""><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button><div class="head-copy"><div class="eyebrow">CHARACTER DECK LIBRARY</div><h1 class="section-title">مكتبة مجموعات الشخصيات</h1><p class="section-sub">اختر مجموعة شخصية للمبارزة أو أدر مجموعاتك المعدلة.</p></div><button class="btn small" id="new-character-deck">مجموعة شخصية جديدة +</button></header>
+<div class="filter-tabs"><button class="filter-tab active" data-library-tab="characters">الشخصيات</button><button class="filter-tab" data-library-tab="custom">مجموعاتي المعدلة</button></div>
+<div class="library-list" id="library-list"></div>
+<div class="import-export-row"><button class="btn small subtle" id="library-save">حفظ المجموعات</button><button class="btn small subtle" id="library-export">تصدير</button><button class="btn small subtle" id="library-import">استيراد</button><input accept="application/json,.json" hidden="" id="library-import-file" type="file"/></div>
+</div>
+</section>
+<section aria-label="ساحة المبارزة" class="screen" id="duel-screen">
+<div class="duel-shell">
+<header class="duel-top">
+<div class="duel-gear"><button aria-label="إعدادات المبارزة" class="icon-btn" id="open-game-settings" title="إعدادات المبارزة"><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg></button></div>
+<div class="duel-turn-info"><b id="turn-label">الدور 01</b><small id="clock-label">المرحلة الرئيسية الأولى</small></div>
+<div class="player-hud opponent"><div class="player-avatar" id="opponent-avatar">01</div><div class="player-info"><b id="opponent-label">الخصم</b><small>نقاط الحياة</small></div><div class="lp-readout" id="top-opp-lp">4,000</div><div class="hud-meter"><i id="opp-meter" style="width:100%"></i></div></div>
+</header>
+<div aria-label="حلبة المبارزة الكاملة" class="board-stage">
+<div aria-label="يد الخصم" class="opponent-hand-row" id="opponent-hand-row"></div>
+<div aria-label="سجادة المبارزة" class="arena-mat" id="arena-mat">
+<button aria-label="مجموعة الخصم" class="pile-btn corner-pile pile-deck-opponent" data-pile="deck-opponent" title="مجموعة الخصم"><span aria-hidden="true" class="card-back-glyph"></span><b>مجموعة</b><small id="opp-deck-count">38</small></button>
+<div aria-label="خانات السحر والفخ للخصم" class="zone-row" id="opp-back-row"></div>
+<button aria-label="المجموعة الإضافية للخصم" class="pile-btn corner-pile pile-extra-opponent" data-pile="extra-opponent" title="المجموعة الإضافية للخصم"><span aria-hidden="true" class="card-back-glyph extra-glyph"></span><b>إضافية</b><small id="opp-extra-count">15</small></button>
+<div aria-label="مناطق الخصم الجانبية" class="side-pile-stack opponent-side-stack">
+<button class="pile-btn side-pile banished-pile" data-pile="banished-opponent" title="المنفي للخصم"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-ban"></use></svg></span><b>منفي</b><small id="opp-banished-count">0</small></button>
+<button class="pile-btn side-pile grave-pile" data-pile="grave-opponent" title="مقبرة الخصم"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-grave"></use></svg></span><b>مقبرة</b><small id="opp-grave-count">0</small></button>
+</div>
+<div aria-label="خانات وحوش الخصم" class="zone-row" id="opp-monster-row"></div>
+<button class="pile-btn field-pile field-opponent" data-pile="field-opponent" title="السحر الميداني للخصم"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-field"></use></svg></span><b>ميداني</b></button>
+<div class="center-strip"><span class="center-chip"><span id="phase-center">MAIN PHASE 1</span></span><button aria-label="المرحلة التالية" class="context-orb" id="context-orb" title="المرحلة التالية"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg><span class="context-orb-label" id="context-orb-label">التالي</span></button></div>
+<button class="pile-btn field-pile field-own" data-pile="field-own" title="السحر الميداني لك"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-field"></use></svg></span><b>ميداني</b></button>
+<div aria-label="خانات وحوشك" class="zone-row" id="own-monster-row"></div>
+<div aria-label="مناطقك الجانبية" class="side-pile-stack own-side-stack">
+<button class="pile-btn side-pile banished-pile" data-pile="banished-own" title="المنفي"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-ban"></use></svg></span><b>منفي</b><small id="own-banished-count">0</small></button>
+<button class="pile-btn side-pile grave-pile" data-pile="grave-own" title="مقبرتك"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-grave"></use></svg></span><b>مقبرة</b><small id="own-grave-count">0</small></button>
+</div>
+<button aria-label="مجموعتك الإضافية" class="pile-btn corner-pile pile-extra-own" data-pile="extra-own" title="مجموعتك الإضافية"><span aria-hidden="true" class="card-back-glyph extra-glyph"></span><b>إضافية</b><small id="own-extra-count">0</small></button>
+<div aria-label="خانات السحر والفخ لك" class="zone-row" id="own-back-row"></div>
+<button aria-label="مجموعتك" class="pile-btn corner-pile pile-deck-own" data-pile="deck-own" title="مجموعتك"><span aria-hidden="true" class="card-back-glyph"></span><b>مجموعة</b><small id="own-deck-count">0</small></button>
+</div>
+</div>
+<div aria-label="يدك" class="hand-row" id="hand-row"><div class="hand-label">يدك<br/><span id="hand-count">00</span></div></div>
+<footer class="duel-bottom"><div class="own-hud"><div class="player-avatar" id="own-avatar">ME</div><div class="player-info"><b>أنت</b><small>نقاط الحياة</small></div><div class="lp-readout" id="bottom-own-lp">4,000</div><div class="hud-meter"><i id="own-meter" style="width:100%"></i></div></div></footer>
+</div>
+</section>
+<section aria-label="الإعدادات" class="screen" id="settings-screen">
+<div class="screen-scroll"><header class="screen-head"><button aria-label="رجوع" class="icon-btn" data-back=""><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button><div class="head-copy"><div class="eyebrow">SETTINGS</div><h1 class="section-title">الإعدادات</h1><p class="section-sub">تفضيلات واجهة MTG ENDLESS.</p></div></header>
+<div class="settings-grid" aria-label="تفضيلات اللعبة">
+<div class="settings-group settings-screen-group" aria-labelledby="settings-screen-group-title">
+<h2 class="settings-group-title" id="settings-screen-group-title">إعدادات الشاشة</h2>
+<div class="setting-row" id="setting-language-row"><div><b>اللغة</b><small>لغة الواجهة</small></div><select class="setting-select" id="setting-language"><option value="ar">العربية</option><option value="en">English</option></select></div>
+<div class="setting-row" id="setting-theme-row"><div><b>المظهر</b><small>اختر الوضع الداكن أو AMOLED الأسود</small></div><select class="setting-select" id="setting-theme"><option value="dark">داكن</option><option value="amoled">AMOLED</option></select></div>
+<div class="setting-row" id="setting-orientation-row"><div><b>اتجاه الشاشة</b><small>أفقي افتراضياً مع خيار العمودي</small></div><select class="setting-select" data-orient aria-label="اتجاه الشاشة"><option value="landscape">أفقي (الافتراضي)</option><option value="portrait">عمودي</option><option value="auto">حسب اتجاه الجهاز</option></select></div>
+</div>
+<div class="settings-group settings-gameplay-group" aria-labelledby="settings-gameplay-group-title">
+<h2 class="settings-group-title" id="settings-gameplay-group-title">إعدادات اللعبة</h2>
+<div class="setting-row" id="setting-bot-row"><div><b>ذكاء البوت</b><small>مستوى الصعوبة المفضل</small></div><select class="setting-select" id="setting-bot"><option value="easy">سهل</option><option value="normal" selected>متوسط</option><option value="hard">صعب</option><option value="expert">خبير</option></select></div>
+<div class="setting-row" id="setting-camera-row"><div><b>زاوية الكاميرا</b><small>ارتفاع الكاميرا الفعلي عن سطح الحلبة</small></div><select class="setting-select" id="setting-camera"><option value="60">60°</option><option value="65" selected>65°</option><option value="70">70°</option><option value="75">75°</option></select></div>
+<div class="setting-row" id="setting-quality-row"><div><b>جودة الرسومات</b><small>دقة رسم الحلبة واستهلاك موارد الجهاز</small></div><select class="setting-select" id="setting-quality"><option value="high">عالية</option><option value="medium">متوسطة</option><option value="low">منخفضة</option></select></div>
+<div class="setting-row" id="setting-hologram-row"><div><b>الهولوغرام</b><small>طبقة الإضاءة واللمعان في الحلبة</small></div><button type="button" aria-label="الهولوغرام" aria-pressed="true" class="toggle on" data-setting-toggle="hologram"></button></div>
+<div class="setting-row" id="setting-effects-row"><div><b>المؤثرات المرئية</b><small>تشغيل التأثيرات داخل الحلبة</small></div><button type="button" aria-label="المؤثرات المرئية" aria-pressed="true" class="toggle on" data-setting-toggle="effects"></button></div>
+</div>
+</div>
+<section class="settings-audio" aria-labelledby="settings-audio-title">
+<h2 id="settings-audio-title">الصوت والموسيقى</h2>
+<div class="setting-row audio-sound-row"><div><b>المؤثرات الصوتية</b><small>أصوات التفاعل والتنبيهات</small></div><button type="button" aria-label="المؤثرات الصوتية" aria-pressed="true" class="toggle on" data-setting-toggle="sound"></button></div>
+<div class="music-control">
+<div class="music-control-head"><div><b>موسيقى الخلفية</b><small>تشغيل الموسيقى أو إيقافها</small></div><button type="button" id="setting-music-toggle" class="music-play-toggle on" data-setting-toggle="music" aria-label="إيقاف الموسيقى" aria-pressed="true"><span class="music-play-icon" aria-hidden="true">Ⅱ</span><span class="music-play-label">إيقاف الموسيقى</span></button></div>
+<label class="music-volume-row" for="setting-music-volume"><span>مستوى الموسيقى</span><input id="setting-music-volume" type="range" min="0" max="100" step="1" value="35" aria-label="مستوى صوت الموسيقى"><output id="setting-music-volume-value" for="setting-music-volume">35%</output></label>
+</div>
+</section>
+</div>
+</section>
+<section aria-label="حول اللعبة" class="screen" id="about-screen"><div class="screen-scroll"><header class="screen-head"><button aria-label="رجوع" class="icon-btn" data-back=""><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button><div class="head-copy"><div class="eyebrow">ABOUT</div><h1 class="section-title">حول اللعبة</h1></div></header><div class="about-panel glass"><div class="brand-seal" style="margin:0 auto 12px;width:72px"><span class="seal-symbol" style="font-size:45px">ME</span></div><div aria-label="MTG ENDLESS" class="wordmark">MTG ENDLESS</div><div class="wordmark-sub">THE ENDLESS DUEL EXPERIENCE</div><p>MTG ENDLESS نموذج واجهة أفقية للمبارزة وإدارة المجموعات. يعرض قاعدة بطاقات Yu‑Gi‑Oh عامة عند توفر الاتصال، ويدعم حفظ مجموعاتك واستيرادها وتصديرها محلياً. قواعد المبارزة الفعلية والاتصال والذكاء الاصطناعي ليست جزءاً من هذا النموذج المستقل.</p><button class="btn" data-go="home">العودة للرئيسية</button></div></div></section>
+</div>
+<div aria-label="إجراءات البطاقة" aria-modal="true" class="overlay" id="action-overlay" role="dialog"><div class="sheet"><div class="sheet-head"><div><b id="sheet-title">إجراءات البطاقة</b><div class="sheet-sub" id="sheet-sub">اختر الإجراء المطلوب</div></div><button aria-label="إغلاق" class="icon-btn" id="close-action-sheet"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div><div class="sheet-actions" id="sheet-actions"></div><div class="sheet-note" id="sheet-note">معاينة واجهة فقط — الإجراء لا يرسل استجابة إلى محرك اللعبة.</div></div></div>
+<div class="detail-overlay" id="detail-overlay"><div class="detail-panel"><button aria-label="إغلاق" class="icon-btn detail-close" id="close-detail"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button><div class="detail-top"><div class="detail-art" id="detail-art">✦</div><div class="detail-copy"><b id="detail-name">اسم البطاقة</b><small id="detail-kind">نوع البطاقة</small><p id="detail-text">شرح البطاقة.</p></div></div></div></div>
+<div aria-modal="true" class="modal-backdrop" id="modal-backdrop" role="dialog"><div class="modal-card"><h3 id="modal-title">القائمة</h3><div id="modal-content"></div><div class="modal-actions" id="modal-actions"></div></div></div>
+<div aria-label="إعدادات المبارزة" aria-modal="true" class="game-menu-overlay" id="game-settings-overlay" role="dialog"><div class="game-menu-card"><h3>إعدادات المبارزة</h3><button class="game-menu-action" id="resume-duel">استئناف المباراة</button><section class="game-audio-group" aria-labelledby="game-audio-title"><b id="game-audio-title">الصوت والموسيقى</b><div class="game-menu-row"><span>المؤثرات الصوتية</span><button aria-label="المؤثرات الصوتية" aria-pressed="true" class="toggle on" data-game-toggle="sound"></button></div><div class="game-music-control"><div class="game-music-head"><div><strong>موسيقى الخلفية</strong><small>تشغيل الموسيقى أو إيقافها</small></div><button type="button" id="game-music-toggle" class="music-play-toggle on" data-game-toggle="music" aria-label="إيقاف الموسيقى" aria-pressed="true"><span class="music-play-icon" aria-hidden="true">Ⅱ</span><span class="music-play-label">إيقاف الموسيقى</span></button></div><label class="game-music-volume" for="game-music-volume"><span>مستوى الموسيقى</span><input id="game-music-volume" type="range" min="0" max="100" step="1" value="35" aria-label="مستوى الموسيقى"><output id="game-music-volume-value" for="game-music-volume">35%</output></label></div></section><div class="game-menu-row"><span>المؤثرات</span><button aria-label="المؤثرات" aria-pressed="true" class="toggle on" data-game-toggle="effects"></button></div><div class="game-menu-row"><span>الهولوغرام</span><button aria-label="الهولوغرام" aria-pressed="true" class="toggle on" data-game-toggle="hologram"></button></div><div class="game-menu-row"><span>اتجاه الشاشة</span><select class="setting-select" data-orient aria-label="اتجاه الشاشة"><option value="landscape">أفقي (الافتراضي)</option><option value="portrait">عمودي</option><option value="auto">حسب اتجاه الجهاز</option></select></div><button class="game-menu-action" id="request-exit">الخروج من المباراة</button></div></div>
+<div aria-label="تأكيد الخروج" aria-modal="true" class="game-menu-overlay" id="exit-confirm-overlay" role="dialog"><div class="game-menu-card"><h3>هل تود الخروج من المباراة؟</h3><p>يمكنك متابعة المباراة أو إنهاؤها والعودة إلى اللوبي.</p><div class="exit-actions"><button class="exit-continue" id="continue-duel">متابعة المباراة</button><button class="exit-finish" id="finish-duel">إنهاء المباراة</button></div></div></div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<!-- MTG_ASSET:js:00 -->
+<!-- MTG_ASSET:js:01 -->
+<!-- MTG_ASSET:js:02 -->
+<!-- MTG_ASSET:js:03 -->
+<!-- MTG_ASSET:js:04 -->
+<!-- MTG_ASSET:js:05 -->
+<!-- MTG_ASSET:js:06 -->
+<!-- MTG_ASSET:js:07 -->
+<!-- MTG_ASSET:js:08 -->
+
+
+
+
+
+
+
+
+
+
+<!-- MTG_ASSET:js:09 -->
+
+
+
+
+
+
+
+
+<!-- MTG_ASSET:js:10 -->
+
+</body>
+</html>

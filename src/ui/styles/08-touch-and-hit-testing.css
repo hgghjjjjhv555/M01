@@ -1,0 +1,11 @@
+
+@layer touch{button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+img{-webkit-user-drag:none}.icon-btn{min-width:44px;min-height:44px}button:active{filter:brightness(1.2)}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Decorative assets are transparent to hit testing; the owning control receives the gesture. */
+svg.icon,.card-art-image,.board-card-image,.art-glyph{pointer-events:none}
+.card-art::before,.card-art::after,.brand-seal::before,.brand-seal::after,.main-action::before{pointer-events:none}
+/* Vertical-only scrollers. Do not put pan-y on .screen: it contains horizontal carousels. */
+.home-layout,.deck-card-list,.library-list,.deck-tile-grid,.catalog-results-scroll,.catalog-filter-drawer,.filter-popover,.detail-panel,.modal-card{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* Horizontal scrollers retain horizontal gestures independently of the vertical page. */
+.character-track,.deck-preview,.sheet-actions{touch-action:pan-x;overscroll-behavior-x:contain}
+@media (prefers-reduced-motion:reduce){*{transition:none}}}

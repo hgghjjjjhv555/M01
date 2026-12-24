@@ -1,0 +1,9 @@
+
+@layer screens {
+.add-deck-icon{opacity:1;color:var(--text);}
+.deck-detail-shell{padding-top:12px;}
+@container app-frame (orientation:landscape) and (max-height:520px) {.duel-top .player-info{min-width:0;}.duel-top .player-info small,.own-hud>div:nth-child(2){display:none;}.duel-top .player-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52px;}.duel-top .lp-readout,.own-hud .lp-readout{font-size:18px;}}
+.screen-head .eyebrow{display:none;}
+.deck-tile-copy b{white-space:normal;overflow:visible;text-overflow:clip;font-size:11px;line-height:1.3;}
+.match-action{border-color:var(--gold);}
+}

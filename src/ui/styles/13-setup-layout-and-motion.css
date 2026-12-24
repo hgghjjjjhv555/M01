@@ -1,0 +1,443 @@
+
+@layer app-overrides {
+  /* Screens own vertical scrolling; nested carousels own their horizontal scrolling. */
+  .screen {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .screen-scroll {
+    width: min(100%, 1560px);
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Duel setup: explicit areas stop RTL/grid source order from relocating the CTA. */
+  .setup-shell {
+    width: min(100%, 1180px);
+    min-width: 0;
+    max-width: 100%;
+    align-self: center;
+  }
+
+  .setup-bottom {
+    direction: ltr;
+    grid-template-columns: minmax(0, 1fr) minmax(184px, auto) minmax(0, 1fr);
+    grid-template-areas: "opponent life start";
+    align-items: center;
+  }
+
+  .selected-opponent-card {
+    grid-area: opponent;
+    direction: rtl;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .selected-opponent-card > div { min-width: 0; }
+  .selected-opponent-card b,
+  .selected-opponent-card small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lp-panel {
+    grid-area: life;
+    direction: rtl;
+    min-width: 0;
+  }
+
+  .lp-options {
+    direction: rtl;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+
+  .lp-choice {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    flex: 0 1 auto;
+    white-space: nowrap;
+    transition: transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms ease,
+      color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .start-wrap {
+    grid-area: start;
+    width: 100%;
+    min-width: 0;
+    direction: rtl;
+    justify-content: center;
+  }
+
+  .start-duel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6em;
+    width: min(100%, 260px);
+    min-width: 0;
+    min-height: 48px;
+    white-space: nowrap;
+    direction: rtl;
+    transform-origin: center;
+  }
+
+  /* A back control remains a true circular 44px hit target after the theme layer. */
+  .screen-head > [data-back].icon-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+    padding: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+
+  .screen-head > [data-back].icon-btn .icon {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+  }
+
+  /* RTL copy and LTR numeric/icon tokens are isolated instead of fighting each other. */
+  .btn,
+  .filter-trigger,
+  .filter-tab,
+  .subfilter-tab {
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+
+  .btn {
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+  }
+
+  .btn > .icon,
+  .filter-trigger-icon .icon {
+    flex: 0 0 auto;
+    pointer-events: none;
+  }
+
+  .filter-trigger {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .filter-trigger-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+  }
+
+  .filter-trigger-label {
+    direction: rtl;
+    unicode-bidi: plaintext;
+    white-space: nowrap;
+  }
+
+  .filter-count {
+    direction: ltr;
+    unicode-bidi: isolate;
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .catalog-category-tabs,
+  .filter-tabs,
+  .subfilter-tabs {
+    direction: rtl;
+    align-items: center;
+  }
+
+  .filter-tab,
+  .subfilter-tab {
+    text-align: center;
+    unicode-bidi: plaintext;
+    flex: 0 0 auto;
+  }
+
+  /* Random-opponent animation is confined to the die, never the viewport or page. */
+  .dice-btn {
+    direction: rtl;
+    touch-action: manipulation;
+    overflow: hidden;
+  }
+
+  .dice-face {
+    display: inline-grid;
+    place-items: center;
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+  }
+
+  .dice-btn.is-rolling .dice-face {
+    animation: dice-roll-local 520ms cubic-bezier(.22,.72,.25,1) both;
+  }
+
+  @keyframes dice-roll-local {
+    0% { transform: translate3d(0,0,0) rotate(0) scale(1); }
+    22% { transform: translate3d(0,-2px,0) rotate(105deg) scale(1.12); }
+    48% { transform: translate3d(0,1px,0) rotate(225deg) scale(1.08); }
+    76% { transform: translate3d(0,-1px,0) rotate(315deg) scale(1.04); }
+    100% { transform: translate3d(0,0,0) rotate(360deg) scale(1); }
+  }
+
+  /* Small, composited screen transitions; no layout-wide shake or animated filters. */
+  @keyframes screenIn {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  .screen.active {
+    animation: screenIn 220ms cubic-bezier(.2,.75,.25,1) both;
+    backface-visibility: hidden;
+  }
+
+  button:active { filter: none; }
+
+  @container app-frame (max-width: 699px) {
+    .setup-shell {
+      width: 100%;
+      gap: 10px;
+      padding-block: 8px;
+      justify-content: flex-start;
+    }
+
+    .you-panel {
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr) auto;
+      gap: 6px;
+      padding: 8px;
+    }
+
+    .you-copy { min-width: 0; }
+    .you-copy b,
+    .you-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .you-panel .field-select { width: 100%; min-width: 0; }
+
+    .opponent-row { grid-template-columns: 64px minmax(0, 1fr); }
+    .opponent-row .dice-btn { width: 64px; }
+
+    .setup-bottom {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "opponent life" "start start";
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .selected-opponent-card,
+    .lp-panel { width: 100%; min-width: 0; min-height: 56px; padding: 8px; }
+
+    .lp-options { gap: 5px; }
+    .lp-choice { min-width: 0; min-height: 40px; flex: 1 1 0; padding-inline: 8px; font-size: 14px; }
+    .start-wrap { min-height: 48px; }
+    .start-duel { width: min(100%, 360px); min-height: 48px; }
+  }
+
+  @container app-frame (max-width: 380px) {
+    .you-panel { grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 5px; }
+    .you-avatar { width: 30px; height: 30px; }
+    .you-panel .circle-btn { width: 36px; min-width: 36px; height: 36px; }
+    .selected-opponent-card .character-portrait { width: 30px; height: 30px; }
+    .selected-opponent-card b { font-size: 9px; }
+    .selected-opponent-card small { font-size: 7px; }
+    .lp-choice { font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+}
+
+@layer app-overrides {
+  /* The home aurora was positioned 20% outside the viewport, adding a phantom
+     horizontal/vertical scroll area. Keep the decorative layer inside its screen. */
+  #home-screen {
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #home-screen::before {
+    inset: 0;
+    contain: paint;
+    filter: none;
+    animation: homeAuroraSoft 19s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  #home-screen .home-layout,
+  #home-screen .home-nav,
+  #home-screen .home-brand {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Prevent off-canvas decorative content from enlarging any page's scroll box. */
+  .screen::before,
+  .screen::after {
+    pointer-events: none;
+  }
+
+  .screen-scroll,
+  .home-layout,
+  .deck-workspace,
+  .catalog-panel,
+  .active-deck-panel {
+    min-width: 0;
+  }
+}
+
+@layer app-overrides {
+  /* Opacity-only ambience avoids transformed pseudo-elements expanding scroll bounds. */
+  @keyframes homeAuroraSoft {
+    from { opacity: .72; }
+    to { opacity: 1; }
+  }
+}
+
+@layer app-overrides {
+  /* Replace continuously repainted background-position motion with a composited fade. */
+  #app::before {
+    animation: appAmbientFade 28s ease-in-out infinite alternate;
+    will-change: opacity;
+  }
+
+  @keyframes appAmbientFade {
+    from { opacity: .74; }
+    to { opacity: 1; }
+  }
+}
+
+@layer app-overrides {
+  /* Coarse-pointer controls receive a real 44px minimum hit area without resizing icons. */
+  @media (pointer: coarse) {
+    .btn,
+    .btn.small,
+    .filter-trigger,
+    .reset-filter-btn,
+    .filter-tab,
+    .subfilter-tab,
+    .deck-tab,
+    .sheet-action,
+    .card-pager button,
+    .game-menu-action,
+    .exit-actions button {
+      min-height: 44px;
+    }
+
+    .search-wrap {
+      min-height: 44px;
+    }
+
+    .search-wrap input {
+      height: 100%;
+    }
+
+    .field-select,
+    .setting-select,
+    .advanced-select {
+      min-height: 44px;
+      height: 44px;
+    }
+
+    .you-panel .circle-btn,
+    .opponent-row .dice-btn,
+    .catalog-selection-bar .btn,
+    .lp-choice {
+      min-height: 44px;
+    }
+
+    .you-panel .circle-btn {
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+    }
+
+    .opponent-row .dice-btn {
+      min-width: 78px;
+    }
+
+    .mini-icon-btn {
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      min-height: 44px;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .toggle {
+      width: 48px;
+      min-width: 48px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      transform: none;
+      position: relative;
+    }
+
+    .toggle::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 2px;
+      top: 9px;
+      width: 43px;
+      height: 25px;
+      border-radius: 999px;
+      background: #303a42;
+      border: 1px solid #ffffff28;
+      box-sizing: border-box;
+    }
+
+    .toggle::after {
+      position: absolute;
+      inset-inline-start: 6px;
+      top: 13px;
+      width: 17px;
+      height: 17px;
+      transform: none;
+      background: #8f9aa1;
+      box-shadow: 0 1px 3px #0007;
+    }
+
+    .toggle.on::before {
+      background: #a5d5ce;
+      border-color: #d8f4ee;
+    }
+
+    .toggle.on::after {
+      background: #15323a;
+      transform: translateX(-18px);
+    }
+
+    .game-menu-row .toggle {
+      transform: none;
+    }
+  }
+}

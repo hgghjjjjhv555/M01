@@ -1,0 +1,32 @@
+
+@layer app-overrides {
+  /* Recover vertical pixels for readable field cards on phones in landscape. */
+  #app #duel-screen .duel-shell {
+    padding:6px max(7px,env(safe-area-inset-right)) 4px max(7px,env(safe-area-inset-left))!important;
+    gap:4px!important;
+  }
+  #app #duel-screen .duel-top {min-height:38px!important;gap:5px!important;}
+  #app #duel-screen .board-stage {padding-top:30px!important;}
+  #app #duel-screen .arena-mat {--g:clamp(3px,.5cqw,5px)!important;--mid:26px!important;}
+  #app #duel-screen .hand-row {
+    --hw:clamp(24px,3.2cqw,34px)!important;
+    height:calc(var(--hw) * 1.458 + 4px)!important;min-height:0!important;
+    align-items:flex-end!important;padding:0!important;
+  }
+  #app #duel-screen .hand-card {
+    flex:0 1 var(--hw)!important;width:var(--hw)!important;height:calc(var(--hw) * 1.458)!important;
+    max-height:none!important;margin-inline:-2px!important;
+  }
+  #app #duel-screen .own-hud {
+    min-height:44px!important;padding:4px 8px 6px!important;gap:6px!important;
+  }
+  #app #duel-screen .own-hud .player-avatar,
+  #app #duel-screen .duel-top .player-hud.opponent .player-avatar {
+    width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+  }
+  @container app-frame (orientation:landscape) and (max-height:520px) {
+    #app #duel-screen .arena-mat {--mid:24px!important;}
+    #app #duel-screen .board-stage {padding-top:30px!important;}
+    #app #duel-screen .hand-row {--hw:clamp(24px,3.2cqw,32px)!important;}
+  }
+}

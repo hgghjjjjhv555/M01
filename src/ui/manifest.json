@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "template": "src/ui/index.template.html",
+  "output": "MTG-ENDLESS-v13-UX-v14-Final.html",
+  "assets": [
+    {
+      "token": "<!-- MTG_ASSET:css:00 -->",
+      "tag": "style",
+      "attributes": "data-file=\"00-cascade-layers.css\"",
+      "path": "src/ui/styles/00-cascade-layers.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:01 -->",
+      "tag": "style",
+      "attributes": "data-file=\"01-foundation-and-components.css\"",
+      "path": "src/ui/styles/01-foundation-and-components.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:02 -->",
+      "tag": "style",
+      "attributes": "data-file=\"02-layout-and-responsive.css\"",
+      "path": "src/ui/styles/02-layout-and-responsive.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:03 -->",
+      "tag": "style",
+      "attributes": "data-file=\"11-buttons-and-controls.css\"",
+      "path": "src/ui/styles/11-buttons-and-controls.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:04 -->",
+      "tag": "style",
+      "attributes": "data-file=\"03-visual-theme.css\"",
+      "path": "src/ui/styles/03-visual-theme.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:05 -->",
+      "tag": "style",
+      "attributes": "data-file=\"04-backgrounds.css\"",
+      "path": "src/ui/styles/04-backgrounds.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:06 -->",
+      "tag": "style",
+      "attributes": "data-file=\"05-duel-board.css\"",
+      "path": "src/ui/styles/05-duel-board.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:07 -->",
+      "tag": "style",
+      "attributes": "data-file=\"06-icons.css\"",
+      "path": "src/ui/styles/06-icons.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:08 -->",
+      "tag": "style",
+      "attributes": "data-file=\"07-screen-adjustments.css\"",
+      "path": "src/ui/styles/07-screen-adjustments.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:09 -->",
+      "tag": "style",
+      "attributes": "data-file=\"08-touch-and-hit-testing.css\"",
+      "path": "src/ui/styles/08-touch-and-hit-testing.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:10 -->",
+      "tag": "style",
+      "attributes": "data-file=\"09-duel-presentation.css\"",
+      "path": "src/ui/styles/09-duel-presentation.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:11 -->",
+      "tag": "style",
+      "attributes": "data-file=\"10-orientation-and-app-frame.css\"",
+      "path": "src/ui/styles/10-orientation-and-app-frame.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:12 -->",
+      "tag": "style",
+      "attributes": "data-file=\"12-navigation.css\"",
+      "path": "src/ui/styles/12-navigation.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:13 -->",
+      "tag": "style",
+      "attributes": "data-file=\"13-setup-layout-and-motion.css\"",
+      "path": "src/ui/styles/13-setup-layout-and-motion.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:14 -->",
+      "tag": "style",
+      "attributes": "id=\"mtg-final-consolidated-overrides\"",
+      "path": "src/ui/styles/14-legacy-consolidated-overrides.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:15 -->",
+      "tag": "style",
+      "attributes": "data-file=\"15-final-theme-camera-board-fixes.css\"",
+      "path": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:16 -->",
+      "tag": "style",
+      "attributes": "data-file=\"16-duel-board-sizing.css\"",
+      "path": "src/ui/styles/16-duel-board-sizing.css"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:00 -->",
+      "tag": "script",
+      "attributes": "data-file=\"icons.js\"",
+      "path": "src/ui/scripts/00-icons.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:01 -->",
+      "tag": "script",
+      "attributes": "data-file=\"pointer-router.js\"",
+      "path": "src/ui/scripts/01-pointer-router.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:02 -->",
+      "tag": "script",
+      "attributes": "data-file=\"navigation-core.js\"",
+      "path": "src/ui/scripts/02-navigation-core.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:03 -->",
+      "tag": "script",
+      "attributes": "data-file=\"catalog-view.js\"",
+      "path": "src/ui/scripts/03-catalog-view.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:04 -->",
+      "tag": "script",
+      "attributes": "data-file=\"deck-views.js\"",
+      "path": "src/ui/scripts/04-deck-views.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:05 -->",
+      "tag": "script",
+      "attributes": "data-file=\"application.js\"",
+      "path": "src/ui/scripts/05-application.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:06 -->",
+      "tag": "script",
+      "attributes": "data-file=\"navigation.js\"",
+      "path": "src/ui/scripts/06-navigation.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:07 -->",
+      "tag": "script",
+      "attributes": "data-file=\"duel-presentation.js\"",
+      "path": "src/ui/scripts/07-duel-presentation.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:08 -->",
+      "tag": "script",
+      "attributes": "data-file=\"orientation-controller.js\"",
+      "path": "src/ui/scripts/08-orientation-controller.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:09 -->",
+      "tag": "script",
+      "attributes": "id=\"ux-final-custom-controls-language\"",
+      "path": "src/ui/scripts/09-ux-final-controls.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:js:10 -->",
+      "tag": "script",
+      "attributes": "id=\"ux-global-localization-complete\"",
+      "path": "src/ui/scripts/10-ux-final-controls.js"
+    }
+  ]
+}
