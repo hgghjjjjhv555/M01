@@ -68,7 +68,7 @@ for (const asset of assets) {
       const normalizedSelector = normalized(selector);
       const canonicalSurfaceSelectors = [
         '#app .filter-tab.active','#app .subfilter-tab.active','#app .phase-step.active',
-        '#app .home-action-icon','#app .player-hud','#app .own-hud'
+        '#app .home-action-icon','#app .player-hud','#app .own-hud', '#app .filter-trigger'
       ];
       if (['src/ui/styles/14-legacy-consolidated-overrides.css','src/ui/styles/17-cascade-ownership-and-component-fixes.css'].includes(asset.path) &&
           canonicalSurfaceSelectors.includes(normalizedSelector)) {
@@ -76,7 +76,7 @@ for (const asset of assets) {
         canonicalSurfaceRuleCounts.set(key,(canonicalSurfaceRuleCounts.get(key)||0)+1);
       }
       if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
-          ['#app .filter-trigger','#app .catalog-category-tabs button'].includes(normalizedSelector)) {
+          ['#app .catalog-category-tabs button'].includes(normalizedSelector)) {
         themeSurfaceRuleCounts.set(normalizedSelector,(themeSurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
       if (asset.path === 'src/ui/styles/17-cascade-ownership-and-component-fixes.css' &&
@@ -195,7 +195,7 @@ for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
   }
 }
 
-for (const selector of ['#app .filter-trigger','#app .catalog-category-tabs button']) {
+for (const selector of ['#app .catalog-category-tabs button']) {
   const count=themeSurfaceRuleCounts.get(selector)||0;
   if(count!==1)throw new Error('final theme surface selector must have one CSS14 rule: '+selector+' count='+count);
 }
@@ -240,7 +240,7 @@ if(newDeckShadowCount!==1)throw new Error('new-deck shadow must remain one CSS14
 
 const canonicalSurfaceSelectors = [
   '#app .filter-tab.active','#app .subfilter-tab.active','#app .phase-step.active',
-  '#app .home-action-icon','#app .player-hud','#app .own-hud'
+  '#app .home-action-icon','#app .player-hud','#app .own-hud', '#app .filter-trigger'
 ];
 for (const selector of canonicalSurfaceSelectors) {
   const legacy=canonicalSurfaceRuleCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css',selector].join('\u001f'))||0;
