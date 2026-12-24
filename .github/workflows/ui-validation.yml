@@ -6,8 +6,15 @@ on:
       - "ui/group-editor-and-duel-polish"
   workflow_dispatch:
 
+# Serialize all validations for this branch. Do not cancel an active run:
+# each run should report the exact commit it checked.
+concurrency:
+  group: ui-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+# This workflow validates committed files only; it never pushes to the repository.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
@@ -22,41 +29,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install browser and CSS parser
+      - name: Install pinned browser and CSS parser versions
         run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright postcss
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.66.1 postcss@8.5.35
           npx playwright install --with-deps chromium
-
-      - name: Consolidate settings switch and music CSS ownership
-        run: node tools/refactor-settings-control-css.mjs
-
-      - name: Consolidate game settings dialog CSS ownership
-        run: node tools/refactor-game-settings-dialog-css.mjs
-
-      - name: Consolidate duel setup LP and start CSS ownership
-        run: node tools/refactor-duel-setup-css.mjs
-
-      - name: Consolidate card detail overlay CSS ownership
-        run: node tools/refactor-card-detail-css.mjs
-
-      - name: Consolidate compact landscape setup character rail CSS ownership
-        run: node tools/refactor-compact-setup-rail-css.mjs
-
-      - name: Consolidate custom dropdown and duel menu ownership
-        run: node tools/refactor-custom-select-css.mjs
-
-      - name: Build standalone HTML from the manifest
-        run: node tools/build-ui.mjs
-
-      - name: Commit the generated standalone HTML
-        run: |
-          if ! git diff --quiet -- MTG-ENDLESS-v13-UX-v14-Final.html; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add MTG-ENDLESS-v13-UX-v14-Final.html src/ui/styles/14-legacy-consolidated-overrides.css src/ui/styles/15-final-theme-camera-board-fixes.css src/ui/styles/17-cascade-ownership-and-component-fixes.css src/ui/styles/18-game-settings-dialog.css src/ui/manifest.json src/ui/index.template.html src/ui/styles/19-card-detail-overlay.css src/ui/styles/20-compact-setup-character-rail.css src/ui/styles/21-custom-select-components.css src/ui/styles/11-buttons-and-controls.css src/ui/styles/13-setup-layout-and-motion.css docs/UI-ARCHITECTURE.md tests/ui-smoke.mjs tests/ui-css-ownership.mjs tools/refactor-custom-select-css.mjs src/ui/styles/01-foundation-and-components.css src/ui/styles/02-layout-and-responsive.css
-            git commit -m "Sync standalone HTML with modular UI sources"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
 
       - name: Verify generated standalone build
         run: node tools/build-ui.mjs --check
