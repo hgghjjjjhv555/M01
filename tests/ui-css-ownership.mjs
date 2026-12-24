@@ -312,8 +312,12 @@ const report = {
   themeBackgroundCounts: Object.fromEntries([...themeBackgroundCounts].map(([key,value]) => [key,value])),
   deckEmptySlotPropertyCounts: Object.fromEntries([...deckEmptySlotPropertyCounts].map(([key,value]) => [key,value])),
   newDeckSurfaceCounts: Object.fromEntries([...newDeckSurfaceCounts].map(([key,value]) => [key,value])),
-  topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
-  topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
+  allConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences),
+  allExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences),
+  css14Conflicts: conflicts.filter(item => item.files.includes('src/ui/styles/14-legacy-consolidated-overrides.css')).sort((a, b) => b.occurrences - a.occurrences),
+  css14ExactRepeats: exactRepeats.filter(item => item.files.includes('src/ui/styles/14-legacy-consolidated-overrides.css')).sort((a, b) => b.occurrences - a.occurrences),
+  topConflicts: conflicts.slice(0, 80),
+  topExactRepeats: exactRepeats.slice(0, 80),
   topSelectors
 };
 await mkdir('artifacts', { recursive: true });
