@@ -2704,6 +2704,7 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
  #app #duel-screen #context-orb {min-width:38px!important;width:38px!important;height:38px!important;padding:0!important;justify-content:center!important;}
 }
 
+@layer app-overrides {
 /* Compact landscape uses a full-width header so the gear, turn count, and opponent HUD stay together at top-left. */
 @container app-frame (orientation:landscape) and (max-height:520px) {
  #app #duel-screen .duel-shell {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;}
@@ -2711,6 +2712,7 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
  #app #duel-screen .board-stage {grid-area:2/1!important;min-width:0!important;}
  #app #duel-screen .hand-row {grid-area:3/1!important;}
  #app #duel-screen .duel-bottom {grid-area:4/1!important;align-items:flex-end!important;justify-content:flex-start!important;}
+}
 }
 </style>
 
@@ -3026,8 +3028,8 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
 }
 
 /* Landscape: reclaim the board's vertical room by sharing one bottom band
-   between the player's HUD (left) and the hand (right). Portrait keeps the
-   stacked hand/HUD layout above. */
+   between the player's HUD (left) and the hand (right). */
+@layer app-overrides {
 @container app-frame (orientation:landscape) and (max-height:520px) {
   #app #duel-screen .duel-shell {
     grid-template-areas:
@@ -3066,6 +3068,7 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
     height:calc(var(--hw) * 1.458)!important;margin-inline:-2px!important;
   }
 }
+}
 </style>
 <style data-file="17-cascade-ownership-and-component-fixes.css">/* High-priority component corrections.
    Legacy controls and board declarations use !important in @layer base.
@@ -3077,8 +3080,8 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
   #game-settings-overlay button.toggle,
   #game-settings-overlay .game-menu-row button.toggle {
     appearance:none!important;-webkit-appearance:none!important;position:relative!important;display:block!important;
-    box-sizing:border-box!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
-    height:24px!important;min-height:24px!important;max-height:24px!important;padding:0!important;margin:0!important;
+    box-sizing:border-box!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;
+    height:44px!important;min-height:44px!important;max-height:44px!important;padding:0!important;margin:0!important;
     border:0!important;border-radius:999px!important;background:transparent!important;background-image:none!important;
     box-shadow:none!important;overflow:visible!important;transform:none!important;opacity:1!important;
   }
@@ -3087,15 +3090,15 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
   #game-settings-overlay button.toggle::before,
   #game-settings-overlay .game-menu-row button.toggle::before {
     content:""!important;display:block!important;position:absolute!important;
-    inset:2px!important;top:2px!important;right:2px!important;bottom:2px!important;left:2px!important;
-    width:auto!important;height:auto!important;border:1px solid #596168!important;border-radius:999px!important;
+    inset:auto!important;top:10px!important;right:auto!important;bottom:auto!important;left:3px!important;
+    width:42px!important;min-width:42px!important;height:24px!important;min-height:24px!important;box-sizing:border-box!important;border:1px solid #596168!important;border-radius:999px!important;
     background:#30373d!important;box-shadow:inset 0 1px 3px #000b!important;transform:none!important;
   }
   #app #settings-screen button.toggle::after,
   #app #game-settings-overlay button.toggle::after,
   #game-settings-overlay button.toggle::after,
   #game-settings-overlay .game-menu-row button.toggle::after {
-    content:""!important;display:block!important;position:absolute!important;top:4px!important;left:4px!important;right:auto!important;
+    content:""!important;display:block!important;position:absolute!important;top:14px!important;left:7px!important;right:auto!important;
     width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;
     border:0!important;border-radius:50%!important;background:#f2f4f5!important;box-shadow:0 1px 4px #0008!important;
     transform:none!important;transition:left .16s ease,background .16s ease!important;
@@ -3110,7 +3113,7 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
   #app #game-settings-overlay button.toggle.on::after,
   #game-settings-overlay button.toggle.on::after,
   #game-settings-overlay .game-menu-row button.toggle.on::after {
-    left:22px!important;right:auto!important;background:#46515a!important;transform:none!important;
+    left:25px!important;right:auto!important;background:#46515a!important;transform:none!important;
   }
   #app #settings-screen button.toggle:focus-visible,
   #app #game-settings-overlay button.toggle:focus-visible,
@@ -3248,7 +3251,7 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
   #app #setup-screen .opponent-row .dice-btn {
     appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;
     flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
-    height:42px!important;min-height:42px!important;max-height:42px!important;
+    height:88px!important;min-height:88px!important;max-height:88px!important;
     padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
     background:transparent!important;background-image:none!important;color:var(--text-main)!important;
     box-shadow:none!important;filter:none!important;transform:none!important;
@@ -3301,7 +3304,7 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
   }
 
   /* Neutralize the old teal gradients on interface chrome, not card artwork. */
-  #app .icon-btn:not(.add-deck-icon):not(#open-game-settings),
+  #app .icon-btn:not(.add-deck-icon):not(.deck-add-button):not(#open-game-settings),
   #app .btn:not(.primary):not(.danger):not(.danger-soft),
   #app .btn.pill:not(.primary),
   #app .sheet-action,
@@ -3369,10 +3372,13 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
   }
   #app[data-layout-orientation="landscape"] #duel-screen .board-stage {
     grid-area:stage!important;display:grid!important;place-items:center!important;min-width:0!important;min-height:0!important;
-    width:100%!important;height:100%!important;padding:42px 0 0!important;box-sizing:border-box!important;overflow:visible!important;
+    width:100%!important;height:100%!important;padding:20px 0 0!important;box-sizing:border-box!important;overflow:visible!important;
   }
   #app[data-layout-orientation="landscape"] #duel-screen .opponent-hand-row {top:1px!important;height:44px!important;max-width:92%!important;}
-  #app[data-layout-orientation="landscape"] #duel-screen .arena-mat {--mid:30px!important;justify-self:center!important;align-self:center!important;max-width:100%!important;}
+  #app[data-layout-orientation="landscape"] #duel-screen .arena-mat {
+    --mid:30px!important;justify-self:center!important;align-self:center!important;max-width:100%!important;
+    transform:translateY(-18px) rotateX(var(--board-angle,25deg))!important;
+  }
   #app[data-layout-orientation="landscape"] #duel-screen .duel-bottom {
     grid-area:me!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
     width:100%!important;min-width:0!important;min-height:42px!important;margin:0!important;
@@ -3393,9 +3399,78 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
     flex:0 1 var(--hw)!important;width:var(--hw)!important;height:calc(var(--hw) * 1.458)!important;
     max-height:none!important;margin-inline:-2px!important;
   }
+  /* Theme-owned navigation and delete surfaces; the primary new-deck action
+     intentionally remains white in both themes. */
+  html[data-theme="dark"] #app .screen-head > button[data-back].icon-btn,
+  html[data-theme="dark"] #app button[data-back].icon-btn,
+  html[data-theme="dark"] #app #decks-screen .delete-decks-icon {
+    background:#1b1e21!important;background-image:none!important;
+    border-color:#3a4045!important;color:#f2f3f4!important;box-shadow:none!important;
+  }
+  html[data-theme="amoled"] #app .screen-head > button[data-back].icon-btn,
+  html[data-theme="amoled"] #app button[data-back].icon-btn {
+    background:#050505!important;background-image:none!important;
+    border-color:#292929!important;color:#f5f5f5!important;box-shadow:none!important;
+  }
+  html[data-theme="amoled"] #app #decks-screen .delete-decks-icon {
+    background:var(--surface-2)!important;background-image:none!important;
+    border-color:#292929!important;color:#f5f5f5!important;box-shadow:none!important;
+  }
+  #app #decks-screen #new-deck,
+  #app #decks-screen #new-deck:hover {
+    background:#fff!important;background-image:none!important;
+    color:#111!important;border-color:#fff!important;
+  }
+  #app button[data-back].icon-btn,
+  #app #decks-screen .delete-decks-icon {
+    transition:none!important;
+  }
+
+  /* Root/app-scoped theme selectors outrank the legacy graphite back-button rule
+     even when its selector and layer are both important. */
+  html[data-theme="dark"] #app #decks-screen .deck-library-head>button[data-back].icon-btn,
+  html[data-theme="dark"] #app #deck-detail-screen .deck-detail-head>button[data-back].icon-btn,
+  html[data-theme="dark"] #app #setup-screen .screen-head>button[data-back].icon-btn,
+  #app[data-theme="dark"] #decks-screen .deck-library-head>button[data-back].icon-btn,
+  #app[data-theme="dark"] #deck-detail-screen .deck-detail-head>button[data-back].icon-btn,
+  #app[data-theme="dark"] #setup-screen .screen-head>button[data-back].icon-btn {
+    background:#1b1e21!important;background-image:none!important;border-color:#3a4045!important;
+    color:#f2f3f4!important;box-shadow:none!important;
+  }
+  html[data-theme="amoled"] #app #decks-screen .deck-library-head>button[data-back].icon-btn,
+  html[data-theme="amoled"] #app #deck-detail-screen .deck-detail-head>button[data-back].icon-btn,
+  html[data-theme="amoled"] #app #setup-screen .screen-head>button[data-back].icon-btn,
+  #app[data-theme="amoled"] #decks-screen .deck-library-head>button[data-back].icon-btn,
+  #app[data-theme="amoled"] #deck-detail-screen .deck-detail-head>button[data-back].icon-btn,
+  #app[data-theme="amoled"] #setup-screen .screen-head>button[data-back].icon-btn {
+    background:#050505!important;background-image:none!important;border-color:#292929!important;
+    color:#f5f5f5!important;box-shadow:none!important;
+  }
+
+  /* Coarse-pointer setup controls: keep large invisible hit areas while the
+     dice itself remains a naked icon with no visible capsule. */
+  @media (pointer:coarse) {
+    #app #setup-screen .screen-head > [data-go="decks"],
+    #app #setup-screen .you-panel .custom-select-trigger,
+    #app #setup-screen .you-panel .circle-btn,
+    #app #setup-screen .setup-bottom .lp-choice {
+      min-height:44px!important;height:44px!important;
+    }
+    #app #setup-screen .you-panel .custom-select-trigger {display:flex!important;align-items:center!important;}
+    #app #setup-screen .opponent-row {min-height:126px!important;}
+    #app #setup-screen .opponent-row .dice-btn {
+      height:88px!important;min-height:88px!important;max-height:88px!important;
+    }
+    #app #setup-screen .character-track {min-height:126px!important;height:126px!important;}
+  }
+  /* Keep the perspective-projected mat within the portrait viewport edges. */
+  #app[data-layout-orientation="portrait"] #duel-screen .arena-mat {
+    transform:rotateX(var(--board-angle,25deg)) scale(.97)!important;
+    transform-origin:50% 50%!important;
+  }
 }
 </style>
-<meta name="m01-ui-revision" content="m01-ui-20261224-r5"/>
+<meta name="m01-ui-revision" content="m01-ui-20261224-r6"/>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M10 3h4l.5 2.6 2 1.1 2.4-.8 2 3.4-1.9 1.7v2l1.9 1.7-2 3.4-2.4-.8-2 1.1L14 21h-4l-.5-2.6-2-1.1-2.4.8-2-3.4L5 13v-2L3.100 9.300l2-3.400 2.400.8 2-1.100zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-sword" viewBox="0 0 24 24"><path d="M5 4l11 11M19 4L8 15M5 4v3M5 4h3M19 4v3M19 4h-3M13 18l5-5M6 13l5 5M16 16l4 4M8 16l-4 4"/></symbol><symbol id="i-deck" viewBox="0 0 24 24"><path d="M8 3h11v15H8zM5 6v15h11"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.500v.1"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8v.1M16 8v.1M12 12v.1M8 16v.1M16 16v.1"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol><symbol id="i-load" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12"/></symbol><symbol id="i-grave" viewBox="0 0 24 24"><path d="M6 20V10a6 6 0 0 1 12 0v10M3 20h18M12 8v6M9 10h6"/></symbol><symbol id="i-field" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9zM12 8l4 4-4 4-4-4z"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M5 9a8 8 0 0 1 14-2M19 3v4h-4M19 15a8 8 0 0 1-14 2M5 21v-4h4"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM12 8l3 4-3 4-3-4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 17l-5.400 2.800 1.100-6.100-4.500-4.300 6.100-.8z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-12h-6z"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></symbol><symbol id="i-swaph" viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6v8H9z"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol></svg>
@@ -4462,7 +4537,7 @@ function runSelfTests(){
  test('layer order is centralized without changing the overlay hierarchy',()=>{const root=getComputedStyle(document.documentElement);const n=k=>Number(root.getPropertyValue(k).trim());const checks=[['.overlay','--z-action-sheet'],['.detail-overlay','--z-detail'],['.modal-backdrop','--z-modal'],['.toast','--z-toast'],['.game-menu-overlay','--z-game-menu']];for(const [selector,key] of checks){const el=document.querySelector(selector);if(!el||Number(getComputedStyle(el).zIndex)!==n(key))throw Error(selector+' layer mismatch');}});
  test('all authored CSS rules are inside named cascade layers',()=>{const styles=[...document.querySelectorAll('style')].filter(s=>s.dataset.file!=='00-cascade-layers.css' && s.textContent.trim());const walk=(rules,inside=false)=>{for(const rule of rules){const isLayer=!!rule.cssRules&&/^@layer\s/.test(rule.cssText.trim());if(rule.type===1&&!inside)throw Error('unlayered selector: '+rule.selectorText);if(rule.cssRules)walk(rule.cssRules,inside||isLayer);}};if(!styles.length)throw Error('no rule-bearing stylesheet blocks were found');styles.forEach(s=>{if(!s.sheet)throw Error('stylesheet unavailable: '+s.dataset.file);walk(s.sheet.cssRules,false);});});
  test('duel layout orientation follows the orientation controller, not shell aspect ratio',()=>{const appRoot=$('app'),shell=document.querySelector('.duel-shell'),previous=appRoot.dataset.layoutOrientation;try{appRoot.dataset.layoutOrientation='landscape';window.dispatchEvent(new CustomEvent('mtg:orientation-layout',{detail:{target:'landscape'}}));if(shell.classList.contains('tall'))throw Error('landscape frame retained portrait class');const style=getComputedStyle(shell);if(!style.gridTemplateAreas.includes('stage stage'))throw Error('landscape board does not span both columns');appRoot.dataset.layoutOrientation='portrait';window.dispatchEvent(new CustomEvent('mtg:orientation-layout',{detail:{target:'portrait'}}));if(!shell.classList.contains('tall'))throw Error('portrait frame did not activate portrait layout');}finally{appRoot.dataset.layoutOrientation=previous||'landscape';window.dispatchEvent(new CustomEvent('mtg:orientation-layout',{detail:{target:appRoot.dataset.layoutOrientation}}));}});
- test('landscape board stage reserves a substantial viewport-relative row',()=>{const appRoot=$('app'),previous=appRoot.dataset.layoutOrientation;try{appRoot.dataset.layoutOrientation='landscape';const shell=document.querySelector('.duel-shell'),stage=document.querySelector('#duel-screen .board-stage'),rows=getComputedStyle(shell).gridTemplateRows;if(rows.split(' ').length<3)throw Error('landscape grid rows missing');if(getComputedStyle(stage).gridArea!=='stage')throw Error('board stage is not in its dedicated grid area');if(stage.getBoundingClientRect().height<190)throw Error('board stage is too short');}finally{appRoot.dataset.layoutOrientation=previous||'landscape';}});
+ test('landscape board stage reserves a substantial viewport-relative row',()=>{const appRoot=$('app'),previous=appRoot.dataset.layoutOrientation,previousScreen=currentScreen,wasStarted=duelStarted;duelStarted=true;showScreen('duel',false);try{appRoot.dataset.layoutOrientation='landscape';window.dispatchEvent(new CustomEvent('mtg:orientation-layout',{detail:{target:'landscape'}}));const shell=document.querySelector('.duel-shell'),stage=document.querySelector('#duel-screen .board-stage'),rows=getComputedStyle(shell).gridTemplateRows;if(rows.split(' ').length<3)throw Error('landscape grid rows missing');if(getComputedStyle(stage).gridArea!=='stage')throw Error('board stage is not in its dedicated grid area');if(stage.getBoundingClientRect().height<190)throw Error('board stage is too short');}finally{appRoot.dataset.layoutOrientation=previous||'landscape';window.dispatchEvent(new CustomEvent('mtg:orientation-layout',{detail:{target:appRoot.dataset.layoutOrientation}}));showScreen(previousScreen,false);duelStarted=wasStarted;}});
  test('obsolete background-position animation has been removed from the source',()=>{const source=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');const glow=getComputedStyle($('app'),'::before');if(source.includes('ambientGrid')||glow.animationName!=='appAmbientFade'||!glow.willChange.includes('opacity'))throw Error('legacy ambient grid remains');});
  test('font token is not overridden by an unlayered stale default',()=>{const family=getComputedStyle(document.documentElement).getPropertyValue('--ui-font').trim();if(!family.includes('Cairo')||family.includes('Tahoma,Arial'))throw Error('unexpected font token: '+family);});
  test('catalogue filtering is memoized until the filter key changes',()=>{const a=filteredCards(),b=filteredCards();if(a!==b)throw Error('filtered array was recomputed');const old=activeFilter;activeFilter=old==='spell'?'trap':'spell';const c=filteredCards();if(c===a)throw Error('filter change did not invalidate cache');activeFilter=old;filteredCards();});
@@ -4554,9 +4629,15 @@ test('life-point choices update state, visual selection, accessibility, and duel
  test('opponent hand renders five decorative face-down cards',()=>{renderOpponentHand();const root=$('opponent-hand-row');if(!root||root.children.length!==5)throw Error('opponent hand count');if([...root.children].some(x=>x.tagName==='BUTTON'))throw Error('opponent hand cards must not intercept taps');});
  test('phase switch stays in the mat centre and advances the phase',()=>{const button=$('context-orb'),strip=document.querySelector('#duel-screen .arena-mat .center-strip'),old=phase;if(!strip||button.parentElement!==strip)throw Error('phase button moved outside the mat centre');try{phase='DRAW';advancePhase();if(phase!=='STANDBY')throw Error('phase did not advance');}finally{phase=old;renderDuel();}});
  test('setup life-point panel precedes a short start button in a vertical layout',()=>{const root=$('setup-screen').querySelector('.setup-bottom'),life=root.querySelector('.lp-panel'),start=$('start-duel'),style=getComputedStyle(root);if(style.display!=='flex'||style.flexDirection!=='column')throw Error('setup layout is not a vertical stack');if(!(life.compareDocumentPosition(start)&Node.DOCUMENT_POSITION_FOLLOWING))throw Error('start action does not follow LP choices');if(parseFloat(getComputedStyle(start).height)>42)throw Error('start button is too tall');});
- test('theme controls and opponent HUD use neutral dark and AMOLED surfaces',()=>{const previous=settings.theme;try{for(const theme of ['dark','amoled']){settings.theme=theme;applySettings();const expected=theme==='dark'?'rgb(27, 30, 33)':'rgb(5, 5, 5)';for(const selector of ['#decks-screen .deck-library-head [data-back]','#deck-detail-screen [data-back]','#setup-screen [data-back]','#decks-screen .deck-add-button','#decks-screen .delete-decks-icon','#duel-screen .duel-top .player-hud.opponent']){const el=document.querySelector(selector);if(!el)throw Error('missing '+selector);if(getComputedStyle(el).backgroundColor!==expected)throw Error('wrong '+theme+' background: '+selector);}}}finally{settings.theme=previous;applySettings();}});
+ test('theme controls and opponent HUD use neutral dark and AMOLED surfaces',()=>{const previous=settings.theme;const selectors=['#decks-screen .deck-library-head [data-back]','#deck-detail-screen [data-back]','#setup-screen [data-back]','#decks-screen .delete-decks-icon','#duel-screen .duel-top .player-hud.opponent'];const elements=selectors.map(selector=>document.querySelector(selector));if(elements.some(el=>!el))throw Error('missing theme control');const transitions=elements.map(el=>({value:el.style.getPropertyValue('transition'),priority:el.style.getPropertyPriority('transition')}));try{elements.forEach(el=>el.style.setProperty('transition','none','important'));for(const theme of ['dark','amoled']){settings.theme=theme;applySettings();for(let i=0;i<selectors.length;i++){const expected=theme==='dark'?'rgb(27, 30, 33)':i===3?'rgb(9, 9, 9)':'rgb(5, 5, 5)';const actual=getComputedStyle(elements[i]).backgroundColor;if(actual!==expected){
+ const el=elements[i],matched=[];
+ const inspect=(rules,chain=[],file='')=>{for(const rule of rules){const name=rule.name||rule.conditionText||'';const next=[...chain,name].filter(Boolean);if(rule.selectorText){const matches=rule.selectorText.split(',').map(v=>v.trim()).filter(v=>{try{return el.matches(v);}catch(_){return false;}});if(matches.length){const bg=rule.style?.getPropertyValue('background'),bgc=rule.style?.getPropertyValue('background-color'),bgi=rule.style?.getPropertyValue('background-image');if(bg||bgc||bgi)matched.push({file,chain:next,matches,bg,bgc,bgi,bgPriority:rule.style.getPropertyPriority('background'),bgcPriority:rule.style.getPropertyPriority('background-color')});}}if(rule.cssRules)inspect(rule.cssRules,next,file);}};
+ for(const sheet of document.styleSheets){try{inspect(sheet.cssRules,[],sheet.ownerNode?.dataset?.file||'inline-style');}catch(_){}}
+ const style=getComputedStyle(el);
+ throw Error('wrong '+theme+' background: '+selectors[i]+' got '+actual+'; style='+style.background+'; transition='+style.transition+'; animation='+style.animation+'; vars='+(style.getPropertyValue('--surface-2')||'')+'; rules='+JSON.stringify(matched));
+}}if(getComputedStyle($('new-deck')).backgroundColor!=='rgb(255, 255, 255)')throw Error(theme+' new-deck primary action is not white');}}finally{elements.forEach((el,i)=>{const original=transitions[i];if(original.value)el.style.setProperty('transition',original.value,original.priority);else el.style.removeProperty('transition');});settings.theme=previous;applySettings();}});
  test('gear is visually bare and dice capsule background is gone',()=>{const gear=$('open-game-settings'),dice=$('random-opponent');if(getComputedStyle(gear).backgroundImage!=='none'||getComputedStyle(gear).boxShadow!=='none')throw Error('gear backdrop remains');if(getComputedStyle(dice).backgroundImage!=='none'||getComputedStyle(dice).backgroundColor!=='rgba(0, 0, 0, 0)')throw Error('dice backdrop remains');});
- test('setting switches and music buttons use compact dimensions',()=>{for(const el of document.querySelectorAll('#settings-screen button.toggle,#game-settings-overlay button.toggle')){const r=el.getBoundingClientRect();if(r.width>48||r.height>30)throw Error('toggle exceeds compact size');}for(const el of document.querySelectorAll('#settings-screen .music-play-toggle,#game-settings-overlay .music-play-toggle'))if(el.getBoundingClientRect().height>42)throw Error('music button exceeds compact size');});
+ test('setting switches and music buttons use compact visible dimensions with accessible hit targets',()=>{for(const el of document.querySelectorAll('#settings-screen button.toggle,#game-settings-overlay button.toggle')){const box=getComputedStyle(el),track=getComputedStyle(el,'::before'),knob=getComputedStyle(el,'::after');if(parseFloat(box.width)<44||parseFloat(box.height)<44)throw Error('toggle hit target below 44px: '+(el.id||el.dataset.settingToggle||el.dataset.gameToggle)+' css='+box.width+'x'+box.height);if(parseFloat(track.width)>44||parseFloat(track.height)>26)throw Error('toggle visible track exceeds compact size');if(parseFloat(knob.width)>18||parseFloat(knob.height)>18)throw Error('toggle knob exceeds compact size');}for(const el of document.querySelectorAll('#settings-screen .music-play-toggle,#game-settings-overlay .music-play-toggle'))if(parseFloat(getComputedStyle(el).height)>42)throw Error('music button exceeds compact size');});
  // Restore the player's data and the screen that was open before running diagnostics.
  decks.splice(0,decks.length,...initial.decks);activeDeckId=initial.activeDeckId;selectedOpponent=initial.selectedOpponent;selectedLP=initial.selectedLP;Object.assign(settings,initial.settings);activeFilter=initial.filters[0];activeSubfilter=initial.filters[1];activeAddTarget=initial.addTarget;routeStack.splice(0,routeStack.length,...initial.route);saveState();renderDeckSelectors();renderDeckList();renderDeckDetail();renderCharacters();syncSettingControls();showScreen(initial.screen,false);
  const output=document.createElement('pre');output.id='selftest-results';output.style.cssText='position:fixed;z-index:var(--z-debug);left:8px;bottom:8px;max-width:90vw;max-height:36vh;overflow:auto;background:#101820;color:#fff;border:1px solid #fff5;border-radius:9px;padding:10px;font:11px monospace;direction:ltr;white-space:pre-wrap';const passed=result.filter(x=>x.ok).length;output.textContent=`MTG ENDLESS UI TEST: ${passed}/${result.length} passed\n`+result.map(x=>(x.ok?'PASS ':'FAIL ')+x.name+(x.error?' — '+x.error:'')).join('\n');document.body.appendChild(output);document.documentElement.dataset.selftest=passed===result.length?'pass':'fail';return result;
