@@ -1664,6 +1664,19 @@ const report = {
 };
 await mkdir('artifacts', { recursive: true });
 await writeFile('artifacts/css-ownership-report.json', JSON.stringify(report, null, 2));
+
+
+const obsoleteBackButtonIconDeclarations = ['color','stroke'];
+for (const property of obsoleteBackButtonIconDeclarations) {
+  const selector='#app button[data-back].icon-btn .icon';
+  const css15Count=records.filter(item=>item.file==='src/ui/styles/15-final-theme-camera-board-fixes.css' &&
+    item.selector===selector && item.property===property && item.conditions==='').length;
+  const css14OwnerCount=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+    item.selector===selector && item.property===property && item.conditions==='' &&
+    item.layer==='base' && item.important===true && item.value==='#f1f3f4').length;
+  if(css15Count!==0 || css14OwnerCount!==1)throw new Error('Back-button icon cascade owner mismatch for '+property+': CSS15='+css15Count+' CSS14 base owner='+css14OwnerCount);
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),
