@@ -1708,19 +1708,19 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
   padding:4px 2px 12px !important;
 }
 #app #decks-screen .deck-tile.character-template-tile {
-  min-width:0;min-height:0;aspect-ratio:.88/1;display:grid !important;grid-template-rows:65% minmax(0,1fr) !important;
+  min-width:0;min-height:0;aspect-ratio:.65/1;display:grid !important;grid-template-rows:65% minmax(0,1fr) !important;
   align-items:stretch;gap:8px;padding:9px !important;border-radius:18px !important;text-align:center;
   background:var(--surface-card) !important;border:1px solid var(--surface-border) !important;box-shadow:none !important;
 }
 #app #decks-screen .character-template-tile .deck-tile-art {
-  width:100% !important;height:100% !important;min-width:0 !important;min-height:0 !important;flex:none !important;
-  aspect-ratio:auto !important;border-radius:13px !important;display:grid;place-items:center;overflow:hidden;
+  width:100% !important;height:auto !important;min-width:0 !important;min-height:0 !important;max-height:100% !important;flex:none !important;
+  aspect-ratio:1 / 1 !important;justify-self:center !important;align-self:center !important;border-radius:13px !important;display:grid;place-items:center;overflow:hidden;
   background:var(--surface-art) !important;border:1px solid var(--surface-border-strong) !important;
 }
 #app .character-art-slot {position:relative;display:grid;place-items:center;overflow:hidden;color:var(--text-main);background:var(--surface-art);border:1px solid var(--surface-border-strong);}
 #app .character-art-slot img {width:100%;height:100%;display:block;object-fit:cover;}
 #app .character-art-monogram {display:grid;place-items:center;width:100%;height:100%;font-size:clamp(24px,5vw,42px);font-weight:900;color:var(--text-muted);background:radial-gradient(circle at 50% 25%,var(--surface-3),var(--surface-art) 72%);}
-#app #decks-screen .character-template-tile .deck-tile-copy {min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;}
+#app #decks-screen .character-template-tile .deck-tile-copy {min-width:0;width:100%;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;}
 #app #decks-screen .character-template-tile .deck-tile-copy b {font-size:clamp(11px,2.6vw,14px);line-height:1.35;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 #app #decks-screen .character-template-tile .deck-tile-copy small {font-size:9px;white-space:nowrap;}
 
@@ -1730,13 +1730,13 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
   overflow:auto !important;align-content:start !important;min-height:0; padding:4px 2px 14px;
 }
 #app #character-library-screen .library-item {
-  min-width:0;min-height:0;aspect-ratio:.88/1;padding:9px !important;display:grid !important;
-  grid-template-rows:65% auto minmax(0,1fr) !important;gap:7px !important;align-content:stretch;
+  min-width:0;min-height:0;aspect-ratio:.65/1;padding:9px !important;display:grid !important;
+  grid-template-rows:65% auto auto !important;gap:7px !important;align-content:stretch;
   border-radius:17px !important;background:var(--surface-card) !important;border:1px solid var(--surface-border) !important;
   color:var(--text-main) !important;text-align:center;box-shadow:none !important;
 }
-#app #character-library-screen .library-character-art {width:100% !important;height:100% !important;min-height:0;border-radius:12px !important;}
-#app #character-library-screen .library-item b {font-size:clamp(11px,2.7vw,14px);line-height:1.3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+#app #character-library-screen .library-character-art {width:100% !important;height:auto !important;min-height:0;max-height:100% !important;aspect-ratio:1 / 1 !important;justify-self:center !important;align-self:center !important;border-radius:12px !important;}
+#app #character-library-screen .library-item b {min-width:0;width:100%;text-align:center;font-size:clamp(11px,2.7vw,14px);line-height:1.3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 #app #character-library-screen .library-item small {font-size:9px;color:var(--text-muted) !important;align-self:start;}
 
 /* Horizontal opponent carousel keeps one generously sized character card per stop. */
@@ -2100,11 +2100,6 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
   @media (prefers-reduced-motion:reduce) { #action-overlay .sheet { animation:none !important; } }
   @keyframes mtgActionSheetIn { from { opacity:0; transform:translateY(12px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 
-  /* Character image holders are square and large; all names remain below their art. */
-  #app #decks-screen .deck-tile.character-template-tile { aspect-ratio:.88 / 1 !important; grid-template-rows:minmax(0,1fr) auto !important; }
-  #app #decks-screen .character-template-tile .deck-tile-art { width:100% !important; height:auto !important; aspect-ratio:1 / 1 !important; min-height:0 !important; align-self:stretch; }
-  #app #character-library-screen .library-item { aspect-ratio:.88 / 1 !important; grid-template-rows:minmax(0,1fr) auto auto !important; }
-  #app #character-library-screen .library-character-art { width:100% !important; height:auto !important; aspect-ratio:1 / 1 !important; min-height:0 !important; }
 
   /* Landscape setup: keep dice, opponent rail, LP choices and start control in separate rows. */
   #setup-screen.screen { overflow-x:hidden !important; overflow-y:auto !important; }
@@ -2157,24 +2152,7 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
   body:has(#detail-overlay.open) #duel-screen .own-hud,
   body:has(#action-overlay.open) #duel-screen .own-hud { visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
 
-  /* Character tiles reserve a genuinely square art stage above the name. */
-  #app #decks-screen .deck-tile.character-template-tile {
-    aspect-ratio:.65 / 1 !important;
-    grid-template-rows:65% minmax(0,1fr) !important;
-    min-height:0 !important;
-  }
-  #app #character-library-screen .library-item {
-    aspect-ratio:.65 / 1 !important;
-    grid-template-rows:65% auto auto !important;
-    min-height:0 !important;
-  }
-  #app #decks-screen .character-template-tile .deck-tile-art,
-  #app #character-library-screen .library-item .library-character-art {
-    width:min(100%,100%) !important; height:auto !important; aspect-ratio:1 / 1 !important;
-    max-height:100% !important; min-height:0 !important; justify-self:center !important; align-self:center !important;
-  }
-  #app #decks-screen .character-template-tile .deck-tile-copy,
-  #app #character-library-screen .library-item > b { min-width:0; width:100%; text-align:center; }
+  /* Character tile and library geometry is consolidated with its base component rules above. */
   #app #character-library-screen .library-list { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   #app #decks-screen .preset-section .deck-tile-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   #setup-screen .you-avatar { overflow:hidden !important; }
