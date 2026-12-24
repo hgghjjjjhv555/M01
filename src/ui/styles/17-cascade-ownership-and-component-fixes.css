@@ -413,3 +413,21 @@
     }
   }
 }
+
+@layer base {
+  /* Single owner for LP choices and the start action after removing legacy setup overrides. */
+  #app #setup-screen .setup-bottom>.lp-panel {
+    color:var(--text-main)!important;
+    background:var(--surface-1)!important;
+    border:1px solid var(--surface-border)!important;
+    border-radius:13px!important;
+    box-shadow:none!important;
+  }
+  #app #setup-screen #start-duel:hover {
+    background:#f2f2f2!important;
+    background-image:none!important;
+    color:#111!important;
+    border-color:#fff!important;
+    box-shadow:0 3px 10px #0006!important;
+  }
+}

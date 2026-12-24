@@ -42,6 +42,48 @@ try {
   await page.locator('#selftest-results').evaluate(element => element.remove());
 
   await page.locator('[data-go="setup"]').click();
+  await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
+  const readSetupGeometry = () => page.evaluate(() => {
+    const rect = selector => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return { x:r.x, y:r.y, width:r.width, height:r.height, right:r.right, bottom:r.bottom };
+    };
+    return {
+      orientation:document.querySelector('#app').dataset.layoutOrientation,
+      app:rect('#app'),
+      lp:rect('#setup-screen .setup-bottom>.lp-panel'),
+      startWrap:rect('#setup-screen .setup-bottom>.start-wrap'),
+      start:rect('#setup-screen #start-duel'),
+      choices:[...document.querySelectorAll('#setup-screen .setup-bottom .lp-choice')].map(el => {
+        const r=el.getBoundingClientRect();
+        return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,selected:el.classList.contains('selected')};
+      })
+    };
+  });
+  const setupPortrait = await readSetupGeometry();
+  assert.equal(setupPortrait.orientation,'portrait');
+  assert(setupPortrait.lp.width > 300 && setupPortrait.lp.height >= 48,'portrait LP selector must remain visible and full-width');
+  assert(setupPortrait.start.y >= setupPortrait.lp.bottom - 1,'portrait Start action must be below LP choices');
+  assert(setupPortrait.start.height <= 40,'portrait Start action must stay compact');
+  assert.equal(setupPortrait.choices.length,2,'both LP choices must be available');
+  assert(setupPortrait.choices.every(choice => choice.width >= 70 && choice.height >= 30),'both LP choices must remain visible and tappable');
+  await page.screenshot({path:resolve(outputDir,'setup-portrait.png'),fullPage:false});
+
+  await page.setViewportSize({width:1280,height:720});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
+  await page.waitForTimeout(180);
+  const setupLandscape = await readSetupGeometry();
+  assert.equal(setupLandscape.orientation,'landscape');
+  assert(setupLandscape.lp.width > 300 && setupLandscape.lp.height >= 48,'landscape LP selector must remain visible and full-width');
+  assert(setupLandscape.start.y >= setupLandscape.lp.bottom - 1,'landscape Start action must be below LP choices');
+  assert(setupLandscape.start.height <= 40 && setupLandscape.start.width <= 220,'landscape Start action must remain compact');
+  assert.equal(setupLandscape.choices.length,2,'landscape must retain both LP choices');
+  await page.screenshot({path:resolve(outputDir,'setup-landscape.png'),fullPage:false});
+
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
   await page.locator('[data-lp="8000"]').click();
   await page.locator('#start-duel').click();
   await page.waitForFunction(() => document.querySelector('#duel-screen')?.classList.contains('active'));
@@ -250,7 +292,7 @@ try {
   }
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', portrait, landscape, controls, themeColors }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', setupPortrait, setupLandscape, portrait, landscape, controls, themeColors }, null, 2) + '\n');
 } finally {
   await browser.close();
 }
