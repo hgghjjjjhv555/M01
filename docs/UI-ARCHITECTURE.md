@@ -4,7 +4,7 @@
 
 The Android-delivered app remains a single self-contained HTML file. The repository now has separate source files for the page markup, CSS blocks and JavaScript blocks, with a deterministic builder that inlines them back into the portable file.
 
-This extraction preserves every original style/script block and its order. It is intentionally a structural change, not a visual redesign.
+The first extraction preserved every original style/script block and its order. A subsequent targeted UI pass now also adjusts camera semantics, music/switch controls, duel fallback avatars, and hand-card sizing while retaining the single-file delivery output.
 
 ## Source of truth
 
@@ -40,6 +40,21 @@ The check mode verifies all template tokens, parses each classic script without 
 - JavaScript 00-08: icons, pointer routing, navigation, catalogue, deck views, application state/actions, navigation listeners, duel presentation and orientation.
 - JavaScript 09-10: custom control/language helpers and localization.
 
+## Changes already applied after extraction
+
+- Camera choices are `20° / 25° / 30° / 35°`; the default is `25°`, and the CSS board tilt uses that same value directly. Previously saved values from the old `60°–75°` selector fall back to 25°.
+- Settings switches use a single `42×24 CSS px` track/knob geometry in the general and in-duel settings views.
+- Music is a circular `40×40 CSS px` icon-only button. The existing state renderer supplies a right-facing play triangle when off and two pause bars when on; the accessible label remains dynamic.
+- Duel player/opponent avatars share a blue circular fallback with a yellow generic bust when no character image exists or its image fails to load.
+- Player and opponent hand cards have larger responsive widths than the prior compact values.
+- Life-point choice remains state-driven: the setup choice updates `selectedLP`, duel start initializes both players from it, and both meters use the selected starting value as their denominator.
+
+These are targeted corrections, not the final arena redesign. Board-stage allocation, HUD/hand overlap at real phone dimensions, and the full CSS de-duplication pass remain open.
+
+## Static audit baseline
+
+At the latest source snapshot the standalone HTML contains 9 screen sections, 67 buttons, 17 inline style blocks, and 11 inline script blocks. The `data-go` routes found in the markup each have a matching screen ID. Forty-nine buttons omit an explicit `type`, but the page contains no HTML forms, so this is not by itself a proven submit bug. The legacy consolidated CSS block is about 121,747 characters; the complete HTML contains roughly 2,078 `!important` tokens. These are maintainability/cascade-risk indicators, not proof that every such declaration is incorrect.
+
 ## Next refactor boundary
 
 The next styling pass should retire overlapping declarations from CSS 14-16 and assign one owner to each component: settings switches and music, duel setup actions, duel shell, board geometry, opponent HUD, player HUD, and both hands. Shared size/spacing tokens and responsive layout rules should replace append-only overrides.
@@ -48,4 +63,4 @@ The next behavior pass should separate settings state, duel state/engine adapter
 
 ## Validation boundary
 
-This extraction deliberately leaves the visual appearance unchanged. It does not claim the issues in the supplied Android screenshots are fixed. Chrome Android testing is still required in portrait and landscape, including bounding-box overlap checks and actual touch interaction checks, before the layout can be called fixed.
+The current branch includes the targeted corrections listed above, but it does not claim that all issues in the supplied Android screenshots are fixed. The complete arena sizing/positioning pass and CSS ownership cleanup still need to be completed and visually verified. Chrome Android testing is still required in portrait and landscape, including bounding-box overlap checks and actual touch interaction checks, before the layout can be called fixed.
