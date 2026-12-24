@@ -1511,16 +1511,18 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .opponent-panel,
 #app .deck-summary,
 #app .deck-overview-card,
-#app .catalog-panel,
 #app .active-deck-panel,
-#app .catalog-selection-bar,
-#app .catalog-filter-drawer,
-#app .filter-popover,
 #app .modal-card,
 #app .sheet,
 #app .detail-panel {
   color:var(--text-main) !important; background:var(--surface-1) !important;
   border-color:var(--surface-border) !important;
+  box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+}
+#app .catalog-panel,
+#app .catalog-selection-bar,
+#app .catalog-filter-drawer,
+#app .filter-popover {
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
 }
 #app .library-item:hover, #app .character:hover,
@@ -1529,12 +1531,9 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
 }
 #app .deck-tile-art, #app .character-portrait, #app .library-item .character-portrait {
-  color:var(--text-main) !important; background:var(--surface-art) !important;
   border:1px solid var(--surface-border-strong) !important; box-shadow:none !important;
 }
-#app .deck-tile-copy small, #app .library-item small,
-#app .character-deck, #app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
-#app .deck-list-tools>span, #app .deck-list-title small { color:var(--text-muted) !important; }
+#app .library-item small, #app .character-deck, #app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
 #app .filter-tab,
 #app .subfilter-tab,
 #app .dice-btn {
@@ -1561,18 +1560,12 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 }
 #app #decks-screen .deck-library-head > [data-back] { transform:translateY(-4px) !important; }
 #app #context-orb {
-  left:auto !important; right:max(8px,env(safe-area-inset-right)) !important;
   color:var(--text-main) !important; border:2px solid var(--surface-border-strong) !important;
   background:radial-gradient(circle at 50% 30%,var(--orb-top),var(--orb-bottom) 75%) padding-box,conic-gradient(var(--orb-progress) var(--p,50%),var(--surface-border) 0) border-box !important;
   box-shadow:0 4px 14px #000c !important;
 }
-#app .center-chip, #app .phase-step { color:var(--text-main) !important; border-color:var(--surface-border) !important; background:var(--surface-2) !important; }
-#app .lp-readout { color:var(--text-main) !important; }
-#app .arena-mat { background:var(--arena-base) !important; border-color:var(--surface-border) !important; box-shadow:0 10px 26px #000b !important; }
-#app .arena-mat .corner-pile, #app .arena-mat .facedown {
-  background:var(--surface-2) !important; border:1px solid var(--surface-border-strong) !important;
-  box-shadow:inset 0 1px #ffffff0a,2px 3px 6px #0008 !important;
-}
+#app .phase-step { color:var(--text-main) !important; border-color:var(--surface-border) !important; background:var(--surface-2) !important; }
+#app .arena-mat { border-color:var(--surface-border) !important; }
 #app .arena-mat .zone.has-card { box-shadow:0 5px 10px #000b !important; }
 #app .screen-head > button[data-back].icon-btn, #app button[data-back].icon-btn,
 #app .icon-btn:not(.add-deck-icon) {
@@ -1732,9 +1725,7 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
 #setup-screen .player-character-art .character-art-monogram,#setup-screen .you-avatar-monogram {font-size:21px;font-weight:900;}
 
 /* Keep only life-point selection and the start action below the opponent carousel. */
-#setup-screen .setup-bottom > .selected-opponent-card {display:none !important;}
-
-/* Remove the legacy blue gear disc in AMOLED while keeping a neutral, visible control in Dark. */
+ /* Remove the legacy blue gear disc in AMOLED while keeping a neutral, visible control in Dark. */
 html[data-theme="dark"] #app #home-settings-gear {background:#1b1e21 !important;border:1px solid #454b50 !important;color:#f2f3f4 !important;box-shadow:0 8px 24px #0008 !important;}
 html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !important;background-image:none !important;border:1px solid #292929 !important;color:#f5f5f5 !important;box-shadow:none !important;}
 
@@ -1800,8 +1791,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #editor-screen .catalog-page-shell { min-height:100%; }
 
   /* Card interaction menus stay local: the duel field is no longer darkened or blurred. */
-  #action-overlay.overlay { background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-  #action-overlay .sheet { background:var(--surface-1,#141618); background-image:none; border:1px solid var(--surface-border-strong,#687078); box-shadow:0 12px 38px #0009; }
+   #action-overlay .sheet { background:var(--surface-1,#141618); background-image:none; border:1px solid var(--surface-border-strong,#687078); box-shadow:0 12px 38px #0009; }
 
   /* Clear, high-contrast play/pause mark. */
 
@@ -1924,8 +1914,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 #setup-screen .opponent-panel::before,
 #setup-screen .opponent-panel::after { display:none !important; }
 #setup-screen .setup-bottom > .selected-opponent-card { min-width:0; }
-#settings-screen .setting-row > div:first-child { flex:1 1 auto; }
-
+ 
 @media (pointer:coarse) { #setup-screen .setup-bottom > .selected-opponent-card { min-height:54px !important; } }
 }
 
@@ -1942,8 +1931,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #settings-screen .screen-scroll { width:min(100%,900px); gap:16px; padding:14px 8px 30px; }
   #settings-screen .screen-head .section-title { font-size:clamp(21px,3.2vw,26px); line-height:1.25; }
   #settings-screen .screen-head .section-sub { font-size:13px; line-height:1.45; }
-  #settings-screen .settings-grid { gap:0 !important; }
-  #settings-screen .setting-row { min-height:84px; padding:11px 6px; gap:16px; }
+   #settings-screen .setting-row { min-height:84px; padding:11px 6px; gap:16px; }
   #settings-screen .setting-row > div:first-child { gap:5px; }
   #settings-screen .setting-row b, #settings-screen .music-control b { font-size:17px; line-height:1.4; }
   #settings-screen .setting-row small, #settings-screen .music-control small { font-size:12px; line-height:1.45; }
@@ -2054,15 +2042,9 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
     text-align:start !important; white-space:normal !important; line-height:1.35 !important;
   }
   #action-overlay .sheet-action:active { transform:scale(.985); background:var(--surface-hover,#282d31) !important; }
-  html[data-theme="dark"] #action-overlay .sheet { background:#141618 !important; color:#f2f3f4 !important; border-color:#3a4045 !important; }
-  html[data-theme="amoled"] #action-overlay .sheet { background:#000 !important; color:#f5f5f5 !important; border-color:#292929 !important; box-shadow:0 22px 70px #000 !important; }
-  html[data-theme="dark"] #action-overlay .sheet-action { background:#1b1e21 !important; border-color:#3a4045 !important; color:#f2f3f4 !important; }
-  html[data-theme="amoled"] #action-overlay .sheet-action { background:#090909 !important; border-color:#292929 !important; color:#f5f5f5 !important; }
-
+  
   /* Card details remain independent from the player HUD behind them. */
-  body:has(#detail-overlay.open) #duel-screen .own-hud,
-  body:has(#action-overlay.open) #duel-screen .own-hud { visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
-  @media (orientation:portrait) {
+   @media (orientation:portrait) {
     #action-overlay.overlay { padding:12px !important; }
     #action-overlay .sheet { width:min(500px,calc(100vw - 24px)) !important; max-height:min(74dvh,620px) !important; border-radius:24px !important; padding:14px !important; }
     #action-overlay .sheet-actions { grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-height:46dvh !important; }
@@ -2079,7 +2061,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #setup-screen.screen { overflow-x:hidden !important; overflow-y:auto !important; }
   #setup-screen .setup-shell { width:min(100%,1100px) !important; min-height:100% !important; height:max-content !important; flex:0 0 auto !important; overflow:visible !important; }
   #setup-screen .opponent-panel { overflow:visible !important; min-width:0 !important; }
-  #setup-screen .opponent-row { display:grid !important; grid-template-columns:76px minmax(0,1fr) !important; gap:9px !important; align-items:stretch !important; min-height:126px !important; height:auto !important; }
+  #setup-screen .opponent-row { display:grid !important; align-items:stretch !important; min-height:126px !important; height:auto !important; }
   #setup-screen .opponent-row .dice-btn { width:76px !important; min-width:76px !important; height:auto !important; min-height:104px !important; align-self:stretch !important; z-index:1 !important; }
   #setup-screen .character-track { height:126px !important; min-height:126px !important; overflow-x:auto !important; overflow-y:hidden !important; }
 }
@@ -2127,9 +2109,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   body:has(#action-overlay.open) #duel-screen .own-hud { visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
 
   /* Character tile and library geometry is consolidated with its base component rules above. */
-  #app #character-library-screen .library-list { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
-  #app #decks-screen .preset-section .deck-tile-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
-  #setup-screen .you-avatar { overflow:hidden !important; }
+   #setup-screen .you-avatar { overflow:hidden !important; }
   #setup-screen .you-avatar .player-character-art { display:block !important; width:100% !important; height:100% !important; border:0 !important; border-radius:inherit !important; }
   #setup-screen .you-avatar .player-character-art img { width:100% !important; height:100% !important; object-fit:cover !important; }
   #setup-screen .you-avatar .player-character-art .character-art-monogram { font-size:20px !important; }
@@ -2217,8 +2197,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
  #app #decks-screen .delete-decks-icon {width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;}
  #app #decks-screen .delete-decks-icon:disabled {opacity:.35!important;cursor:default!important;}
  #app #decks-screen .delete-decks-icon .icon {width:19px;height:19px;stroke:currentColor!important;}
- #app #decks-screen .deck-add-button {background-image:none!important;}
- /* Keep the 4,000 / 8,000 choices on their own row and the start action beneath them in portrait and landscape. */
+  /* Keep the 4,000 / 8,000 choices on their own row and the start action beneath them in portrait and landscape. */
  /* The detail-sheet close button uses the same dark/AMOLED surfaces as other overlay controls. */
  /* Duel header: gear at the far left, turn count immediately to its right, opponent HUD after it. */
  #app #duel-screen .duel-top {grid-template-columns:44px 62px minmax(0,1fr)!important;gap:7px!important;}
