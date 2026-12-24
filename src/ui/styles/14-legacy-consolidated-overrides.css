@@ -323,13 +323,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
  #app #character-library-screen .library-list {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
 }
 @media (orientation:landscape) and (max-height:520px) {
- #setup-screen .opponent-row {min-height:98px;height:98px;}
- #setup-screen .character-track {height:98px;min-height:98px;padding-block:1px 5px;}
- #setup-screen .character {flex-basis:88px;width:88px;min-width:88px;height:90px;min-height:90px;padding:4px;grid-template-rows:48px auto auto;gap:3px;}
- #setup-screen .character .character-portrait {height:48px;}
- #setup-screen .character .character-name {font-size:9px;}
- #setup-screen .character .character-deck {display:none;}
- #setup-screen .opponent-row .dice-btn {min-height:88px;height:88px;}
  #app #character-library-screen .library-list {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
 }
 @media (max-width:359px) {
@@ -477,8 +470,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 #setup-screen .selected-opponent-card { gap:7px; }
 #setup-screen .selected-opponent-card .character-portrait { width:30px; height:30px; }
 @media (orientation:landscape) and (max-height:520px) {
-  #setup-screen .opponent-panel { padding-block:2px !important; }
-  #setup-screen .character { min-height:60px; }
   #setup-screen .selected-opponent-card { min-height:46px !important; }
 }
 
@@ -560,7 +551,6 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
 #settings-screen .setting-row > div:first-child { flex:1 1 auto; }
 
 @media (pointer:coarse) { .custom-select-trigger { min-height:44px !important; } #setup-screen .setup-bottom > .selected-opponent-card { min-height:54px !important; } }
-@media (orientation:landscape) and (max-height:520px) { #setup-screen .setup-shell { gap:6px !important; padding-block:2px !important; } #setup-screen .opponent-row { height:62px; min-height:62px; } #setup-screen .character-track { height:62px; min-height:0; padding-block:0 2px; } #setup-screen .character { height:58px; min-height:58px; padding:2px; gap:2px; } #setup-screen .character-portrait { width:27px; height:27px; } #setup-screen .character-name { font-size:7px; } #setup-screen .character-deck { font-size:6px; } #setup-screen .opponent-panel { padding-block:2px !important; } }
 @media (prefers-reduced-motion:reduce) {
   .custom-select-menu, .custom-select-option { transition:none !important; animation:none !important; }
 }
@@ -734,15 +724,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   #setup-screen .opponent-row { display:grid !important; grid-template-columns:76px minmax(0,1fr) !important; gap:9px !important; align-items:stretch !important; min-height:126px !important; height:auto !important; }
   #setup-screen .opponent-row .dice-btn { width:76px !important; min-width:76px !important; height:auto !important; min-height:104px !important; align-self:stretch !important; z-index:1 !important; }
   #setup-screen .character-track { height:126px !important; min-height:126px !important; overflow-x:auto !important; overflow-y:hidden !important; }
-  @media (orientation:landscape) and (max-height:520px) {
-    #setup-screen .setup-shell { gap:8px !important; padding-block:5px 12px !important; }
-    #setup-screen .opponent-row { grid-template-columns:68px minmax(0,1fr) !important; min-height:102px !important; height:102px !important; }
-    #setup-screen .opponent-row .dice-btn { width:68px !important; min-width:68px !important; min-height:88px !important; height:88px !important; align-self:center !important; }
-    #setup-screen .character-track { height:102px !important; min-height:102px !important; padding-block:2px 7px !important; }
-    #setup-screen .character { flex-basis:88px !important; width:88px !important; min-width:88px !important; height:90px !important; min-height:90px !important; grid-template-rows:48px auto auto !important; }
-    #setup-screen .character .character-portrait { height:48px !important; }
-    #setup-screen .character .character-deck { display:none !important; }
-  }
 }
 
 
