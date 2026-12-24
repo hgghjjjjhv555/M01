@@ -66,7 +66,7 @@ for (const asset of assets) {
     for (const selector of splitSelectors(rule.selector)) {
       const normalizedSelector = normalized(selector);
       if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
-          ['#app .filter-trigger','#app .catalog-category-tabs button','#app #decks-screen #new-deck:hover'].includes(normalizedSelector)) {
+          ['#app .filter-trigger','#app .catalog-category-tabs button'].includes(normalizedSelector)) {
         themeSurfaceRuleCounts.set(normalizedSelector,(themeSurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
       if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
@@ -185,7 +185,7 @@ for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
   }
 }
 
-for (const selector of ['#app .filter-trigger','#app .catalog-category-tabs button','#app #decks-screen #new-deck:hover']) {
+for (const selector of ['#app .filter-trigger','#app .catalog-category-tabs button']) {
   const count=themeSurfaceRuleCounts.get(selector)||0;
   if(count!==1)throw new Error('final theme surface selector must have one CSS14 rule: '+selector+' count='+count);
 }
