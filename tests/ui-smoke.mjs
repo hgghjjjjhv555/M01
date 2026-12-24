@@ -124,23 +124,36 @@ try {
   assert.equal(controls.gear.backgroundImage, 'none');
   assert.equal(controls.gear.shadow, 'none');
 
-  const hudThemes = await page.evaluate(() => {
+  const themeColors = await page.evaluate(async () => {
     const app = document.querySelector('#app');
     const html = document.documentElement;
-    const selector = '#duel-screen .duel-top .player-hud.opponent';
+    const selectors = {
+      opponentHud: '#duel-screen .duel-top .player-hud.opponent',
+      setupBack: '#setup-screen [data-back]',
+      deckBack: '#decks-screen .deck-library-head [data-back]',
+      deleteDeck: '#decks-screen .delete-decks-icon',
+      newDeck: '#decks-screen #new-deck',
+    };
     const result = {};
     for (const theme of ['dark', 'amoled']) {
       app.dataset.theme = theme;
       html.dataset.theme = theme;
-      const hud = document.querySelector(selector);
-      result[theme] = getComputedStyle(hud).backgroundColor;
+      await new Promise(resolve => setTimeout(resolve, 260));
+      result[theme] = Object.fromEntries(Object.entries(selectors).map(([key, selector]) => [
+        key, getComputedStyle(document.querySelector(selector)).backgroundColor,
+      ]));
     }
     app.dataset.theme = 'dark';
     html.dataset.theme = 'dark';
     return result;
   });
-  assert.equal(hudThemes.dark, 'rgb(27, 30, 33)');
-  assert.equal(hudThemes.amoled, 'rgb(5, 5, 5)');
+  for (const theme of ['dark', 'amoled']) {
+    const expected = theme === 'dark' ? 'rgb(27, 30, 33)' : 'rgb(5, 5, 5)';
+    for (const key of ['opponentHud', 'setupBack', 'deckBack', 'deleteDeck']) {
+      assert.equal(themeColors[theme][key], expected, `${theme} ${key} surface`);
+    }
+    assert.equal(themeColors[theme].newDeck, 'rgb(255, 255, 255)', `${theme} new-deck primary action`);
+  }
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
   process.stdout.write(JSON.stringify({ selfTest: 'pass', portrait, landscape, controls, hudThemes }, null, 2) + '\n');
