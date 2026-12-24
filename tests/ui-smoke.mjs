@@ -69,6 +69,7 @@ try {
   assert.equal(portrait.opponentLife, '8,000');
   assert(portrait.stage.width > 300, 'portrait board stage should occupy the available width');
   assert(portrait.mat.width > 180 && portrait.mat.height > 200, 'portrait mat should not collapse');
+  assert(portrait.mat.x >= portrait.app.x - 1 && portrait.mat.right <= portrait.app.right + 1, 'portrait mat must remain inside viewport edges');
   assert(portrait.mat.bottom <= portrait.hand.y + 12, 'portrait mat must not overlap the player hand');
   await page.screenshot({ path: resolve(outputDir, 'duel-portrait.png'), fullPage: false });
 
@@ -99,6 +100,7 @@ try {
   assert(landscape.gridAreas.includes('stage stage'), 'landscape board stage should span both columns');
   assert(landscape.stage.height >= 220, `landscape board stage too short: ${landscape.stage.height}`);
   assert(landscape.mat.width >= 280 && landscape.mat.height >= 220, `landscape mat is too small: ${JSON.stringify(landscape.mat)}`);
+  assert(landscape.mat.bottom <= landscape.hand.y + 1, 'landscape mat must not overlap the player hand');
   assert(landscape.opponentHud.x > landscape.app.x + landscape.app.width * 0.45, 'opponent HUD should remain on the far right');
   assert(landscape.playerHud.x < landscape.app.x + landscape.app.width * 0.35, 'player HUD should remain at bottom-left');
   assert(landscape.hand.x > landscape.app.x + landscape.app.width * 0.20, 'player hand should share the bottom-right band');

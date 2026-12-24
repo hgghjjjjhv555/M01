@@ -30,6 +30,10 @@ The output embeds all CSS and JavaScript. Keep the manifest ordered: CSS 17 deli
 
 The check mode verifies all template tokens, parses each classic script without executing the app, checks for duplicate HTML IDs, and compares the generated output with the tracked standalone HTML. The branch CI also parses every stylesheet, runs the in-app diagnostic suite in Chromium, and measures the duel board and HUD at portrait and landscape viewport sizes. This remains a browser smoke test, not a substitute for physical Android touch testing.
 
+## r6 geometry refinement
+
+Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The measured portrait mat projected about 6px beyond the viewport edges, and the landscape mat projected about 10px into the hand row. r6 scales only the portrait mat by 3%, lifts the landscape mat by 12px, and adds regression assertions for viewport containment and no mat/hand overlap.
+
 ## Automated validation
 
 - `.github/workflows/ui-validation.yml` runs only on this working branch and on manual dispatch.
