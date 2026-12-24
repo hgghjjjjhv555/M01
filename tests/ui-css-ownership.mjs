@@ -197,6 +197,7 @@ const css14ExactSingleContracts = [
   {selector:'#app .deck-list-tools>span',properties:['color']},
   {selector:'#app .deck-list-title small',properties:['color']},
   {selector:'#app #context-orb',properties:['left','right']},
+  {selector:'#app #decks-screen .deck-library-head > [data-back]',properties:['transform']},
   {selector:'#app .center-chip',properties:['color','border-color','background']},
   {selector:'#app .lp-readout',properties:['color']},
   {selector:'#app .arena-mat',properties:['background','box-shadow']},

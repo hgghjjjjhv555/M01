@@ -116,7 +116,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   align-self:flex-start !important; margin-top:-8px !important; transform:translateY(-4px) !important;
   box-shadow:0 4px 12px #0006 !important;
 }
-#app #decks-screen .deck-library-head > [data-back] { transform:translateY(-4px) !important; }
 #app #context-orb {
   color:var(--text-main) !important; border:2px solid var(--surface-border-strong) !important;
   background:radial-gradient(circle at 50% 30%,var(--orb-top),var(--orb-bottom) 75%) padding-box,conic-gradient(var(--orb-progress) var(--p,50%),var(--surface-border) 0) border-box !important;
