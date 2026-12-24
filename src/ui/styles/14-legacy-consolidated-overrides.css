@@ -62,27 +62,12 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   color-scheme:dark;
 }
 
-#game-settings-overlay { background:rgba(0,0,0,.82) !important; }
-#game-settings-overlay .game-menu-card, #exit-confirm-overlay .game-menu-card {
-  color:var(--text-main,#f2f3f4) !important; background:var(--surface-1,#141618) !important;
-  border:1px solid var(--surface-border-strong,#687078) !important; border-radius:22px !important;
-  box-shadow:0 20px 60px #000d !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
-}
-#game-settings-overlay .game-menu-row { color:var(--text-main,#f2f3f4) !important; border-color:var(--surface-border,#3a4045) !important; background:transparent !important; }
-#game-settings-overlay .game-menu-action { color:var(--text-main,#f2f3f4) !important; background:var(--surface-2,#1b1e21) !important; border:1px solid var(--surface-border,#3a4045) !important; }
-#game-settings-overlay .custom-select-trigger { color:var(--text-main,#f2f3f4) !important; background:var(--surface-2,#1b1e21) !important; border-color:var(--surface-border-strong,#687078) !important; }
-
 #app[data-theme="dark"] *, #app[data-theme="amoled"] * { scrollbar-color:var(--surface-border-strong) transparent; }
 #app[data-theme="dark"] .screen, #app[data-theme="dark"] .duel-shell,
 #app[data-theme="dark"] .arena-mat { background-color:var(--surface-0) !important; }
 #app[data-theme="amoled"] .screen, #app[data-theme="amoled"] .duel-shell,
 #app[data-theme="amoled"] .arena-mat { background-color:#000 !important; }
-#app .deck-tile, #app .library-item, #app .character,
-#app .you-panel, #app .opponent-panel, #app .lp-panel,
-#app .deck-summary, #app .deck-overview-card, #app .catalog-panel,
-#app .active-deck-panel, #app .catalog-selection-bar,
-#app .catalog-filter-drawer, #app .filter-popover,
-#game-settings-overlay .game-menu-card, #app .modal-card, #app .sheet, #app .detail-panel {
+#app .deck-tile, #app .library-item, #app .character, #app .you-panel, #app .opponent-panel, #app .lp-panel, #app .deck-summary, #app .deck-overview-card, #app .catalog-panel, #app .active-deck-panel, #app .catalog-selection-bar, #app .catalog-filter-drawer, #app .filter-popover, #app .modal-card, #app .sheet, #app .detail-panel {
   color:var(--text-main) !important; background:var(--surface-1) !important;
   border-color:var(--surface-border) !important;
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
@@ -118,9 +103,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .home-action-icon { background:var(--surface-2) !important; color:var(--text-main) !important; }
 #app .match-action { border-color:var(--surface-border-strong) !important; }
 #app button:focus-visible { outline-color:var(--text-main) !important; }
-#exit-confirm-overlay .game-menu-card { background:var(--surface-1,#141618) !important; color:var(--text-main,#f2f3f4) !important; border-color:var(--surface-border-strong,#687078) !important; }
-#exit-confirm-overlay .game-menu-card h3, #exit-confirm-overlay .game-menu-card p { color:var(--text-main,#f2f3f4) !important; }
-#exit-confirm-overlay .exit-continue { background:#f2f3f4 !important; color:#111315 !important; border:1px solid #fff !important; }
 #app .btn.primary, #app #decks-screen #new-deck, #app #new-character-deck {
   color:#111315 !important; background:#f4f5f6 !important; border:1px solid #fff !important;
   box-shadow:0 4px 12px #0006 !important;
@@ -163,25 +145,8 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app #settings-screen .setting-row > div:first-child { flex:1 1 auto; min-width:0; }
 #app #settings-screen .setting-row b { color:var(--text-main) !important; font-size:15px; }
 #app #settings-screen .setting-row small { color:var(--text-muted) !important; font-size:11px; }
-#game-settings-overlay .game-menu-card {
-  width:min(440px,92vw); max-height:calc(100dvh - 24px); overflow-y:auto; overscroll-behavior:contain;
-  padding:18px; gap:9px; color:var(--text-main) !important; background:var(--surface-1) !important;
-  border:1px solid var(--surface-border-strong) !important; border-radius:22px !important;
-  box-shadow:0 20px 60px #000d !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
-}
-#game-settings-overlay .game-menu-card h3 { color:var(--text-main) !important; font-size:17px; margin:3px 0 8px; }
-#game-settings-overlay .game-menu-row { min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 2px; border:0; border-bottom:1px solid var(--surface-border); border-radius:0; background:transparent !important; color:var(--text-main) !important; }
-#game-settings-overlay .game-audio-group { display:flex; flex-direction:column; gap:7px; padding:8px 2px; border-block:1px solid var(--surface-border); background:transparent !important; }
-#game-settings-overlay .game-audio-group > b, #game-settings-overlay .game-music-head strong { color:var(--text-main) !important; font-size:14px; }
-#game-settings-overlay .game-music-head small { color:var(--text-muted) !important; }
-#game-settings-overlay .game-menu-action { min-height:48px; color:var(--text-main) !important; background:var(--surface-2) !important; border:1px solid var(--surface-border) !important; border-radius:14px !important; }
-#game-settings-overlay .setting-select, #game-settings-overlay .custom-select-trigger { color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border-strong) !important; }
 body:has(#app[data-theme="dark"]) .custom-select-menu { background:#17191b !important; color:#f2f3f4 !important; border-color:#555d63 !important; }
 body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; color:#f5f5f5 !important; border-color:#383838 !important; }
-body:has(#app[data-theme="dark"]) #game-settings-overlay .game-menu-card { background:#141618 !important; border-color:#454b50 !important; }
-body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-card { background:#000 !important; border-color:#333 !important; box-shadow:0 20px 60px #000 !important; }
-body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-row,
-body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-audio-group { border-color:#292929 !important; }
 body:has(#app[data-theme="amoled"]) #app .settings-group-title { border-color:#242424 !important; }
 
 /* Theme is a single source of truth for the catalog, character-deck list, setup, duel shell and portalled overlays. */
@@ -237,21 +202,6 @@ html[data-theme="amoled"] .custom-select-menu { background:#000 !important; bord
 html[data-theme="amoled"] .custom-select-option { background:transparent !important; color:#f5f5f5 !important; }
 html[data-theme="amoled"] .custom-select-option:hover { background:#151515 !important; }
 html[data-theme="amoled"] .custom-select-option[aria-selected="true"] { background:#f5f5f5 !important; color:#000 !important; }
-html[data-theme="dark"] #game-settings-overlay.game-menu-overlay,
-html[data-theme="dark"] #exit-confirm-overlay.game-menu-overlay { background:rgba(0,0,0,.78) !important; }
-html[data-theme="amoled"] #game-settings-overlay.game-menu-overlay,
-html[data-theme="amoled"] #exit-confirm-overlay.game-menu-overlay { background:rgba(0,0,0,.9) !important; }
-html[data-theme="dark"] #game-settings-overlay .game-menu-card,
-html[data-theme="dark"] #exit-confirm-overlay .game-menu-card { background:#141618 !important; border-color:#3a4045 !important; color:#f2f3f4 !important; }
-html[data-theme="amoled"] #game-settings-overlay .game-menu-card,
-html[data-theme="amoled"] #exit-confirm-overlay .game-menu-card { background:#000 !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:none !important; }
-html[data-theme="dark"] #game-settings-overlay .game-menu-row,
-html[data-theme="dark"] #game-settings-overlay .game-audio-group { border-color:#3a4045 !important; }
-html[data-theme="amoled"] #game-settings-overlay .game-menu-row,
-html[data-theme="amoled"] #game-settings-overlay .game-audio-group { border-color:#292929 !important; }
-#game-settings-overlay .game-menu-action { background:var(--surface-2) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }
-#game-settings-overlay .setting-select,
-#game-settings-overlay .custom-select-trigger { background:var(--surface-2) !important; color:var(--text-main) !important; border-color:var(--surface-border-strong) !important; }
 
 /* Strip the previous navy/gold/purple board skin from every CSS layer; the canvas renderer already follows the theme. */
 #app #duel-screen, #app .duel-shell { background:var(--surface-0) !important; }
@@ -274,7 +224,6 @@ html[data-theme="amoled"] #game-settings-overlay .game-audio-group { border-colo
   #app #settings-screen .screen-scroll { padding-block:5px 10px; gap:6px; }
   #app #settings-screen .setting-row { min-height:56px; }
   #app #settings-screen .settings-group-title { margin-top:4px; }
-  #game-settings-overlay .game-menu-card { max-height:calc(100dvh - 12px); padding:12px; gap:5px; }
   #app #context-orb { width:48px !important; height:48px !important; }
   #app .deck-library-head .add-deck-icon { transform:translateY(-1px) !important; margin-top:0 !important; }
 }
@@ -447,20 +396,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   .screen.active { animation:ux-screen-enter .28s cubic-bezier(.2,.72,.22,1) both; backface-visibility:hidden; transform-origin:50% 50%; }
   @keyframes ux-screen-enter { from { opacity:0; transform:translate3d(0,10px,0) scale(.996); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
   @media (max-width:380px) { #settings-screen .setting-row { gap:8px; } #settings-screen .setting-select { min-width:108px; width:46%; font-size:10px; } #settings-screen .music-volume-row { grid-template-columns:1fr 40px; gap:4px 10px; } #settings-screen .music-volume-row span { grid-column:1/-1; } }
-  #game-settings-overlay { overflow-y:auto; overscroll-behavior:contain; }
-  #game-settings-overlay .game-menu-card { max-height:calc(100dvh - 28px); overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; scrollbar-width:thin; }
-  @supports not (height:100dvh) { #game-settings-overlay .game-menu-card { max-height:calc(100vh - 28px); } }
-  #game-settings-overlay .game-menu-row { border:0; border-bottom:1px solid rgba(224,239,241,.13); border-radius:0; background:transparent; box-shadow:none; padding:5px 0; }
-  #game-settings-overlay .game-audio-group { display:flex; flex-direction:column; gap:4px; width:100%; padding:7px 0; border-block:1px solid rgba(224,239,241,.16); background:transparent; }
-  #game-settings-overlay .game-audio-group > b { color:#f3f6f7; font-size:11px; font-weight:900; }
-  #game-settings-overlay .game-audio-group .game-menu-row { min-height:38px; }
-  #game-settings-overlay .game-music-head { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
-  #game-settings-overlay .game-music-head > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
-  #game-settings-overlay .game-music-head strong { color:#f2f5f6; font-size:10px; }
-  #game-settings-overlay .game-music-head small { color:#95a5ad; font-size:8px; }
-  #game-settings-overlay .game-music-volume { display:grid; grid-template-columns:auto minmax(72px,1fr) 36px; align-items:center; gap:7px; min-height:44px; color:#d9e1e4; font-size:9px; font-weight:700; }
-  #game-settings-overlay .game-music-volume input { width:100%; min-width:0; min-height:44px; margin:0; accent-color:#fff; direction:ltr; touch-action:pan-y; }
-  #game-settings-overlay .game-music-volume output { text-align:end; color:#f3f5f6; font-size:10px; font-variant-numeric:tabular-nums; }
   @media (prefers-reduced-motion:reduce) { .screen.active { animation:none !important; } }
 }
 
@@ -496,46 +431,35 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   /* One consistent switch track and thumb for all on/off preferences. */
 
   /* Slider has an actual disabled state, not just a visual dimming. */
-  #settings-screen .music-volume-row, #game-settings-overlay .game-music-volume { transition:opacity .18s ease; }
-  #settings-screen .music-volume-row.is-muted, #game-settings-overlay .game-music-volume.is-muted { opacity:.48; color:#8e989e; }
-  #settings-screen .music-volume-row input[type=range], #game-settings-overlay .game-music-volume input[type=range] {
+  #settings-screen .music-volume-row { transition:opacity .18s ease; }
+  #settings-screen .music-volume-row.is-muted { opacity:.48; color:#8e989e; }
+  #settings-screen .music-volume-row input[type=range] {
     appearance:none; -webkit-appearance:none; width:100%; min-width:0; height:38px; min-height:44px;
     margin:0; padding:0; border:0; outline:0; direction:ltr; background:transparent;
     cursor:pointer; touch-action:pan-y; --range-progress:35%;
   }
-  #settings-screen .music-volume-row input[type=range]::-webkit-slider-runnable-track,
-  #game-settings-overlay .game-music-volume input[type=range]::-webkit-slider-runnable-track {
+  #settings-screen .music-volume-row input[type=range]::-webkit-slider-runnable-track {
     height:6px; border-radius:999px;
     background:linear-gradient(90deg,#f2f5f6 0 var(--range-progress),#3d4951 var(--range-progress) 100%);
     border:1px solid #ffffff22;
   }
-  #settings-screen .music-volume-row input[type=range]::-moz-range-track,
-  #game-settings-overlay .game-music-volume input[type=range]::-moz-range-track {
+  #settings-screen .music-volume-row input[type=range]::-moz-range-track {
     height:6px; border-radius:999px; background:#3d4951; border:1px solid #ffffff22;
   }
-  #settings-screen .music-volume-row input[type=range]::-moz-range-progress,
-  #game-settings-overlay .game-music-volume input[type=range]::-moz-range-progress { height:6px; border-radius:999px; background:#f2f5f6; }
-  #settings-screen .music-volume-row input[type=range]::-webkit-slider-thumb,
-  #game-settings-overlay .game-music-volume input[type=range]::-webkit-slider-thumb {
+  #settings-screen .music-volume-row input[type=range]::-moz-range-progress { height:6px; border-radius:999px; background:#f2f5f6; }
+  #settings-screen .music-volume-row input[type=range]::-webkit-slider-thumb {
     appearance:none; -webkit-appearance:none; width:18px; height:18px; margin-top:-7px;
     border:2px solid #121a20; border-radius:50%; background:#fff; box-shadow:0 1px 5px #0009;
   }
-  #settings-screen .music-volume-row input[type=range]::-moz-range-thumb,
-  #game-settings-overlay .game-music-volume input[type=range]::-moz-range-thumb {
+  #settings-screen .music-volume-row input[type=range]::-moz-range-thumb {
     width:15px; height:15px; border:2px solid #121a20; border-radius:50%; background:#fff; box-shadow:0 1px 5px #0009;
   }
-  #settings-screen .music-volume-row.is-muted input[type=range],
-  #game-settings-overlay .game-music-volume.is-muted input[type=range] {
+  #settings-screen .music-volume-row.is-muted input[type=range] {
     pointer-events:none; cursor:not-allowed; accent-color:#7d878d;
   }
-  #settings-screen .music-volume-row.is-muted input[type=range]::-webkit-slider-runnable-track,
-  #game-settings-overlay .game-music-volume.is-muted input[type=range]::-webkit-slider-runnable-track,
-  #settings-screen .music-volume-row.is-muted input[type=range]::-moz-range-track,
-  #game-settings-overlay .game-music-volume.is-muted input[type=range]::-moz-range-track { background:#566168; }
-  #settings-screen .music-volume-row.is-muted input[type=range]::-webkit-slider-thumb,
-  #game-settings-overlay .game-music-volume.is-muted input[type=range]::-webkit-slider-thumb { background:#aeb7bc; border-color:#515d64; }
-  #settings-screen .music-volume-row.is-muted input[type=range]::-moz-range-thumb,
-  #game-settings-overlay .game-music-volume.is-muted input[type=range]::-moz-range-thumb { background:#aeb7bc; border-color:#515d64; }
+  #settings-screen .music-volume-row.is-muted input[type=range]::-webkit-slider-runnable-track, #settings-screen .music-volume-row.is-muted input[type=range]::-moz-range-track { background:#566168; }
+  #settings-screen .music-volume-row.is-muted input[type=range]::-webkit-slider-thumb { background:#aeb7bc; border-color:#515d64; }
+  #settings-screen .music-volume-row.is-muted input[type=range]::-moz-range-thumb { background:#aeb7bc; border-color:#515d64; }
 
   /* Circular export glyph housing and separation from the deck-library search field. */
   #open-export-menu.deck-export-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; }
@@ -553,7 +477,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   }
   @media (max-width:380px) {
     #settings-screen .music-control-head { gap:7px; }
-    #game-settings-overlay .game-music-head { gap:6px; }
   }
 }
 
@@ -788,26 +711,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 #app .screen-head > button[data-back]:focus-visible { outline:2px solid #f1f3f4 !important; outline-offset:3px !important; }
 
 /* Duel settings: neutral black/graphite panel and no blue ambient glow. */
-#game-settings-overlay.game-menu-overlay { background:rgba(0,0,0,.78) !important; backdrop-filter:blur(5px) !important; -webkit-backdrop-filter:blur(5px) !important; }
-#game-settings-overlay .game-menu-card {
-  background:linear-gradient(155deg,#1b1d1f,#101214) !important;
-  border:1px solid #4c5257 !important; border-radius:21px !important;
-  box-shadow:0 20px 60px #000d,inset 0 1px #ffffff0c !important;
-  color:#f2f4f5 !important;
-}
-#game-settings-overlay .game-menu-card h3,
-#game-settings-overlay .game-audio-group > b { color:#f4f5f6 !important; }
-#game-settings-overlay .game-menu-row,
-#game-settings-overlay .game-audio-group { border-color:#ffffff1b !important; background:transparent !important; }
-#game-settings-overlay .game-menu-action {
-  color:#f0f2f3 !important; background:#25292d !important; border:1px solid #4b5258 !important;
-  box-shadow:inset 0 1px #ffffff0c !important;
-}
-#game-settings-overlay .game-menu-action:hover { background:#30353a !important; border-color:#7c858c !important; }
-#game-settings-overlay .setting-select,
-#game-settings-overlay .custom-select-trigger { background:#191c1f !important; color:#f2f4f5 !important; border-color:#555d63 !important; }
-body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-card { background:#050505 !important; border-color:#303030 !important; box-shadow:0 20px 60px #000 !important; }
-body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { background:#111 !important; border-color:#333 !important; }
 @media (prefers-reduced-motion:reduce) {
   #app .screen-head > button[data-back].icon-btn { transition:none !important; }
 }
@@ -915,27 +818,17 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
   /* Canonical theme contract for every portal, including dialogs outside #app. */
   html[data-theme="dark"] #modal-backdrop { background:rgba(0,0,0,.68) !important; backdrop-filter:blur(4px) !important; }
   html[data-theme="amoled"] #modal-backdrop { background:rgba(0,0,0,.82) !important; backdrop-filter:none !important; }
-  html[data-theme="dark"] #modal-backdrop .modal-card,
-  html[data-theme="dark"] #game-settings-overlay .game-menu-card,
-  html[data-theme="dark"] #action-overlay .sheet,
-  html[data-theme="dark"] #detail-overlay .detail-panel {
+  html[data-theme="dark"] #modal-backdrop .modal-card, html[data-theme="dark"] #action-overlay .sheet, html[data-theme="dark"] #detail-overlay .detail-panel {
     background:#141618 !important; background-image:none !important; color:#f2f3f4 !important;
     border-color:#3a4045 !important; box-shadow:0 18px 56px #000a !important;
   }
-  html[data-theme="amoled"] #modal-backdrop .modal-card,
-  html[data-theme="amoled"] #game-settings-overlay .game-menu-card,
-  html[data-theme="amoled"] #action-overlay .sheet,
-  html[data-theme="amoled"] #detail-overlay .detail-panel {
+  html[data-theme="amoled"] #modal-backdrop .modal-card, html[data-theme="amoled"] #action-overlay .sheet, html[data-theme="amoled"] #detail-overlay .detail-panel {
     background:#000 !important; background-image:none !important; color:#f5f5f5 !important;
     border-color:#292929 !important; box-shadow:0 18px 56px #000 !important;
   }
   #modal-backdrop .modal-actions .btn.primary { background:#f5f6f7 !important; color:#101214 !important; border:1px solid #fff !important; box-shadow:0 4px 14px #0005 !important; }
-  html[data-theme="dark"] #modal-backdrop .modal-actions .btn,
-  html[data-theme="dark"] #game-settings-overlay .game-menu-action,
-  html[data-theme="dark"] #action-overlay .sheet-action { background:#1b1e21 !important; color:#f2f3f4 !important; border-color:#3a4045 !important; }
-  html[data-theme="amoled"] #modal-backdrop .modal-actions .btn,
-  html[data-theme="amoled"] #game-settings-overlay .game-menu-action,
-  html[data-theme="amoled"] #action-overlay .sheet-action { background:#090909 !important; color:#f5f5f5 !important; border-color:#292929 !important; }
+  html[data-theme="dark"] #modal-backdrop .modal-actions .btn, html[data-theme="dark"] #action-overlay .sheet-action { background:#1b1e21 !important; color:#f2f3f4 !important; border-color:#3a4045 !important; }
+  html[data-theme="amoled"] #modal-backdrop .modal-actions .btn, html[data-theme="amoled"] #action-overlay .sheet-action { background:#090909 !important; color:#f5f5f5 !important; border-color:#292929 !important; }
   html[data-theme="dark"] #home-settings-gear { background:#1b1e21 !important; background-image:none !important; border-color:#3a4045 !important; color:#f2f3f4 !important; box-shadow:none !important; }
   html[data-theme="amoled"] #home-settings-gear { background:#050505 !important; background-image:none !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:none !important; }
 

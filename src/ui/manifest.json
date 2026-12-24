@@ -112,6 +112,12 @@
       "path": "src/ui/styles/17-cascade-ownership-and-component-fixes.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:18 -->",
+      "tag": "style",
+      "attributes": "data-file=\"18-game-settings-dialog.css\"",
+      "path": "src/ui/styles/18-game-settings-dialog.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:js:00 -->",
       "tag": "script",
       "attributes": "data-file=\"icons.js\"",
