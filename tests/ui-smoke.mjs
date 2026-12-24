@@ -34,6 +34,26 @@ const touchTap = async targetOrSelector => {
   assert(box && box.width > 0 && box.height > 0, 'touch target must have a visible hit area: ' + String(targetOrSelector));
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
 };
+const touchHold = async (targetOrSelector, duration = 650) => {
+  const target = typeof targetOrSelector === 'string' ? page.locator(targetOrSelector).first() : targetOrSelector;
+  await target.waitFor({ state:'visible' });
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  assert(box && box.width > 0 && box.height > 0, 'long-press target must have a visible hit area');
+  const cdp = await page.context().newCDPSession(page);
+  let started = false;
+  try {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type:'touchStart',
+      touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2,id:0,radiusX:2,radiusY:2,force:1}]
+    });
+    started = true;
+    await page.waitForTimeout(duration);
+  } finally {
+    if (started) await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}).catch(()=>{});
+    await cdp.detach();
+  }
+};
 
 try {
   await page.goto(`${htmlUrl}?selftest`, { waitUntil: 'load' });
@@ -91,9 +111,13 @@ try {
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   await page.waitForTimeout(540);
 
-  // Exercise the real trash flow with touch, using only the synthetic QA deck.
+  // Exercise long-press selection and the real trash flow with touch, using only the synthetic QA deck.
   const qaDeck = page.locator('#user-deck-grid .user-deck-tile').filter({ hasText:'Chromium Touch QA' });
   assert.equal(await qaDeck.count(),1,'the synthetic touch-QA group must exist before deletion tests');
+  await touchHold(qaDeck,650);
+  await page.waitForFunction(() => [...document.querySelectorAll('#user-deck-grid .user-deck-tile')]
+    .some(tile=>tile.textContent.includes('Chromium Touch QA')&&tile.classList.contains('selected')));
+  assert(await qaDeck.evaluate(tile=>tile.classList.contains('selected')),'long press must select the QA group');
   await touchTap('#select-all-user-decks');
   await page.waitForFunction(() => {
     const tiles=[...document.querySelectorAll('#user-deck-grid .user-deck-tile')];
