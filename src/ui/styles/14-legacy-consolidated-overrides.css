@@ -38,7 +38,7 @@
   --surface-hover:#151515; --text-main:#f5f5f5; --text-muted:#aaa; --text-quiet:#777;
   --orb-top:#111; --orb-bottom:#000; --orb-progress:#eee;
   --arena-base:#000; --accent:#f1f1f1; --accent-2:#aaa; --gold:#e6e6e6; --own:#bdbdbd; --opp:#777; --green:#bdbdbd;
-  background:#000 !important; color:var(--text-main);
+  background:#000 !important; ;
 }
 
 html[data-theme="dark"], body:has(#app[data-theme="dark"]) {
@@ -203,11 +203,11 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 /* Theme-aware create/edit dialogs live outside #app; select their palette from the root theme. */
 html[data-theme="dark"] #modal-backdrop .modal-card {
   border:1px solid #3a4045 !important;
-  box-shadow:0 24px 70px #000d !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  ;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
 }
 html[data-theme="amoled"] #modal-backdrop .modal-card {
   border:1px solid #292929 !important;
-  box-shadow:0 24px 70px #000 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  ;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
 }
 html[data-theme="dark"] #modal-backdrop .modal-card h3,
 html[data-theme="dark"] #modal-backdrop .modal-field-label {color:#f2f3f4 !important;}
@@ -269,8 +269,8 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
 #setup-screen .opponent-row {grid-template-columns:76px minmax(0,1fr) !important;gap:9px !important;align-items:stretch;min-height:126px;}
 #setup-screen .opponent-row .dice-btn {width:76px;min-width:76px;min-height:104px;padding:8px 5px;gap:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:17px;position:relative;z-index:2;}
 #setup-screen .opponent-row .dice-face {width:34px;height:34px;display:grid;place-items:center;font-size:24px;}
-#setup-screen .character-track {height:126px;min-height:126px;min-width:0;display:flex;align-items:stretch;gap:9px;padding:3px 3px 9px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;}
-#setup-screen .character {flex:0 0 104px;width:104px;min-width:104px;height:114px;min-height:114px;padding:7px;display:grid;grid-template-rows:66px auto auto;align-content:start;justify-items:center;gap:4px;border-radius:15px;scroll-snap-align:center;}
+#setup-screen .character-track {height:126px;min-height:126px;min-width:0;display:flex;align-items:stretch;gap:9px;;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;}
+#setup-screen .character {flex:0 0 104px;width:104px;min-width:104px;height:114px;;;display:grid;grid-template-rows:66px auto auto;align-content:start;justify-items:center;gap:4px;border-radius:15px;scroll-snap-align:center;}
 #setup-screen .character .character-portrait {width:100%;height:66px;min-width:0;min-height:0;border-radius:10px !important;font-size:22px;}
 #setup-screen .character .character-name {width:100%;font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
 #setup-screen .character .character-deck {width:100%;font-size:8px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
@@ -303,23 +303,21 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 
 @layer app-overrides {
   /* Settings stay one calm, full-width list at every size and orientation. */
-  #settings-screen .screen-scroll { width:min(100%,820px); gap:12px; padding-block:8px 18px; }
+  #settings-screen .screen-scroll { ; ; padding-block:8px 18px; }
   #settings-screen .settings-grid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:0 !important; width:100%; align-content:start; }
-  #settings-screen .setting-row { display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%; min-width:0; min-height:56px; padding:7px 2px; border:0; border-bottom:1px solid rgba(224,239,241,.13); border-radius:0; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-  #settings-screen .setting-row > div:first-child { display:flex; flex:1 1 auto; flex-direction:column; justify-content:center; gap:3px; min-width:0; }
-  #settings-screen .setting-row b, #settings-screen .music-control b { color:#f2f5f6; font-size:12px; font-weight:800; line-height:1.35; }
-  #settings-screen .setting-row small, #settings-screen .music-control small { display:block; padding:0; margin:0; border:0; background:none; color:#95a5ad; font-size:9px; font-weight:500; line-height:1.35; }
-  #settings-screen .setting-select { width:min(48%,170px); min-width:120px; max-width:52%; height:40px; min-height:40px; padding:0 13px; border:1px solid rgba(229,242,244,.24); border-radius:11px; background:rgba(255,255,255,.055); color:#f5f7f8; font-size:11px; box-shadow:none; }
+  #settings-screen .setting-row { display:flex; align-items:center; justify-content:space-between; ; width:100%; min-width:0; ; ; border:0; border-bottom:1px solid rgba(224,239,241,.13); border-radius:0; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  #settings-screen .setting-row > div:first-child { display:flex; flex:1 1 auto; flex-direction:column; justify-content:center; ; min-width:0; }
+  #settings-screen .setting-row b, #settings-screen .music-control b { color:#f2f5f6; 800; screen .setting-row small, #settings-screen .music-control small { display:block; padding:0; margin:0; border:0; background:none; color:#95a5ad; :500; screen .setting-select { width:min(48%,170px); min-width:120px; max-width:52%; height:40px; min-height:40px; padding:0 13px; border:1px solid rgba(229,242,244,.24); border-radius:11px; background:rgba(255,255,255,.055); color:#f5f7f8; font-size:11px; box-shadow:none; }
   #settings-screen .settings-audio, #settings-screen .settings-audio * { box-sizing:border-box; }
-  #settings-screen .settings-audio { width:100%; margin-top:4px; padding:10px 0 3px; border-top:1px solid rgba(224,239,241,.18); background:transparent; }
-  #settings-screen .settings-audio h2 { margin:0 0 4px; color:#f5f7f8; font-size:14px; font-weight:900; }
-  #settings-screen .audio-sound-row { min-height:54px; }
-  #settings-screen .music-control { width:100%; padding:8px 2px 4px; border-bottom:1px solid rgba(224,239,241,.13); }
-  #settings-screen .music-control-head { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; }
+  #settings-screen .settings-audio { width:100%; ; ; border-top:1px solid rgba(224,239,241,.18); background:transparent; }
+  #settings-screen .settings-audio h2 { margin:0 0 4px; color:#f5f7f8; ; font-weight:900; }
+  #settings-screen .audio-sound-row { ; }
+  #settings-screen .music-control { width:100%; ; border-bottom:1px solid rgba(224,239,241,.13); }
+  #settings-screen .music-control-head { display:flex; align-items:center; justify-content:space-between; ; min-width:0; }
   #settings-screen .music-control-head > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
-  #settings-screen .music-volume-row { display:grid; grid-template-columns:auto minmax(80px,1fr) 42px; align-items:center; gap:12px; min-height:50px; margin-top:6px; color:#d9e1e4; font-size:10px; font-weight:700; }
+  #settings-screen .music-volume-row { display:grid; ; align-items:center; ; ; ; color:#d9e1e4; ; font-weight:700; }
   #settings-screen input[type="range"] { width:100%; min-width:0; min-height:44px; margin:0; accent-color:#fff; cursor:pointer; direction:ltr; touch-action:pan-y; }
-  #settings-screen .music-volume-row output { min-width:40px; text-align:end; color:#f3f5f6; font-size:11px; font-variant-numeric:tabular-nums; }
+  #settings-screen .music-volume-row output { min-width:40px; text-align:end; color:#f3f5f6; ; font-variant-numeric:tabular-nums; }
   #settings-screen .setting-note { display:none; }
   #settings-screen .setting-select:focus-visible, #settings-screen input[type="range"]:focus-visible { outline:2px solid #fff; outline-offset:3px; }
   .screen.active { animation:ux-screen-enter .28s cubic-bezier(.2,.72,.22,1) both; transform-origin:50% 50%; }
@@ -345,7 +343,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #deck-detail-screen .deck-slot-section { min-width:0; }
   #settings-screen .screen-scroll { min-height:100%; height:max-content; }
   #about-screen .screen-scroll { min-height:100%; height:max-content; }
-  #editor-screen .catalog-page-shell { min-height:100%; }
+  #editor-screen .catalog-page-shell { ; }
 
   /* Card interaction menus stay local: the duel field is no longer darkened or blurred. */
    #action-overlay .sheet { background:var(--surface-1,#141618); background-image:none; border:1px solid var(--surface-border-strong,#687078); box-shadow:0 12px 38px #0009; }
@@ -358,12 +356,12 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #settings-screen .music-volume-row { transition:opacity .18s ease; }
   #settings-screen .music-volume-row.is-muted { opacity:.48; color:#8e989e; }
   #settings-screen .music-volume-row input[type=range] {
-    appearance:none; -webkit-appearance:none; width:100%; min-width:0; height:38px; min-height:44px;
+    appearance:none; -webkit-appearance:none; width:100%; min-width:0; height:38px; ;
     margin:0; padding:0; border:0; outline:0; direction:ltr; background:transparent;
     cursor:pointer; touch-action:pan-y; --range-progress:35%;
   }
   #settings-screen .music-volume-row input[type=range]::-webkit-slider-runnable-track {
-    height:6px; border-radius:999px;
+    ; border-radius:999px;
     background:linear-gradient(90deg,#f2f5f6 0 var(--range-progress),#3d4951 var(--range-progress) 100%);
     border:1px solid #ffffff22;
   }
@@ -372,7 +370,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   }
   #settings-screen .music-volume-row input[type=range]::-moz-range-progress { height:6px; border-radius:999px; background:#f2f5f6; }
   #settings-screen .music-volume-row input[type=range]::-webkit-slider-thumb {
-    appearance:none; -webkit-appearance:none; width:18px; height:18px; margin-top:-7px;
+    appearance:none; -webkit-appearance:none; ; ; ;
     border:2px solid #121a20; border-radius:50%; background:#fff; box-shadow:0 1px 5px #0009;
   }
   #settings-screen .music-volume-row input[type=range]::-moz-range-thumb {
@@ -395,9 +393,9 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
     .screen:not(#home-screen):not(#duel-screen) { overflow-y:auto !important; overflow-x:hidden !important; }
     .screen:not(#home-screen):not(#duel-screen) > .screen-scroll { margin-top:0; margin-bottom:0; padding-top:2px; padding-bottom:max(12px,var(--safe-bottom)); }
     #decks-screen .decks-shell, #deck-detail-screen .deck-detail-shell, #character-library-screen .library-shell { overflow:visible !important; }
-    #settings-screen .screen-scroll { padding-top:3px; padding-bottom:10px; gap:7px; }
-    #settings-screen .setting-row { min-height:46px; }
-    #settings-screen .settings-audio { padding-top:7px; }
+    #settings-screen .screen-scroll { padding-top:3px; padding-bottom:10px; ; }
+    #settings-screen .setting-row { ; }
+    #settings-screen .settings-audio { ; }
   }
   @media (max-width:380px) {
     #settings-screen .music-control-head { gap:7px; }
@@ -444,8 +442,8 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 
 /* Neutral dark and true black AMOLED appearances. */
 /* Dark app background is owned by the root theme contract above. */
-#app[data-theme="dark"]::before { opacity:.12 !important; background:radial-gradient(ellipse at 50% 0,#ffffff0a,transparent 60%) !important; }
-#app[data-theme="dark"] .glass { background:linear-gradient(145deg,#17191b,#101214) !important; border-color:#ffffff1b; box-shadow:0 12px 32px #0006,inset 0 1px #ffffff08; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+#app[data-theme="dark"]::before { opacity:.12 !important; ; }
+#app[data-theme="dark"] .glass { ; border-color:#ffffff1b; box-shadow:0 12px 32px #0006,inset 0 1px #ffffff08; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 #app[data-theme="dark"] #duel-screen { background:linear-gradient(180deg,#111315,#08090a) !important; }
 #app[data-theme="dark"] .catalog-selection-bar,
 #app[data-theme="dark"] .catalog-filter-drawer,

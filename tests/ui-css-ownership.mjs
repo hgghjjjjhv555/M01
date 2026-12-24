@@ -220,6 +220,319 @@ const css14ExactSingleContracts = [
   {selector:'html[data-theme="dark"] #modal-backdrop .modal-card',properties:['background','color']},
   {selector:'html[data-theme="amoled"] #modal-backdrop .modal-card',properties:['background','color']}
 ];
+
+
+const css14SupersededContracts = [
+  {
+    "selector": "#app[data-theme=\"amoled\"]",
+    "property": "color",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "html[data-theme=\"dark\"] #modal-backdrop .modal-card",
+    "property": "box-shadow",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true
+  },
+  {
+    "selector": "html[data-theme=\"amoled\"] #modal-backdrop .modal-card",
+    "property": "box-shadow",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true
+  },
+  {
+    "selector": "#setup-screen .character-track",
+    "property": "padding",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#setup-screen .character",
+    "property": "min-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#setup-screen .character",
+    "property": "padding",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .screen-scroll",
+    "property": "width",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .screen-scroll",
+    "property": "gap",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row",
+    "property": "gap",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row",
+    "property": "min-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row",
+    "property": "padding",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row > div:first-child",
+    "property": "gap",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row b",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-control b",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row b",
+    "property": "line-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-control b",
+    "property": "line-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row small",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-control small",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row small",
+    "property": "line-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-control small",
+    "property": "line-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .settings-audio",
+    "property": "margin-top",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .settings-audio",
+    "property": "padding",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .settings-audio h2",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .audio-sound-row",
+    "property": "min-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-control",
+    "property": "padding",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-control-head",
+    "property": "gap",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row",
+    "property": "grid-template-columns",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row",
+    "property": "gap",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row",
+    "property": "min-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row",
+    "property": "margin-top",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row output",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#editor-screen .catalog-page-shell",
+    "property": "min-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row input[type=range]",
+    "property": "min-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row input[type=range]::-webkit-slider-runnable-track",
+    "property": "height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row input[type=range]::-webkit-slider-thumb",
+    "property": "width",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row input[type=range]::-webkit-slider-thumb",
+    "property": "height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .music-volume-row input[type=range]::-webkit-slider-thumb",
+    "property": "margin-top",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .screen-scroll",
+    "property": "gap",
+    "conditions": "@media (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .setting-row",
+    "property": "min-height",
+    "conditions": "@media (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#settings-screen .settings-audio",
+    "property": "padding-top",
+    "conditions": "@media (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": false
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]::before",
+    "property": "background",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"] .glass",
+    "property": "background",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true
+  }
+];
+for (const contract of css14SupersededContracts) {
+  const count=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+    item.selector===contract.selector && item.property===contract.property &&
+    item.conditions===contract.conditions && item.layer===contract.layer &&
+    item.important===contract.important).length;
+  if(count!==1)throw new Error('CSS14 superseded cascade entry must have one surviving declaration: '+contract.selector+' '+contract.property+' conditions='+contract.conditions+' count='+count);
+}
+
 for (const contract of css14ExactSingleContracts) {
   for (const property of contract.properties) {
     const count=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
