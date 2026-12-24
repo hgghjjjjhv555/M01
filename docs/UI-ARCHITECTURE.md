@@ -2,24 +2,27 @@
 
 ## Current verified state and consolidated roadmap — 25 December 2026
 
-> This is the authoritative snapshot as of the latest verified branch and workflow results. Older r10–r30 records below are retained as historical evidence; do not treat their metrics or statements of the next task as current.
+> This is the authoritative snapshot after runs #91–#93. Older r10–r30 records below are preserved as historical evidence; their measurements and next-step statements are not current.
 
 ### Repository and branch baseline
 
 - Repository: \`hgghjjjjhv555/M01\`. Active work branch: \`ui/group-editor-and-duel-polish\`.
-- At the start of this snapshot, branch HEAD was \`5e3212c6c9b849759918061899de108831f90199\`. It compared to \`main\` as 140 commits ahead and 0 behind, with merge base \`62401e3fc66746d013bb882c9df48ef0c519634d\`. \`main\` remained at that SHA throughout this work. This document update is a separate documentation-only commit.
-- The original 130 branch-only commits were reviewed through individual diffs during the initial audit. Ten subsequent commits were also reviewed: \`49f58a1\` consolidated the original audit; \`4496d89\` deleted the temporary small plan; \`6f685c9\` made CI read-only/serialized; \`7f891b2\` corrected the compact-rail diagnostic; \`39b8c0d\` recorded those changes; and the five commits listed below cover the current CSS and workflow pass.
-- Five commits after \`39b8c0d\` were reviewed:
-  1. \`4814681\` removed one superseded deck back-button transform and added an ownership assertion.
-  2. \`a8bb97d\` was an unsuccessful first attempt to prune stale CSS14 declarations. Its offset-removal logic mishandled grouped selector declarations; run #87 caught malformed CSS before ownership or Chromium tests could run. This failed attempt is retained in history and is not the current source state.
-  3. \`25666d9\` reapplied the cleanup from the clean parent, deduplicated physical declaration offsets, added 43 selector/property guards, and restored valid generated HTML. Run #88 passed.
-  4. \`ee13cce\` removed 32 additional CSS14 declarations whose final owners are later files CSS15/CSS16, and added 32 owner contracts. Run #89 passed.
-  5. \`5e3212c\` pinned the three GitHub Actions to immutable commit SHAs. Run #90 passed and logs confirmed those exact SHAs were fetched.
-- Application/UI source baseline for this snapshot is commit \`ee13cce5ccbf0f16cae36e8906853b322523e919\`; the last commit \`5e3212c\` changes only the validation workflow. No merge to \`main\` has been performed or approved.
+- Immediately before this documentation revision, the branch HEAD was \`4a9047b0b0d1fd009648879228d95edf4b6d9752\`, 143 commits ahead of \`main\` and 0 behind it. The merge base and unchanged \`main\` HEAD are \`62401e3fc66746d013bb882c9df48ef0c519634d\`. This documentation update adds one documentation-only commit; no merge is authorized or performed.
+- The original 130 branch-only commits were reviewed through individual diffs during the initial audit. Thirteen later commits were also reviewed. Key later changes include consolidated documentation, deletion of the temporary plan file, read-only CI, the compact-rail diagnostic correction, the first CSS14 cleanup and its correction, CSS15/CSS16 ownership migration, immutable action pinning, the failed #87 attempt and its repair, the latest cascade cleanup and back-button icon ownership correction.
+- The five commits after the previous source/workflow snapshot were reviewed:
+  1. \`4814681\` removed an earlier, superseded deck back-button transform and added an ownership assertion.
+  2. \`a8bb97d\` was an unsuccessful first attempt to prune stale CSS14 declarations. Its source-offset logic mishandled grouped selectors; run #87 detected malformed CSS before ownership or browser tests. It is retained in history as a failed attempt, not current source.
+  3. \`25666d9\` reapplied that cleanup from the clean parent, deduplicated physical declaration offsets, added ownership guards, synchronized standalone HTML and passed run #88.
+  4. \`ee13cce\` moved 32 CSS14 declarations to their later CSS15/CSS16 owners under explicit tests and passed run #89.
+  5. \`5e3212c\` pinned all three GitHub Actions to immutable commit SHAs and passed run #90.
+- Two more application/style commits after the preceding documentation snapshot were reviewed:
+  - \`3e3fd74\` removed 46 CSS14 declarations that provably lost the cascade for every selector in their rule; it added 54 owner contracts and passed run #92.
+  - \`4a9047b\` removed the back-button icon from a CSS15 multi-selector rule because CSS14's important \`base\` layer was the winning declaration; it preserved the three deck icon selectors, added a regression assertion and passed run #93.
+- Current UI/style source baseline is \`4a9047b0b0d1fd009648879228d95edf4b6d9752\`. CI configuration remains pinned and read-only from \`5e3212c\`. \`main\` remains untouched.
 
 ### What the branch contains
 
-The project still has one modular source system and one generated Android-delivery file. The manifest registers 22 ordered CSS assets and 11 ordered JavaScript assets (33 inline assets in the standalone output). Source of truth remains the template, manifest, source files and build tool; do not edit the standalone HTML by hand.
+The project still has one modular source system and one generated Android-delivery file. The manifest registers 22 ordered CSS assets and 11 ordered JavaScript assets (33 inline assets in the standalone output). The template, manifest, source files and builder are the source of truth; do not edit the standalone HTML by hand.
 
 - Template: \`src/ui/index.template.html\`.
 - Asset order: \`src/ui/manifest.json\`. Do not alphabetize it; CSS cascade order and JavaScript initialization order are behaviorally significant.
@@ -28,67 +31,77 @@ The project still has one modular source system and one generated Android-delive
 - Builder/checker: \`tools/build-ui.mjs\`. Use \`node tools/build-ui.mjs\` to rebuild and \`node tools/build-ui.mjs --check\` to verify byte-for-byte output.
 - Standalone deliverable: \`MTG-ENDLESS-v13-UX-v14-Final.html\`.
 
-No root \`server.js\`, \`package.json\`, package lock, or separate root \`index.html\` exists. The current standalone build does not need a new server or a second entry point. Preserve the single-file output and manifest order.
+No root \`server.js\`, \`package.json\`, package lock, or separate root \`index.html\` exists. The standalone build does not need a new server or a second entry point. Preserve the single-file output and manifest order.
 
 ### Current CSS ownership map and verified metrics
 
 - CSS00 declares cascade layers. CSS01–CSS13 provide foundation, responsive layout, controls, navigation, setup, touch and presentation rules.
-- CSS14 (\`14-legacy-consolidated-overrides.css\`) is still present and still large; it has **not** been retired. Latest passing run #89 measured 65,616 characters, 394 rules, 1,815 declarations and 980 important declarations. It has 58 remaining CSS14 conflict groups and zero exact-repeat groups under the ownership audit's exact-repeat definition.
-- CSS15 owns theme/camera/board and duel HUD/layout corrections. CSS16 owns duel-board sizing. The latest safe CSS14-to-later-file pass removed 21 declarations owned later by CSS15 and 11 owned later by CSS16.
-- CSS17 owns canonical component/theme corrections, including settings switch and music-control geometry, setup life-point/Start ownership, reduced-motion handling and prior surfaces moved out of CSS14. Important declarations reverse the normal cascade-layer priority; keep that behavior in mind.
+- CSS14 (\`14-legacy-consolidated-overrides.css\`) is still present and has **not** been retired. Latest passing run #93 measured 64,691 characters, 394 rules, 1,761 selector-expanded declarations and 966 important declarations. It has four remaining conflict groups and zero exact-repeat groups under the ownership audit's definition.
+- The four remaining CSS14 conflicts are contextual, intentional overrides:
+  1. \`.catalog-filter-drawer max-height\`: base \`27cqh\` versus CSS14 \`45cqh !important\`.
+  2. \`.catalog-advanced-filters grid-template-columns\`: fixed five-column base versus CSS14 responsive \`auto-fit\` columns.
+  3. \`.deck-card-thumb img object-fit\`: base \`cover\` versus CSS14 \`contain !important\`.
+  4. \`.screen.active animation\`: base transition versus CSS14's \`ux-screen-enter\` transition.
+  These are not cleanup candidates merely because the values differ. Preserve them unless design intent is changed and screenshots/tests are updated.
+- CSS15 owns theme/camera/board and duel HUD/layout corrections. CSS16 owns duel-board sizing. CSS17 owns canonical component/theme corrections, including settings switch and music-control geometry, setup life-point/Start ownership, reduced-motion handling and prior surfaces moved out of CSS14. Important declarations reverse cascade-layer priority.
 - CSS18 owns duel settings/exit-dialog card, row, action, select and volume presentation; CSS17 intentionally retains nested switch/music-control geometry.
 - CSS19 owns the card-detail overlay panel, artwork/copy layout, theme and touch-sized close control. Duel HUD visibility while a detail sheet is open remains outside CSS19.
 - CSS20 owns the compact-landscape setup character rail and toast placement that keeps notifications clear of Start.
 - CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers. Filter-trigger base geometry remains in CSS13.
+- CSS15 no longer assigns \`currentColor\` to the back-button icon selector; the selector was removed from its multi-selector icon rule because CSS14's \`base !important\` declaration wins. The CSS15 styling for deck-add, delete-deck and add-deck icons is preserved.
 - JavaScript remains 11 ordered files: icons, pointer routing, navigation core, catalogue rendering, deck/character views, main application state/actions and in-app self-tests, navigation listeners, duel presentation, orientation controller, and final custom-control/language helpers. Preserve order, shared globals, event ownership and persisted-state compatibility.
 
-Latest passing ownership audit in run #89 reports:
+Latest passing ownership audit in run #93 reports:
 
 | Measure | Current value |
 |---|---:|
 | Stylesheets | 22 |
-| Total CSS characters | 229,335 |
+| Total CSS characters | 228,369 |
 | CSS rules | 1,657 |
-| Declarations | 7,381 |
-| Important declarations | 3,307 |
+| Selector-expanded declarations | 7,325 |
+| Important declarations | 3,291 |
 | Unlayered rules | 0 |
 | Selector/property groups | 7,067 |
-| All conflict groups | 162 |
+| All conflict groups | 108 |
 | Exact repeated groups | 147 |
-| CSS14 characters | 65,616 |
+| CSS14 characters | 64,691 |
 | CSS14 rules | 394 |
-| CSS14 declarations | 1,815 |
-| CSS14 important declarations | 980 |
-| CSS14 conflict groups | 58 |
+| CSS14 selector-expanded declarations | 1,761 |
+| CSS14 important declarations | 966 |
+| CSS14 conflict groups | 4 |
 | CSS14 exact-repeat groups | 0 |
 
-Conflict and exact-repeat totals are audit categories, not bug counts. They must be classified by selector, property, specificity, layer, \`!important\`, state, media/container conditions and asset order before deciding whether they are harmful. The 58 remaining CSS14 conflict groups must not be deleted as a batch.
+The ownership audit expands selector lists into selector/property records; its declaration metric is therefore selector-expanded, not a count of physical semicolon-terminated CSS declarations. Conflict and exact-repeat totals are audit categories, not bug counts. Classify remaining groups by selector, property, specificity, layer, \`!important\`, state, media/container conditions and asset order before deciding whether they are harmful.
 
-### CSS14 work completed in this pass
+### CSS14/CSS15 work completed in this pass
 
 1. In \`4814681\`, one earlier \`transform: translateY(-4px)\` for the deck-library back button was removed because the same selector/property/layer/context was later assigned \`translateY(-2px)\`. An ownership contract guards the surviving declaration.
-2. The first 39-declaration pruning attempt in \`a8bb97d\` failed validation. The cause was duplicated source offsets when a rule contained a selector list. The CSS parser reported an invalid token near the settings declarations. Run #87 failed during CSS parsing; ownership and browser tests were skipped. No successful runtime claim is based on this commit.
-3. \`25666d9\` repaired that attempt from the clean parent source. It removes each physical declaration once, while the test records 43 selector/property contracts (some physical declarations contain multiple selectors). It also synchronized the generated HTML. Run #88 passed all stages.
-4. \`ee13cce\` used the manifest's actual stylesheet order to identify declarations in CSS14 that had matching later declarations in CSS15 or CSS16 with the same selector, property, media/container context, cascade layer and important state. All selectors in grouped declarations were checked for a later owner before removal. It removed 32 physical CSS14 declarations and added 32 explicit later-owner tests.
-5. Run #88 and #89 screenshot artifacts were compared: all nine corresponding PNGs were pixel-identical between those consecutive successful runs. This is evidence that the tested rendered states did not change across the CSS14 cleanup; it is not a substitute for physical Android testing or proof for untested screens/states.
+2. The first 39-declaration pruning attempt in \`a8bb97d\` failed validation. Grouped-selector declarations caused the same source offset to be removed repeatedly; run #87 failed CSS parsing in CSS14's settings region. Ownership and Chromium were skipped. No successful runtime claim is based on that commit.
+3. \`25666d9\` repaired that attempt from the clean parent source. It removes each physical declaration once, while its test records 43 selector/property contracts (some physical declarations contain multiple selectors). Run #88 passed all stages.
+4. \`ee13cce\` used the manifest's actual stylesheet order and cascade context to remove 32 CSS14 declarations owned later by CSS15/CSS16. The tests assert each later owner. Run #89 passed.
+5. \`3e3fd74\` evaluated the actual layer order from CSS00 and the winning cascade declaration for every selector in each grouped rule. It removed 46 physical CSS14 declarations that lost to an important declaration or a higher-priority layer/source-order winner. It added 54 selector/property/owner contracts. Run #92 passed.
+6. \`4a9047b\` removed only the back-button selector from CSS15's shared icon rule; it retained the deck-add, delete-deck and add-deck selectors. The test asserts that the CSS15 back-button declarations are absent and that the CSS14 base-layer important owner remains. Run #93 passed.
+7. Screenshot artifacts were compared across successful cleanup stages: all nine matching PNGs were pixel-identical between #89 and #92, and again between #92 and #93. This covers the captured card-detail, deck-back, duel and setup portrait/landscape states. It does not prove untested states or physical Android rendering.
 
-CSS14 reduced from 67,195 characters immediately before this pass to 65,616 characters after the two corrected batches, plus the earlier individual back-button cleanup. The source and generated standalone file were updated together in each successful cleanup commit.
+Across the corrected CSS14 cleanups, CSS14 fell from 67,195 characters before this sequence to 64,691 characters now. The latest 4 remaining conflicts are preserved because they represent active design differences, not dead declarations.
 
 ### Latest validation records — 24 December 2026 UTC
 
-- **Run #87** — \`51687883194\`, commit \`a8bb97d\`: failed during CSS parsing. Exact error was an invalid token in CSS14 settings declarations. Build equality had passed, but the parser failed; ownership and Chromium were skipped. This failure led to the corrected source-offset handling in \`25666d9\`.
-- **Run #88** — \`51688078438\`, commit \`25666d9\`: passed all workflow stages. Standalone output matched 33 inline assets byte-for-byte; all 22 CSS files parsed; ownership assertions passed; Chromium smoke passed.
-- **Run #89** — \`51688413521\`, commit \`ee13cce\`: passed all workflow stages. It verified the CSS14 later-owner contracts, parsed all 22 stylesheets, and passed Chromium smoke. Metrics in this snapshot are taken from this run.
-- **Run #90** — \`51688484309\`, commit \`5e3212c\`: passed all workflow stages after action pinning. The job log confirms:
-  - \`actions/checkout@11d5960a326750d5838078e36cf38b85af677262\`
-  - \`actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020\`
-  - \`actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\`
-  - Build equality check passed (33 inline assets), CSS parsing passed (22 sheets), ownership audit passed, and Chromium \`selfTest\` passed.
-- Durable run pages: https://github.com/hgghjjjjhv555/M01/actions/runs/51687883194, https://github.com/hgghjjjjhv555/M01/actions/runs/51688078438, https://github.com/hgghjjjjhv555/M01/actions/runs/51688413521 and https://github.com/hgghjjjjhv555/M01/actions/runs/51688484309.
+- **Run #87** — \`51687883194\`, commit \`a8bb97d\`: failed during CSS parsing. The parser reported an invalid token in CSS14's settings declarations. Build equality had passed, but CSS parsing failed; ownership and Chromium were skipped. This failure led to the corrected source-offset handling in \`25666d9\`.
+- **Run #88** — \`51688078438\`, commit \`25666d9\`: passed all stages: standalone equality (33 inline assets), all 22 CSS files parsed, ownership tests and Chromium smoke.
+- **Run #89** — \`51688413521\`, commit \`ee13cce\`: passed all stages. It verified the CSS14 later-owner contracts, parsed all 22 stylesheets and passed Chromium smoke.
+- **Run #90** — \`51688484309\`, commit \`5e3212c\`: passed all stages after action pinning. Its log confirmed the three immutable action SHAs:
+  - checkout: \`11d5960a326750d5838078e36cf38b85af677262\`
+  - setup-node: \`49933ea5288caeca8642d1e84afbd3f7d6820020\`
+  - upload-artifact: \`ea165f8d65b6e75b540449e92b4886f43607fa02\`
+- **Run #91** — \`51688845978\`, commit \`7b5618f\`: passed validation after the previous architecture-document update.
+- **Run #92** — \`51689240061\`, commit \`3e3fd74\`: passed build equality, CSS parse, ownership and Chromium. The report measured 110 overall conflicts and six CSS14 conflicts before the CSS15 back-button selector was removed.
+- **Run #93** — \`51689534839\`, commit \`4a9047b\`: passed all stages. Build equality (33 inline assets), 22 stylesheet parse, ownership and Chromium \`selfTest\` passed. The report now measures 108 overall conflicts and four CSS14 conflicts.
+- Durable run pages: https://github.com/hgghjjjjhv555/M01/actions/runs/51687883194, https://github.com/hgghjjjjhv555/M01/actions/runs/51688078438, https://github.com/hgghjjjjhv555/M01/actions/runs/51688413521, https://github.com/hgghjjjjhv555/M01/actions/runs/51688484309, https://github.com/hgghjjjjhv555/M01/actions/runs/51688845978, https://github.com/hgghjjjjhv555/M01/actions/runs/51689240061 and https://github.com/hgghjjjjhv555/M01/actions/runs/51689534839.
 
 ### What the passing tests do not prove
 
-- Chromium uses emulated mobile viewports and Playwright input. The long-press check is a held Playwright pointer/mouse gesture, not native Android touch-and-hold. This is not physical Android QA.
+- Chromium uses emulated mobile viewports and Playwright input. Long-press uses a held Playwright pointer/mouse gesture, not native Android touch-and-hold. This is not physical Android QA.
 - Physical-device verification is still outstanding for native touch, nested scrolling, rotation/orientation locking, safe areas and real-device rendering in portrait and landscape.
 - The smoke suite is a UI regression suite, not an end-to-end game test. This branch does not establish a real duel-rules engine, card-effect engine, networking stack or AI opponent.
 - Deck import/export, persistence after a full app/browser restart, recovery from interrupted writes and broader user-data compatibility are not established by the latest smoke run.
@@ -96,37 +109,35 @@ CSS14 reduced from 67,195 characters immediately before this pass to 65,616 char
 
 ### CI hardening and remaining reproducibility work
 
-The workflow was originally mutating: it had \`contents: write\`, ran six CSS refactor scripts, rebuilt the standalone file and could commit/push generated output. That path has been removed.
-
-- Workflow is now read-only with \`permissions: contents: read\`.
-- A branch concurrency group serializes runs with \`cancel-in-progress: false\`.
-- CI no longer runs CSS refactor scripts, rewrites template/manifest/CSS/HTML or performs git commits/pushes. It runs \`node tools/build-ui.mjs --check\` against committed files.
+- Workflow is read-only with \`permissions: contents: read\`; it has a branch concurrency group and does not cancel active runs.
+- CI does not run CSS refactor scripts, rewrite template/manifest/CSS/HTML or perform git commits/pushes. It runs \`node tools/build-ui.mjs --check\` against committed files.
 - Direct dependencies are pinned to \`playwright@1.66.1\` and \`postcss@8.5.35\`.
-- In \`5e3212c\`, all three GitHub Actions are pinned to immutable commit SHAs; run #90 confirmed the exact resolved SHAs in its logs.
-- The six CSS migration scripts remain available for deliberate/manual work. Inspect the resulting diff, rebuild the standalone HTML and run the full read-only validation before committing any future migration.
-- **Remaining reproducibility gap:** there is still no \`package.json\` or \`package-lock.json\`. Direct dependencies are exact, but transitive package resolution is not fully locked. Decide whether to add a minimal tooling package manifest and lock file before relying on reproducible local development.
-- The pinned v4 action commits emitted a Node 20 deprecation warning because those actions target Node 20 and the runner forced Node 24. The warning did not fail run #90; action/runtime upgrades should be handled deliberately and followed by a fresh validation run.
+- All three GitHub Actions are pinned to immutable commit SHAs; run #90 confirmed the exact resolved SHAs.
+- The six CSS migration scripts remain available for deliberate/manual work. Inspect diffs, rebuild standalone HTML and run the full read-only validation before committing future migrations.
+- **Remaining reproducibility gap:** there is no \`package.json\` or \`package-lock.json\`. Direct dependencies are exact, but transitive package resolution is not fully locked. Decide whether to add a minimal tooling package manifest and lock file before relying on reproducible local development.
+- The pinned v4 action commits emitted a Node 20 deprecation warning because those actions target Node 20 and the runner forced Node 24. The warning did not fail run #90; update action/runtime deliberately and validate again.
 
 ### Completed, remaining and not-yet-proven
 
-Completed with current-source and passing-run evidence: 22 CSS/11 JS modular source layout; ordered standalone builder; CSS ownership migrations through CSS21; read-only serialized CI; immutable action pins; exact direct dependency versions; targeted CSS14 duplicate/stale-declaration cleanup; owner-guard tests; build/parse/ownership/Chromium validation; pixel-identical output across the compared successful cleanup runs.
+Completed with current-source and passing-run evidence: 22 CSS/11 JS modular source layout; ordered standalone builder; CSS ownership migrations through CSS21; read-only serialized CI; immutable action pins; exact direct dependency versions; CSS14 stale-declaration reduction with ownership tests; CSS15 dead back-button selector removal; build/parse/ownership/Chromium validation; pixel-identical output across the compared successful cleanup stages.
 
-Still remaining: CSS14 has 58 conflict groups requiring contextual review; 162 conflicts remain across the full CSS system; 147 exact repeated groups remain across the full CSS inventory and need contextual classification; package manifest/lockfile decision; review of migration scripts in isolated test conditions; physical Android QA; complete persistence/import/export/restart testing.
+Still remaining: decide on package manifest/lockfile; classify the 108 total conflicts and 147 exact-repeat groups across all CSS files where appropriate; do not treat the four surviving CSS14 conflicts as errors or remove them without a design decision; review migration scripts in isolated test conditions; physical Android QA; persistence/import/export/restart testing.
 
 Not established: real game rules/card effects, AI, multiplayer/network services, exhaustive deck import/export and recovery behavior, Android physical-device correctness, or final product readiness.
 
 ### Roadmap from the verified state
 
 1. **Finish CI reproducibility.** Decide whether the repository will maintain Node-based tooling; if yes, add the minimal package manifest and lock file, retain read-only CI and pinned action SHAs, and validate local and Actions installs. Do not reintroduce CI-side source mutation.
-2. **Continue CSS14 reduction from the remaining 58 conflict groups.** Export/read the full contextual conflict report. Classify each by selector/property, specificity, layer, \`!important\`, state selector, media/container condition and asset order. Only remove or transfer groups where a single later owner is demonstrably authoritative; add a test contract for every change. Keep CSS14 until its remaining rules are accounted for and verified.
-3. **Validate on actual Android hardware.** Test the standalone file on the target phone(s): native touch and long-press, nested scrolling, custom dropdowns, portrait/landscape rotation, safe areas, group/deck workflows, settings/dialogs/card details and Dark/AMOLED. Record device/browser/version, viewport and evidence.
-4. **Add persistence and user-data coverage.** Verify group/deck create, rename, delete, selection, import/export, malformed import, restart persistence and recovery from interrupted writes. Ensure synthetic QA data is isolated and removed.
-5. **Define the real duel/runtime boundary.** Identify the intended rules/effects engine before adding gameplay, AI or multiplayer claims. Test actual card/duel paths rather than substituting UI-only self-tests.
-6. **Only then reassess integration.** Keep \`main\` unchanged. Prepare an integration proposal only when requested and never merge without explicit approval.
+2. **Close CSS14 with an explicit stopping decision.** The four remaining conflicts are intentional differences for filter-drawer height, advanced-filter columns, thumbnail object-fit and active-screen animation. Keep them unless the UI design itself changes. Do not chase a zero-conflict count at the cost of removing intended overrides.
+3. **Classify the remaining CSS-wide conflicts/repeats.** Use exact cascade context and actual asset order; prioritize user-visible components and owner boundaries. Change only proven dead declarations and add assertions.
+4. **Validate on actual Android hardware.** Test the standalone file on the target phone(s): native touch/long-press, nested scrolling, custom dropdowns, portrait/landscape rotation, safe areas, group/deck workflows, settings/dialogs/card details and Dark/AMOLED. Record device/browser/version, viewport and evidence.
+5. **Add persistence and user-data coverage.** Verify group/deck create, rename, delete, selection, import/export, malformed import, restart persistence and recovery from interrupted writes. Ensure synthetic QA data is isolated and removed.
+6. **Define the real duel/runtime boundary.** Identify the intended rules/effects engine before adding gameplay, AI or multiplayer claims. Test actual card/duel paths rather than substituting UI-only self-tests.
+7. **Only then reassess integration.** Keep \`main\` unchanged. Prepare an integration proposal only when requested and never merge without explicit approval.
 
 ### Scope of this documentation update
 
-This revision records the post-#80 CI hardening, the #87 failed cleanup attempt and #88 correction, the #89 CSS14 later-owner pass, the #90 immutable action pinning, the current audit metrics, and the next verified roadmap. The prior r10–r30 material below remains as historical evidence. \`UI-ARCHITECTURE.md\` remains the single maintained UI architecture, validation history and roadmap reference; \`UI-CONSOLIDATION-PLAN.md\` remains deleted.
+This revision records the #92 cascade-precedence cleanup, the #93 CSS15 selector ownership correction, the latest passing metrics, screenshot comparisons and next-step priorities. The r10–r30 material below remains historical evidence. \`UI-ARCHITECTURE.md\` remains the single maintained UI architecture, validation history and roadmap reference; \`UI-CONSOLIDATION-PLAN.md\` remains deleted.
 
 ## Purpose
 
