@@ -9,7 +9,7 @@
   #app #duel-screen .board-stage {padding-top:30px!important;}
   #app #duel-screen .arena-mat {--g:clamp(3px,.5cqw,5px)!important;--mid:26px!important;}
   #app #duel-screen .hand-row {
-    --hw:clamp(24px,3.2cqw,34px)!important;
+    --hw:clamp(30px,5.4cqw,44px)!important;
     height:calc(var(--hw) * 1.458 + 4px)!important;min-height:0!important;
     align-items:flex-end!important;padding:0!important;
   }
@@ -27,6 +27,6 @@
   @container app-frame (orientation:landscape) and (max-height:520px) {
     #app #duel-screen .arena-mat {--mid:24px!important;}
     #app #duel-screen .board-stage {padding-top:30px!important;}
-    #app #duel-screen .hand-row {--hw:clamp(24px,3.2cqw,32px)!important;}
+    #app #duel-screen .hand-row {--hw:clamp(30px,5.4cqw,42px)!important;}
   }
 }

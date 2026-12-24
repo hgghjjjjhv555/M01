@@ -61,10 +61,12 @@
   #app #setup-screen .opponent-row .dice-face .icon {width:30px!important;height:30px!important;stroke:currentColor!important;}
   #app #setup-screen .opponent-row .dice-btn:hover,#app #setup-screen .opponent-row .dice-btn:active {background:transparent!important;box-shadow:none!important;filter:none!important;}
 
-  /* Compact switches and music controls in both general settings and in-duel settings. */
+  /* One compact switch geometry for settings and the in-duel settings sheet. */
   #app #settings-screen button.toggle,#app #game-settings-overlay button.toggle,#game-settings-overlay button.toggle {
-    flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:24px!important;min-height:24px!important;
-    padding:0!important;margin:0!important;transform:none!important;border:0!important;background:transparent!important;
+    appearance:none!important;-webkit-appearance:none!important;position:relative!important;display:block!important;
+    box-sizing:border-box!important;overflow:visible!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;
+    height:24px!important;min-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:999px!important;
+    background:transparent!important;background-image:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;
   }
   #app #settings-screen button.toggle::before,#app #game-settings-overlay button.toggle::before,#game-settings-overlay button.toggle::before {
     content:""!important;position:absolute!important;inset:2px!important;width:auto!important;height:auto!important;
@@ -82,14 +84,19 @@
   #app #settings-screen button.toggle.on::after,#app #game-settings-overlay button.toggle.on::after,#game-settings-overlay button.toggle.on::after {
     left:22px!important;background:#f5f5f5!important;
   }
+  /* Icon-only round music control: pause bars while enabled, right-facing play triangle while disabled. */
   #settings-screen .music-play-toggle,#game-settings-overlay .music-play-toggle {
-    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
-    width:112px!important;min-width:112px!important;max-width:112px!important;height:36px!important;min-height:36px!important;
-    padding:4px 9px!important;border-radius:999px!important;font-size:10px!important;line-height:1.2!important;
-    background:var(--surface-2)!important;color:var(--text-main)!important;border:1px solid var(--surface-border)!important;box-shadow:none!important;
+    appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;
+    width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important;
+    padding:0!important;margin:0!important;border-radius:50%!important;aspect-ratio:1/1!important;gap:0!important;
+    background:var(--surface-2)!important;color:var(--text-main)!important;border:1px solid var(--surface-border-strong)!important;box-shadow:none!important;line-height:1!important;
   }
-  #settings-screen .music-play-icon,#game-settings-overlay .music-play-icon {font-size:13px!important;line-height:1!important;}
-  #settings-screen .music-play-label,#game-settings-overlay .music-play-label {font-size:9px!important;white-space:nowrap!important;}
+  #settings-screen .music-play-icon,#game-settings-overlay .music-play-icon {display:grid!important;place-items:center!important;width:22px!important;height:22px!important;flex:0 0 22px!important;font-size:0!important;line-height:1!important;color:currentColor!important;}
+  #settings-screen .music-play-icon svg,#game-settings-overlay .music-play-icon svg {display:block!important;width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+  #settings-screen .music-play-label,#game-settings-overlay .music-play-label {display:none!important;}
+
+  #app #duel-screen .player-avatar .default-profile-avatar {display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden!important;background:#294d79!important;}
+  #app #duel-screen .player-avatar .default-profile-avatar svg {display:block!important;width:100%!important;height:100%!important;fill:none!important;}
 
   /* Duel top row: bare gear at upper-left, turn count next to it, opponent HUD aligned opposite. */
   #app #duel-screen .duel-shell {
@@ -181,7 +188,7 @@
     isolation:isolate!important;overflow:visible!important;background:var(--arena-base)!important;
     border:1px solid var(--surface-border-strong)!important;border-radius:14px!important;
     box-shadow:inset 0 1px #ffffff10,inset 0 -9px 22px #0008,0 14px 32px #000b!important;
-    transform:rotateX(calc(90deg - var(--board-angle,65deg)))!important;transform-origin:50% 50%!important;transform-style:preserve-3d!important;
+    transform:rotateX(var(--board-angle,25deg))!important;transform-origin:50% 50%!important;transform-style:preserve-3d!important;
   }
   #app #duel-screen .arena-mat .zone-row {grid-template-columns:repeat(5,var(--card-w))!important;gap:var(--g)!important;}
   #app #duel-screen .arena-mat .zone,#app #duel-screen .arena-mat .pile-btn {
@@ -208,12 +215,12 @@
   /* A five-card opponent hand, shown above the field without stealing touches. */
   #app #duel-screen .opponent-hand-row {
     position:absolute!important;top:1px!important;left:50%!important;right:auto!important;z-index:6!important;
-    display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;
-    width:max-content!important;max-width:90%!important;height:31px!important;transform:translateX(-50%)!important;
+    display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:4px!important;
+    width:max-content!important;max-width:90%!important;height:46px!important;transform:translateX(-50%)!important;
     direction:ltr!important;pointer-events:none!important;overflow:visible!important;
   }
   #app #duel-screen .opponent-hand-card {
-    position:relative!important;display:block!important;flex:0 0 clamp(21px,2.8cqw,30px)!important;
+    position:relative!important;display:block!important;flex:0 0 clamp(30px,5.4cqw,44px)!important;
     width:clamp(21px,2.8cqw,30px)!important;height:auto!important;aspect-ratio:59/86!important;
     border:1px solid #bd8751!important;border-radius:4px!important;overflow:hidden!important;
     background:

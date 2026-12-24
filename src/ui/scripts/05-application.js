@@ -86,13 +86,13 @@ const opponents=[
 {id:39,name:'Dextra',theme:'ZEXAL',initial:'D'},
 {id:40,name:'Don Piero',theme:'SEVENS',initial:'D'}
 ];
-const defaultState={decks:[{id:'my-deck',name:'مجموعتك',main:[],extra:[],side:[]}],activeDeckId:'my-deck',settings:{language:'ar',theme:'dark',sound:true,music:true,musicVolume:35,effects:true,hologram:true,quality:'high',bot:'normal',camera:65,orient:'landscape',startingLP:4000},customCharacterDecks:[]};
+const defaultState={decks:[{id:'my-deck',name:'مجموعتك',main:[],extra:[],side:[]}],activeDeckId:'my-deck',settings:{language:'ar',theme:'dark',sound:true,music:true,musicVolume:35,effects:true,hologram:true,quality:'high',bot:'normal',camera:25,orient:'landscape',startingLP:4000},customCharacterDecks:[]};
 let appState=loadState();
 let decks=appState.decks, settings=appState.settings, customCharacterDecks=appState.customCharacterDecks||[];
 settings.orient=['landscape','portrait','auto'].includes(settings.orient)?settings.orient:'landscape';
 settings.theme=['dark','amoled'].includes(settings.theme)?settings.theme:'dark';
 settings.language=['ar','en'].includes(settings.language)?settings.language:'ar';
-settings.camera=[60,65,70,75].includes(Number(settings.camera))?Number(settings.camera):65;
+settings.camera=[20,25,30,35].includes(Number(settings.camera))?Number(settings.camera):25;
 settings.musicVolume=Number.isFinite(Number(settings.musicVolume))?Math.max(0,Math.min(100,Math.round(Number(settings.musicVolume)))):35;
 selectedLP=[4000,8000].includes(Number(settings.startingLP))?Number(settings.startingLP):4000;
 settings.startingLP=selectedLP;
@@ -450,7 +450,7 @@ function closeModal(){$('modal-backdrop').classList.remove('open');}$('modal-bac
 
 function setMusicVolume(value,persist=false,force=false){if(settings.music===false&&!force)return Number(settings.musicVolume)||0;const next=Math.max(0,Math.min(100,Math.round(Number(value)||0)));settings.musicVolume=next;document.querySelectorAll('#setting-music-volume,#game-music-volume').forEach(slider=>{if(slider.value!==String(next))slider.value=String(next);slider.style.setProperty('--range-progress',next+'%');});document.querySelectorAll('#setting-music-volume-value,#game-music-volume-value').forEach(output=>output.textContent=next+'%');window.MTGAudio?.setVolume(next);if(persist)saveState();return next;}
 function toggleSetting(key,value){settings[key]=!!value;saveState();applySettings();syncSettingControls();}
-function applySettings(){$('app').dataset.quality=settings.quality||'high';$('app').dataset.holo=settings.hologram?'on':'off';$('app').dataset.effects=settings.effects?'on':'off';$('app').dataset.theme=settings.theme==='amoled'?'amoled':'dark';document.documentElement.dataset.theme=$('app').dataset.theme;settings.camera=[60,65,70,75].includes(Number(settings.camera))?Number(settings.camera):65;document.documentElement.style.setProperty('--board-angle',`${settings.camera}deg`);window.dispatchEvent(new Event('mtg:themechange'));window.MTGAudio?.sync();}
+function applySettings(){$('app').dataset.quality=settings.quality||'high';$('app').dataset.holo=settings.hologram?'on':'off';$('app').dataset.effects=settings.effects?'on':'off';$('app').dataset.theme=settings.theme==='amoled'?'amoled':'dark';document.documentElement.dataset.theme=$('app').dataset.theme;settings.camera=[20,25,30,35].includes(Number(settings.camera))?Number(settings.camera):25;document.documentElement.style.setProperty('--board-angle',`${settings.camera}deg`);window.dispatchEvent(new Event('mtg:themechange'));window.MTGAudio?.sync();}
 function syncSettingControls(){
   const paintMusicIcon=(button,on)=>{
     const icon=button.querySelector('.music-play-icon');
@@ -475,7 +475,7 @@ function syncSettingControls(){
   $('setting-theme').value=settings.theme||'dark';
   $('setting-quality').value=settings.quality||'high';
   $('setting-bot').value=settings.bot||'normal';
-  $('setting-camera').value=String(settings.camera||65);
+  $('setting-camera').value=String(settings.camera||25);
   document.querySelectorAll('[data-orient]').forEach(e=>e.value=settings.orient||'landscape');
   setMusicVolume(settings.musicVolume,false,true);
   const musicEnabled=!!settings.music;
@@ -589,7 +589,7 @@ test('life-point choices update state, visual selection, accessibility, and duel
 
  test('exit flow exposes continue and finish actions',()=>{if(!$('continue-duel')||!$('finish-duel'))throw Error('exit actions');});
 
- test('camera angle choices and renderer use the same 65-degree elevation',()=>{const values=[...$('setting-camera').options].map(o=>Number(o.value));if(values.join(',')!=='60,65,70,75')throw Error('camera options');if(![60,65,70,75].includes(Number(settings.camera)))throw Error('camera migration');if(Number(getComputedStyle(document.documentElement).getPropertyValue('--board-angle').replace('deg',''))!==Number(settings.camera))throw Error('camera variable mismatch');});
+ test('camera angle choices and renderer use the same 25-degree angle',()=>{const values=[...$('setting-camera').options].map(o=>Number(o.value));if(values.join(',')!=='20,25,30,35')throw Error('camera options');if(![20,25,30,35].includes(Number(settings.camera)))throw Error('camera migration');if(Number(getComputedStyle(document.documentElement).getPropertyValue('--board-angle').replace('deg',''))!==Number(settings.camera))throw Error('camera variable mismatch');});
  test('opponent hand renders five decorative face-down cards',()=>{renderOpponentHand();const root=$('opponent-hand-row');if(!root||root.children.length!==5)throw Error('opponent hand count');if([...root.children].some(x=>x.tagName==='BUTTON'))throw Error('opponent hand cards must not intercept taps');});
  test('phase switch stays in the mat centre and advances the phase',()=>{const button=$('context-orb'),strip=document.querySelector('#duel-screen .arena-mat .center-strip'),old=phase;if(!strip||button.parentElement!==strip)throw Error('phase button moved outside the mat centre');try{phase='DRAW';advancePhase();if(phase!=='STANDBY')throw Error('phase did not advance');}finally{phase=old;renderDuel();}});
  test('setup life-point panel precedes a short start button in a vertical layout',()=>{const root=$('setup-screen').querySelector('.setup-bottom'),life=root.querySelector('.lp-panel'),start=$('start-duel'),style=getComputedStyle(root);if(style.display!=='flex'||style.flexDirection!=='column')throw Error('setup layout is not a vertical stack');if(!(life.compareDocumentPosition(start)&Node.DOCUMENT_POSITION_FOLLOWING))throw Error('start action does not follow LP choices');if(parseFloat(getComputedStyle(start).height)>42)throw Error('start button is too tall');});
