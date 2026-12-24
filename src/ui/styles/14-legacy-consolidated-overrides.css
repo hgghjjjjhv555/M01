@@ -1281,6 +1281,7 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
  #app #duel-screen #context-orb {min-width:38px!important;width:38px!important;height:38px!important;padding:0!important;justify-content:center!important;}
 }
 
+@layer app-overrides {
 /* Compact landscape uses a full-width header so the gear, turn count, and opponent HUD stay together at top-left. */
 @container app-frame (orientation:landscape) and (max-height:520px) {
  #app #duel-screen .duel-shell {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;}
@@ -1288,4 +1289,5 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
  #app #duel-screen .board-stage {grid-area:2/1!important;min-width:0!important;}
  #app #duel-screen .hand-row {grid-area:3/1!important;}
  #app #duel-screen .duel-bottom {grid-area:4/1!important;align-items:flex-end!important;justify-content:flex-start!important;}
+}
 }
