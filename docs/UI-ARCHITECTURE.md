@@ -116,9 +116,9 @@ The new extraction pass is kept idempotent in `tools/refactor-custom-select-css.
 
 The expanded smoke path is Chromium device emulation, not a physical Android result. A real-device pass remains open for Android touch dispatch, dropdown scrolling, long-press selection, portrait/landscape behavior, and persistence after app restart.
 
-## Current source counts after the r14 manifest extension
+## Current source counts after the r15 manifest extension
 
-The manifest registers 22 CSS stylesheets and 11 JavaScript assets. The r10 numbers in the static audit section below remain historical and are not measurements of r14. A fresh CSS ownership artifact from the branch workflow is required before quoting current rule counts, conflict counts or CSS14 size.
+The manifest registers 22 CSS stylesheets and 11 JavaScript assets. The r10 numbers in the static audit section below remain historical and are not measurements of r15. A fresh CSS ownership artifact from the branch workflow is required before quoting current rule counts, conflict counts or CSS14 size.
 
 ## r15 base-layer game-menu ownership
 
@@ -127,3 +127,17 @@ The r15 ownership pass includes the original game-menu rules from CSS01 and CSS0
 The ownership assertion scans every manifest stylesheet and requires the game settings card, row surfaces, and action buttons to have CSS18 as their only owner. Nested switch selectors are excluded from row-surface ownership because CSS17 intentionally owns their geometry. The custom select listbox family remains exclusively in CSS21.
 
 The workflow stages CSS01 and CSS02 because the extraction modifies those source files. The standalone output is rebuilt from the manifest after extraction. No user deck data or saved settings are migrated.
+
+## Validation record — 24 December 2026
+
+The r15 ownership extraction and expanded Chromium smoke flow passed GitHub Actions run `51503258186` on branch head `39d11dc7980ce1d360a46b8570e1f284e47d680e`:
+
+- The five existing CSS refactor steps and the new custom-select/game-menu ownership step completed successfully.
+- The standalone HTML rebuilt from the manifest; `node tools/build-ui.mjs --check` passed.
+- All source stylesheets parsed successfully.
+- The CSS ownership audit passed with custom-select components owned only by CSS21 and game-menu card/row/action surfaces owned only by CSS18. CSS17 intentionally retains nested switch geometry.
+- Chromium portrait/landscape smoke tests passed, including touchscreen navigation into the deck manager, opening a group, approving a new group, back navigation, selecting a group through the portalled custom dropdown, life-point selection, starting the duel, the in-duel switch, and card-detail close control.
+
+The r14 extraction reduced CSS14 from 81,377 to 73,761 characters (7,616 fewer, approximately 9.36%). The r15 extraction moved the remaining base game-menu selectors from CSS01/CSS02 into CSS18 and removed the obsolete game-menu-row toggle scaling rules. CSS14 contains no remaining selectors for the extracted custom-select family, game-menu card/row/action surfaces, or the setup LP/start component selectors.
+
+The smoke run uses Chromium mobile/touch emulation. It is not a physical Android device test. Android testing remains open for hardware touch dispatch, scrolling/long-press behavior, portrait/landscape layout, and persistence after app restart.
