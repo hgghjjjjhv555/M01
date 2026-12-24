@@ -30,6 +30,9 @@ jobs:
       - name: Consolidate settings switch and music CSS ownership
         run: node tools/refactor-settings-control-css.mjs
 
+      - name: Consolidate game settings dialog CSS ownership
+        run: node tools/refactor-game-settings-dialog-css.mjs
+
       - name: Build standalone HTML from the manifest
         run: node tools/build-ui.mjs
 
@@ -38,7 +41,7 @@ jobs:
           if ! git diff --quiet -- MTG-ENDLESS-v13-UX-v14-Final.html; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add MTG-ENDLESS-v13-UX-v14-Final.html src/ui/styles/14-legacy-consolidated-overrides.css src/ui/styles/15-final-theme-camera-board-fixes.css src/ui/styles/17-cascade-ownership-and-component-fixes.css
+            git add MTG-ENDLESS-v13-UX-v14-Final.html src/ui/styles/14-legacy-consolidated-overrides.css src/ui/styles/15-final-theme-camera-board-fixes.css src/ui/styles/17-cascade-ownership-and-component-fixes.css src/ui/styles/18-game-settings-dialog.css src/ui/manifest.json src/ui/index.template.html
             git commit -m "Sync standalone HTML with modular UI sources"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

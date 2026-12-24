@@ -135,6 +135,88 @@ try {
   assert.equal(controls.gear.backgroundImage, 'none');
   assert.equal(controls.gear.shadow, 'none');
 
+  const dialogGeometry = await page.evaluate(() => {
+    const box = selector => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return { width:r.width, height:r.height, x:r.x, y:r.y, right:r.right, bottom:r.bottom };
+    };
+    return {
+      card: box('#game-settings-overlay .game-menu-card'),
+      row: box('#game-settings-overlay .game-menu-row'),
+      action: box('#game-settings-overlay .game-menu-action'),
+      volume: box('#game-settings-overlay .game-music-volume'),
+      overlayOpen: document.querySelector('#game-settings-overlay').classList.contains('open')
+    };
+  });
+  assert.equal(dialogGeometry.overlayOpen, true);
+  assert(dialogGeometry.card.width <= 440 && dialogGeometry.card.width > 260, 'game settings dialog width must remain bounded');
+  assert(dialogGeometry.card.height <= 720 && dialogGeometry.card.height > 200, 'game settings dialog must fit the viewport');
+  assert(dialogGeometry.row.height >= 38, 'game settings rows must remain tappable');
+  assert(dialogGeometry.action.height >= 44, 'game settings actions must remain tappable');
+  assert(dialogGeometry.volume.height >= 44, 'music volume slider must retain a touch-sized row');
+
+  const soundToggle = page.locator('#game-settings-overlay button.toggle[data-game-toggle="sound"]');
+  const soundBefore = await soundToggle.getAttribute('aria-pressed');
+  const soundBox = await soundToggle.boundingBox();
+  assert(soundBox && soundBox.width >= 44 && soundBox.height >= 44, 'in-duel switch must expose a 44px touch target');
+  await page.touchscreen.tap(soundBox.x + soundBox.width / 2, soundBox.y + soundBox.height / 2);
+  const soundAfter = await soundToggle.getAttribute('aria-pressed');
+  assert.notEqual(soundAfter, soundBefore, 'touch tap must toggle the in-duel switch');
+  const soundAfterBox = await soundToggle.boundingBox();
+  await page.touchscreen.tap(soundAfterBox.x + soundAfterBox.width / 2, soundAfterBox.y + soundAfterBox.height / 2);
+  assert.equal(await soundToggle.getAttribute('aria-pressed'), soundBefore, 'second touch tap must restore the switch state');
+
+  const dialogThemes = await page.evaluate(async () => {
+    const app = document.querySelector('#app');
+    const html = document.documentElement;
+    const card = document.querySelector('#game-settings-overlay .game-menu-card');
+    const row = document.querySelector('#game-settings-overlay .game-menu-row');
+    const action = document.querySelector('#game-settings-overlay .game-menu-action');
+    const select = document.querySelector('#game-settings-overlay .setting-select');
+    const result = {};
+    for (const theme of ['dark', 'amoled']) {
+      app.dataset.theme = theme;
+      html.dataset.theme = theme;
+      await new Promise(resolve => setTimeout(resolve, 280));
+      result[theme] = {
+        card:getComputedStyle(card).backgroundColor,
+        cardBorder:getComputedStyle(card).borderTopColor,
+        rowBorder:getComputedStyle(row).borderBottomColor,
+        action:getComputedStyle(action).backgroundColor,
+        select:getComputedStyle(select).backgroundColor
+      };
+    }
+    app.dataset.theme = 'dark';
+    html.dataset.theme = 'dark';
+    await new Promise(resolve => setTimeout(resolve, 280));
+    return result;
+  });
+  assert.equal(dialogThemes.dark.card, 'rgb(20, 20, 20)', 'dark settings panel should use neutral graphite');
+  assert.equal(dialogThemes.dark.cardBorder, 'rgb(58, 58, 58)');
+  assert.equal(dialogThemes.dark.rowBorder, 'rgb(58, 58, 58)');
+  assert.equal(dialogThemes.dark.action, 'rgb(28, 28, 28)');
+  assert.equal(dialogThemes.dark.select, 'rgb(27, 27, 27)');
+  assert.equal(dialogThemes.amoled.card, 'rgb(0, 0, 0)', 'AMOLED settings panel should be pure black');
+  assert.equal(dialogThemes.amoled.cardBorder, 'rgb(41, 41, 41)');
+  assert.equal(dialogThemes.amoled.rowBorder, 'rgb(41, 41, 41)');
+  assert.equal(dialogThemes.amoled.action, 'rgb(9, 9, 9)');
+  assert.equal(dialogThemes.amoled.select, 'rgb(9, 9, 9)');
+
+  await page.locator('#request-exit').click();
+  await page.waitForFunction(() => document.querySelector('#exit-confirm-overlay')?.classList.contains('open'));
+  const exitPanel = await page.locator('#exit-confirm-overlay .game-menu-card').evaluate(el => ({
+    background:getComputedStyle(el).backgroundColor,
+    width:el.getBoundingClientRect().width,
+    height:el.getBoundingClientRect().height
+  }));
+  assert.equal(exitPanel.background, 'rgb(20, 20, 20)', 'exit confirmation should share the neutral dark panel');
+  assert(exitPanel.width <= 440 && exitPanel.height > 150, 'exit confirmation panel should remain bounded');
+  await page.locator('#continue-duel').click();
+  await page.waitForFunction(() => !document.querySelector('#exit-confirm-overlay')?.classList.contains('open'));
+  await page.locator('#open-game-settings').click();
+  await page.locator('#resume-duel').click();
+  await page.waitForFunction(() => !document.querySelector('#game-settings-overlay')?.classList.contains('open'));
+
   const themeColors = await page.evaluate(async () => {
     const app = document.querySelector('#app');
     const html = document.documentElement;

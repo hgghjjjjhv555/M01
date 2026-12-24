@@ -34,6 +34,10 @@ The check mode verifies all template tokens, parses each classic script without 
 
 Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The measured portrait mat projected about 6px beyond the viewport edges, and the landscape mat projected about 10px into the hand row. r6 scales only the portrait mat by 3%, lifts the landscape mat by 22px in stage padding, moving its centered projection up about 11px, and adds regression assertions for viewport containment and no mat/hand overlap.
 
+## Duel settings dialog ownership extraction
+
+`tools/refactor-game-settings-dialog-css.mjs` removes dialog-specific selector branches from CSS14 and CSS15, keeping unrelated selectors from mixed rules, then registers `18-game-settings-dialog.css` as the single owner for dialog shell, rows, actions, neutral surfaces, selects and the volume slider. CSS17 remains the sole owner for switch and circular music-control geometry. The Chromium suite now checks dialog bounds, Dark/AMOLED surfaces, exit confirmation and a real touch tap on the in-duel switch.
+
 ## Settings control ownership extraction
 
 `tools/refactor-settings-control-css.mjs` removes switch/music selectors from CSS 14 and 15 and retains those controls in CSS 17 only. Mixed selector groups keep unrelated selectors. Reduced-motion behavior is re-declared in CSS 17. The workflow commits these source changes together with the rebuilt standalone HTML, then reruns browser checks.
