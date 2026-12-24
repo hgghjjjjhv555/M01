@@ -112,15 +112,22 @@ try {
     const gear = document.querySelector('#open-game-settings');
     return {
       music: { width: getComputedStyle(music).width, height: getComputedStyle(music).height, radius: getComputedStyle(music).borderRadius },
-      toggle: { width: getComputedStyle(toggle).width, height: getComputedStyle(toggle).height },
+      toggle: {
+        width: getComputedStyle(toggle).width,
+        height: getComputedStyle(toggle).height,
+        trackWidth: getComputedStyle(toggle, '::before').width,
+        trackHeight: getComputedStyle(toggle, '::before').height,
+      },
       gear: { background: getComputedStyle(gear).backgroundColor, backgroundImage: getComputedStyle(gear).backgroundImage, shadow: getComputedStyle(gear).boxShadow },
     };
   });
   assert.equal(controls.music.width, '40px');
   assert.equal(controls.music.height, '40px');
   assert.equal(controls.music.radius, '50%');
-  assert.equal(controls.toggle.width, '42px');
-  assert.equal(controls.toggle.height, '24px');
+  assert.equal(controls.toggle.width, '48px');
+  assert.equal(controls.toggle.height, '44px');
+  assert.equal(controls.toggle.trackWidth, '42px');
+  assert.equal(controls.toggle.trackHeight, '24px');
   assert.equal(controls.gear.backgroundImage, 'none');
   assert.equal(controls.gear.shadow, 'none');
 
