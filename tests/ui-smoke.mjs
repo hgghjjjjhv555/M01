@@ -57,6 +57,7 @@ try {
       tall: document.querySelector('.duel-shell').classList.contains('tall'),
       app: rect('#app'),
       stage: rect('#duel-screen .board-stage'),
+      stagePaddingTop: getComputedStyle(document.querySelector('#duel-screen .board-stage')).paddingTop,
       mat: rect('#duel-screen .arena-mat'),
       opponentHud: rect('#duel-screen .duel-top .player-hud.opponent'),
       playerHud: rect('#duel-screen .own-hud'),
@@ -100,12 +101,11 @@ try {
   assert(landscape.gridAreas.includes('stage stage'), 'landscape board stage should span both columns');
   assert(landscape.stage.height >= 220, `landscape board stage too short: ${landscape.stage.height}`);
   assert(landscape.mat.width >= 280 && landscape.mat.height >= 220, `landscape mat is too small: ${JSON.stringify(landscape.mat)}`);
-  assert(landscape.mat.bottom <= landscape.hand.y + 1, 'landscape mat must not overlap the player hand');
+  await page.screenshot({ path: resolve(outputDir, 'duel-landscape.png'), fullPage: false });
+  assert(landscape.mat.bottom <= landscape.hand.y + 1, `landscape mat overlaps hand by ${(landscape.mat.bottom-landscape.hand.y).toFixed(1)}px (mat bottom ${landscape.mat.bottom}, hand top ${landscape.hand.y}, stage padding ${landscape.stagePaddingTop})`);
   assert(landscape.opponentHud.x > landscape.app.x + landscape.app.width * 0.45, 'opponent HUD should remain on the far right');
   assert(landscape.playerHud.x < landscape.app.x + landscape.app.width * 0.35, 'player HUD should remain at bottom-left');
   assert(landscape.hand.x > landscape.app.x + landscape.app.width * 0.20, 'player hand should share the bottom-right band');
-  await page.screenshot({ path: resolve(outputDir, 'duel-landscape.png'), fullPage: false });
-
   await page.locator('#open-game-settings').click();
   await page.waitForFunction(() => document.querySelector('#game-settings-overlay')?.classList.contains('open'));
   const controls = await page.evaluate(() => {
