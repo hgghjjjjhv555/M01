@@ -171,3 +171,35 @@ The duplicated standalone dark/AMOLED root-token blocks were removed from CSS14.
 Compared with r16, CSS14 reduced from 72,466 to 71,742 characters (724 fewer), from 421 to 419 rules, and from 2,121 to 2,095 declarations. Across the 22 stylesheets, total size is 235,461 characters, 1,682 rules and 7,661 declarations; conflicting selector/property groups remain 258, exact repeated groups reduced from 326 to 299, and unlayered rules remain zero.
 
 This pass only removes duplicate token declarations. It does not resolve the remaining 258 conflicting selector/property groups; several are intentional responsive/theme overrides and must be classified individually before further removal. Physical Android validation remains open; Chromium mobile/touch emulation is not a substitute for a hardware-device pass.
+
+
+## Validation record — 24 December 2026 (r18–r19)
+
+### r18 — deck tile cascade and touchscreen deletion flow
+
+The deck-tile cascade cleanup is in source commit `c93d3e512d6e45ffea355be320a413766397f8c8`. It removes the earlier generic `.deck-tile`, `.deck-tile:hover`, and `.deck-tile.selected` declarations from the broad surface rules so the later canonical card-surface block is the only CSS14 owner. Library-item and character hover/selection rules remain intact. The ownership audit now requires exactly one CSS14 rule for each of these selectors: `#app .deck-tile`, `#app .deck-tile:hover`, `#app .deck-tile.selected`, `#app .library-item`, and `#app .character`.
+
+Commit `b17643d1b5a5c958eaa071eef27ccaf35918f160` added touchscreen smoke coverage for the user-deck controls. GitHub Actions run `51613685433` passed all steps, including standalone build verification, all 22 CSS parses, ownership audit, and Chromium portrait/landscape. The touchscreen flow creates a synthetic `Chromium Touch QA` deck, selects all and clears selection, starts deletion of only the latest QA deck, cancels and verifies the group and selection remain, then confirms deletion and verifies the modal closes while the deck manager remains visible. It does not delete any pre-existing test fixture or user data.
+
+### r19 — long-press pointer coverage
+
+The first attempt used CDP `Input.dispatchTouchEvent`; run `51613916071` timed out waiting for the QA tile to become selected. The timeout occurred before the trash confirmation flow and does not demonstrate a delete-handler defect. The CDP method did not activate the pointer path in this runner, so it was removed from the test.
+
+Commit `8bfaca387546a3d2ca3f5aa16096394965d92af8` replaced that attempt with a held Playwright pointer gesture over the same QA deck tile. Run `51614590271` passed all workflow steps, including Chromium portrait/landscape, deck long-press selection, select-all toggling, delete cancellation, and confirmed deletion.
+
+Important limitation: the deck-manager button taps use Playwright's touchscreen input, but the long-press gesture currently uses Playwright's mouse/pointer input in a mobile viewport. This verifies the shared `PointerRouter` hold path, not a native Android touch-and-hold on physical hardware. Native Android long-press, scrolling, rotation, and persistence after app restart remain device-validation tasks.
+
+### r18–r19 audit snapshot
+
+From the generated `css-ownership-report.json` artifact of run `51614590271`:
+
+- 22 stylesheets, 235,372 characters, 1,682 rules and 7,637 declarations (3,509 important declarations).
+- Zero unlayered rules.
+- 246 conflicting selector/property groups and 293 exact repeated groups. Compared with r17, this is 12 fewer conflict groups and 33 fewer exact-repeat groups.
+- CSS14 is 71,653 characters, 419 rules and 2,071 declarations.
+- One CSS14 owner rule for each of the five deck surface selectors listed above.
+- One CSS14 rule for each of the four character geometry selectors (portrait tile 0.65:1; square artwork 1:1).
+- All 48 tracked root-theme declarations across dark and AMOLED have a count of exactly one.
+- Component ownership remains: custom selects in CSS21; game-menu card, row, and action surfaces in CSS18.
+
+The remaining 246 conflict groups are not classified as defects. Some intentionally represent theme, orientation, or component-state overrides; they must be reviewed individually before any further deletion. The standalone HTML was regenerated from the manifest and its verification passed in both successful workflow runs.
