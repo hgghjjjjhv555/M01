@@ -193,7 +193,6 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 /* Strip the previous navy/gold/purple board skin from every CSS layer; the canvas renderer already follows the theme. */
 #app #duel-screen, #app .duel-shell { background:var(--surface-0) !important; }
-#app .player-hud, #app .own-hud { background:var(--surface-1) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }
 #app .lp-readout, #app .zone, #app .pile-btn, #app .zone-label { color:var(--text-main) !important; }
 #app .arena-mat { background:var(--arena-base) !important; background-image:none !important; border:1px solid var(--surface-border) !important; box-shadow:0 10px 26px #000b !important; }
 #app .arena-mat .corner-pile, #app .arena-mat .facedown { background:var(--surface-2) !important; background-image:none !important; border:1px solid var(--surface-border-strong) !important; box-shadow:inset 0 1px #ffffff0a,2px 3px 6px #0008 !important; }

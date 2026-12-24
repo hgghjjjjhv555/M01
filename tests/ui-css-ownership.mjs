@@ -9,6 +9,7 @@ const fileStats = [];
 const rootThemeVariableCounts = new Map();
 const deckSurfaceRuleCounts = new Map();
 const filterGeometryOwners = new Map();
+const hudSurfaceRuleCounts = new Map();
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
@@ -60,6 +61,10 @@ for (const asset of assets) {
     if (!layerNodes.length) unlayeredRules++;
     for (const selector of splitSelectors(rule.selector)) {
       const normalizedSelector = normalized(selector);
+      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+          ['#app .player-hud','#app .own-hud'].includes(normalizedSelector)) {
+        hudSurfaceRuleCounts.set(normalizedSelector,(hudSurfaceRuleCounts.get(normalizedSelector)||0)+1);
+      }
       if (['.filter-trigger','.filter-trigger-icon','.filter-count'].includes(normalizedSelector)) {
         const owners=filterGeometryOwners.get(normalizedSelector)||new Set();
         owners.add(asset.path);
@@ -153,6 +158,11 @@ for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
   }
 }
 
+for (const selector of ['#app .player-hud','#app .own-hud']) {
+  const count=hudSurfaceRuleCounts.get(selector)||0;
+  if(count!==1)throw new Error('HUD surface rule must occur once in CSS14: '+selector+' count='+count);
+}
+
 const canonicalFilterGeometrySelectors = ['.filter-trigger','.filter-trigger-icon','.filter-count'];
 for (const selector of canonicalFilterGeometrySelectors) {
   const owners=filterGeometryOwners.get(selector)||new Set();
@@ -241,6 +251,7 @@ const report = {
   rootThemeVariableCounts: Object.fromEntries([...rootThemeVariableCounts].map(([key,value]) => [key,value])),
   deckSurfaceRuleCounts: Object.fromEntries([...deckSurfaceRuleCounts].map(([key,value]) => [key,value])),
   filterGeometryOwners: Object.fromEntries([...filterGeometryOwners].map(([key,value]) => [key,[...value]])),
+  hudSurfaceRuleCounts: Object.fromEntries([...hudSurfaceRuleCounts].map(([key,value]) => [key,value])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors
