@@ -75,8 +75,37 @@ try {
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   await page.waitForTimeout(540);
+  const deckBackDiagnostic = await page.locator('#decks-screen [data-back]').evaluate(el => {
+    const r=el.getBoundingClientRect();
+    const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+    const active=[...document.querySelectorAll('.screen.active')].map(node=>node.id);
+    return {
+      rect:{x:r.x,y:r.y,width:r.width,height:r.height},
+      visible:getComputedStyle(el).visibility,
+      display:getComputedStyle(el).display,
+      pointerEvents:getComputedStyle(el).pointerEvents,
+      hitTarget:hit?.tagName+'.'+String(hit?.className||''),
+      currentScreen:typeof currentScreen!=='undefined'?currentScreen:null,
+      routeStack:typeof routeStack!=='undefined'?[...routeStack]:null,
+      historyState:history.state,
+      hash:location.hash,
+      activeScreens:active,
+      overlays:['modal-backdrop','action-overlay','detail-overlay','game-settings-overlay','exit-confirm-overlay'].filter(id=>document.getElementById(id)?.classList.contains('open'))
+    };
+  });
+  await page.screenshot({path:resolve(outputDir,'deck-back-before.png'),fullPage:false});
   await touchTap('#decks-screen [data-back]');
-  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  await page.waitForTimeout(650);
+  const homeAfterDeckBack = await page.evaluate(() => ({
+    currentScreen:typeof currentScreen!=='undefined'?currentScreen:null,
+    routeStack:typeof routeStack!=='undefined'?[...routeStack]:null,
+    historyState:history.state,
+    hash:location.hash,
+    activeScreens:[...document.querySelectorAll('.screen.active')].map(node=>node.id),
+    overlays:['modal-backdrop','action-overlay','detail-overlay','game-settings-overlay','exit-confirm-overlay'].filter(id=>document.getElementById(id)?.classList.contains('open'))
+  }));
+  await page.screenshot({path:resolve(outputDir,'deck-back-after.png'),fullPage:false});
+  assert(homeAfterDeckBack.activeScreens.includes('home-screen'),'deck back must return home; before='+JSON.stringify(deckBackDiagnostic)+' after='+JSON.stringify(homeAfterDeckBack)+' pageErrors='+JSON.stringify(pageErrors));
   await page.waitForTimeout(540);
 
   // Return to setup through touch, then open and select a group in the custom listbox.
