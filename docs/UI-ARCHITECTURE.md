@@ -47,9 +47,10 @@ The check mode verifies all template tokens, parses each classic script without 
 - Music is a circular `40×40 CSS px` icon-only button. The existing state renderer supplies a right-facing play triangle when off and two pause bars when on; the accessible label remains dynamic.
 - Duel player/opponent avatars share a blue circular fallback with a yellow generic bust when no character image exists or its image fails to load.
 - Player and opponent hand cards have larger responsive widths than the prior compact values.
+- In landscape, the board stage now spans the full width and the bottom band shares its row between the player's HUD (left) and hand (right), instead of reserving two stacked rows. Portrait retains its separate stacked arrangement.
 - Life-point choice remains state-driven: the setup choice updates `selectedLP`, duel start initializes both players from it, and both meters use the selected starting value as their denominator.
 
-These are targeted corrections, not the final arena redesign. Board-stage allocation, HUD/hand overlap at real phone dimensions, and the full CSS de-duplication pass remain open.
+These are targeted corrections, not the final arena redesign. Fine tuning board-stage proportions, HUD/hand overlap at real phone dimensions, and the full CSS de-duplication pass remain open.
 
 ## Static audit baseline
 
