@@ -6,6 +6,7 @@ const manifest = JSON.parse(await readFile('src/ui/manifest.json', 'utf8'));
 const assets = manifest.assets.filter(asset => asset.tag === 'style');
 const records = [];
 const fileStats = [];
+const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
 
 const splitSelectors = input => {
   const parts = [];
@@ -48,6 +49,10 @@ for (const asset of assets) {
       .map(value => value.trim());
     if (!layerNodes.length) unlayeredRules++;
     for (const selector of splitSelectors(rule.selector)) {
+      if (/\.custom-select-(?:shell|trigger|menu|option|value|chevron|check)\b|\.native-select-source\b/.test(selector)) componentOwners.customSelect.add(asset.path);
+      if (/\.game-menu-card\b/.test(selector)) componentOwners.gameMenuCard.add(asset.path);
+      if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+button\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
+      if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
       rule.walkDecls(decl => {
         declarations++;
         if (decl.important) important++;
@@ -65,6 +70,19 @@ for (const asset of assets) {
     }
   });
   fileStats.push({ file: asset.path, chars: source.length, rules, declarations, important, unlayeredRules });
+}
+
+const expectedOwners = {
+  customSelect:'src/ui/styles/21-custom-select-components.css',
+  gameMenuCard:'src/ui/styles/18-game-settings-dialog.css',
+  gameMenuRow:'src/ui/styles/18-game-settings-dialog.css',
+  gameMenuAction:'src/ui/styles/18-game-settings-dialog.css'
+};
+for (const [component, expected] of Object.entries(expectedOwners)) {
+  const actual = [...componentOwners[component]];
+  if (actual.length !== 1 || actual[0] !== expected) {
+    throw new Error(component + ' ownership mismatch: ' + actual.join(', ') + '; expected only ' + expected);
+  }
 }
 
 const byProperty = new Map();
@@ -120,6 +138,7 @@ const report = {
     exactRepeatedGroups: exactRepeats.length
   },
   files: byFile,
+  componentOwnership: Object.fromEntries(Object.entries(componentOwners).map(([key,value]) => [key,[...value]])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors

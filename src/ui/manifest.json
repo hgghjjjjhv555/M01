@@ -130,6 +130,12 @@
       "path": "src/ui/styles/20-compact-setup-character-rail.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:21 -->",
+      "tag": "style",
+      "attributes": "data-file=\"21-custom-select-components.css\"",
+      "path": "src/ui/styles/21-custom-select-components.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:js:00 -->",
       "tag": "script",
       "attributes": "data-file=\"icons.js\"",

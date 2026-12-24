@@ -71,7 +71,9 @@ Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The mea
 - CSS 11-13: control base, navigation/screen behavior, setup layout and motion.
 - CSS 14: legacy consolidated override block. The switch/music control selectors are now retired from it; remaining declarations still need component-by-component consolidation.
 - CSS 15-16: theme/camera/board overrides. CSS 15 no longer owns switch/music controls; board/camera and theme ownership still need consolidation.
-- CSS 17: sole owner for settings switches and music controls, including touch target, visible track, icon geometry, and reduced-motion behavior.
+- CSS 17: owner for settings switches and music controls, setup life-point/Start overrides, including touch target, visible track, icon geometry, and reduced-motion behavior.
+- CSS 18: owner for the duel settings card, rows and actions; CSS17 retains switch geometry nested inside those rows.
+- CSS 21: owner for custom-select shells, triggers, portalled listboxes, options, selected markers, theme and touch styling.
 - JavaScript 00-08: icons, pointer routing, navigation, catalogue, deck views, application state/actions, navigation listeners, duel presentation and orientation.
 - JavaScript 09-10: custom control/language helpers and localization.
 
@@ -100,3 +102,20 @@ The next behavior pass should separate settings state, duel state/engine adapter
 ## Validation boundary
 
 The current branch includes the targeted corrections listed above, but it does not claim that all issues in the supplied Android screenshots are fixed. The complete arena sizing/positioning pass and CSS ownership cleanup still need to be completed and visually verified. Chrome Android testing is still required in portrait and landscape, including bounding-box overlap checks and actual touch interaction checks, before the layout can be called fixed.
+
+## r14 component ownership and touch coverage
+
+The new extraction pass is kept idempotent in `tools/refactor-custom-select-css.mjs` and runs before the standalone build:
+
+- `18-game-settings-dialog.css` owns the duel settings card, rows and actions. CSS17 continues to own the switch geometry inside those rows.
+- `21-custom-select-components.css` owns custom-select shells, triggers, portalled listboxes, options, selected markers and their theme/touch rules. Screen-specific layout remains with its containing screen unless it styles the custom-select component itself.
+- CSS17 remains the final owner for setup life-point choices and the Start action; remaining LP/start selector branches are extracted from CSS14 into CSS17.
+- Obsolete `.game-menu-row .toggle` scaling declarations are removed; CSS17 owns the switch hit box and track/knob geometry.
+
+`tests/ui-css-ownership.mjs` now fails if the component selectors escape their designated owner files. The Chromium smoke flow uses actual touchscreen taps for opening the deck manager, opening a group, approving a new group, returning through back controls, opening/selecting a group dropdown option, selecting life points and starting the duel. Existing touchscreen checks for the in-duel switch and card-detail close control remain in place.
+
+The expanded smoke path is Chromium device emulation, not a physical Android result. A real-device pass remains open for Android touch dispatch, dropdown scrolling, long-press selection, portrait/landscape behavior, and persistence after app restart.
+
+## Current source counts after the r14 manifest extension
+
+The manifest registers 22 CSS stylesheets and 11 JavaScript assets. The r10 numbers in the static audit section below remain historical and are not measurements of r14. A fresh CSS ownership artifact from the branch workflow is required before quoting current rule counts, conflict counts or CSS14 size.

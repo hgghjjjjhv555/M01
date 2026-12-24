@@ -26,6 +26,14 @@ await page.route('**/*', route => {
   return route.abort();
 });
 
+const touchTap = async targetOrSelector => {
+  const target = typeof targetOrSelector === 'string' ? page.locator(targetOrSelector).first() : targetOrSelector;
+  await target.waitFor({ state: 'visible' });
+  const box = await target.boundingBox();
+  assert(box && box.width > 0 && box.height > 0, 'touch target must have a visible hit area: ' + String(targetOrSelector));
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+};
+
 try {
   await page.goto(`${htmlUrl}?selftest`, { waitUntil: 'load' });
   await page.waitForFunction(
@@ -41,9 +49,50 @@ try {
   );
   await page.locator('#selftest-results').evaluate(element => element.remove());
 
-  await page.locator('[data-go="setup"]').click();
+  // Exercise real touchscreen input through group navigation, opening, creation and back.
+  await touchTap('#home-screen .home-action[data-go="decks"]');
+  await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  await touchTap('#user-deck-grid .user-deck-tile');
+  await page.waitForFunction(() => document.querySelector('#deck-detail-screen')?.classList.contains('active'));
+  await touchTap('#deck-detail-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  await page.waitForTimeout(540);
+  await touchTap('#new-deck');
+  await page.locator('#new-deck-name-field').fill('Chromium Touch QA');
+  await touchTap(page.locator('#modal-actions button').first());
+  await page.waitForFunction(() =>
+    !document.querySelector('#modal-backdrop')?.classList.contains('open') &&
+    document.querySelector('#deck-detail-screen')?.classList.contains('active'));
+  await touchTap('#deck-detail-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  await page.waitForTimeout(540);
+  await touchTap('#user-deck-grid .user-deck-tile');
+  await page.waitForFunction(() => document.querySelector('#deck-detail-screen')?.classList.contains('active'));
+  await touchTap('#deck-detail-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  await page.waitForTimeout(540);
+  await touchTap('#decks-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  await page.waitForTimeout(540);
+
+  // Return to setup through touch, then open and select a group in the custom listbox.
+  await touchTap('#home-screen .home-action[data-go="setup"]');
   await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
   await page.waitForTimeout(260);
+  const nativeDeckSelect = page.locator('#user-deck-select');
+  const currentDeckValue = await nativeDeckSelect.inputValue();
+  await touchTap('#setup-screen .custom-select-shell .custom-select-trigger');
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('body > .custom-select-menu')].some(menu => !menu.hidden));
+  const deckOptionValues = await page.locator('body > .custom-select-menu:not([hidden]) .custom-select-option:not(:disabled)')
+    .evaluateAll(options => options.map(option => option.dataset.value));
+  assert(deckOptionValues.length > 0, 'group dropdown must expose selectable options');
+  const nextDeckValue = deckOptionValues.find(value => value !== currentDeckValue) || deckOptionValues[0];
+  const nextDeckIndex = deckOptionValues.indexOf(nextDeckValue);
+  await touchTap(page.locator('body > .custom-select-menu:not([hidden]) .custom-select-option:not(:disabled)').nth(nextDeckIndex));
+  await page.waitForFunction(value => document.querySelector('#user-deck-select')?.value === value, nextDeckValue);
+  await page.waitForFunction(() =>
+    ![...document.querySelectorAll('body > .custom-select-menu')].some(menu => !menu.hidden));
   const readSetupGeometry = () => page.evaluate(() => {
     const rect = selector => {
       const r = document.querySelector(selector).getBoundingClientRect();
@@ -140,8 +189,8 @@ try {
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(() => window.MTGOrientation?.apply());
   await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
-  await page.locator('[data-lp="8000"]').click();
-  await page.locator('#start-duel').click();
+  await touchTap('[data-lp="8000"]');
+  await touchTap('#start-duel');
   await page.waitForFunction(() => document.querySelector('#duel-screen')?.classList.contains('active'));
   await page.waitForTimeout(120);
 
