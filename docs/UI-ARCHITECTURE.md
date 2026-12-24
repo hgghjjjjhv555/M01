@@ -223,3 +223,14 @@ Commit `19a8b43e9bf2f6242006001d1224bbf48c771be6` removes the second identical C
 The resulting audit snapshot: 22 stylesheets, 235,120 characters, 1,678 rules, 7,622 declarations, 3,503 important declarations, and zero unlayered rules. There are 245 conflicting selector/property groups and 288 exact repeated groups; those aggregate totals are unchanged from the previous validated snapshot, so the HUD cleanup is recorded as a source-level reduction rather than an aggregate conflict-count reduction. CSS14 is 71,401 characters, 415 rules and 2,056 declarations (158 fewer characters, one fewer rule and six fewer declarations than r20). The HUD owner checks report one rule each for `#app .player-hud` and `#app .own-hud`.
 
 The workflow regenerated and verified the standalone `MTG-ENDLESS-v13-UX-v14-Final.html`. The repository's remaining conflicts still need individual review; no further broad selector deletion is implied by this pass.
+
+
+## Validation record — 24 December 2026 (r22)
+
+Commit `14f230a40bd8cb7aa241bd429cdd07e04fed6777` removed superseded generic surface declarations for `#app .filter-trigger` and `#app .catalog-category-tabs button`, leaving their later canonical theme surface rule as the single CSS14 owner. It also removed the earlier `#app #decks-screen #new-deck:hover` declaration because the later canonical hover rule sets the same white background. New assertions require exactly one CSS14 rule for each selector.
+
+GitHub Actions run `51616819538` passed the complete workflow, including the standalone rebuild/check, all 22 CSS parses, CSS ownership audit, and Chromium portrait/landscape.
+
+Audit snapshot: 22 stylesheets, 235,026 characters, 1,678 rules, 7,615 declarations, 3,496 important declarations, zero unlayered rules, 244 conflicting selector/property groups and 286 exact repeated groups. Compared with r21, this is one fewer conflict group and two fewer exact-repeat groups. CSS14 is 71,307 characters, 415 rules, 2,049 declarations and 1,169 important declarations (94 fewer characters, no rule-count change, and seven fewer declarations than r21).
+
+This pass removes only declarations superseded later in the same CSS14 layer; the filter trigger's base geometry remains in CSS13, and the final theme surface styling remains in its canonical CSS14 rule. Standalone HTML was rebuilt and verified by the workflow.
