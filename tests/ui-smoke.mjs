@@ -96,6 +96,7 @@ try {
     const name=character?.querySelector('.character-name');
     return {
       orientation:document.querySelector('#app').dataset.layoutOrientation,
+      app:rect('#app'),
       mediaShortHeight:window.matchMedia('(max-height:520px)').matches,
       mediaLandscape:window.matchMedia('(orientation:landscape)').matches,
       row:rect('#setup-screen .opponent-row'),
@@ -110,14 +111,15 @@ try {
     };
   });
   assert.equal(setupCompactLandscape.orientation,'landscape');
-  assert(setupCompactLandscape.row.height>=96 && setupCompactLandscape.row.height<=108,'compact landscape opponent row should stay around 102px: '+JSON.stringify(setupCompactLandscape));
-  assert(setupCompactLandscape.track.height>=96 && setupCompactLandscape.track.height<=108,'compact landscape character rail should stay around 102px: '+JSON.stringify(setupCompactLandscape));
-  assert(setupCompactLandscape.character.width>=84 && setupCompactLandscape.character.width<=92,'compact landscape character tile width should stay near 88px: '+JSON.stringify(setupCompactLandscape));
-  assert(setupCompactLandscape.character.height>=86 && setupCompactLandscape.character.height<=94,'compact landscape character tile height should stay near 90px: '+JSON.stringify(setupCompactLandscape));
-  assert(setupCompactLandscape.portrait && setupCompactLandscape.portrait.width>=46 && setupCompactLandscape.portrait.height>=46,'compact landscape portrait art should remain square and readable');
-  assert(parseFloat(setupCompactLandscape.nameFont)>=8.5,'compact landscape character name should remain readable');
+  assert(setupCompactLandscape.row.height>=74 && setupCompactLandscape.row.height<=82,'compact landscape opponent row should stay around 78px: '+JSON.stringify(setupCompactLandscape));
+  assert(setupCompactLandscape.track.height>=74 && setupCompactLandscape.track.height<=82,'compact landscape character rail should stay around 78px: '+JSON.stringify(setupCompactLandscape));
+  assert(setupCompactLandscape.character.width>=68 && setupCompactLandscape.character.width<=72,'compact landscape character tile width should stay near 70px: '+JSON.stringify(setupCompactLandscape));
+  assert(setupCompactLandscape.character.height>=66 && setupCompactLandscape.character.height<=70,'compact landscape character tile height should stay near 68px: '+JSON.stringify(setupCompactLandscape));
+  assert(setupCompactLandscape.portrait && setupCompactLandscape.portrait.width>=34 && setupCompactLandscape.portrait.height>=34,'compact landscape portrait art should remain square and readable');
+  assert(parseFloat(setupCompactLandscape.nameFont)>=7.5,'compact landscape character name should remain readable');
   assert(setupCompactLandscape.start.y>=setupCompactLandscape.lp.bottom-1,'compact landscape Start must remain below LP choices');
   assert(setupCompactLandscape.start.height<=40,'compact landscape Start remains compact');
+  assert(setupCompactLandscape.start.bottom<=setupCompactLandscape.app.bottom-4,'compact landscape Start must remain fully visible above the viewport bottom: '+JSON.stringify(setupCompactLandscape));
   await page.screenshot({path:resolve(outputDir,'setup-compact-landscape.png'),fullPage:false});
 
   await page.setViewportSize({width:390,height:844});

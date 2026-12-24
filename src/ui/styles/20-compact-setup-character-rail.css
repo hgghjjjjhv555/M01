@@ -3,47 +3,47 @@
 @layer base {
   @media (max-height:520px) {
     #app[data-layout-orientation="landscape"] #setup-screen .setup-shell {
-      gap:8px!important;
-      padding-block:5px 12px!important;
+      gap:6px!important;
+      padding-block:3px 5px!important;
     }
     #app[data-layout-orientation="landscape"] #setup-screen .opponent-panel {
       padding-block:2px!important;
     }
     #app[data-layout-orientation="landscape"] #setup-screen .opponent-row {
-      grid-template-columns:68px minmax(0,1fr)!important;
-      min-height:102px!important;
-      height:102px!important;
+      grid-template-columns:60px minmax(0,1fr)!important;
+      min-height:78px!important;
+      height:78px!important;
     }
     #app[data-layout-orientation="landscape"] #setup-screen .opponent-row .dice-btn {
-      width:68px!important;
-      min-width:68px!important;
-      min-height:88px!important;
-      height:88px!important;
+      width:60px!important;
+      min-width:60px!important;
+      min-height:70px!important;
+      height:70px!important;
       align-self:center!important;
     }
     #app[data-layout-orientation="landscape"] #setup-screen .character-track {
-      height:102px!important;
-      min-height:102px!important;
+      height:78px!important;
+      min-height:78px!important;
       padding-block:2px 7px!important;
       overflow-x:auto!important;
       overflow-y:hidden!important;
     }
     #app[data-layout-orientation="landscape"] #setup-screen .character {
-      flex-basis:88px!important;
-      width:88px!important;
-      min-width:88px!important;
-      height:90px!important;
-      min-height:90px!important;
+      flex-basis:70px!important;
+      width:70px!important;
+      min-width:70px!important;
+      height:68px!important;
+      min-height:68px!important;
       padding:2px!important;
       gap:2px!important;
-      grid-template-rows:48px auto auto!important;
+      grid-template-rows:36px auto auto!important;
     }
     #app[data-layout-orientation="landscape"] #setup-screen .character .character-portrait {
-      width:48px!important;
-      height:48px!important;
+      width:36px!important;
+      height:36px!important;
     }
     #app[data-layout-orientation="landscape"] #setup-screen .character .character-name {
-      font-size:9px!important;
+      font-size:8px!important;
       line-height:1.1!important;
     }
     #app[data-layout-orientation="landscape"] #setup-screen .character .character-deck {
