@@ -253,3 +253,14 @@ Workflow run `51618209395` passed all steps, including standalone rebuild/verifi
 The r24 audit reports 22 stylesheets, 234,897 characters, 1,677 rules, 7,608 declarations, 3,490 important declarations, zero unlayered rules, 242 conflicting selector/property groups and 283 exact repeated groups. Compared with r23, one conflict group was removed. CSS14 is 71,178 characters, 414 rules and 2,042 declarations. Its character/rule count increased slightly because the retained border declaration is now an explicit separate rule; this is an ownership clarity improvement, not a size reduction.
 
 The six theme background ownership checks, one-rule deck-surface selectors, one-rule character geometry selectors, one-rule HUD surfaces, and component ownership checks continue to pass. The branch remains separate from `main`; no merge was performed.
+
+
+## Validation record — 24 December 2026 (r25)
+
+Commit `6969a5bbcc523c8de15095cac634f3fbe6c75c17` transfers the create-deck button's theme surface ownership to CSS17. CSS14 no longer sets the button's background, text color, or border color in either its normal or hover state; CSS17 is the only owner for those values. CSS14 retains exactly one shadow declaration for `#app #decks-screen #new-deck`, preserving the existing elevated appearance without competing with theme colors. The owner audit counts all properties separately for the normal and hover selectors and requires CSS17 count=1 / CSS14 count=0 for background, color, and border-color.
+
+The first run `51619252507` exposed one stale assertion from r22 that still expected the hover selector in CSS14. The CSS implementation was not implicated: the ownership check failed before Chromium. That assertion was corrected in test-only commit `499c61aedd6442d2bf22d7cd578453f5d9496e0f`, and run `51619741912` passed every workflow step, including standalone HTML rebuild/verification, all stylesheet parses, ownership audit, and Chromium portrait/landscape.
+
+The r25 audit reports 22 stylesheets, 234,853 characters, 1,677 rules, 7,599 declarations, 3,481 important declarations, zero unlayered rules, 240 conflicting selector/property groups, and 279 exact repeated groups. Compared with r24, this removes two conflict groups and four exact repeats. CSS14 is 71,134 characters, 414 rules, and 2,033 declarations (44 fewer characters and nine fewer declarations than r24). The report's `newDeckSurfaceCounts` confirms CSS14 owns only one box-shadow declaration and CSS17 owns each of the six theme surface declarations for normal/hover states.
+
+The user's group creation button remains verified as white with dark text in the theme smoke checks. Standalone build and browser validation passed; no merge to main was performed.
