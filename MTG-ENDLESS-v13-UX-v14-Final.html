@@ -1493,6 +1493,7 @@ html[data-theme="dark"], body:has(#app[data-theme="dark"]) {
   --surface-hover:#282d31; --text-main:#f2f3f4; --text-muted:#aab0b5; --text-quiet:#858d94;
   --orb-top:#303438; --orb-bottom:#111315; --orb-progress:#e5e8eb;
   --arena-base:#101214; --accent:#e8ebee; --accent-2:#aeb5bb; --gold:#d8dde1; --own:#aeb5bb; --opp:#777f86; --green:#b8bec3;
+  color-scheme:dark;
 }
 html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   background:#000 !important;
@@ -1603,19 +1604,8 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app #settings-screen .setting-row small { color:var(--text-muted) !important; font-size:11px; }
 body:has(#app[data-theme="amoled"]) #app .settings-group-title { border-color:#242424 !important; }
 
-/* Theme is a single source of truth for the catalog, character-deck list, setup, duel shell and portalled overlays. */
-html[data-theme="dark"] {
-  color-scheme:dark;
-  --surface-0:#0b0c0e; --surface-1:#141618; --surface-2:#1b1e21; --surface-3:#24282c;
-  --surface-card:#17191b; --surface-art:#25292d; --surface-border:#3a4045; --surface-border-strong:#687078;
-  --surface-hover:#282d31; --text-main:#f2f3f4; --text-muted:#aab0b5; --text-quiet:#858d94; --arena-base:#101214;
-}
-html[data-theme="amoled"] {
-  color-scheme:dark;
-  --surface-0:#000; --surface-1:#050505; --surface-2:#090909; --surface-3:#111;
-  --surface-card:#050505; --surface-art:#090909; --surface-border:#292929; --surface-border-strong:#555;
-  --surface-hover:#151515; --text-main:#f5f5f5; --text-muted:#aaa; --text-quiet:#777; --arena-base:#000;
-}
+/* Surface tokens are defined once in the root theme contract above. */
+
 html[data-theme="dark"] body, html[data-theme="dark"] #app,
 html[data-theme="dark"] #app .screen, html[data-theme="dark"] #duel-screen { background-color:var(--surface-0) !important; }
 html[data-theme="amoled"] body, html[data-theme="amoled"] #app,
