@@ -141,3 +141,17 @@ The r15 ownership extraction and expanded Chromium smoke flow passed GitHub Acti
 The r14 extraction reduced CSS14 from 81,377 to 73,761 characters (7,616 fewer, approximately 9.36%). The r15 extraction moved the remaining base game-menu selectors from CSS01/CSS02 into CSS18 and removed the obsolete game-menu-row toggle scaling rules. CSS14 contains no remaining selectors for the extracted custom-select family, game-menu card/row/action surfaces, or the setup LP/start component selectors.
 
 The smoke run uses Chromium mobile/touch emulation. It is not a physical Android device test. Android testing remains open for hardware touch dispatch, scrolling/long-press behavior, portrait/landscape layout, and persistence after app restart.
+
+## Validation record — 24 December 2026 (r16)
+
+The r16 character-template geometry consolidation passed GitHub Actions run `51505680666` on source commit `609a9d10da2e07438a4962ef153db8216ae64f4d`. The workflow-generated standalone HTML sync is commit `d31a3256c7944d9ecf50cc5a63270b31687f1986`.
+
+- All CSS refactor steps passed.
+- The standalone HTML rebuilt from the manifest and `node tools/build-ui.mjs --check` passed.
+- All 22 source stylesheets parsed; zero unlayered rules were found.
+- The CSS ownership audit passed, including one-and-only-one CSS14 rule for each of the four character geometry selectors: the character-template tile, its artwork, the library tile, and its artwork.
+- Chromium portrait and landscape tests passed. The test measured the rendered tile ratio (0.65:1), square image stage (1:1), and text placement below artwork in both the deck editor and character library, using touchscreen navigation to open and close the library.
+
+The geometry cleanup merged the final 0.65:1 tile and 1:1 artwork values into the original component rules and removed two superseded override groups. CSS14 reduced from 73,761 to 72,466 characters (1,295 fewer), from 429 to 421 rules, and from 2,148 to 2,121 declarations. The full stylesheet audit changed from 270 to 258 conflicting selector/property groups and from 329 to 326 exact repeated groups; unlayered rules remain at zero.
+
+The current CSS14 cleanup is partial, not a full rewrite. Other historical cascade conflicts remain and need to be separated into proven, obsolete, and intentional categories before any further removal. Chromium remains device emulation; physical Android validation is still outstanding.
