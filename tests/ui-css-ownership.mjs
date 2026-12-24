@@ -8,6 +8,7 @@ const records = [];
 const fileStats = [];
 const rootThemeVariableCounts = new Map();
 const deckSurfaceRuleCounts = new Map();
+const filterGeometryOwners = new Map();
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
@@ -59,6 +60,11 @@ for (const asset of assets) {
     if (!layerNodes.length) unlayeredRules++;
     for (const selector of splitSelectors(rule.selector)) {
       const normalizedSelector = normalized(selector);
+      if (['.filter-trigger','.filter-trigger-icon','.filter-count'].includes(normalizedSelector)) {
+        const owners=filterGeometryOwners.get(normalizedSelector)||new Set();
+        owners.add(asset.path);
+        filterGeometryOwners.set(normalizedSelector,owners);
+      }
       if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
           ['#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected','#app .library-item','#app .character'].includes(normalizedSelector)) {
         deckSurfaceRuleCounts.set(normalizedSelector,(deckSurfaceRuleCounts.get(normalizedSelector)||0)+1);
@@ -147,6 +153,15 @@ for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
   }
 }
 
+const canonicalFilterGeometrySelectors = ['.filter-trigger','.filter-trigger-icon','.filter-count'];
+for (const selector of canonicalFilterGeometrySelectors) {
+  const owners=filterGeometryOwners.get(selector)||new Set();
+  if (!owners.has('src/ui/styles/13-setup-layout-and-motion.css') ||
+      owners.has('src/ui/styles/14-legacy-consolidated-overrides.css')) {
+    throw new Error('filter geometry must stay in CSS13 and not be duplicated in CSS14: '+selector+' owners='+[...owners].join(', '));
+  }
+}
+
 const canonicalDeckSurfaceSelectors = [
   '#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected',
   '#app .library-item','#app .character'
@@ -225,6 +240,7 @@ const report = {
   characterGeometryRules: Object.fromEntries([...characterGeometryRules].map(([key,value]) => [key,{count:value.count}])),
   rootThemeVariableCounts: Object.fromEntries([...rootThemeVariableCounts].map(([key,value]) => [key,value])),
   deckSurfaceRuleCounts: Object.fromEntries([...deckSurfaceRuleCounts].map(([key,value]) => [key,value])),
+  filterGeometryOwners: Object.fromEntries([...filterGeometryOwners].map(([key,value]) => [key,[...value]])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors
