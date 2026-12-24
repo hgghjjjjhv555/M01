@@ -96,8 +96,12 @@ try {
     const name=character?.querySelector('.character-name');
     return {
       orientation:document.querySelector('#app').dataset.layoutOrientation,
+      mediaShortHeight:window.matchMedia('(max-height:520px)').matches,
+      mediaLandscape:window.matchMedia('(orientation:landscape)').matches,
       row:rect('#setup-screen .opponent-row'),
+      rowStyle:(() => {const s=getComputedStyle(document.querySelector('#setup-screen .opponent-row'));return {height:s.height,minHeight:s.minHeight,paddingTop:s.paddingTop,paddingBottom:s.paddingBottom,boxSizing:s.boxSizing};})(),
       track:rect('#setup-screen .character-track'),
+      trackStyle:(() => {const s=getComputedStyle(document.querySelector('#setup-screen .character-track'));return {height:s.height,minHeight:s.minHeight,paddingTop:s.paddingTop,paddingBottom:s.paddingBottom,boxSizing:s.boxSizing};})(),
       character:rect('#setup-screen .character'),
       portrait:portrait?{width:portrait.getBoundingClientRect().width,height:portrait.getBoundingClientRect().height}:null,
       nameFont:name?getComputedStyle(name).fontSize:null,
