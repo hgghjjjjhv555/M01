@@ -6,6 +6,7 @@ const manifest = JSON.parse(await readFile('src/ui/manifest.json', 'utf8'));
 const assets = manifest.assets.filter(asset => asset.tag === 'style');
 const records = [];
 const fileStats = [];
+const rootThemeVariableCounts = new Map();
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
@@ -70,6 +71,11 @@ for (const asset of assets) {
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
       rule.walkDecls(decl => {
+        if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+            ['html[data-theme="dark"]','html[data-theme="amoled"]'].includes(normalized(selector))) {
+          const key = [normalized(selector), decl.prop.toLowerCase()].join('\u001f');
+          rootThemeVariableCounts.set(key, (rootThemeVariableCounts.get(key) || 0) + 1);
+        }
         declarations++;
         if (decl.important) important++;
         records.push({
@@ -136,6 +142,18 @@ for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
   }
 }
 
+const rootThemeProperties = [
+  '--surface-0','--surface-1','--surface-2','--surface-3',
+  '--surface-card','--surface-art','--surface-border','--surface-border-strong',
+  '--surface-hover','--text-main','--text-muted','--text-quiet','--arena-base','color-scheme'
+];
+for (const selector of ['html[data-theme="dark"]','html[data-theme="amoled"]']) {
+  for (const property of rootThemeProperties) {
+    const count = rootThemeVariableCounts.get([selector,property].join('\u001f')) || 0;
+    if (count !== 1) throw new Error('root theme token must be declared once in CSS14: '+selector+' '+property+' count='+count);
+  }
+}
+
 const byProperty = new Map();
 for (const item of records) {
   const key = [item.selector, item.property, item.conditions].join('\u001f');
@@ -191,6 +209,7 @@ const report = {
   files: byFile,
   componentOwnership: Object.fromEntries(Object.entries(componentOwners).map(([key,value]) => [key,[...value]])),
   characterGeometryRules: Object.fromEntries([...characterGeometryRules].map(([key,value]) => [key,{count:value.count}])),
+  rootThemeVariableCounts: Object.fromEntries([...rootThemeVariableCounts].map(([key,value]) => [key,value])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors
