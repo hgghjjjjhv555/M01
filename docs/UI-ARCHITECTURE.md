@@ -34,6 +34,10 @@ The check mode verifies all template tokens, parses each classic script without 
 
 Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The measured portrait mat projected about 6px beyond the viewport edges, and the landscape mat projected about 10px into the hand row. r6 scales only the portrait mat by 3%, lifts the landscape mat by 22px in stage padding, moving its centered projection up about 11px, and adds regression assertions for viewport containment and no mat/hand overlap.
 
+## Compact landscape setup rail ownership extraction
+
+`tools/refactor-compact-setup-rail-css.mjs` removes historical compact-landscape setup shell, opponent row, character track, character tile and portrait declarations from CSS14. `20-compact-setup-character-rail.css` becomes their single owner: a 102px opponent row/track, 88×90px character tiles, square 48px portraits and readable 9px names. Chromium validates this layout at 844×390 and confirms the LP choices and Start action remain separated.
+
 ## Card detail overlay ownership extraction
 
 `tools/refactor-card-detail-css.mjs` moves card-detail overlay/panel/art/copy/close selectors and the `mtgDetailIn` keyframe from CSS14 into `19-card-detail-overlay.css`, while leaving duel HUD visibility rules in their original owner. CSS19 defines the responsive side-panel width/height, theme surfaces and a 44×44 close target. Chromium opens details in portrait and landscape, checks panel bounds and Dark/AMOLED colors, and closes the sheet by touch.

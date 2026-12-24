@@ -82,6 +82,40 @@ try {
   assert.equal(setupLandscape.choices.length,2,'landscape must retain both LP choices');
   await page.screenshot({path:resolve(outputDir,'setup-landscape.png'),fullPage:false});
 
+  await page.setViewportSize({width:844,height:390});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
+  await page.waitForTimeout(220);
+  const setupCompactLandscape = await page.evaluate(() => {
+    const rect=selector=>{
+      const el=document.querySelector(selector),r=el.getBoundingClientRect();
+      return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};
+    };
+    const character=document.querySelector('#setup-screen .character');
+    const portrait=character?.querySelector('.character-portrait');
+    const name=character?.querySelector('.character-name');
+    return {
+      orientation:document.querySelector('#app').dataset.layoutOrientation,
+      row:rect('#setup-screen .opponent-row'),
+      track:rect('#setup-screen .character-track'),
+      character:rect('#setup-screen .character'),
+      portrait:portrait?{width:portrait.getBoundingClientRect().width,height:portrait.getBoundingClientRect().height}:null,
+      nameFont:name?getComputedStyle(name).fontSize:null,
+      lp:rect('#setup-screen .setup-bottom>.lp-panel'),
+      start:rect('#setup-screen #start-duel')
+    };
+  });
+  assert.equal(setupCompactLandscape.orientation,'landscape');
+  assert(setupCompactLandscape.row.height>=96 && setupCompactLandscape.row.height<=108,'compact landscape opponent row should stay around 102px');
+  assert(setupCompactLandscape.track.height>=96 && setupCompactLandscape.track.height<=108,'compact landscape character rail should stay around 102px');
+  assert(setupCompactLandscape.character.width>=84 && setupCompactLandscape.character.width<=92,'compact landscape character tile width should stay near 88px');
+  assert(setupCompactLandscape.character.height>=86 && setupCompactLandscape.character.height<=94,'compact landscape character tile height should stay near 90px');
+  assert(setupCompactLandscape.portrait && setupCompactLandscape.portrait.width>=46 && setupCompactLandscape.portrait.height>=46,'compact landscape portrait art should remain square and readable');
+  assert(parseFloat(setupCompactLandscape.nameFont)>=8.5,'compact landscape character name should remain readable');
+  assert(setupCompactLandscape.start.y>=setupCompactLandscape.lp.bottom-1,'compact landscape Start must remain below LP choices');
+  assert(setupCompactLandscape.start.height<=40,'compact landscape Start remains compact');
+  await page.screenshot({path:resolve(outputDir,'setup-compact-landscape.png'),fullPage:false});
+
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(() => window.MTGOrientation?.apply());
   await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
@@ -363,7 +397,7 @@ try {
   assert.equal(detailThemeReport.amoled.close,'rgb(5, 5, 5)');
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', setupPortrait, setupLandscape, portrait, landscape, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
 } finally {
   await browser.close();
 }
