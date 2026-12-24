@@ -614,7 +614,8 @@ html,body{width:100%;height:100%;overflow:hidden}
 <style data-file="11-buttons-and-controls.css">
 @layer base {
 button{color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,input:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+button:focus-visible,
+input:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 button:disabled{opacity:.38;cursor:not-allowed}
 .btn{padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:13px}
 .btn:hover{background:rgba(255,255,255,.13)}
@@ -626,15 +627,18 @@ button:disabled{opacity:.38;cursor:not-allowed}
 .btn.pill{border-radius:999px;padding-inline:22px}
 .strip-arrow{height:74px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center}
 .filter-option{padding:9px 12px;min-height:38px;border-radius:10px;background:transparent;text-align:right;font-size:12px;color:#d6dbe1;display:flex;justify-content:space-between;align-items:center}
-.filter-option.active,.filter-option:hover{background:rgba(255,255,255,.13);color:white}
+.filter-option.active,
+.filter-option:hover{background:rgba(255,255,255,.13);color:white}
 .filter-option:first-child{font-weight:900}
 .lp-choice{border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:900;direction:ltr}
 .lp-choice.selected{background:#f3f5f7;color:#11161c;border-color:white;box-shadow:0 6px 20px rgba(255,255,255,.12)}
 .search-wrap input{background:transparent;border:0;outline:0;color:white;width:100%;min-width:0;font-size:12px}
-.filter-tabs,.subfilter-tabs{padding-bottom:2px}
+.filter-tabs,
+.subfilter-tabs{padding-bottom:2px}
 .deck-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .deck-tabs::-webkit-scrollbar{display:none}
-.filter-tab,.subfilter-tab{background:rgba(255,255,255,.045);border:1px solid var(--line);font-weight:800;color:#bac3cd}
+.filter-tab,
+.subfilter-tab{background:rgba(255,255,255,.045);border:1px solid var(--line);font-weight:800;color:#bac3cd}
 .deck-tab{white-space:nowrap;min-height:35px;padding:7px 13px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:10px;font-weight:800;color:#bac3cd}
 .deck-tab.active{background:#f0f2f4;color:#11161c;border-color:#fff}
 .duel-tools .icon-btn{height:36px;min-width:36px;border-radius:10px}
@@ -645,15 +649,24 @@ button:disabled{opacity:.38;cursor:not-allowed}
 .sheet-action.danger{color:#ffc0c8;border-color:rgba(214,46,72,.34)}
 .toggle{padding:3px;display:flex;align-items:center}
 .toggle:after{content:"";transition:transform .18s}
-button,select,input{font:inherit}
+button,
+select,
+input{font:inherit}
 .icon-btn{padding:0}
 .icon-btn:hover{background:rgba(255,255,255,.14)}
-.icon-btn:active,.circle-btn:active{transform:scale(.94)}
-.btn:active,.filter-tab:active,.subfilter-tab:active,.deck-tab:active,.sheet-action:active{transform:scale(.975)}
+.icon-btn:active,
+.circle-btn:active{transform:scale(.94)}
+.btn:active,
+.filter-tab:active,
+.subfilter-tab:active,
+.deck-tab:active,
+.sheet-action:active{transform:scale(.975)}
 .field-select{height:38px;min-width:0;border:1px solid var(--line2);background:#111820;color:#f5f7f9;padding:0 11px;font-size:11px;outline:none}
 .setting-select{height:38px;border:1px solid var(--line2);background:#111820;color:#f5f7f9;padding:0 11px;font-size:11px;outline:none}
 .advanced-select{border:1px solid var(--line2);outline:none}
-.field-select:focus,.setting-select:focus,.advanced-select:focus{border-color:#ffffff77}
+.field-select:focus,
+.setting-select:focus,
+.advanced-select:focus{border-color:#ffffff77}
 .character.selected{border-color:#ffffffbb;background:linear-gradient(145deg,#ffffff21,#ffffff08);box-shadow:0 0 0 2px #ffffff12,0 6px 18px #0006}
 .selected-opponent-card{padding:9px 12px;min-height:58px;border-radius:15px;display:flex;align-items:center;gap:10px}
 .selected-opponent-card .character-portrait{width:36px;height:36px;flex:none}
@@ -661,14 +674,15 @@ button,select,input{font:inherit}
 .selected-opponent-card small{display:block;color:var(--quiet);font-size:8px}
 .lp-choice{min-width:84px;min-height:38px;border-radius:999px;font-size:15px}
 .deck-edit-button{border-radius:999px}
-.filter-tabs::-webkit-scrollbar,.subfilter-tabs::-webkit-scrollbar{display:none}
-.filter-tab,.subfilter-tab{font-size:10px}
+.filter-tabs::-webkit-scrollbar,
+.subfilter-tabs::-webkit-scrollbar{display:none}
+.filter-tab,
+.subfilter-tab{font-size:10px}
 .advanced-select{max-width:145px;padding-inline:8px}
 .card-pager button{min-width:74px;font-size:9px}
 .card-pager button:disabled{opacity:.28}
 .editor-add-target select{height:29px}
 .library-item.selected{border-color:#fff;background:#ffffff1b}
-.game-menu-row .toggle{transform:scale(.82);transform-origin:left center}
 .exit-actions button{flex:1;font-size:10px;font-weight:800}
 .setting-row .toggle{flex:none}
 .setting-row .setting-select{font-size:9px}
@@ -677,7 +691,8 @@ button,select,input{font:inherit}
 .icon-btn{width:38px;height:38px;min-width:38px;display:grid;place-items:center}
 .btn.small{min-height:32px;padding:7px 14px;font-size:10px}
 .filter-tabs{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.filter-tab,.subfilter-tab{white-space:nowrap}
+.filter-tab,
+.subfilter-tab{white-space:nowrap}
 .subfilter-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;min-height:25px}
 .card-pager button{min-height:29px;padding:4px 13px;background:#1a2931;border:1px solid #c9e6e32b;color:#e2efed}
 .setting-row .setting-select{max-width:50%}
@@ -701,18 +716,35 @@ button,select,input{font:inherit}
 .catalog-selection-bar .btn{min-height:35px;padding:7px 16px}
 .modal-field-label input{height:40px;border:1px solid #d4ebe533;border-radius:10px;background:#071219;color:#eff7f4;padding:0 12px;outline:none}
 .modal-field-label input:focus{border-color:#d6f0e8a0}
-html,body,#app,button,input,select,textarea{font-family:var(--ui-font)}
+html,
+body,
+#app,
+button,
+input,
+select,
+textarea{font-family:var(--ui-font)}
 .btn{border-radius:999px;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
-.icon-btn,.filter-tab,.subfilter-tab{transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.icon-btn,
+.filter-tab,
+.subfilter-tab{transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
 .deck-tab{border-radius:999px;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
-.sheet-action,.game-menu-action{transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
-.setting-select,.advanced-select,.field-select,.card-pager button{border-radius:999px;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.sheet-action{transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.setting-select,
+.advanced-select,
+.field-select,
+.card-pager button{border-radius:999px;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
 .btn{border:1px solid rgba(218,238,239,.20);background:linear-gradient(140deg,#ffffff16,#ffffff08);box-shadow:0 5px 18px #0003}
-.btn.primary,.btn.pill{background:linear-gradient(135deg,#f6fbfb,#d5e7e5);color:#101a20;border-color:#ffffff}
-.btn:hover,.icon-btn:hover,.filter-tab:hover,.subfilter-tab:hover{border-color:#9bd9d188;box-shadow:0 6px 22px #0005,0 0 0 2px #9bd9d10d}
+.btn.primary,
+.btn.pill{background:linear-gradient(135deg,#f6fbfb,#d5e7e5);color:#101a20;border-color:#ffffff}
+.btn:hover,
+.icon-btn:hover,
+.filter-tab:hover,
+.subfilter-tab:hover{border-color:#9bd9d188;box-shadow:0 6px 22px #0005,0 0 0 2px #9bd9d10d}
 .icon-btn{border-radius:50%;background:linear-gradient(145deg,#263945,#111a22);border:1px solid #d8eeee33}
-.filter-tab,.subfilter-tab{min-height:29px;padding:5px 14px;border-radius:999px}
-.filter-tab.active,.subfilter-tab.active{background:#e8f4f2;color:#0e1a20;border-color:#fff;box-shadow:0 4px 15px #bde6df22}
+.filter-tab,
+.subfilter-tab{min-height:29px;padding:5px 14px;border-radius:999px}
+.filter-tab.active,
+.subfilter-tab.active{background:#e8f4f2;color:#0e1a20;border-color:#fff;box-shadow:0 4px 15px #bde6df22}
 .advanced-select{height:30px;min-width:100px;padding:4px 11px;background:#111d26;border-color:#d5eeee2b;color:#dcebea;font-size:9px}
 .setting-row .setting-select{width:118px;height:34px;border-radius:999px;background:#09151c;color:#e2efec;border:1px solid #d1eae833;padding:4px 10px}
 .toggle{width:43px;height:25px;border-radius:999px;background:#35414a;opacity:1;border:1px solid #ffffff28}
@@ -1013,7 +1045,7 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
 
   .selected-opponent-card > div { min-width: 0; }
   .selected-opponent-card b,
-  .selected-opponent-card small {
+.selected-opponent-card small {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1084,9 +1116,9 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
 
   /* RTL copy and LTR numeric/icon tokens are isolated instead of fighting each other. */
   .btn,
-  .filter-trigger,
-  .filter-tab,
-  .subfilter-tab {
+.filter-trigger,
+.filter-tab,
+.subfilter-tab {
     direction: rtl;
     unicode-bidi: isolate;
   }
@@ -1098,7 +1130,7 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   }
 
   .btn > .icon,
-  .filter-trigger-icon .icon {
+.filter-trigger-icon .icon {
     flex: 0 0 auto;
     pointer-events: none;
   }
@@ -1134,14 +1166,14 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   }
 
   .catalog-category-tabs,
-  .filter-tabs,
-  .subfilter-tabs {
+.filter-tabs,
+.subfilter-tabs {
     direction: rtl;
     align-items: center;
   }
 
   .filter-tab,
-  .subfilter-tab {
+.subfilter-tab {
     text-align: center;
     unicode-bidi: plaintext;
     flex: 0 0 auto;
@@ -1202,7 +1234,7 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
 
     .you-copy { min-width: 0; }
     .you-copy b,
-    .you-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.you-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .you-panel .field-select { width: 100%; min-width: 0; }
 
     .opponent-row { grid-template-columns: 64px minmax(0, 1fr); }
@@ -1216,7 +1248,7 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
     }
 
     .selected-opponent-card,
-    .lp-panel { width: 100%; min-width: 0; min-height: 56px; padding: 8px; }
+.lp-panel { width: 100%; min-width: 0; min-height: 56px; padding: 8px; }
 
     .lp-options { gap: 5px; }
     .lp-choice { min-width: 0; min-height: 40px; flex: 1 1 0; padding-inline: 8px; font-size: 14px; }
@@ -1235,7 +1267,9 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+*::before,
+*::after {
       scroll-behavior: auto !important;
       animation-duration: .01ms !important;
       animation-iteration-count: 1 !important;
@@ -1263,23 +1297,23 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   }
 
   #home-screen .home-layout,
-  #home-screen .home-nav,
-  #home-screen .home-brand {
+#home-screen .home-nav,
+#home-screen .home-brand {
     min-width: 0;
     max-width: 100%;
   }
 
   /* Prevent off-canvas decorative content from enlarging any page's scroll box. */
   .screen::before,
-  .screen::after {
+.screen::after {
     pointer-events: none;
   }
 
   .screen-scroll,
-  .home-layout,
-  .deck-workspace,
-  .catalog-panel,
-  .active-deck-panel {
+.home-layout,
+.deck-workspace,
+.catalog-panel,
+.active-deck-panel {
     min-width: 0;
   }
 }
@@ -1309,16 +1343,15 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   /* Coarse-pointer controls receive a real 44px minimum hit area without resizing icons. */
   @media (pointer: coarse) {
     .btn,
-    .btn.small,
-    .filter-trigger,
-    .reset-filter-btn,
-    .filter-tab,
-    .subfilter-tab,
-    .deck-tab,
-    .sheet-action,
-    .card-pager button,
-    .game-menu-action,
-    .exit-actions button {
+.btn.small,
+.filter-trigger,
+.reset-filter-btn,
+.filter-tab,
+.subfilter-tab,
+.deck-tab,
+.sheet-action,
+.card-pager button,
+.exit-actions button {
       min-height: 44px;
     }
 
@@ -1331,16 +1364,16 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
     }
 
     .field-select,
-    .setting-select,
-    .advanced-select {
+.setting-select,
+.advanced-select {
       min-height: 44px;
       height: 44px;
     }
 
     .you-panel .circle-btn,
-    .opponent-row .dice-btn,
-    .catalog-selection-bar .btn,
-    .lp-choice {
+.opponent-row .dice-btn,
+.catalog-selection-bar .btn,
+.lp-choice {
       min-height: 44px;
     }
 
@@ -1407,10 +1440,6 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
     .toggle.on::after {
       background: #15323a;
       transform: translateX(-18px);
-    }
-
-    .game-menu-row .toggle {
-      transform: none;
     }
   }
 }
@@ -1490,7 +1519,21 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app[data-theme="dark"] .arena-mat { background-color:var(--surface-0) !important; }
 #app[data-theme="amoled"] .screen, #app[data-theme="amoled"] .duel-shell,
 #app[data-theme="amoled"] .arena-mat { background-color:#000 !important; }
-#app .deck-tile, #app .library-item, #app .character, #app .you-panel, #app .opponent-panel, #app .lp-panel, #app .deck-summary, #app .deck-overview-card, #app .catalog-panel, #app .active-deck-panel, #app .catalog-selection-bar, #app .catalog-filter-drawer, #app .filter-popover, #app .modal-card, #app .sheet, #app .detail-panel {
+#app .deck-tile,
+#app .library-item,
+#app .character,
+#app .you-panel,
+#app .opponent-panel,
+#app .deck-summary,
+#app .deck-overview-card,
+#app .catalog-panel,
+#app .active-deck-panel,
+#app .catalog-selection-bar,
+#app .catalog-filter-drawer,
+#app .filter-popover,
+#app .modal-card,
+#app .sheet,
+#app .detail-panel {
   color:var(--text-main) !important; background:var(--surface-1) !important;
   border-color:var(--surface-border) !important;
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
@@ -1507,11 +1550,15 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .deck-tile-copy small, #app .library-item small,
 #app .character-deck, #app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
 #app .deck-list-tools>span, #app .deck-list-title small { color:var(--text-muted) !important; }
-#app .filter-tab, #app .subfilter-tab, #app .catalog-category-tabs button,
-#app .filter-trigger, #app .dice-btn, #app .lp-choice:not(.selected) {
+#app .filter-tab,
+#app .subfilter-tab,
+#app .catalog-category-tabs button,
+#app .filter-trigger,
+#app .dice-btn {
   color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
 }
-#app .filter-tab.active, #app .subfilter-tab.active, #app .lp-choice.selected {
+#app .filter-tab.active,
+#app .subfilter-tab.active {
   background:#f1f3f4 !important; color:#111315 !important; border-color:#fff !important; box-shadow:none !important;
 }
 #app .catalog-card.added { background:#ffffff10 !important; border-color:#dfe3e6 !important; box-shadow:0 0 0 1px #ffffff24,0 4px 15px #0007 !important; }
@@ -1519,10 +1566,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .search-wrap, #app input:not([type=range]):not([type=file]), #app textarea {
   color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
 }
-#app .custom-select-trigger, #app .custom-select-menu, #app .custom-select-option {
-  color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
-}
-#app .custom-select-option[aria-selected="true"] { background:#f1f3f4 !important; color:#111315 !important; }
 #app .home-action-icon { background:var(--surface-2) !important; color:var(--text-main) !important; }
 #app .match-action { border-color:var(--surface-border-strong) !important; }
 #app button:focus-visible { outline-color:var(--text-main) !important; }
@@ -1568,8 +1611,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app #settings-screen .setting-row > div:first-child { flex:1 1 auto; min-width:0; }
 #app #settings-screen .setting-row b { color:var(--text-main) !important; font-size:15px; }
 #app #settings-screen .setting-row small { color:var(--text-muted) !important; font-size:11px; }
-body:has(#app[data-theme="dark"]) .custom-select-menu { background:#17191b !important; color:#f2f3f4 !important; border-color:#555d63 !important; }
-body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; color:#f5f5f5 !important; border-color:#383838 !important; }
 body:has(#app[data-theme="amoled"]) #app .settings-group-title { border-color:#242424 !important; }
 
 /* Theme is a single source of truth for the catalog, character-deck list, setup, duel shell and portalled overlays. */
@@ -1616,15 +1657,6 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 #app .deck-detail-head { background:linear-gradient(180deg,var(--surface-0) 75%,transparent) !important; }
 
 /* Menus are portalled to body; use the root theme attribute instead of #app ancestry. */
-html[data-theme="dark"] .custom-select-menu,
-html[data-theme="dark"] .custom-select-option { color:#f2f3f4 !important; }
-html[data-theme="dark"] .custom-select-menu { background:#141618 !important; border-color:#3a4045 !important; box-shadow:0 18px 48px #000d !important; }
-html[data-theme="dark"] .custom-select-option:hover { background:#282d31 !important; }
-html[data-theme="dark"] .custom-select-option[aria-selected="true"] { background:#f1f3f4 !important; color:#111315 !important; }
-html[data-theme="amoled"] .custom-select-menu { background:#000 !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:0 18px 48px #000 !important; }
-html[data-theme="amoled"] .custom-select-option { background:transparent !important; color:#f5f5f5 !important; }
-html[data-theme="amoled"] .custom-select-option:hover { background:#151515 !important; }
-html[data-theme="amoled"] .custom-select-option[aria-selected="true"] { background:#f5f5f5 !important; color:#000 !important; }
 
 /* Strip the previous navy/gold/purple board skin from every CSS layer; the canvas renderer already follows the theme. */
 #app #duel-screen, #app .duel-shell { background:var(--surface-0) !important; }
@@ -1897,38 +1929,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 }
 
 /* Native Android select popups are replaced by in-page themed listboxes. */
-.custom-select-shell { position:relative; display:inline-flex; min-width:0; vertical-align:middle; }
-.custom-select-shell.is-setting-select { width:min(48%,170px); min-width:108px; max-width:52%; flex:0 0 auto; }
-.custom-select-shell.is-advanced-select { width:100%; min-width:0; max-width:none; }
-.custom-select-shell.is-field-select { width:100%; min-width:0; }
-.custom-select-shell .custom-select-trigger {
-  appearance:none; -webkit-appearance:none; position:relative; width:100%; min-width:0; min-height:40px;
-  display:flex; align-items:center; justify-content:space-between; gap:22px; padding:0 13px 0 34px;
-  border:1px solid rgba(229,242,244,.22); border-radius:13px; background:rgba(255,255,255,.055);
-  color:#f4f6f7; font:inherit; font-size:inherit; line-height:1.3; text-align:start; direction:inherit;
-  box-shadow:none; cursor:pointer; touch-action:manipulation;
-}
-.custom-select-shell.is-advanced-select .custom-select-trigger { min-height:38px; padding-inline:11px 29px; border-radius:12px; font-size:10px; }
-.custom-select-shell.is-field-select .custom-select-trigger { min-height:40px; border-radius:12px; }
-.custom-select-shell.is-setting-select .custom-select-trigger { min-height:40px; border-radius:12px; font-size:11px; }
-.custom-select-value { display:block; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.custom-select-chevron { position:absolute; inset-inline-end:11px; top:50%; width:8px; height:8px; border-inline-end:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-68%) rotate(45deg); opacity:.84; pointer-events:none; }
-.custom-select-trigger[aria-expanded="true"] .custom-select-chevron { transform:translateY(-28%) rotate(225deg); }
-.native-select-source { position:absolute !important; width:1px !important; height:1px !important; min-width:0 !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; clip-path:inset(50%) !important; white-space:nowrap !important; border:0 !important; opacity:0 !important; pointer-events:none !important; }
-.custom-select-menu {
-  position:fixed; z-index:100000; display:flex; flex-direction:column; gap:2px; max-height:min(58dvh,420px);
-  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
-  padding:6px; border:1px solid #59646b; border-radius:16px; color:#f4f5f6;
-  background:linear-gradient(160deg,#1b1d1f,#101214); box-shadow:0 18px 48px #000d,0 0 0 1px #ffffff0a;
-  scrollbar-width:thin; touch-action:pan-y;
-}
-.custom-select-option { width:100%; min-height:42px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; border:0; border-radius:10px; background:transparent; color:#e9ecee; font:inherit; font-size:13px; text-align:start; white-space:normal; overflow-wrap:anywhere; cursor:pointer; touch-action:manipulation; }
-.custom-select-option[aria-selected="true"] { background:#f4f5f6; color:#111315; font-weight:800; }
-.custom-select-option:disabled { opacity:.35; cursor:not-allowed; }
-.custom-select-option:focus-visible { outline:2px solid #fff; outline-offset:-3px; }
-.custom-select-shell:focus-within .custom-select-trigger { border-color:#e9eef0; }
-.custom-select-menu[hidden] { display:none !important; }
-@media (max-width:380px) { .custom-select-shell.is-setting-select { min-width:100px; width:46%; } .custom-select-option { min-height:44px; font-size:12px; } }
 
 /* Neutral dark and true black AMOLED appearances. */
 #app[data-theme="dark"] { background:#0b0c0e; }
@@ -1938,8 +1938,7 @@ body:has(#app[data-theme="dark"]) { background:#0b0c0e !important; }
 #app[data-theme="dark"] #duel-screen { background:linear-gradient(180deg,#111315,#08090a) !important; }
 #app[data-theme="dark"] .catalog-selection-bar,
 #app[data-theme="dark"] .catalog-filter-drawer,
-#app[data-theme="dark"] .opponent-panel,
-#app[data-theme="dark"] .lp-panel { background:#141618 !important; }
+#app[data-theme="dark"] .opponent-panel { background:#141618 !important; }
 #app[data-theme="amoled"] { background:#000 !important; color:#f6f6f6; }
 #app[data-theme="amoled"]::before { display:none !important; }
 body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { background:#000 !important; }
@@ -1951,14 +1950,9 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
 #app[data-theme="amoled"] .catalog-filter-drawer,
 #app[data-theme="amoled"] .opponent-panel,
 #app[data-theme="amoled"] .selected-opponent-card,
-#app[data-theme="amoled"] .lp-panel,
 #app[data-theme="amoled"] .you-panel,
 #app[data-theme="amoled"] .deck-tile,
-#app[data-theme="amoled"] .modal-card,
-#app[data-theme="amoled"] .game-menu-card { background:#050505 !important; border-color:#292929 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-#app[data-theme="amoled"] .custom-select-menu { background:#050505; border-color:#303030; }
-#app[data-theme="amoled"] .custom-select-trigger { background:#080808; border-color:#333; }
-#app[data-theme="amoled"] .custom-select-option[aria-selected="true"] { background:#f5f5f5; color:#000; }
+#app[data-theme="amoled"] .modal-card { background:#050505 !important; border-color:#292929 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 #app[data-theme="amoled"] .filter-tab:not(.active),
 #app[data-theme="amoled"] .subfilter-tab:not(.active) { background:#060606; }
 
@@ -1966,17 +1960,9 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
 #setup-screen .opponent-panel::before,
 #setup-screen .opponent-panel::after { display:none !important; }
 #setup-screen .setup-bottom > .selected-opponent-card { min-width:0; }
-#settings-screen .setting-row .custom-select-shell { flex:0 0 min(48%,170px); }
-#deck-detail-screen .target-select-label .custom-select-shell { width:min(120px,40vw); }
-#app[data-language="en"] .custom-select-option { text-align:left; direction:ltr; }
-#app[data-language="en"] .custom-select-trigger { text-align:left; direction:ltr; padding:0 34px 0 13px; }
-#app[data-language="en"] .custom-select-chevron { inset-inline-start:auto; inset-inline-end:12px; }
 #settings-screen .setting-row > div:first-child { flex:1 1 auto; }
 
-@media (pointer:coarse) { .custom-select-trigger { min-height:44px !important; } #setup-screen .setup-bottom > .selected-opponent-card { min-height:54px !important; } }
-@media (prefers-reduced-motion:reduce) {
-  .custom-select-menu, .custom-select-option { transition:none !important; animation:none !important; }
-}
+@media (pointer:coarse) { #setup-screen .setup-bottom > .selected-opponent-card { min-height:54px !important; } }
 }
 
 @layer app-overrides {
@@ -1997,9 +1983,6 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
   #settings-screen .setting-row > div:first-child { gap:5px; }
   #settings-screen .setting-row b, #settings-screen .music-control b { font-size:17px; line-height:1.4; }
   #settings-screen .setting-row small, #settings-screen .music-control small { font-size:12px; line-height:1.45; }
-  #settings-screen .setting-row .custom-select-shell { width:min(46%,320px); min-width:min(42%,260px); max-width:48%; flex:0 0 min(46%,320px); }
-  #settings-screen .setting-row .custom-select-trigger { min-height:56px; padding-inline:17px 42px; border-radius:19px; font-size:16px; }
-  #settings-screen .setting-row .custom-select-chevron { width:10px; height:10px; inset-inline-end:16px; }
 
   #settings-screen .settings-audio { margin-top:8px; padding:18px 0 8px; }
   #settings-screen .settings-audio h2 { font-size:21px; margin-bottom:8px; }
@@ -2019,7 +2002,6 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
     #settings-screen .setting-row { min-height:68px; }
     #settings-screen .setting-row b { font-size:15px; }
     #settings-screen .setting-row small { font-size:10px; }
-    #settings-screen .setting-row .custom-select-trigger { min-height:48px; font-size:14px; }
     #settings-screen .settings-audio { padding-top:12px; }
     #settings-screen .settings-audio h2 { font-size:18px; }
     #settings-screen .audio-sound-row { min-height:64px; }
@@ -2030,18 +2012,12 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
     #settings-screen .setting-row { gap:10px; }
     #settings-screen .setting-row b { font-size:15px; }
     #settings-screen .setting-row small { font-size:11px; }
-    #settings-screen .setting-row .custom-select-shell { width:46%; min-width:0; flex-basis:46%; }
-    #settings-screen .setting-row .custom-select-trigger { min-height:50px; padding-inline:12px 34px; font-size:14px; }
-    #settings-screen .setting-row .custom-select-chevron { inset-inline-end:12px; }
     #settings-screen .music-volume-row { grid-template-columns:auto minmax(70px,1fr) 42px; gap:8px; font-size:13px; }
   }
 }
 
 @layer app-overrides {
 /* Portaled listboxes live under body, so theme them independently of #app ancestry. */
-body:has(#app[data-theme="dark"]) .custom-select-menu { background:#141618 !important; background-image:none !important; border-color:#3a4045 !important; color:#f2f3f4 !important; }
-body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; background-image:none !important; border-color:#292929 !important; color:#f5f5f5 !important; }
-body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] { background:#f5f5f5 !important; color:#000 !important; }
 }
 
 @layer base {
@@ -2178,7 +2154,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   #setup-screen .you-identity > b { order:0; font-size:12px !important; line-height:1.1; }
   #setup-screen .you-identity > .you-avatar { order:1; width:58px !important; height:58px !important; min-width:58px !important; min-height:58px !important; margin:2px 0 !important; }
   #setup-screen .you-identity > small { order:2; max-width:100%; font-size:8px !important; line-height:1.2; text-align:center; white-space:normal !important; overflow-wrap:anywhere; }
-  #setup-screen .you-panel > .custom-select-shell { grid-area:deck; width:100% !important; min-width:0 !important; }
   #setup-screen #user-deck-select { width:100% !important; min-width:0 !important; }
   #setup-screen #open-character-library { grid-area:library; width:44px !important; min-width:44px !important; height:44px !important; }
   @media (orientation:landscape) and (max-height:520px) {
@@ -2641,7 +2616,32 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 }
 }
 </style>
-<style data-file="17-cascade-ownership-and-component-fixes.css">/* High-priority component corrections.
+<style data-file="17-cascade-ownership-and-component-fixes.css">
+
+@layer app-overrides {
+#app .lp-panel {
+  color:var(--text-main) !important; background:var(--surface-1) !important;
+  border-color:var(--surface-border) !important;
+  box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+}
+}
+@layer app-overrides {
+#app .lp-choice:not(.selected) {
+  color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
+}
+}
+@layer app-overrides {
+#app .lp-choice.selected {
+  background:#f1f3f4 !important; color:#111315 !important; border-color:#fff !important; box-shadow:none !important;
+}
+}
+@layer app-overrides {
+#app[data-theme="dark"] .lp-panel { background:#141618 !important; }
+}
+@layer app-overrides {
+#app[data-theme="amoled"] .lp-panel { background:#050505 !important; border-color:#292929 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+}
+/* High-priority component corrections.
    Legacy controls and board declarations use !important in @layer base.
    Important declarations reverse layer priority, so these repairs intentionally
    live in the same earliest layer and come after the legacy declarations. */
@@ -2876,18 +2876,17 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 
   /* Neutralize the old teal gradients on interface chrome, not card artwork. */
   #app .icon-btn:not(.add-deck-icon):not(.deck-add-button):not(#open-game-settings),
-  #app .btn:not(.primary):not(.danger):not(.danger-soft),
-  #app .btn.pill:not(.primary),
-  #app .sheet-action,
-  #app .filter-trigger,
-  #app .filter-tab:not(.active),
-  #app .subfilter-tab:not(.active),
-  #app .deck-tab:not(.active),
-  #app .game-menu-action,
-  #app .setting-select,
-  #app .field-select,
-  #app .advanced-select,
-  #app .home-action-icon {
+#app .btn:not(.primary):not(.danger):not(.danger-soft),
+#app .btn.pill:not(.primary),
+#app .sheet-action,
+#app .filter-trigger,
+#app .filter-tab:not(.active),
+#app .subfilter-tab:not(.active),
+#app .deck-tab:not(.active),
+#app .setting-select,
+#app .field-select,
+#app .advanced-select,
+#app .home-action-icon {
     color:var(--text-main)!important;
     background:var(--surface-2)!important;background-image:none!important;
     border-color:var(--surface-border)!important;box-shadow:none!important;
@@ -3022,12 +3021,10 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
      dice itself remains a naked icon with no visible capsule. */
   @media (pointer:coarse) {
     #app #setup-screen .screen-head > [data-go="decks"],
-    #app #setup-screen .you-panel .custom-select-trigger,
-    #app #setup-screen .you-panel .circle-btn,
-    #app #setup-screen .setup-bottom .lp-choice {
+#app #setup-screen .you-panel .circle-btn,
+#app #setup-screen .setup-bottom .lp-choice {
       min-height:44px!important;height:44px!important;
     }
-    #app #setup-screen .you-panel .custom-select-trigger {display:flex!important;align-items:center!important;}
     #app #setup-screen .opponent-row {min-height:126px!important;}
     #app #setup-screen .opponent-row .dice-btn {
       height:88px!important;min-height:88px!important;max-height:88px!important;
@@ -3075,7 +3072,40 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   }
 }
 </style>
-<style data-file="18-game-settings-dialog.css">/* M01 duel settings and exit dialogs.
+<style data-file="18-game-settings-dialog.css">
+@layer base {
+.game-menu-row .toggle{transform:scale(.82);transform-origin:left center}
+}
+@layer base {
+.game-menu-action{transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+}
+@layer app-overrides {
+  @media (pointer: coarse) {
+    .game-menu-action {
+      min-height: 44px;
+    }
+  }
+}
+@layer app-overrides {
+  @media (pointer: coarse) {
+
+    .game-menu-row .toggle {
+      transform: none;
+    }
+  }
+}
+@layer app-overrides {
+#app[data-theme="amoled"] .game-menu-card { background:#050505 !important; border-color:#292929 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+}
+@layer base {
+  #app .game-menu-action {
+    color:var(--text-main)!important;
+    background:var(--surface-2)!important;background-image:none!important;
+    border-color:var(--surface-border)!important;box-shadow:none!important;
+    text-shadow:none!important;filter:none!important;
+  }
+}
+/* M01 duel settings and exit dialogs.
    CSS17 owns switch/music transport geometry. This file owns only dialog surfaces,
    rows, actions, selects and the music-volume slider. */
 @layer base {
@@ -3264,8 +3294,7 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
     background:#292929!important;
     border-color:#555555!important;
   }
-  #game-settings-overlay .setting-select,
-  #game-settings-overlay .custom-select-trigger {
+  #game-settings-overlay .setting-select {
     min-height:42px!important;
     color:#f2f2f2!important;
     background:#1b1b1b!important;
@@ -3273,9 +3302,8 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
     border-color:#454545!important;
   }
   #game-settings-overlay .game-menu-action:focus-visible,
-  #game-settings-overlay .setting-select:focus-visible,
-  #game-settings-overlay .custom-select-trigger:focus-visible,
-  #exit-confirm-overlay .exit-continue:focus-visible {
+#game-settings-overlay .setting-select:focus-visible,
+#exit-confirm-overlay .exit-continue:focus-visible {
     outline:2px solid var(--text-main)!important;
     outline-offset:3px!important;
   }
@@ -3308,8 +3336,7 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
     background:#1c1c1c!important;
     border-color:#3a3a3a!important;
   }
-  body:has(#app[data-theme="dark"]) #game-settings-overlay .setting-select,
-  body:has(#app[data-theme="dark"]) #game-settings-overlay .custom-select-trigger {
+  body:has(#app[data-theme="dark"]) #game-settings-overlay .setting-select {
     color:#f2f2f2!important;
     background:#1b1b1b!important;
     border-color:#454545!important;
@@ -3331,8 +3358,7 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
     background:#090909!important;
     border-color:#292929!important;
   }
-  body:has(#app[data-theme="amoled"]) #game-settings-overlay .setting-select,
-  body:has(#app[data-theme="amoled"]) #game-settings-overlay .custom-select-trigger {
+  body:has(#app[data-theme="amoled"]) #game-settings-overlay .setting-select {
     color:#f5f5f5!important;
     background:#090909!important;
     border-color:#292929!important;
@@ -3614,6 +3640,295 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   }
   body:has(#app[data-layout-orientation="landscape"]) #toast.show {
     transform:translateY(0)!important;
+  }
+}
+</style>
+<style data-file="21-custom-select-components.css">/* Single owner for custom select shells, triggers, portalled listboxes and options. */
+
+@layer app-overrides {
+#app .custom-select-trigger,
+#app .custom-select-menu,
+#app .custom-select-option {
+  color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
+}
+}
+
+@layer app-overrides {
+#app .custom-select-option[aria-selected="true"] { background:#f1f3f4 !important; color:#111315 !important; }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="dark"]) .custom-select-menu { background:#17191b !important; color:#f2f3f4 !important; border-color:#555d63 !important; }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; color:#f5f5f5 !important; border-color:#383838 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="dark"] .custom-select-menu,
+html[data-theme="dark"] .custom-select-option { color:#f2f3f4 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="dark"] .custom-select-menu { background:#141618 !important; border-color:#3a4045 !important; box-shadow:0 18px 48px #000d !important; }
+}
+
+@layer app-overrides {
+html[data-theme="dark"] .custom-select-option:hover { background:#282d31 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="dark"] .custom-select-option[aria-selected="true"] { background:#f1f3f4 !important; color:#111315 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="amoled"] .custom-select-menu { background:#000 !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:0 18px 48px #000 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="amoled"] .custom-select-option { background:transparent !important; color:#f5f5f5 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="amoled"] .custom-select-option:hover { background:#151515 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="amoled"] .custom-select-option[aria-selected="true"] { background:#f5f5f5 !important; color:#000 !important; }
+}
+
+@layer app-overrides {
+.custom-select-shell { position:relative; display:inline-flex; min-width:0; vertical-align:middle; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-setting-select { width:min(48%,170px); min-width:108px; max-width:52%; flex:0 0 auto; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-advanced-select { width:100%; min-width:0; max-width:none; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-field-select { width:100%; min-width:0; }
+}
+
+@layer app-overrides {
+.custom-select-shell .custom-select-trigger {
+  appearance:none; -webkit-appearance:none; position:relative; width:100%; min-width:0; min-height:40px;
+  display:flex; align-items:center; justify-content:space-between; gap:22px; padding:0 13px 0 34px;
+  border:1px solid rgba(229,242,244,.22); border-radius:13px; background:rgba(255,255,255,.055);
+  color:#f4f6f7; font:inherit; font-size:inherit; line-height:1.3; text-align:start; direction:inherit;
+  box-shadow:none; cursor:pointer; touch-action:manipulation;
+}
+}
+
+@layer app-overrides {
+.custom-select-shell.is-advanced-select .custom-select-trigger { min-height:38px; padding-inline:11px 29px; border-radius:12px; font-size:10px; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-field-select .custom-select-trigger { min-height:40px; border-radius:12px; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-setting-select .custom-select-trigger { min-height:40px; border-radius:12px; font-size:11px; }
+}
+
+@layer app-overrides {
+.custom-select-value { display:block; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+}
+
+@layer app-overrides {
+.custom-select-chevron { position:absolute; inset-inline-end:11px; top:50%; width:8px; height:8px; border-inline-end:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-68%) rotate(45deg); opacity:.84; pointer-events:none; }
+}
+
+@layer app-overrides {
+.custom-select-trigger[aria-expanded="true"] .custom-select-chevron { transform:translateY(-28%) rotate(225deg); }
+}
+
+@layer app-overrides {
+.native-select-source { position:absolute !important; width:1px !important; height:1px !important; min-width:0 !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; clip-path:inset(50%) !important; white-space:nowrap !important; border:0 !important; opacity:0 !important; pointer-events:none !important; }
+}
+
+@layer app-overrides {
+.custom-select-menu {
+  position:fixed; z-index:100000; display:flex; flex-direction:column; gap:2px; max-height:min(58dvh,420px);
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  padding:6px; border:1px solid #59646b; border-radius:16px; color:#f4f5f6;
+  background:linear-gradient(160deg,#1b1d1f,#101214); box-shadow:0 18px 48px #000d,0 0 0 1px #ffffff0a;
+  scrollbar-width:thin; touch-action:pan-y;
+}
+}
+
+@layer app-overrides {
+.custom-select-option { width:100%; min-height:42px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; border:0; border-radius:10px; background:transparent; color:#e9ecee; font:inherit; font-size:13px; text-align:start; white-space:normal; overflow-wrap:anywhere; cursor:pointer; touch-action:manipulation; }
+}
+
+@layer app-overrides {
+.custom-select-option[aria-selected="true"] { background:#f4f5f6; color:#111315; font-weight:800; }
+}
+
+@layer app-overrides {
+.custom-select-option:disabled { opacity:.35; cursor:not-allowed; }
+}
+
+@layer app-overrides {
+.custom-select-option:focus-visible { outline:2px solid #fff; outline-offset:-3px; }
+}
+
+@layer app-overrides {
+.custom-select-shell:focus-within .custom-select-trigger { border-color:#e9eef0; }
+}
+
+@layer app-overrides {
+.custom-select-menu[hidden] { display:none !important; }
+}
+
+@layer app-overrides {
+@media (max-width:380px) { .custom-select-shell.is-setting-select { min-width:100px; width:46%; } }
+}
+
+@layer app-overrides {
+@media (max-width:380px) { .custom-select-option { min-height:44px; font-size:12px; } }
+}
+
+@layer app-overrides {
+#app[data-theme="amoled"] .custom-select-menu { background:#050505; border-color:#303030; }
+}
+
+@layer app-overrides {
+#app[data-theme="amoled"] .custom-select-trigger { background:#080808; border-color:#333; }
+}
+
+@layer app-overrides {
+#app[data-theme="amoled"] .custom-select-option[aria-selected="true"] { background:#f5f5f5; color:#000; }
+}
+
+@layer app-overrides {
+#settings-screen .setting-row .custom-select-shell { flex:0 0 min(48%,170px); }
+}
+
+@layer app-overrides {
+#deck-detail-screen .target-select-label .custom-select-shell { width:min(120px,40vw); }
+}
+
+@layer app-overrides {
+#app[data-language="en"] .custom-select-option { text-align:left; direction:ltr; }
+}
+
+@layer app-overrides {
+#app[data-language="en"] .custom-select-trigger { text-align:left; direction:ltr; padding:0 34px 0 13px; }
+}
+
+@layer app-overrides {
+#app[data-language="en"] .custom-select-chevron { inset-inline-start:auto; inset-inline-end:12px; }
+}
+
+@layer app-overrides {
+
+@media (pointer:coarse) { .custom-select-trigger { min-height:44px !important; } }
+}
+
+@layer app-overrides {
+@media (prefers-reduced-motion:reduce) {
+  .custom-select-menu,
+.custom-select-option { transition:none !important; animation:none !important; }
+}
+}
+
+@layer app-overrides {
+  #settings-screen .setting-row .custom-select-shell { width:min(46%,320px); min-width:min(42%,260px); max-width:48%; flex:0 0 min(46%,320px); }
+}
+
+@layer app-overrides {
+  #settings-screen .setting-row .custom-select-trigger { min-height:56px; padding-inline:17px 42px; border-radius:19px; font-size:16px; }
+}
+
+@layer app-overrides {
+  #settings-screen .setting-row .custom-select-chevron { width:10px; height:10px; inset-inline-end:16px; }
+}
+
+@layer app-overrides {
+  @media (orientation:landscape) and (max-height:520px) {
+    #settings-screen .setting-row .custom-select-trigger { min-height:48px; font-size:14px; }
+  }
+}
+
+@layer app-overrides {
+  @media (max-width:420px) {
+    #settings-screen .setting-row .custom-select-shell { width:46%; min-width:0; flex-basis:46%; }
+  }
+}
+
+@layer app-overrides {
+  @media (max-width:420px) {
+    #settings-screen .setting-row .custom-select-trigger { min-height:50px; padding-inline:12px 34px; font-size:14px; }
+  }
+}
+
+@layer app-overrides {
+  @media (max-width:420px) {
+    #settings-screen .setting-row .custom-select-chevron { inset-inline-end:12px; }
+  }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="dark"]) .custom-select-menu { background:#141618 !important; background-image:none !important; border-color:#3a4045 !important; color:#f2f3f4 !important; }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; background-image:none !important; border-color:#292929 !important; color:#f5f5f5 !important; }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] { background:#f5f5f5 !important; color:#000 !important; }
+}
+
+
+@layer app-overrides {
+  #setup-screen .you-panel > .custom-select-shell { grid-area:deck; width:100% !important; min-width:0 !important; }
+}
+@layer base {
+  @media (pointer:coarse) {
+    #app #setup-screen .you-panel .custom-select-trigger {
+      min-height:44px!important;height:44px!important;
+    }
+  }
+}
+@layer base {
+  @media (pointer:coarse) {
+    #app #setup-screen .you-panel .custom-select-trigger {display:flex!important;align-items:center!important;}
+  }
+}
+@layer base {
+  #game-settings-overlay .custom-select-trigger {
+    min-height:42px!important;
+    color:#f2f2f2!important;
+    background:#1b1b1b!important;
+    background-image:none!important;
+    border-color:#454545!important;
+  }
+}
+@layer base {
+  #game-settings-overlay .custom-select-trigger:focus-visible {
+    outline:2px solid var(--text-main)!important;
+    outline-offset:3px!important;
+  }
+}
+@layer base {
+  body:has(#app[data-theme="dark"]) #game-settings-overlay .custom-select-trigger {
+    color:#f2f2f2!important;
+    background:#1b1b1b!important;
+    border-color:#454545!important;
+  }
+}
+@layer base {
+  body:has(#app[data-theme="amoled"]) #game-settings-overlay .custom-select-trigger {
+    color:#f5f5f5!important;
+    background:#090909!important;
+    border-color:#292929!important;
   }
 }
 </style>

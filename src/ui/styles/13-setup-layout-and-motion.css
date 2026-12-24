@@ -40,7 +40,7 @@
 
   .selected-opponent-card > div { min-width: 0; }
   .selected-opponent-card b,
-  .selected-opponent-card small {
+.selected-opponent-card small {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -111,9 +111,9 @@
 
   /* RTL copy and LTR numeric/icon tokens are isolated instead of fighting each other. */
   .btn,
-  .filter-trigger,
-  .filter-tab,
-  .subfilter-tab {
+.filter-trigger,
+.filter-tab,
+.subfilter-tab {
     direction: rtl;
     unicode-bidi: isolate;
   }
@@ -125,7 +125,7 @@
   }
 
   .btn > .icon,
-  .filter-trigger-icon .icon {
+.filter-trigger-icon .icon {
     flex: 0 0 auto;
     pointer-events: none;
   }
@@ -161,14 +161,14 @@
   }
 
   .catalog-category-tabs,
-  .filter-tabs,
-  .subfilter-tabs {
+.filter-tabs,
+.subfilter-tabs {
     direction: rtl;
     align-items: center;
   }
 
   .filter-tab,
-  .subfilter-tab {
+.subfilter-tab {
     text-align: center;
     unicode-bidi: plaintext;
     flex: 0 0 auto;
@@ -229,7 +229,7 @@
 
     .you-copy { min-width: 0; }
     .you-copy b,
-    .you-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.you-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .you-panel .field-select { width: 100%; min-width: 0; }
 
     .opponent-row { grid-template-columns: 64px minmax(0, 1fr); }
@@ -243,7 +243,7 @@
     }
 
     .selected-opponent-card,
-    .lp-panel { width: 100%; min-width: 0; min-height: 56px; padding: 8px; }
+.lp-panel { width: 100%; min-width: 0; min-height: 56px; padding: 8px; }
 
     .lp-options { gap: 5px; }
     .lp-choice { min-width: 0; min-height: 40px; flex: 1 1 0; padding-inline: 8px; font-size: 14px; }
@@ -262,7 +262,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+*::before,
+*::after {
       scroll-behavior: auto !important;
       animation-duration: .01ms !important;
       animation-iteration-count: 1 !important;
@@ -290,23 +292,23 @@
   }
 
   #home-screen .home-layout,
-  #home-screen .home-nav,
-  #home-screen .home-brand {
+#home-screen .home-nav,
+#home-screen .home-brand {
     min-width: 0;
     max-width: 100%;
   }
 
   /* Prevent off-canvas decorative content from enlarging any page's scroll box. */
   .screen::before,
-  .screen::after {
+.screen::after {
     pointer-events: none;
   }
 
   .screen-scroll,
-  .home-layout,
-  .deck-workspace,
-  .catalog-panel,
-  .active-deck-panel {
+.home-layout,
+.deck-workspace,
+.catalog-panel,
+.active-deck-panel {
     min-width: 0;
   }
 }
@@ -336,16 +338,15 @@
   /* Coarse-pointer controls receive a real 44px minimum hit area without resizing icons. */
   @media (pointer: coarse) {
     .btn,
-    .btn.small,
-    .filter-trigger,
-    .reset-filter-btn,
-    .filter-tab,
-    .subfilter-tab,
-    .deck-tab,
-    .sheet-action,
-    .card-pager button,
-    .game-menu-action,
-    .exit-actions button {
+.btn.small,
+.filter-trigger,
+.reset-filter-btn,
+.filter-tab,
+.subfilter-tab,
+.deck-tab,
+.sheet-action,
+.card-pager button,
+.exit-actions button {
       min-height: 44px;
     }
 
@@ -358,16 +359,16 @@
     }
 
     .field-select,
-    .setting-select,
-    .advanced-select {
+.setting-select,
+.advanced-select {
       min-height: 44px;
       height: 44px;
     }
 
     .you-panel .circle-btn,
-    .opponent-row .dice-btn,
-    .catalog-selection-bar .btn,
-    .lp-choice {
+.opponent-row .dice-btn,
+.catalog-selection-bar .btn,
+.lp-choice {
       min-height: 44px;
     }
 
@@ -434,10 +435,6 @@
     .toggle.on::after {
       background: #15323a;
       transform: translateX(-18px);
-    }
-
-    .game-menu-row .toggle {
-      transform: none;
     }
   }
 }

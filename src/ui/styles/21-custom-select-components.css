@@ -1,1 +1,288 @@
 /* Single owner for custom select shells, triggers, portalled listboxes and options. */
+
+@layer app-overrides {
+#app .custom-select-trigger,
+#app .custom-select-menu,
+#app .custom-select-option {
+  color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
+}
+}
+
+@layer app-overrides {
+#app .custom-select-option[aria-selected="true"] { background:#f1f3f4 !important; color:#111315 !important; }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="dark"]) .custom-select-menu { background:#17191b !important; color:#f2f3f4 !important; border-color:#555d63 !important; }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; color:#f5f5f5 !important; border-color:#383838 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="dark"] .custom-select-menu,
+html[data-theme="dark"] .custom-select-option { color:#f2f3f4 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="dark"] .custom-select-menu { background:#141618 !important; border-color:#3a4045 !important; box-shadow:0 18px 48px #000d !important; }
+}
+
+@layer app-overrides {
+html[data-theme="dark"] .custom-select-option:hover { background:#282d31 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="dark"] .custom-select-option[aria-selected="true"] { background:#f1f3f4 !important; color:#111315 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="amoled"] .custom-select-menu { background:#000 !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:0 18px 48px #000 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="amoled"] .custom-select-option { background:transparent !important; color:#f5f5f5 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="amoled"] .custom-select-option:hover { background:#151515 !important; }
+}
+
+@layer app-overrides {
+html[data-theme="amoled"] .custom-select-option[aria-selected="true"] { background:#f5f5f5 !important; color:#000 !important; }
+}
+
+@layer app-overrides {
+.custom-select-shell { position:relative; display:inline-flex; min-width:0; vertical-align:middle; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-setting-select { width:min(48%,170px); min-width:108px; max-width:52%; flex:0 0 auto; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-advanced-select { width:100%; min-width:0; max-width:none; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-field-select { width:100%; min-width:0; }
+}
+
+@layer app-overrides {
+.custom-select-shell .custom-select-trigger {
+  appearance:none; -webkit-appearance:none; position:relative; width:100%; min-width:0; min-height:40px;
+  display:flex; align-items:center; justify-content:space-between; gap:22px; padding:0 13px 0 34px;
+  border:1px solid rgba(229,242,244,.22); border-radius:13px; background:rgba(255,255,255,.055);
+  color:#f4f6f7; font:inherit; font-size:inherit; line-height:1.3; text-align:start; direction:inherit;
+  box-shadow:none; cursor:pointer; touch-action:manipulation;
+}
+}
+
+@layer app-overrides {
+.custom-select-shell.is-advanced-select .custom-select-trigger { min-height:38px; padding-inline:11px 29px; border-radius:12px; font-size:10px; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-field-select .custom-select-trigger { min-height:40px; border-radius:12px; }
+}
+
+@layer app-overrides {
+.custom-select-shell.is-setting-select .custom-select-trigger { min-height:40px; border-radius:12px; font-size:11px; }
+}
+
+@layer app-overrides {
+.custom-select-value { display:block; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+}
+
+@layer app-overrides {
+.custom-select-chevron { position:absolute; inset-inline-end:11px; top:50%; width:8px; height:8px; border-inline-end:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-68%) rotate(45deg); opacity:.84; pointer-events:none; }
+}
+
+@layer app-overrides {
+.custom-select-trigger[aria-expanded="true"] .custom-select-chevron { transform:translateY(-28%) rotate(225deg); }
+}
+
+@layer app-overrides {
+.native-select-source { position:absolute !important; width:1px !important; height:1px !important; min-width:0 !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; clip-path:inset(50%) !important; white-space:nowrap !important; border:0 !important; opacity:0 !important; pointer-events:none !important; }
+}
+
+@layer app-overrides {
+.custom-select-menu {
+  position:fixed; z-index:100000; display:flex; flex-direction:column; gap:2px; max-height:min(58dvh,420px);
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  padding:6px; border:1px solid #59646b; border-radius:16px; color:#f4f5f6;
+  background:linear-gradient(160deg,#1b1d1f,#101214); box-shadow:0 18px 48px #000d,0 0 0 1px #ffffff0a;
+  scrollbar-width:thin; touch-action:pan-y;
+}
+}
+
+@layer app-overrides {
+.custom-select-option { width:100%; min-height:42px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; border:0; border-radius:10px; background:transparent; color:#e9ecee; font:inherit; font-size:13px; text-align:start; white-space:normal; overflow-wrap:anywhere; cursor:pointer; touch-action:manipulation; }
+}
+
+@layer app-overrides {
+.custom-select-option[aria-selected="true"] { background:#f4f5f6; color:#111315; font-weight:800; }
+}
+
+@layer app-overrides {
+.custom-select-option:disabled { opacity:.35; cursor:not-allowed; }
+}
+
+@layer app-overrides {
+.custom-select-option:focus-visible { outline:2px solid #fff; outline-offset:-3px; }
+}
+
+@layer app-overrides {
+.custom-select-shell:focus-within .custom-select-trigger { border-color:#e9eef0; }
+}
+
+@layer app-overrides {
+.custom-select-menu[hidden] { display:none !important; }
+}
+
+@layer app-overrides {
+@media (max-width:380px) { .custom-select-shell.is-setting-select { min-width:100px; width:46%; } }
+}
+
+@layer app-overrides {
+@media (max-width:380px) { .custom-select-option { min-height:44px; font-size:12px; } }
+}
+
+@layer app-overrides {
+#app[data-theme="amoled"] .custom-select-menu { background:#050505; border-color:#303030; }
+}
+
+@layer app-overrides {
+#app[data-theme="amoled"] .custom-select-trigger { background:#080808; border-color:#333; }
+}
+
+@layer app-overrides {
+#app[data-theme="amoled"] .custom-select-option[aria-selected="true"] { background:#f5f5f5; color:#000; }
+}
+
+@layer app-overrides {
+#settings-screen .setting-row .custom-select-shell { flex:0 0 min(48%,170px); }
+}
+
+@layer app-overrides {
+#deck-detail-screen .target-select-label .custom-select-shell { width:min(120px,40vw); }
+}
+
+@layer app-overrides {
+#app[data-language="en"] .custom-select-option { text-align:left; direction:ltr; }
+}
+
+@layer app-overrides {
+#app[data-language="en"] .custom-select-trigger { text-align:left; direction:ltr; padding:0 34px 0 13px; }
+}
+
+@layer app-overrides {
+#app[data-language="en"] .custom-select-chevron { inset-inline-start:auto; inset-inline-end:12px; }
+}
+
+@layer app-overrides {
+
+@media (pointer:coarse) { .custom-select-trigger { min-height:44px !important; } }
+}
+
+@layer app-overrides {
+@media (prefers-reduced-motion:reduce) {
+  .custom-select-menu,
+.custom-select-option { transition:none !important; animation:none !important; }
+}
+}
+
+@layer app-overrides {
+  #settings-screen .setting-row .custom-select-shell { width:min(46%,320px); min-width:min(42%,260px); max-width:48%; flex:0 0 min(46%,320px); }
+}
+
+@layer app-overrides {
+  #settings-screen .setting-row .custom-select-trigger { min-height:56px; padding-inline:17px 42px; border-radius:19px; font-size:16px; }
+}
+
+@layer app-overrides {
+  #settings-screen .setting-row .custom-select-chevron { width:10px; height:10px; inset-inline-end:16px; }
+}
+
+@layer app-overrides {
+  @media (orientation:landscape) and (max-height:520px) {
+    #settings-screen .setting-row .custom-select-trigger { min-height:48px; font-size:14px; }
+  }
+}
+
+@layer app-overrides {
+  @media (max-width:420px) {
+    #settings-screen .setting-row .custom-select-shell { width:46%; min-width:0; flex-basis:46%; }
+  }
+}
+
+@layer app-overrides {
+  @media (max-width:420px) {
+    #settings-screen .setting-row .custom-select-trigger { min-height:50px; padding-inline:12px 34px; font-size:14px; }
+  }
+}
+
+@layer app-overrides {
+  @media (max-width:420px) {
+    #settings-screen .setting-row .custom-select-chevron { inset-inline-end:12px; }
+  }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="dark"]) .custom-select-menu { background:#141618 !important; background-image:none !important; border-color:#3a4045 !important; color:#f2f3f4 !important; }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; background-image:none !important; border-color:#292929 !important; color:#f5f5f5 !important; }
+}
+
+@layer app-overrides {
+body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] { background:#f5f5f5 !important; color:#000 !important; }
+}
+
+
+@layer app-overrides {
+  #setup-screen .you-panel > .custom-select-shell { grid-area:deck; width:100% !important; min-width:0 !important; }
+}
+@layer base {
+  @media (pointer:coarse) {
+    #app #setup-screen .you-panel .custom-select-trigger {
+      min-height:44px!important;height:44px!important;
+    }
+  }
+}
+@layer base {
+  @media (pointer:coarse) {
+    #app #setup-screen .you-panel .custom-select-trigger {display:flex!important;align-items:center!important;}
+  }
+}
+@layer base {
+  #game-settings-overlay .custom-select-trigger {
+    min-height:42px!important;
+    color:#f2f2f2!important;
+    background:#1b1b1b!important;
+    background-image:none!important;
+    border-color:#454545!important;
+  }
+}
+@layer base {
+  #game-settings-overlay .custom-select-trigger:focus-visible {
+    outline:2px solid var(--text-main)!important;
+    outline-offset:3px!important;
+  }
+}
+@layer base {
+  body:has(#app[data-theme="dark"]) #game-settings-overlay .custom-select-trigger {
+    color:#f2f2f2!important;
+    background:#1b1b1b!important;
+    border-color:#454545!important;
+  }
+}
+@layer base {
+  body:has(#app[data-theme="amoled"]) #game-settings-overlay .custom-select-trigger {
+    color:#f5f5f5!important;
+    background:#090909!important;
+    border-color:#292929!important;
+  }
+}
