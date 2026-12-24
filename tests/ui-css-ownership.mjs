@@ -12,6 +12,7 @@ const filterGeometryOwners = new Map();
 const hudSurfaceRuleCounts = new Map();
 const themeSurfaceRuleCounts = new Map();
 const canonicalSurfaceRuleCounts = new Map();
+const duelCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
@@ -128,6 +129,18 @@ for (const asset of assets) {
             ['background','color','border-color','box-shadow'].includes(decl.prop.toLowerCase())) {
           const key=[asset.path,normalized(selector),decl.prop.toLowerCase()].join('\u001f');
           newDeckSurfaceCounts.set(key,(newDeckSurfaceCounts.get(key)||0)+1);
+        }
+        const duelCascadeOwners = {
+          '#app #duel-screen .duel-top': { owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['display','grid-template-rows','align-items','direction'] },
+          '#app #duel-screen .duel-top .duel-gear': { owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', properties:['padding','margin','background','border','box-shadow'] },
+          '#app #duel-screen .duel-turn-info': { owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['grid-column','grid-row','justify-self','align-self','direction','min-width','font-size'] },
+          '#app #duel-screen #clock-label': { owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['display'] }
+        };
+        const duelCascadeContract=duelCascadeOwners[normalized(selector)];
+        if (duelCascadeContract && ['src/ui/styles/14-legacy-consolidated-overrides.css',duelCascadeContract.owner].includes(asset.path) &&
+            duelCascadeContract.properties.includes(decl.prop.toLowerCase())) {
+          const key=[asset.path,normalized(selector),decl.prop.toLowerCase()].join('\u001f');
+          duelCascadeOwnerCounts.set(key,(duelCascadeOwnerCounts.get(key)||0)+1);
         }
         declarations++;
         if (decl.important) important++;
@@ -248,6 +261,20 @@ for (const selector of canonicalSurfaceSelectors) {
   if(legacy!==0||owner!==1)throw new Error('surface styling must be owned only by CSS17: '+selector+' CSS14='+legacy+' CSS17='+owner);
 }
 
+const duelCascadeOwnership = [
+  { selector:'#app #duel-screen .duel-top', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['display','grid-template-rows','align-items','direction'] },
+  { selector:'#app #duel-screen .duel-top .duel-gear', owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', properties:['padding','margin','background','border','box-shadow'] },
+  { selector:'#app #duel-screen .duel-turn-info', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['grid-column','grid-row','justify-self','align-self','direction','min-width','font-size'] },
+  { selector:'#app #duel-screen #clock-label', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['display'] }
+];
+for (const contract of duelCascadeOwnership) {
+  for (const property of contract.properties) {
+    const legacy=duelCascadeOwnerCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css',contract.selector,property].join('\u001f'))||0;
+    const owner=duelCascadeOwnerCounts.get([contract.owner,contract.selector,property].join('\u001f'))||0;
+    if(legacy!==0||owner!==1)throw new Error('duel cascade declaration must be owned only by '+contract.owner+': '+contract.selector+' '+property+' CSS14='+legacy+' owner='+owner);
+  }
+}
+
 const expectedThemeBackgrounds = [
   '#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
   '#app[data-theme="amoled"]','body:has(#app[data-theme="amoled"])','html:has(#app[data-theme="amoled"])'
@@ -330,6 +357,7 @@ const report = {
   hudSurfaceRuleCounts: Object.fromEntries([...hudSurfaceRuleCounts].map(([key,value]) => [key,value])),
   themeSurfaceRuleCounts: Object.fromEntries([...themeSurfaceRuleCounts].map(([key,value]) => [key,value])),
   canonicalSurfaceRuleCounts: Object.fromEntries([...canonicalSurfaceRuleCounts].map(([key,value]) => [key,value])),
+  duelCascadeOwnerCounts: Object.fromEntries([...duelCascadeOwnerCounts].map(([key,value]) => [key,value])),
   themeBackgroundCounts: Object.fromEntries([...themeBackgroundCounts].map(([key,value]) => [key,value])),
   deckEmptySlotPropertyCounts: Object.fromEntries([...deckEmptySlotPropertyCounts].map(([key,value]) => [key,value])),
   newDeckSurfaceCounts: Object.fromEntries([...newDeckSurfaceCounts].map(([key,value]) => [key,value])),
