@@ -303,6 +303,7 @@ try {
     await page.waitForTimeout(220);
     await page.evaluate(() => window.openDetails('70781052',false));
     await page.waitForFunction(() => document.querySelector('#detail-overlay')?.classList.contains('open'));
+    await page.waitForTimeout(260);
     detailReport[mode] = await page.evaluate(() => {
       const rect = selector => {
         const r=document.querySelector(selector).getBoundingClientRect();
@@ -317,12 +318,14 @@ try {
         close:rect('#detail-overlay .detail-close'),
         panelBackground:getComputedStyle(panel).backgroundColor,
         closeBackground:getComputedStyle(close).backgroundColor,
-        closePointerEvents:getComputedStyle(close).pointerEvents
+        closePointerEvents:getComputedStyle(close).pointerEvents,
+        panelOpacity:Number(getComputedStyle(panel).opacity)
       };
     });
     assert(detailReport[mode].panel.width>250,'detail panel should remain readable');
-    await page.screenshot({path:resolve(outputDir,`card-detail-${mode}-diagnostic.png`),fullPage:false});
+    await page.screenshot({path:resolve(outputDir,`card-detail-${mode}.png`),fullPage:false});
     assert(detailReport[mode].panel.height>180,'detail panel should not collapse: '+JSON.stringify(detailReport[mode]));
+    assert(detailReport[mode].panelOpacity>=0.99,'detail panel entrance animation should be settled before capture');
     assert(detailReport[mode].panel.width<= (mode==='portrait'?370:430),'detail panel should stay within responsive width');
     assert(detailReport[mode].close.width>=44 && detailReport[mode].close.height>=44,'detail close should retain a touch-sized target');
     assert.equal(detailReport[mode].closePointerEvents,'auto');
