@@ -164,7 +164,7 @@ try {
   }
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', portrait, landscape, controls, hudThemes }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', portrait, landscape, controls, themeColors }, null, 2) + '\n');
 } finally {
   await browser.close();
 }
