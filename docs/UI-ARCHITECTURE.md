@@ -234,3 +234,22 @@ GitHub Actions run `51616819538` passed the complete workflow, including the sta
 Audit snapshot: 22 stylesheets, 235,026 characters, 1,678 rules, 7,615 declarations, 3,496 important declarations, zero unlayered rules, 244 conflicting selector/property groups and 286 exact repeated groups. Compared with r21, this is one fewer conflict group and two fewer exact-repeat groups. CSS14 is 71,307 characters, 415 rules, 2,049 declarations and 1,169 important declarations (94 fewer characters, no rule-count change, and seven fewer declarations than r21).
 
 This pass removes only declarations superseded later in the same CSS14 layer; the filter trigger's base geometry remains in CSS13, and the final theme surface styling remains in its canonical CSS14 rule. Standalone HTML was rebuilt and verified by the workflow.
+
+
+## Validation record — 24 December 2026 (r23–r24)
+
+### r23 — dark/AMOLED root background ownership
+
+Source commit `6125c1f851968a99d4132b1f0c92dd0c4c451be7` deduplicates repeated dark/AMOLED background declarations in CSS14. The canonical `#app` and `body:has(#app[data-theme=...])` backgrounds remain in the root theme contract. Later repeated app/body background declarations were removed, while the separate `html:has(...)` fallback backgrounds were retained for the root-theme fallback path. A new ownership assertion checks exactly one CSS14 background declaration for each of six selectors (dark and AMOLED, each for #app/body/html). Workflow run `51617860124` passed the complete build, CSS audit and Chromium portrait/landscape validation.
+
+Compared with r22, the r23 audit changed from 244 to 243 conflicting groups and from 286 to 283 exact repeated groups. CSS14 decreased from 71,307 to 71,128 characters, from 415 to 413 rules, and from 2,049 to 2,043 declarations. The complete stylesheet set reported 234,847 characters, 1,676 rules, 7,609 declarations, and zero unlayered rules.
+
+### r24 — deck empty-state color/border ownership
+
+Source commit `6da636e242aca614bfbcf3e73185ba3621d9955a` separates `#app .deck-empty-slot` border color from the broader deck heading color group. The text color is deliberately owned by the later muted-text declaration; the earlier main-text declaration was removed while the border-color declaration was retained as its own rule. The CSS ownership test now requires exactly one CSS14 `color` and one `border-color` declaration for that exact selector.
+
+Workflow run `51618209395` passed all steps, including standalone rebuild/verification, all 22 CSS parses, ownership audit, and Chromium portrait/landscape.
+
+The r24 audit reports 22 stylesheets, 234,897 characters, 1,677 rules, 7,608 declarations, 3,490 important declarations, zero unlayered rules, 242 conflicting selector/property groups and 283 exact repeated groups. Compared with r23, one conflict group was removed. CSS14 is 71,178 characters, 414 rules and 2,042 declarations. Its character/rule count increased slightly because the retained border declaration is now an explicit separate rule; this is an ownership clarity improvement, not a size reduction.
+
+The six theme background ownership checks, one-rule deck-surface selectors, one-rule character geometry selectors, one-rule HUD surfaces, and component ownership checks continue to pass. The branch remains separate from `main`; no merge was performed.
