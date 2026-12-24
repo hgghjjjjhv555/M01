@@ -120,7 +120,22 @@ try {
   assert(setupCompactLandscape.start.y>=setupCompactLandscape.lp.bottom-1,'compact landscape Start must remain below LP choices');
   assert(setupCompactLandscape.start.height<=40,'compact landscape Start remains compact');
   assert(setupCompactLandscape.start.bottom<=setupCompactLandscape.app.bottom-4,'compact landscape Start must remain fully visible above the viewport bottom: '+JSON.stringify(setupCompactLandscape));
+  await page.evaluate(() => window.showToast('رسالة اختبار موضع الإشعار'));
+  await page.waitForTimeout(260);
+  const toastOverlap = await page.evaluate(() => {
+    const toast=document.querySelector('#toast'),start=document.querySelector('#setup-screen #start-duel');
+    const t=toast.getBoundingClientRect(),s=start.getBoundingClientRect();
+    return {
+      visible:getComputedStyle(toast).opacity,
+      toast:{x:t.x,y:t.y,width:t.width,height:t.height,right:t.right,bottom:t.bottom},
+      start:{x:s.x,y:s.y,width:s.width,height:s.height,right:s.right,bottom:s.bottom},
+      overlaps:!(t.right<=s.x||t.x>=s.right||t.bottom<=s.y||t.y>=s.bottom)
+    };
+  });
+  assert(parseFloat(toastOverlap.visible)>=0.99,'compact-landscape toast should be visible for overlap testing');
+  assert.equal(toastOverlap.overlaps,false,'compact-landscape toast must not cover Start: '+JSON.stringify(toastOverlap));
   await page.screenshot({path:resolve(outputDir,'setup-compact-landscape.png'),fullPage:false});
+  await page.evaluate(() => document.querySelector('#toast')?.classList.remove('show'));
 
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(() => window.MTGOrientation?.apply());

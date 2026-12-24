@@ -36,7 +36,7 @@ Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The mea
 
 ## Compact landscape setup rail ownership extraction
 
-`tools/refactor-compact-setup-rail-css.mjs` removes historical compact-landscape setup shell, opponent row, character track, character tile and portrait declarations from CSS14. `20-compact-setup-character-rail.css` becomes their single owner: a compact 78px opponent row/track, 70×68px character tiles, square 36px portraits and 8px names. The Start action is additionally required to remain at least 4px inside the viewport bottom. Chromium validates this layout at 844×390 and confirms the LP choices and Start action remain separated.
+`tools/refactor-compact-setup-rail-css.mjs` removes historical compact-landscape setup shell, opponent row, character track, character tile and portrait declarations from CSS14. `20-compact-setup-character-rail.css` becomes their single owner: a compact 78px opponent row/track, 70×68px character tiles, square 36px portraits and 8px names. The Start action is additionally required to remain at least 4px inside the viewport bottom. A real toast is also shown during the compact-landscape test; its rectangle must not intersect the Start action and it is positioned at the bottom-left instead of the bottom-center. Chromium validates this layout at 844×390 and confirms the LP choices and Start action remain separated.
 
 ## Card detail overlay ownership extraction
 

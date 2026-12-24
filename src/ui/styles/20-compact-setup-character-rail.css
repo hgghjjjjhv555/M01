@@ -50,4 +50,16 @@
       display:none!important;
     }
   }
+
+  /* Short-landscape notifications sit at bottom-left, clear of the centered Start action. */
+  body:has(#app[data-layout-orientation="landscape"]) #toast {
+    left:12px!important;
+    right:auto!important;
+    bottom:calc(12px + var(--safe-bottom))!important;
+    max-width:min(34vw,280px)!important;
+    transform:translateY(18px)!important;
+  }
+  body:has(#app[data-layout-orientation="landscape"]) #toast.show {
+    transform:translateY(0)!important;
+  }
 }

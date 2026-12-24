@@ -88,7 +88,7 @@ let template=await readFile(templateFile,'utf8');
 const token19='<!-- MTG_ASSET:css:19 -->';
 if(!template.includes(token19))throw new Error('CSS19 template token missing');
 if(!template.includes(token))template=template.replace(token19,token19+'\n'+token);
-template=template.replace(/(<meta name="m01-ui-revision" content=")[^"]+/,'$1m01-ui-20261224-r12');
+template=template.replace(/(<meta name="m01-ui-revision" content=")[^"]+/,'$1m01-ui-20261224-r13');
 await writeFile(templateFile,template);
 
 console.log(JSON.stringify({
