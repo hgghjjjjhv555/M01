@@ -32,7 +32,7 @@ The check mode verifies all template tokens, parses each classic script without 
 
 ## r6 geometry refinement
 
-Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The measured portrait mat projected about 6px beyond the viewport edges, and the landscape mat projected about 10px into the hand row. r6 scales only the portrait mat by 3%, lifts the landscape mat by 12px, and adds regression assertions for viewport containment and no mat/hand overlap.
+Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The measured portrait mat projected about 6px beyond the viewport edges, and the landscape mat projected about 10px into the hand row. r6 scales only the portrait mat by 3%, lifts the landscape mat by 22px in stage padding, moving its centered projection up about 11px, and adds regression assertions for viewport containment and no mat/hand overlap.
 
 ## Automated validation
 
