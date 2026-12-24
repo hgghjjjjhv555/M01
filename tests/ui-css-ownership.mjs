@@ -51,7 +51,7 @@ for (const asset of assets) {
     for (const selector of splitSelectors(rule.selector)) {
       if (/\.custom-select-(?:shell|trigger|menu|option|value|chevron|check)\b|\.native-select-source\b/.test(selector)) componentOwners.customSelect.add(asset.path);
       if (/\.game-menu-card\b/.test(selector)) componentOwners.gameMenuCard.add(asset.path);
-      if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+button\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
+      if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
       rule.walkDecls(decl => {
         declarations++;

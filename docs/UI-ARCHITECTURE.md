@@ -119,3 +119,11 @@ The expanded smoke path is Chromium device emulation, not a physical Android res
 ## Current source counts after the r14 manifest extension
 
 The manifest registers 22 CSS stylesheets and 11 JavaScript assets. The r10 numbers in the static audit section below remain historical and are not measurements of r14. A fresh CSS ownership artifact from the branch workflow is required before quoting current rule counts, conflict counts or CSS14 size.
+
+## r15 base-layer game-menu ownership
+
+The r15 ownership pass includes the original game-menu rules from CSS01 and CSS02, in addition to CSS11, CSS13, CSS14 and CSS17. Their selector groups are moved in manifest order into `18-game-settings-dialog.css`, preserving the original cascade order. The menu overlay backdrop remains in CSS01 because it is a separate overlay-shell component. Switch geometry remains in CSS17; obsolete `.game-menu-row .toggle` scale rules are removed rather than made part of the dialog surface owner.
+
+The ownership assertion scans every manifest stylesheet and requires the game settings card, row surfaces, and action buttons to have CSS18 as their only owner. Nested switch selectors are excluded from row-surface ownership because CSS17 intentionally owns their geometry. The custom select listbox family remains exclusively in CSS21.
+
+The workflow stages CSS01 and CSS02 because the extraction modifies those source files. The standalone output is rebuilt from the manifest after extraction. No user deck data or saved settings are migrated.

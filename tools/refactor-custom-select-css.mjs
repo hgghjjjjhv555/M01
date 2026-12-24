@@ -3,6 +3,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import postcss from 'postcss';
 
 const files = {
+  foundation: 'src/ui/styles/01-foundation-and-components.css',
+  layout: 'src/ui/styles/02-layout-and-responsive.css',
   controls: 'src/ui/styles/11-buttons-and-controls.css',
   setup: 'src/ui/styles/13-setup-layout-and-motion.css',
   legacy: 'src/ui/styles/14-legacy-consolidated-overrides.css',
@@ -112,7 +114,7 @@ const setupRule = selector =>
   /\.lp-panel\b|\.lp-choice\b|\.start-wrap\b|#start-duel\b|\.start-duel\b/.test(selector);
 const menuRule = selector => {
   if (/\.game-menu-card\b|\.game-menu-action\b/.test(selector)) return true;
-  return /\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button\.)?toggle\b/.test(selector);
+  return /\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector);
 };
 const oldRowToggle = selector =>
   /\.game-menu-row\s+\.toggle\b/.test(selector) && !/\.game-menu-row\s+button\.toggle\b/.test(selector);
@@ -125,7 +127,7 @@ for (const key of ['legacy', 'componentFixes', 'dialog']) {
 for (const root of selectMoves) appendRoot(roots.selects, root);
 
 const menuMoves = [];
-for (const key of ['controls', 'setup', 'legacy', 'componentFixes']) {
+for (const key of ['foundation', 'layout', 'controls', 'setup', 'legacy', 'componentFixes']) {
   const result = extractSelectors(roots[key], menuRule);
   if (result.selectorCount) menuMoves.push(result.moved);
 }
@@ -136,7 +138,7 @@ prependRoot(roots.dialog, combinedMenus);
 const setupMove = extractSelectors(roots.legacy, setupRule);
 if (setupMove.selectorCount) prependRoot(roots.componentFixes, setupMove.moved);
 
-for (const key of ['controls', 'setup']) removeSelectors(roots[key], oldRowToggle);
+for (const key of ['controls', 'setup', 'dialog']) removeSelectors(roots[key], oldRowToggle);
 
 // Verify one final stylesheet owner for each UI component. CSS17 intentionally owns
 // the switch nested in a game-menu row; CSS18 owns the row/card/action surfaces.
@@ -147,7 +149,7 @@ const owners = {
   gameMenuAction: new Set(),
 };
 const allRoots = [
-  ['controls', roots.controls], ['setup', roots.setup], ['legacy', roots.legacy],
+  ['foundation', roots.foundation], ['layout', roots.layout], ['controls', roots.controls], ['setup', roots.setup], ['legacy', roots.legacy],
   ['componentFixes', roots.componentFixes], ['dialog', roots.dialog], ['selects', roots.selects],
 ];
 for (const [key, root] of allRoots) {
@@ -155,7 +157,7 @@ for (const [key, root] of allRoots) {
     for (const selector of splitSelectors(rule.selector)) {
       if (selectRule(selector)) owners.selects.add(key);
       if (/\.game-menu-card\b/.test(selector)) owners.gameMenuCard.add(key);
-      if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button\.)?toggle\b/.test(selector)) owners.gameMenuRow.add(key);
+      if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) owners.gameMenuRow.add(key);
       if (/\.game-menu-action\b/.test(selector)) owners.gameMenuAction.add(key);
     }
   });
