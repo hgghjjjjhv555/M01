@@ -2,33 +2,33 @@
    Sole owner of opponent character cards in short landscape viewports. */
 @layer app-overrides {
   @media (orientation:landscape) and (max-height:520px) {
-    #setup-screen .setup-shell {
+    #app #setup-screen .setup-shell {
       gap:8px!important;
       padding-block:5px 12px!important;
     }
-    #setup-screen .opponent-panel {
+    #app #setup-screen .opponent-panel {
       padding-block:2px!important;
     }
-    #setup-screen .opponent-row {
+    #app #setup-screen .opponent-row {
       grid-template-columns:68px minmax(0,1fr)!important;
       min-height:102px!important;
       height:102px!important;
     }
-    #setup-screen .opponent-row .dice-btn {
+    #app #setup-screen .opponent-row .dice-btn {
       width:68px!important;
       min-width:68px!important;
       min-height:88px!important;
       height:88px!important;
       align-self:center!important;
     }
-    #setup-screen .character-track {
+    #app #setup-screen .character-track {
       height:102px!important;
       min-height:102px!important;
       padding-block:2px 7px!important;
       overflow-x:auto!important;
       overflow-y:hidden!important;
     }
-    #setup-screen .character {
+    #app #setup-screen .character {
       flex-basis:88px!important;
       width:88px!important;
       min-width:88px!important;
@@ -38,15 +38,15 @@
       gap:2px!important;
       grid-template-rows:48px auto auto!important;
     }
-    #setup-screen .character .character-portrait {
+    #app #setup-screen .character .character-portrait {
       width:48px!important;
       height:48px!important;
     }
-    #setup-screen .character .character-name {
+    #app #setup-screen .character .character-name {
       font-size:9px!important;
       line-height:1.1!important;
     }
-    #setup-screen .character .character-deck {
+    #app #setup-screen .character .character-deck {
       display:none!important;
     }
   }
