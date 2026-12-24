@@ -7,6 +7,7 @@ const assets = manifest.assets.filter(asset => asset.tag === 'style');
 const records = [];
 const fileStats = [];
 const rootThemeVariableCounts = new Map();
+const deckSurfaceRuleCounts = new Map();
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
@@ -58,6 +59,10 @@ for (const asset of assets) {
     if (!layerNodes.length) unlayeredRules++;
     for (const selector of splitSelectors(rule.selector)) {
       const normalizedSelector = normalized(selector);
+      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+          ['#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected','#app .library-item','#app .character'].includes(normalizedSelector)) {
+        deckSurfaceRuleCounts.set(normalizedSelector,(deckSurfaceRuleCounts.get(normalizedSelector)||0)+1);
+      }
       if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' && characterGeometrySelectors.has(normalizedSelector)) {
         const entry = characterGeometryRules.get(normalizedSelector) || { count:0, declarations:[] };
         entry.count++;
@@ -142,6 +147,15 @@ for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
   }
 }
 
+const canonicalDeckSurfaceSelectors = [
+  '#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected',
+  '#app .library-item','#app .character'
+];
+for (const selector of canonicalDeckSurfaceSelectors) {
+  const count=deckSurfaceRuleCounts.get(selector)||0;
+  if(count!==1)throw new Error('deck surface selector must have one CSS14 owner rule: '+selector+' count='+count);
+}
+
 const rootThemeProperties = [
   '--surface-0','--surface-1','--surface-2','--surface-3',
   '--surface-card','--surface-art','--surface-border','--surface-border-strong',
@@ -210,6 +224,7 @@ const report = {
   componentOwnership: Object.fromEntries(Object.entries(componentOwners).map(([key,value]) => [key,[...value]])),
   characterGeometryRules: Object.fromEntries([...characterGeometryRules].map(([key,value]) => [key,{count:value.count}])),
   rootThemeVariableCounts: Object.fromEntries([...rootThemeVariableCounts].map(([key,value]) => [key,value])),
+  deckSurfaceRuleCounts: Object.fromEntries([...deckSurfaceRuleCounts].map(([key,value]) => [key,value])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors
