@@ -48,7 +48,10 @@ try {
     'pass',
     selfTestReport,
   );
-  await page.locator('#selftest-results').evaluate(element => element.remove());
+  // The diagnostics exercise navigation in their own fixtures. Reload so the
+  // touchscreen journey starts with a clean browser history and route state.
+  await page.goto(htmlUrl, { waitUntil: 'load' });
+  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
 
   // Exercise real touchscreen input through group navigation, opening, creation and back.
   await touchTap('#home-screen .home-action[data-go="decks"]');
