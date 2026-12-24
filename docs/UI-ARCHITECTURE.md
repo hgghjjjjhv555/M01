@@ -292,3 +292,20 @@ The first run `51641295760` failed in the new ownership test because its counter
 r28 audit snapshot: 22 stylesheets, 233,787 characters, 1,671 rules, 7,560 declarations, 3,442 important declarations, zero unlayered rules, 236 conflict groups and 244 exact repeated groups. CSS14: 70,068 characters, 408 rules, 1,994 declarations and 1,115 important declarations. Compared with r27, this removes 17 exact-repeat groups, two CSS14 rules, and 17 declarations; the number of conflicting groups is unchanged.
 
 The duelCascadeOwnerCounts report records the owner file and container condition separately, so base-layout ownership assertions cannot mask retained horizontal-container rules. No merge to `main` was performed.
+
+
+## Validation record — 24 December 2026 (r29–r30)
+
+### r29 — advanced filters, transition and compact container ownership
+
+Commit `bda633dceb4584a5d42589b481e743ad010c1552` removed legacy duplicate sizing declarations from advanced filter labels/selects and the duplicate `backface-visibility` property on `.screen.active`. It also removed exact compact-container duplicates for duel-top `flex-direction` and duel-bottom `justify-content`, keeping the remaining grid placement/alignment declarations. Dark/AMOLED delete-icon styling was split: CSS17 owns the theme background, color, background-image and box-shadow; CSS14 keeps the explicit one-pixel solid border so the icon's border width and style remain defined.
+
+Run `51643274757` passed all workflow checks, including CSS ownership, generated standalone HTML verification, and Chromium portrait/landscape. Its audit reported 22 stylesheets, 233,693 characters, 1,672 rules, 7,546 declarations, 3,432 important declarations, zero unlayered rules, 235 conflict groups and 231 exact-repeat groups. CSS14 measured 69,974 characters, 409 rules, 1,980 declarations, 1,105 important declarations, 135 conflict groups and 88 exact-repeat groups.
+
+### r30 — opponent HUD duplicate declarations
+
+Commit `c36839d14f89b1738cccef6ca63e41731b04a56e` removed 20 exact duplicate declarations from CSS14's opponent HUD block. These included grid placement, min-width, margin and direction, avatar display/place-items, player-info grid setup, duplicated text display/line metrics, LP readout line/white-space/direction, HUD meter width/height, and context-orb justification. It deliberately kept different width/max-width, gaps, dimensions, padding, font sizing, border radius and meter positioning values, since those define distinct compact/landscape geometry.
+
+Run `51643941395` passed every workflow step, including all CSS ownership assertions and Chromium portrait/landscape. The report now shows 22 stylesheets, 233,189 characters, 1,672 rules, 7,526 declarations, 3,412 important declarations, zero unlayered rules, 235 conflicting selector/property groups and 211 exact repeated groups. CSS14 is 69,470 characters, 409 rules, 1,960 declarations and 1,085 important declarations, with 135 conflict groups and 68 exact-repeat groups.
+
+Compared with r29, r30 removed 504 characters and 20 declarations from CSS14, and reduced total exact repeated groups by 20; conflict groups were unchanged because this pass only removed identical values. The generated standalone HTML was rebuilt and verified by the workflow.
