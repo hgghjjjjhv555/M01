@@ -73,7 +73,7 @@ The r5 HUD selectors now enforce neutral charcoal in Dark and true black in AMOL
 
 ## Static audit baseline
 
-At the latest source snapshot the standalone HTML contains 9 screen sections, 67 buttons, 17 inline style blocks, and 11 inline script blocks. The `data-go` routes found in the markup each have a matching screen ID. Forty-nine buttons omit an explicit `type`, but the page contains no HTML forms, so this is not by itself a proven submit bug. The legacy consolidated CSS block is about 121,747 characters; the complete HTML contains roughly 2,078 `!important` tokens. These are maintainability/cascade-risk indicators, not proof that every such declaration is incorrect.
+At the post-control-extraction source snapshot the standalone HTML contains 9 screen sections, 18 inline style blocks, and 11 inline script blocks. The manifest contains 29 inline assets (18 CSS and 11 JavaScript). The CSS ownership report parses 18 stylesheets: 240,443 characters, 1,769 rules, 8,039 declarations, and 3,589 `!important` declarations. There are zero unlayered rules. CSS 14 is still the largest legacy block at 106,154 characters and 1,729 important declarations. The diagnostic groups 384 selector/property combinations with differing values and 420 with repeated identical values; these are audit candidates, not defect counts, because some entries belong to distinct cascade layers or state/ownership rules. The recent switch/music extraction removed 120 selectors from CSS 14 and 23 from CSS 15 while preserving unrelated selectors in mixed rules. These remain maintainability/cascade-risk indicators, not proof that every reported duplicate is incorrect.
 
 ## Next refactor boundary
 
