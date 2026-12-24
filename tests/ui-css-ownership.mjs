@@ -11,6 +11,7 @@ const deckSurfaceRuleCounts = new Map();
 const filterGeometryOwners = new Map();
 const hudSurfaceRuleCounts = new Map();
 const themeSurfaceRuleCounts = new Map();
+const canonicalSurfaceRuleCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
@@ -65,11 +66,20 @@ for (const asset of assets) {
     if (!layerNodes.length) unlayeredRules++;
     for (const selector of splitSelectors(rule.selector)) {
       const normalizedSelector = normalized(selector);
+      const canonicalSurfaceSelectors = [
+        '#app .filter-tab.active','#app .subfilter-tab.active','#app .phase-step.active',
+        '#app .home-action-icon','#app .player-hud','#app .own-hud'
+      ];
+      if (['src/ui/styles/14-legacy-consolidated-overrides.css','src/ui/styles/17-cascade-ownership-and-component-fixes.css'].includes(asset.path) &&
+          canonicalSurfaceSelectors.includes(normalizedSelector)) {
+        const key=[asset.path,normalizedSelector].join('\u001f');
+        canonicalSurfaceRuleCounts.set(key,(canonicalSurfaceRuleCounts.get(key)||0)+1);
+      }
       if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
           ['#app .filter-trigger','#app .catalog-category-tabs button'].includes(normalizedSelector)) {
         themeSurfaceRuleCounts.set(normalizedSelector,(themeSurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
-      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+      if (asset.path === 'src/ui/styles/17-cascade-ownership-and-component-fixes.css' &&
           ['#app .player-hud','#app .own-hud'].includes(normalizedSelector)) {
         hudSurfaceRuleCounts.set(normalizedSelector,(hudSurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
@@ -192,7 +202,7 @@ for (const selector of ['#app .filter-trigger','#app .catalog-category-tabs butt
 
 for (const selector of ['#app .player-hud','#app .own-hud']) {
   const count=hudSurfaceRuleCounts.get(selector)||0;
-  if(count!==1)throw new Error('HUD surface rule must occur once in CSS14: '+selector+' count='+count);
+  if(count!==1)throw new Error('HUD surface rule must occur once in CSS17: '+selector+' count='+count);
 }
 
 const canonicalFilterGeometrySelectors = ['.filter-trigger','.filter-trigger-icon','.filter-count'];
@@ -227,6 +237,16 @@ for (const selector of ['#app #decks-screen #new-deck','#app #decks-screen #new-
 }
 const newDeckShadowCount=newDeckSurfaceCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css','#app #decks-screen #new-deck','box-shadow'].join('\u001f'))||0;
 if(newDeckShadowCount!==1)throw new Error('new-deck shadow must remain one CSS14 declaration; found '+newDeckShadowCount);
+
+const canonicalSurfaceSelectors = [
+  '#app .filter-tab.active','#app .subfilter-tab.active','#app .phase-step.active',
+  '#app .home-action-icon','#app .player-hud','#app .own-hud'
+];
+for (const selector of canonicalSurfaceSelectors) {
+  const legacy=canonicalSurfaceRuleCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css',selector].join('\u001f'))||0;
+  const owner=canonicalSurfaceRuleCounts.get(['src/ui/styles/17-cascade-ownership-and-component-fixes.css',selector].join('\u001f'))||0;
+  if(legacy!==0||owner!==1)throw new Error('surface styling must be owned only by CSS17: '+selector+' CSS14='+legacy+' CSS17='+owner);
+}
 
 const expectedThemeBackgrounds = [
   '#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
@@ -309,6 +329,7 @@ const report = {
   filterGeometryOwners: Object.fromEntries([...filterGeometryOwners].map(([key,value]) => [key,[...value]])),
   hudSurfaceRuleCounts: Object.fromEntries([...hudSurfaceRuleCounts].map(([key,value]) => [key,value])),
   themeSurfaceRuleCounts: Object.fromEntries([...themeSurfaceRuleCounts].map(([key,value]) => [key,value])),
+  canonicalSurfaceRuleCounts: Object.fromEntries([...canonicalSurfaceRuleCounts].map(([key,value]) => [key,value])),
   themeBackgroundCounts: Object.fromEntries([...themeBackgroundCounts].map(([key,value]) => [key,value])),
   deckEmptySlotPropertyCounts: Object.fromEntries([...deckEmptySlotPropertyCounts].map(([key,value]) => [key,value])),
   newDeckSurfaceCounts: Object.fromEntries([...newDeckSurfaceCounts].map(([key,value]) => [key,value])),
