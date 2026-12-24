@@ -90,6 +90,8 @@ try {
       gridAreas: getComputedStyle(shell).gridTemplateAreas,
       app: rect('#app'),
       stage: rect('#duel-screen .board-stage'),
+      stagePaddingTop: getComputedStyle(document.querySelector('#duel-screen .board-stage')).paddingTop,
+      matTransform: getComputedStyle(document.querySelector('#duel-screen .arena-mat')).transform,
       mat: rect('#duel-screen .arena-mat'),
       opponentHud: rect('#duel-screen .duel-top .player-hud.opponent'),
       playerHud: rect('#duel-screen .own-hud'),
