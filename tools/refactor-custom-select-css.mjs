@@ -112,7 +112,7 @@ const setupRule = selector =>
   /\.lp-panel\b|\.lp-choice\b|\.start-wrap\b|#start-duel\b|\.start-duel\b/.test(selector);
 const menuRule = selector => {
   if (/\.game-menu-card\b|\.game-menu-action\b/.test(selector)) return true;
-  return /\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+button\.toggle\b/.test(selector);
+  return /\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button\.)?toggle\b/.test(selector);
 };
 const oldRowToggle = selector =>
   /\.game-menu-row\s+\.toggle\b/.test(selector) && !/\.game-menu-row\s+button\.toggle\b/.test(selector);
@@ -125,7 +125,7 @@ for (const key of ['legacy', 'componentFixes', 'dialog']) {
 for (const root of selectMoves) appendRoot(roots.selects, root);
 
 const menuMoves = [];
-for (const key of ['setup', 'legacy', 'componentFixes']) {
+for (const key of ['controls', 'setup', 'legacy', 'componentFixes']) {
   const result = extractSelectors(roots[key], menuRule);
   if (result.selectorCount) menuMoves.push(result.moved);
 }
@@ -155,7 +155,7 @@ for (const [key, root] of allRoots) {
     for (const selector of splitSelectors(rule.selector)) {
       if (selectRule(selector)) owners.selects.add(key);
       if (/\.game-menu-card\b/.test(selector)) owners.gameMenuCard.add(key);
-      if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+button\.toggle\b/.test(selector)) owners.gameMenuRow.add(key);
+      if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button\.)?toggle\b/.test(selector)) owners.gameMenuRow.add(key);
       if (/\.game-menu-action\b/.test(selector)) owners.gameMenuAction.add(key);
     }
   });
