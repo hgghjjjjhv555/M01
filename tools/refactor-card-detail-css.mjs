@@ -67,6 +67,10 @@ for (const file of files) {
     });
   }
 
+  root.walkAtRules('keyframes', rule => {
+    if (rule.params.trim() === 'mtgDetailIn') rule.remove();
+  });
+
   const output = root.toString();
   if (output !== source) await writeFile(file, output);
 

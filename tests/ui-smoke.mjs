@@ -321,7 +321,8 @@ try {
       };
     });
     assert(detailReport[mode].panel.width>250,'detail panel should remain readable');
-    assert(detailReport[mode].panel.height>180,'detail panel should not collapse');
+    await page.screenshot({path:resolve(outputDir,`card-detail-${mode}-diagnostic.png`),fullPage:false});
+    assert(detailReport[mode].panel.height>180,'detail panel should not collapse: '+JSON.stringify(detailReport[mode]));
     assert(detailReport[mode].panel.width<= (mode==='portrait'?370:430),'detail panel should stay within responsive width');
     assert(detailReport[mode].close.width>=44 && detailReport[mode].close.height>=44,'detail close should retain a touch-sized target');
     assert.equal(detailReport[mode].closePointerEvents,'auto');

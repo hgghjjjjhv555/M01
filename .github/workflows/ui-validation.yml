@@ -36,6 +36,9 @@ jobs:
       - name: Consolidate duel setup LP and start CSS ownership
         run: node tools/refactor-duel-setup-css.mjs
 
+      - name: Consolidate card detail overlay CSS ownership
+        run: node tools/refactor-card-detail-css.mjs
+
       - name: Build standalone HTML from the manifest
         run: node tools/build-ui.mjs
 
