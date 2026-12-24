@@ -177,7 +177,9 @@
     #detail-overlay .detail-panel {animation:none!important;transition:none!important;}
   }
 }
-@keyframes mtgDetailIn {
-  from {opacity:0;transform:translateY(-48%) scale(.985);}
-  to {opacity:1;transform:translateY(-50%) scale(1);}
+@layer base {
+  @keyframes mtgDetailIn {
+    from {opacity:0;transform:translateY(-48%) scale(.985);}
+    to {opacity:1;transform:translateY(-50%) scale(1);}
+  }
 }
