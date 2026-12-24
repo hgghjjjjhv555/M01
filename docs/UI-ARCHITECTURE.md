@@ -214,3 +214,12 @@ GitHub Actions run `51615483390` passed all steps: source consolidation, standal
 The run's CSS audit reports 22 stylesheets, 235,278 characters, 1,679 rules, and 7,628 declarations (3,509 important). Unlayered rules remain zero. Conflicting selector/property groups decreased from 246 to 245 and exact repeated groups from 293 to 288. CSS14 is now 71,559 characters, 416 rules and 2,062 declarations — 94 characters, 3 rules and 9 declarations fewer than the preceding validated snapshot.
 
 This is a targeted deduplication, not a blanket CSS reset. CSS01's baseline and CSS13's final filter layout remain separate cascade layers by design. Physical Android validation remains outstanding.
+
+
+## Validation record — 24 December 2026 (r21)
+
+Commit `19a8b43e9bf2f6242006001d1224bbf48c771be6` removes the second identical CSS14 surface rule for `#app .player-hud` and `#app .own-hud`. It does not alter opponent-HUD sizing, duel layout, or board geometry. The ownership audit now asserts exactly one CSS14 rule for each selector. GitHub Actions run `51616084608` passed the complete workflow, including the standalone rebuild/check, CSS parse and audit, and Chromium portrait/landscape tests.
+
+The resulting audit snapshot: 22 stylesheets, 235,120 characters, 1,678 rules, 7,622 declarations, 3,503 important declarations, and zero unlayered rules. There are 245 conflicting selector/property groups and 288 exact repeated groups; those aggregate totals are unchanged from the previous validated snapshot, so the HUD cleanup is recorded as a source-level reduction rather than an aggregate conflict-count reduction. CSS14 is 71,401 characters, 415 rules and 2,056 declarations (158 fewer characters, one fewer rule and six fewer declarations than r20). The HUD owner checks report one rule each for `#app .player-hud` and `#app .own-hud`.
+
+The workflow regenerated and verified the standalone `MTG-ENDLESS-v13-UX-v14-Final.html`. The repository's remaining conflicts still need individual review; no further broad selector deletion is implied by this pass.
