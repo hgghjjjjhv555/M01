@@ -56,6 +56,21 @@ try {
   // Exercise real touchscreen input through group navigation, opening, creation and back.
   await touchTap('#home-screen .home-action[data-go="decks"]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  const templateTile = page.locator('#preset-deck-grid .character-template-tile').first();
+  await templateTile.waitFor({ state:'visible' });
+  const templateGeometry = await templateTile.evaluate(tile => {
+    const art=tile.querySelector('.deck-tile-art'),copy=tile.querySelector('.deck-tile-copy');
+    const box=tile.getBoundingClientRect(),artBox=art.getBoundingClientRect(),copyBox=copy.getBoundingClientRect();
+    return {
+      tileRatio:box.width/box.height,artRatio:artBox.width/artBox.height,
+      artBeforeCopy:artBox.bottom<=copyBox.top+1,
+      aspectRatio:getComputedStyle(tile).aspectRatio,
+      artAspectRatio:getComputedStyle(art).aspectRatio
+    };
+  });
+  assert(Math.abs(templateGeometry.tileRatio-.65)<.09,'character template tile must keep the 0.65 portrait ratio: '+JSON.stringify(templateGeometry));
+  assert(Math.abs(templateGeometry.artRatio-1)<.08&&templateGeometry.artAspectRatio==='1 / 1','character template artwork must remain square: '+JSON.stringify(templateGeometry));
+  assert(templateGeometry.artBeforeCopy,'character template name must remain below the artwork');
   await touchTap('#user-deck-grid .user-deck-tile');
   await page.waitForFunction(() => document.querySelector('#deck-detail-screen')?.classList.contains('active'));
   await touchTap('#deck-detail-screen [data-back]');
@@ -112,6 +127,25 @@ try {
   await touchTap('#home-screen .home-action[data-go="setup"]');
   await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
   await page.waitForTimeout(260);
+  await touchTap('#open-character-library');
+  await page.waitForFunction(() => document.querySelector('#character-library-screen')?.classList.contains('active'));
+  const libraryTile = page.locator('#character-library-screen .library-item').first();
+  await libraryTile.waitFor({ state:'visible' });
+  const libraryGeometry = await libraryTile.evaluate(tile => {
+    const art=tile.querySelector('.library-character-art'),name=tile.querySelector('b');
+    const box=tile.getBoundingClientRect(),artBox=art.getBoundingClientRect(),nameBox=name.getBoundingClientRect();
+    return {
+      tileRatio:box.width/box.height,artRatio:artBox.width/artBox.height,
+      artBeforeName:artBox.bottom<=nameBox.top+1,
+      aspectRatio:getComputedStyle(tile).aspectRatio,
+      artAspectRatio:getComputedStyle(art).aspectRatio
+    };
+  });
+  assert(Math.abs(libraryGeometry.tileRatio-.65)<.09,'character library tile must keep the 0.65 portrait ratio: '+JSON.stringify(libraryGeometry));
+  assert(Math.abs(libraryGeometry.artRatio-1)<.08&&libraryGeometry.artAspectRatio==='1 / 1','character library artwork must remain square: '+JSON.stringify(libraryGeometry));
+  assert(libraryGeometry.artBeforeName,'character library name must remain below the artwork');
+  await touchTap('#character-library-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
   const nativeDeckSelect = page.locator('#user-deck-select');
   const currentDeckValue = await nativeDeckSelect.inputValue();
   await touchTap('#setup-screen .custom-select-shell .custom-select-trigger');

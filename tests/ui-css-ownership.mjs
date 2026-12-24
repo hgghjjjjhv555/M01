@@ -7,6 +7,13 @@ const assets = manifest.assets.filter(asset => asset.tag === 'style');
 const records = [];
 const fileStats = [];
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
+const characterGeometryRules = new Map();
+const characterGeometrySelectors = new Set([
+  '#app #decks-screen .deck-tile.character-template-tile',
+  '#app #decks-screen .character-template-tile .deck-tile-art',
+  '#app #character-library-screen .library-item',
+  '#app #character-library-screen .library-character-art'
+]);
 
 const splitSelectors = input => {
   const parts = [];
@@ -49,6 +56,15 @@ for (const asset of assets) {
       .map(value => value.trim());
     if (!layerNodes.length) unlayeredRules++;
     for (const selector of splitSelectors(rule.selector)) {
+      const normalizedSelector = normalized(selector);
+      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' && characterGeometrySelectors.has(normalizedSelector)) {
+        const entry = characterGeometryRules.get(normalizedSelector) || { count:0, declarations:[] };
+        entry.count++;
+        const declarationSet = {};
+        rule.walkDecls(decl => { declarationSet[decl.prop.toLowerCase()] = { value:normalized(decl.value), important:!!decl.important }; });
+        entry.declarations.push(declarationSet);
+        characterGeometryRules.set(normalizedSelector, entry);
+      }
       if (/\.custom-select-(?:shell|trigger|menu|option|value|chevron|check)\b|\.native-select-source\b/.test(selector)) componentOwners.customSelect.add(asset.path);
       if (/\.game-menu-card\b/.test(selector)) componentOwners.gameMenuCard.add(asset.path);
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
@@ -82,6 +98,41 @@ for (const [component, expected] of Object.entries(expectedOwners)) {
   const actual = [...componentOwners[component]];
   if (actual.length !== 1 || actual[0] !== expected) {
     throw new Error(component + ' ownership mismatch: ' + actual.join(', ') + '; expected only ' + expected);
+  }
+}
+
+const expectedCharacterGeometry = {
+  '#app #decks-screen .deck-tile.character-template-tile': {
+    'aspect-ratio':'.65/1',
+    'grid-template-rows':'65% minmax(0,1fr)'
+  },
+  '#app #decks-screen .character-template-tile .deck-tile-art': {
+    'width':'100%',
+    'height':'auto',
+    'aspect-ratio':'1 / 1',
+    'max-height':'100%'
+  },
+  '#app #character-library-screen .library-item': {
+    'aspect-ratio':'.65/1',
+    'grid-template-rows':'65% auto auto'
+  },
+  '#app #character-library-screen .library-character-art': {
+    'width':'100%',
+    'height':'auto',
+    'aspect-ratio':'1 / 1',
+    'max-height':'100%'
+  }
+};
+for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
+  const entry = characterGeometryRules.get(selector);
+  if (!entry || entry.count !== 1) {
+    throw new Error('character tile geometry must have one CSS14 rule for '+selector+'; found '+(entry?.count||0));
+  }
+  const declarations = entry.declarations[0];
+  for (const [property, value] of Object.entries(expected)) {
+    if (declarations[property]?.value !== value) {
+      throw new Error('character tile geometry mismatch for '+selector+' '+property+': '+(declarations[property]?.value||'(missing)')+'; expected '+value);
+    }
   }
 }
 
@@ -139,6 +190,7 @@ const report = {
   },
   files: byFile,
   componentOwnership: Object.fromEntries(Object.entries(componentOwners).map(([key,value]) => [key,[...value]])),
+  characterGeometryRules: Object.fromEntries([...characterGeometryRules].map(([key,value]) => [key,{count:value.count}])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors
