@@ -45,7 +45,7 @@ The check mode verifies all template tokens, parses each classic script without 
 - Camera choices are `20° / 25° / 30° / 35°`; the default is `25°`, and the CSS board tilt uses that same value directly. Previously saved values from the old `60°–75°` selector fall back to 25°.
 - Settings switches use a single `42×24 CSS px` track/knob geometry in the general and in-duel settings views.
 - Music is a circular `40×40 CSS px` icon-only button. The existing state renderer supplies a right-facing play triangle when off and two pause bars when on; the accessible label remains dynamic.
-- Duel player/opponent avatars share a blue circular fallback with a yellow generic bust when no character image exists or its image fails to load.
+- Duel player/opponent avatars share a blue circular fallback (`#1D3558`) with a yellow generic bust (`#E8C369`) when no character image exists or its image fails to load.
 - Player and opponent hand cards have larger responsive widths than the prior compact values.
 - In landscape, the board stage now spans the full width and the bottom band shares its row between the player's HUD (left) and hand (right), instead of reserving two stacked rows. Portrait retains its separate stacked arrangement.
 - Life-point choice remains state-driven: the setup choice updates `selectedLP`, duel start initializes both players from it, and both meters use the selected starting value as their denominator.

@@ -95,7 +95,7 @@
   #settings-screen .music-play-icon svg,#game-settings-overlay .music-play-icon svg {display:block!important;width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
   #settings-screen .music-play-label,#game-settings-overlay .music-play-label {display:none!important;}
 
-  #app #duel-screen .player-avatar .default-profile-avatar {display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden!important;background:#294d79!important;}
+  #app #duel-screen .player-avatar .default-profile-avatar {display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden!important;background:#1d3558!important;}
   #app #duel-screen .player-avatar .default-profile-avatar svg {display:block!important;width:100%!important;height:100%!important;fill:none!important;}
 
   /* Duel top row: bare gear at upper-left, turn count next to it, opponent HUD aligned opposite. */
