@@ -33,10 +33,6 @@
 .sheet-note{font-size:8px;margin-top:5px;}
 .detail-panel{left:10px;top:auto;bottom:calc(10px + var(--safe-bottom));transform:none;width:min(310px,40cqw);}
 .modal-card{border-radius:18px;border:1px solid var(--surface-border,#3a4045);background:var(--surface-1,#141618);background-image:none;}
-.game-menu-card{border-radius:18px;}
-.game-menu-card{width:min(310px,88cqw);gap:8px;padding:14px;}
-.game-menu-row{min-height:40px;border-radius:12px;}
-.game-menu-action{min-height:41px;}
 @container app-frame (max-width:900px) and (orientation:landscape) {.player-info b{font-size:8px;}
 .player-info small{display:none;}
 .editor-shell{gap:4px;padding:4px 7px;}
@@ -106,8 +102,6 @@
 .sheet{background:var(--surface-1,#141618);background-image:none;border-color:var(--surface-border-strong,#687078);box-shadow:0 -15px 55px #000b;}
 .settings-grid{gap:11px;}
 .setting-row{border-radius:16px;background:transparent;border-color:var(--surface-border,#3a4045);}
-.game-menu-card{background:var(--surface-1,#141618);border:1px solid var(--surface-border-strong,#687078);box-shadow:0 20px 60px #000c;}
-.game-menu-action{border-radius:12px;background:#d9f0ea0b;border:1px solid #d3ebe52b;}
 @container app-frame (max-width:900px) and (orientation:landscape) {.decks-shell,.deck-detail-shell,.catalog-page-shell{gap:6px;}
 .catalog-category-tabs .filter-tab{min-height:26px;}
 .catalog-advanced-filters .advanced-select{height:26px;}

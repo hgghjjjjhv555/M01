@@ -279,10 +279,6 @@ html,body{width:100%;height:100%;overflow:hidden}
 .pile-group small{font-size:6px;color:var(--quiet);text-align:center;}
 .game-menu-overlay{position:fixed;inset:0;z-index:var(--z-game-menu);display:none;align-items:center;justify-content:center;padding:14px;background:#0009;backdrop-filter:blur(8px);}
 .game-menu-overlay.open{display:flex;}
-.game-menu-card{display:flex;flex-direction:column;}
-.game-menu-card h3{font-size:13px;text-align:center;margin:2px 0 4px;}
-.game-menu-row{border:1px solid #ffffff16;background:#ffffff08;display:flex;align-items:center;justify-content:space-between;padding:4px 9px;gap:10px;font-size:10px;}
-.game-menu-action{font-size:10px;font-weight:800;}
 .exit-actions{display:flex;gap:8px;direction:rtl;margin-top:5px;}
 .exit-continue{background:#f3f5f7;color:#111821;}
 .exit-finish{background:#541c27;border:1px solid #a64a5a;color:#ffe8eb;}
