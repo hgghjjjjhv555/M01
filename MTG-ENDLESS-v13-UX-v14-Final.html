@@ -1457,10 +1457,8 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
 .catalog-advanced-filters { grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr)) !important; }
 .catalog-advanced-filters label { min-width:0; }
 .catalog-advanced-filters .advanced-select { width:100%; max-width:none; min-width:0; padding-inline:10px 26px; direction:rtl; }
-.filter-trigger { display:inline-flex; align-items:center; gap:8px; }
-.filter-trigger-icon { display:inline-grid; place-items:center; flex:0 0 20px; width:20px; height:20px; }
+/* Filter trigger geometry is owned by CSS13; only this icon glyph size is specific to the legacy override. */
 .filter-trigger-icon .icon { width:18px; height:18px; }
-.filter-count { flex:none; }
 .catalog-filter-drawer { max-height:45cqh !important; overflow-y:auto; }
 /* Remove the rectangular action panels, retaining the icon and click target. */
 #home-screen .home-nav .home-action { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
