@@ -533,6 +533,280 @@ for (const contract of css14SupersededContracts) {
   if(count!==1)throw new Error('CSS14 superseded cascade entry must have one surviving declaration: '+contract.selector+' '+contract.property+' conditions='+contract.conditions+' count='+count);
 }
 
+
+
+const css14LaterOwnerContracts = [
+  {
+    "selector": "#app #duel-screen .duel-top",
+    "property": "grid-template-columns",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top",
+    "property": "gap",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "property": "justify-self",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "property": "width",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "property": "max-width",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "property": "display",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "property": "gap",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "property": "padding",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "property": "border-radius",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-avatar",
+    "property": "width",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-avatar",
+    "property": "min-width",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-avatar",
+    "property": "height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-avatar",
+    "property": "border-radius",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-info",
+    "property": "gap",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-info b",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-info small",
+    "property": "line-height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-info small",
+    "property": "color",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .lp-readout",
+    "property": "font-size",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .lp-readout",
+    "property": "font-weight",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .hud-meter",
+    "property": "position",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .hud-meter",
+    "property": "inset",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen #context-orb",
+    "property": "min-width",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen #context-orb",
+    "property": "width",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen #context-orb",
+    "property": "height",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen #context-orb",
+    "property": "padding",
+    "conditions": "",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/15-final-theme-camera-board-fixes.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-shell",
+    "property": "grid-template-columns",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-shell",
+    "property": "grid-template-rows",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top",
+    "property": "grid-area",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .board-stage",
+    "property": "grid-area",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .hand-row",
+    "property": "grid-area",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-bottom",
+    "property": "grid-area",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  },
+  {
+    "selector": "#app #duel-screen .duel-bottom",
+    "property": "align-items",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "layer": "app-overrides",
+    "important": true,
+    "owner": "src/ui/styles/16-duel-board-sizing.css"
+  }
+];
+const cssAssetOrder = new Map(assets.map((asset,index)=>[asset.path,index]));
+const css14AssetOrder = cssAssetOrder.get('src/ui/styles/14-legacy-consolidated-overrides.css');
+for (const contract of css14LaterOwnerContracts) {
+  const matches = item => item.selector===contract.selector && item.property===contract.property &&
+    item.conditions===contract.conditions && item.layer===contract.layer && item.important===contract.important;
+  const legacyCount=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && matches(item)).length;
+  const ownerIndex=cssAssetOrder.get(contract.owner);
+  const ownerCount=records.filter(item=>item.file===contract.owner && matches(item)).length;
+  if(legacyCount!==0 || !(ownerIndex>css14AssetOrder) || ownerCount!==1) {
+    throw new Error('CSS14 later-file owner contract failed for '+contract.selector+' '+contract.property+
+      ': legacy='+legacyCount+' owner='+contract.owner+' ownerCount='+ownerCount);
+  }
+}
+
 for (const contract of css14ExactSingleContracts) {
   for (const property of contract.properties) {
     const count=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&

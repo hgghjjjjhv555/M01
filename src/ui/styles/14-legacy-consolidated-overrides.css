@@ -757,34 +757,34 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   /* Keep the 4,000 / 8,000 choices on their own row and the start action beneath them in portrait and landscape. */
  /* The detail-sheet close button uses the same dark/AMOLED surfaces as other overlay controls. */
  /* Duel header: gear at the far left, turn count immediately to its right, opponent HUD after it. */
- #app #duel-screen .duel-top {grid-template-columns:44px 62px minmax(0,1fr)!important;gap:7px!important;}
+ #app #duel-screen .duel-top {;;}
  #app #duel-screen .duel-top .duel-gear {grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:start!important;}
  #app #duel-screen .duel-top .duel-gear .icon-btn {width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;color:var(--text-main)!important;box-shadow:none!important;}
  #app #duel-screen .duel-top .duel-gear .icon-btn:before,
  #app #duel-screen .duel-top .duel-gear .icon-btn:after {display:none!important;content:none!important;}
  #app #duel-screen .duel-top .duel-gear .icon-btn .icon {width:22px;height:22px;stroke:currentColor!important;}
- #app #duel-screen .duel-top .player-hud.opponent {justify-self:start!important;width:min(100%,300px)!important;max-width:300px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:5px 10px 7px!important;border:1px solid var(--line2)!important;border-radius:12px!important;background:var(--panel)!important;}
- #app #duel-screen .duel-top .player-hud.opponent .player-avatar {flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:30px!important;border-radius:9px!important;overflow:hidden;}
+ #app #duel-screen .duel-top .player-hud.opponent {;;;;align-items:center!important;;;border:1px solid var(--line2)!important;;background:var(--panel)!important;}
+ #app #duel-screen .duel-top .player-hud.opponent .player-avatar {flex:0 0 30px!important;;;;;overflow:hidden;}
  #app #duel-screen .duel-top .player-hud.opponent .player-avatar .player-character-art {width:100%!important;height:100%!important;border:0!important;border-radius:0!important;}
- #app #duel-screen .duel-top .player-hud.opponent .player-info {gap:0!important;}
- #app #duel-screen .duel-top .player-hud.opponent .player-info b {font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
- #app #duel-screen .duel-top .player-hud.opponent .player-info small {line-height:1.2!important;color:var(--quiet)!important;}
- #app #duel-screen .duel-top .player-hud.opponent .lp-readout {margin-inline-start:auto!important;font-size:22px!important;font-weight:800!important;}
- #app #duel-screen .duel-top .player-hud.opponent .hud-meter {position:absolute!important;inset:auto 0 0!important;}
+ #app #duel-screen .duel-top .player-hud.opponent .player-info {;}
+ #app #duel-screen .duel-top .player-hud.opponent .player-info b {;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ #app #duel-screen .duel-top .player-hud.opponent .player-info small {;;}
+ #app #duel-screen .duel-top .player-hud.opponent .lp-readout {margin-inline-start:auto!important;;;}
+ #app #duel-screen .duel-top .player-hud.opponent .hud-meter {;;}
  /* Hide the phase/status captions in the middle; keep the arrow action to advance the duel phase. */
  #app #duel-screen .center-strip .center-chip,
  #app #duel-screen .context-orb-label {display:none!important;}
  #app #duel-screen .center-strip {justify-content:center!important;}
- #app #duel-screen #context-orb {min-width:38px!important;width:38px!important;height:38px!important;padding:0!important;}
+ #app #duel-screen #context-orb {;;;;}
 }
 
 @layer app-overrides {
 /* Compact landscape uses a full-width header so the gear, turn count, and opponent HUD stay together at top-left. */
 @container app-frame (orientation:landscape) and (max-height:520px) {
- #app #duel-screen .duel-shell {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;}
- #app #duel-screen .duel-top {grid-area:1/1!important;width:100%!important;align-items:center!important;}
- #app #duel-screen .board-stage {grid-area:2/1!important;min-width:0!important;}
- #app #duel-screen .hand-row {grid-area:3/1!important;}
- #app #duel-screen .duel-bottom {grid-area:4/1!important;align-items:flex-end!important;}
+ #app #duel-screen .duel-shell {;;}
+ #app #duel-screen .duel-top {;width:100%!important;align-items:center!important;}
+ #app #duel-screen .board-stage {;min-width:0!important;}
+ #app #duel-screen .hand-row {;}
+ #app #duel-screen .duel-bottom {;;}
 }
 }
