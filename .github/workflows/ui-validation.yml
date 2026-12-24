@@ -1,0 +1,46 @@
+name: UI validation
+
+on:
+  push:
+    branches:
+      - "ui/group-editor-and-duel-polish"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser and CSS parser
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright postcss
+          npx playwright install --with-deps chromium
+
+      - name: Verify standalone build
+        run: node tools/build-ui.mjs --check
+
+      - name: Parse every source stylesheet
+        run: node tests/ui-css-parse.mjs
+
+      - name: Run Chromium portrait and landscape tests
+        run: node tests/ui-smoke.mjs
+
+      - name: Upload screenshots and browser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mtg-endless-ui-validation
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7

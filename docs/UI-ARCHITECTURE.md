@@ -28,7 +28,13 @@ node tools/build-ui.mjs --check
 
 The output embeds all CSS and JavaScript. Keep the manifest ordered: CSS 17 deliberately follows legacy CSS 14–16 so same-layer important declarations can replace their earlier rules. It does not add external `<link>` or `<script src>` dependencies, preserving the one-file/offline workflow and Android Downloads content-URI launch.
 
-The check mode verifies all template tokens, parses each classic script without executing the app, checks for duplicate HTML IDs, and compares the generated output with the tracked standalone HTML. It is not a substitute for a Chrome Android visual/touch test.
+The check mode verifies all template tokens, parses each classic script without executing the app, checks for duplicate HTML IDs, and compares the generated output with the tracked standalone HTML. The branch CI also parses every stylesheet, runs the in-app diagnostic suite in Chromium, and measures the duel board and HUD at portrait and landscape viewport sizes. This remains a browser smoke test, not a substitute for physical Android touch testing.
+
+## Automated validation
+
+- `.github/workflows/ui-validation.yml` runs only on this working branch and on manual dispatch.
+- `tests/ui-css-parse.mjs` parses each stylesheet listed in the manifest with PostCSS.
+- `tests/ui-smoke.mjs` opens the generated standalone HTML in Chromium, runs the in-app diagnostics, and checks portrait/landscape geometry, HUD positions, settings control dimensions, and theme colors. It uploads screenshots as a short-lived workflow artifact.
 
 ## Current ownership map
 
