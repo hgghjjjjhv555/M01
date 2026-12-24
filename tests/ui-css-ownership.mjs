@@ -215,7 +215,9 @@ const css14ExactSingleContracts = [
   {selector:'html[data-theme="dark"] #action-overlay .sheet',properties:['background','color','border-color']},
   {selector:'html[data-theme="amoled"] #action-overlay .sheet',properties:['background','color','border-color']},
   {selector:'html[data-theme="dark"] #action-overlay .sheet-action',properties:['background','border-color','color']},
-  {selector:'html[data-theme="amoled"] #action-overlay .sheet-action',properties:['background','border-color','color']}
+  {selector:'html[data-theme="amoled"] #action-overlay .sheet-action',properties:['background','border-color','color']},
+  {selector:'html[data-theme="dark"] #modal-backdrop .modal-card',properties:['background','color']},
+  {selector:'html[data-theme="amoled"] #modal-backdrop .modal-card',properties:['background','color']}
 ];
 for (const contract of css14ExactSingleContracts) {
   for (const property of contract.properties) {
