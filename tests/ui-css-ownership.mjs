@@ -185,6 +185,615 @@ for (const asset of assets) {
   fileStats.push({ file: asset.path, chars: source.length, rules, declarations, important, unlayeredRules });
 }
 
+
+
+const css14DominatedCascadeContracts = [
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--accent",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#e8ebee"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--accent-2",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#aeb5bb"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--gold",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#d8dde1"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--own",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#aeb5bb"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--opp",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#777f86"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--green",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#b8bec3"
+  },
+  {
+    "selector": "#app[data-theme=\"amoled\"]",
+    "property": "--accent",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#f1f1f1"
+  },
+  {
+    "selector": "#app[data-theme=\"amoled\"]",
+    "property": "--accent-2",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#aaa"
+  },
+  {
+    "selector": "#app[data-theme=\"amoled\"]",
+    "property": "--gold",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#e6e6e6"
+  },
+  {
+    "selector": "#app[data-theme=\"amoled\"]",
+    "property": "--own",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#bdbdbd"
+  },
+  {
+    "selector": "#app[data-theme=\"amoled\"]",
+    "property": "--opp",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#777"
+  },
+  {
+    "selector": "#app[data-theme=\"amoled\"]",
+    "property": "--green",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#bdbdbd"
+  },
+  {
+    "selector": "#app .screen-head > button[data-back].icon-btn",
+    "property": "color",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#f1f3f4"
+  },
+  {
+    "selector": "#app button[data-back].icon-btn",
+    "property": "color",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#f1f3f4"
+  },
+  {
+    "selector": "#app .icon-btn:not(.add-deck-icon)",
+    "property": "color",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#e8ebed"
+  },
+  {
+    "selector": "#app .screen-head > button[data-back].icon-btn",
+    "property": "background",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "linear-gradient(145deg,#24282c,#111315)"
+  },
+  {
+    "selector": "#app button[data-back].icon-btn",
+    "property": "background",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "linear-gradient(145deg,#24282c,#111315)"
+  },
+  {
+    "selector": "#app .icon-btn:not(.add-deck-icon)",
+    "property": "background",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "linear-gradient(145deg,#23272b,#121416)"
+  },
+  {
+    "selector": "#app .screen-head > button[data-back].icon-btn",
+    "property": "box-shadow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "inset 0 1px #ffffff18,0 3px 8px #0007"
+  },
+  {
+    "selector": "#app button[data-back].icon-btn",
+    "property": "box-shadow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "inset 0 1px #ffffff18,0 3px 8px #0007"
+  },
+  {
+    "selector": "#app .icon-btn:not(.add-deck-icon)",
+    "property": "box-shadow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "inset 0 1px #ffffff12,0 3px 8px #0006"
+  },
+  {
+    "selector": "#app .screen-head > button[data-back].icon-btn .icon",
+    "property": "color",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#f1f3f4"
+  },
+  {
+    "selector": "#app button[data-back].icon-btn .icon",
+    "property": "color",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#f1f3f4"
+  },
+  {
+    "selector": "#app .screen-head > button[data-back].icon-btn .icon",
+    "property": "stroke",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#f1f3f4"
+  },
+  {
+    "selector": "#app button[data-back].icon-btn .icon",
+    "property": "stroke",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#f1f3f4"
+  },
+  {
+    "selector": "#setup-screen .opponent-panel",
+    "property": "min-width",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "0"
+  },
+  {
+    "selector": "#setup-screen .opponent-panel",
+    "property": "overflow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "visible"
+  },
+  {
+    "selector": "#setup-screen .opponent-row",
+    "property": "align-items",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "stretch"
+  },
+  {
+    "selector": "#setup-screen .opponent-row",
+    "property": "min-height",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "126px"
+  },
+  {
+    "selector": "#setup-screen .opponent-row .dice-btn",
+    "property": "width",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "76px"
+  },
+  {
+    "selector": "#setup-screen .opponent-row .dice-btn",
+    "property": "min-width",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "76px"
+  },
+  {
+    "selector": "#setup-screen .opponent-row .dice-btn",
+    "property": "min-height",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "104px"
+  },
+  {
+    "selector": "#setup-screen .opponent-row .dice-btn",
+    "property": "z-index",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "1"
+  },
+  {
+    "selector": "#setup-screen .character-track",
+    "property": "height",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "126px"
+  },
+  {
+    "selector": "#setup-screen .character-track",
+    "property": "min-height",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "126px"
+  },
+  {
+    "selector": "#setup-screen .character-track",
+    "property": "overflow-x",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "auto"
+  },
+  {
+    "selector": "#setup-screen .character-track",
+    "property": "overflow-y",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "hidden"
+  },
+  {
+    "selector": "#setup-screen .you-avatar",
+    "property": "overflow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "hidden"
+  },
+  {
+    "selector": "#action-overlay .sheet",
+    "property": "background",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "var(--surface-1,#141618)"
+  },
+  {
+    "selector": "#action-overlay .sheet",
+    "property": "border",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "1px solid var(--surface-border-strong,#687078)"
+  },
+  {
+    "selector": "#action-overlay .sheet",
+    "property": "box-shadow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "0 22px 65px #000c"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"] .glass",
+    "property": "border-color",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "#ffffff20"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--bg",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#0b0c0e"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--bg2",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#101214"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--panel",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#17191b"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--panel2",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#1c1e20"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--panel3",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "#24272a"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--line",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "rgba(255,255,255,.12)"
+  },
+  {
+    "selector": "#app[data-theme=\"dark\"]",
+    "property": "--line2",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "rgba(255,255,255,.20)"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "property": "background",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": true,
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "ownerImportant": true,
+    "ownerValue": "var(--surface-1)"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-avatar",
+    "property": "overflow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "hidden"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-info b",
+    "property": "white-space",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "nowrap"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-info b",
+    "property": "overflow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "hidden"
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent .player-info b",
+    "property": "text-overflow",
+    "conditions": "",
+    "loserLayer": "app-overrides",
+    "loserImportant": false,
+    "ownerFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "ownerLayer": "app-overrides",
+    "ownerImportant": true,
+    "ownerValue": "ellipsis"
+  }
+];
+for (const contract of css14DominatedCascadeContracts) {
+  const matches = item => item.selector===contract.selector && item.property===contract.property &&
+    item.conditions===contract.conditions && item.value===contract.ownerValue;
+  const losingCount=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+    item.layer===contract.loserLayer && item.important===contract.loserImportant && matches(item)).length;
+  const ownerCount=records.filter(item=>item.file===contract.ownerFile &&
+    item.layer===contract.ownerLayer && item.important===contract.ownerImportant && matches(item)).length;
+  if(losingCount!==0 || ownerCount!==1)throw new Error('CSS14 dominated declaration contract failed for '+contract.selector+' '+contract.property+
+    ': losing='+losingCount+' owner='+contract.ownerFile+' ownerCount='+ownerCount);
+}
+
 const css14ExactSingleContracts = [
   {selector:'#app .catalog-panel',properties:['color','background','border-color']},
   {selector:'#app .catalog-selection-bar',properties:['color','background','border-color']},
