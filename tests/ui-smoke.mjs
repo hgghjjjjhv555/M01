@@ -29,6 +29,7 @@ await page.route('**/*', route => {
 const touchTap = async targetOrSelector => {
   const target = typeof targetOrSelector === 'string' ? page.locator(targetOrSelector).first() : targetOrSelector;
   await target.waitFor({ state: 'visible' });
+  await target.scrollIntoViewIfNeeded();
   const box = await target.boundingBox();
   assert(box && box.width > 0 && box.height > 0, 'touch target must have a visible hit area: ' + String(targetOrSelector));
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
