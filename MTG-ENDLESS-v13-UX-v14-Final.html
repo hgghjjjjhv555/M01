@@ -3244,6 +3244,44 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
       max-height:none!important;margin-inline:-2px!important;
     }
   }
+  /* The dice is a naked, accessible icon button (no slab behind the glyph). */
+  #app #setup-screen .opponent-row .dice-btn {
+    appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;
+    flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
+    height:42px!important;min-height:42px!important;max-height:42px!important;
+    padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
+    background:transparent!important;background-image:none!important;color:var(--text-main)!important;
+    box-shadow:none!important;filter:none!important;transform:none!important;
+  }
+  #app #setup-screen .opponent-row .dice-btn>span:not(.dice-face) {display:none!important;}
+  #app #setup-screen .opponent-row .dice-face {
+    display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+    min-width:36px!important;min-height:36px!important;font-size:28px!important;background:transparent!important;
+  }
+  #app #setup-screen .opponent-row .dice-face .icon {display:block!important;width:30px!important;height:30px!important;stroke:currentColor!important;}
+  #app #setup-screen .opponent-row .dice-btn:hover,
+  #app #setup-screen .opponent-row .dice-btn:active {background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;}
+
+  /* The phase button belongs to the mat's centre lane, not the screen edge. */
+  #app #duel-screen .arena-mat .center-strip {
+    grid-row:3!important;grid-column:1/-1!important;position:relative!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    min-width:0!important;min-height:34px!important;pointer-events:auto!important;
+  }
+  #app #duel-screen .arena-mat #context-orb,
+  #app #duel-screen .arena-mat .center-strip #context-orb {
+    position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:auto!important;min-width:88px!important;max-width:120px!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+    margin:0 auto!important;padding:0 12px!important;transform:none!important;
+    border:1px solid var(--surface-border-strong)!important;border-radius:10px!important;
+    background:var(--surface-2)!important;background-image:none!important;color:var(--text-main)!important;
+    box-shadow:0 3px 9px #0007!important;touch-action:manipulation!important;pointer-events:auto!important;
+  }
+  #app #duel-screen .arena-mat #context-orb .icon {
+    width:16px!important;height:16px!important;stroke:currentColor!important;
+  }
 }
 </style>
 <meta name="m01-ui-revision" content="m01-ui-20261224-r3"/>
