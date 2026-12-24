@@ -604,8 +604,8 @@ test('life-point choices update state, visual selection, accessibility, and duel
    if(rule.selectorText){
     const matchedSelectors=rule.selectorText.split(',').map(v=>v.trim()).filter(v=>{try{return el.matches(v);}catch(_){return false;}});
     if(matchedSelectors.length){
-     const bg=rule.style?.getPropertyValue('background')||rule.style?.getPropertyValue('background-color');
-     if(bg)matched.push({file,chain:next,selectors:matchedSelectors,bg,priority:rule.style.getPropertyPriority('background')||rule.style.getPropertyPriority('background-color')});
+     const bg=rule.style?.getPropertyValue('background'),bgc=rule.style?.getPropertyValue('background-color');
+     if(bg||bgc)matched.push({file,chain:next,selectors:matchedSelectors,bg,bgc,bgPriority:rule.style.getPropertyPriority('background'),bgcPriority:rule.style.getPropertyPriority('background-color')});
     }
    }
    if(rule.cssRules)inspect(rule.cssRules,next,file);
