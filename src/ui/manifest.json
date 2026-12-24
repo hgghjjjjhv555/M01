@@ -106,6 +106,12 @@
       "path": "src/ui/styles/16-duel-board-sizing.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:17 -->",
+      "tag": "style",
+      "attributes": "data-file=\"17-cascade-ownership-and-component-fixes.css\"",
+      "path": "src/ui/styles/17-cascade-ownership-and-component-fixes.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:js:00 -->",
       "tag": "script",
       "attributes": "data-file=\"icons.js\"",

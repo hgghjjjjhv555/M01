@@ -26,7 +26,7 @@ node tools/build-ui.mjs
 node tools/build-ui.mjs --check
 ```
 
-The output embeds all CSS and JavaScript. It does not add external `<link>` or `<script src>` dependencies, preserving the one-file/offline workflow and Android Downloads content-URI launch.
+The output embeds all CSS and JavaScript. Keep the manifest ordered: CSS 17 deliberately follows legacy CSS 14–16 so same-layer important declarations can replace their earlier rules. It does not add external `<link>` or `<script src>` dependencies, preserving the one-file/offline workflow and Android Downloads content-URI launch.
 
 The check mode verifies all template tokens, parses each classic script without executing the app, checks for duplicate HTML IDs, and compares the generated output with the tracked standalone HTML. It is not a substitute for a Chrome Android visual/touch test.
 
@@ -50,7 +50,7 @@ The check mode verifies all template tokens, parses each classic script without 
 - In landscape, the board stage now spans the full width and the bottom band shares its row between the player's HUD (left) and hand (right), instead of reserving two stacked rows. Portrait retains its separate stacked arrangement.
 - Life-point choice remains state-driven: the setup choice updates `selectedLP`, duel start initializes both players from it, and both meters use the selected starting value as their denominator.
 
-These are targeted corrections, not the final arena redesign. Fine tuning board-stage proportions, HUD/hand overlap at real phone dimensions, and the full CSS de-duplication pass remain open.
+The first visible test showed that the previous overrides were in the wrong cascade layer: legacy `!important` rules were inside the first `base` layer, while attempted fixes were in the later `app-overrides` layer. Important cascade-layer priority reverses, so the old rules won. The dedicated `17-cascade-ownership-and-component-fixes.css` places the switch, music, gear, setup-order and landscape-layout repairs after the legacy rules in the same `base` layer. The landscape container query now covers app-frame heights up to 900px, not only 520px. These are targeted corrections, not the final arena redesign. Fine tuning board-stage proportions, HUD/hand overlap at real phone dimensions, and the full CSS de-duplication pass remain open.
 
 ## Static audit baseline
 
