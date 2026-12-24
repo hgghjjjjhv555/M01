@@ -90,6 +90,38 @@ try {
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   await page.waitForTimeout(540);
+
+  // Exercise the real trash flow with touch, using only the synthetic QA deck.
+  const qaDeck = page.locator('#user-deck-grid .user-deck-tile').filter({ hasText:'Chromium Touch QA' });
+  assert.equal(await qaDeck.count(),1,'the synthetic touch-QA group must exist before deletion tests');
+  await touchTap('#select-all-user-decks');
+  await page.waitForFunction(() => {
+    const tiles=[...document.querySelectorAll('#user-deck-grid .user-deck-tile')];
+    return tiles.length>0&&tiles.every(tile=>tile.classList.contains('selected'));
+  });
+  await touchTap('#select-all-user-decks');
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('#user-deck-grid .user-deck-tile')].every(tile=>!tile.classList.contains('selected')));
+  await touchTap('#delete-selected-user-decks');
+  await page.waitForFunction(() => {
+    const selected=[...document.querySelectorAll('#user-deck-grid .user-deck-tile.selected')];
+    return selected.length===1&&selected[0].textContent.includes('Chromium Touch QA');
+  });
+  await touchTap('#delete-selected-user-decks');
+  await page.waitForFunction(() => document.querySelector('#modal-backdrop')?.classList.contains('open'));
+  assert((await page.locator('#modal-content').innerText()).includes('1'),'trash confirmation must report exactly one group');
+  await touchTap(page.locator('#modal-actions button').last());
+  await page.waitForFunction(() => !document.querySelector('#modal-backdrop')?.classList.contains('open'));
+  assert.equal(await qaDeck.count(),1,'cancel must retain the selected QA group');
+  assert(await qaDeck.evaluate(tile=>tile.classList.contains('selected')),'cancel must preserve the pending selection');
+  await touchTap('#delete-selected-user-decks');
+  await page.waitForFunction(() => document.querySelector('#modal-backdrop')?.classList.contains('open'));
+  await touchTap(page.locator('#modal-actions button').first());
+  await page.waitForFunction(() => !document.querySelector('#modal-backdrop')?.classList.contains('open'));
+  await page.waitForFunction(() =>
+    ![...document.querySelectorAll('#user-deck-grid .user-deck-tile')].some(tile=>tile.textContent.includes('Chromium Touch QA')));
+  assert(await page.locator('#decks-screen').evaluate(el=>el.classList.contains('active')),'deleting a group must keep the deck manager open');
+
   const deckBackDiagnostic = await page.locator('#decks-screen [data-back]').evaluate(el => {
     const r=el.getBoundingClientRect();
     const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
