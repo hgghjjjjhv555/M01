@@ -3199,7 +3199,7 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
     #app #duel-screen .duel-shell {
       display:grid!important;grid-template-areas:"top top" "stage stage" "me hand"!important;
       grid-template-columns:minmax(150px,26%) minmax(0,1fr)!important;
-      grid-template-rows:auto minmax(0,1fr) auto!important;align-content:stretch!important;align-items:stretch!important;
+      grid-template-rows:auto minmax(clamp(176px,64cqh,236px),1fr) auto!important;align-content:stretch!important;align-items:stretch!important;
       height:100%!important;min-height:0!important;gap:4px!important;overflow:hidden!important;
     }
     #app #duel-screen .duel-top {
@@ -3281,6 +3281,65 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-menu-action { b
   }
   #app #duel-screen .arena-mat #context-orb .icon {
     width:16px!important;height:16px!important;stroke:currentColor!important;
+  }
+
+  /* Complete the neutral theme token bridge: legacy controls still read these
+     first-generation variables rather than the newer surface tokens. */
+  #app[data-theme="dark"] {
+    --bg:#0b0c0e!important;--bg2:#101214!important;
+    --panel:#17191b!important;--panel2:#1c1e20!important;--panel3:#24272a!important;
+    --line:rgba(255,255,255,.12)!important;--line2:rgba(255,255,255,.20)!important;
+    --own:#aeb5bb!important;--opp:#777f86!important;--green:#b8bec3!important;
+    --gold:#d8dde1!important;--accent:#e8ebee!important;--accent-2:#aeb5bb!important;
+  }
+  #app[data-theme="amoled"] {
+    --bg:#000!important;--bg2:#050505!important;
+    --panel:#050505!important;--panel2:#090909!important;--panel3:#111!important;
+    --line:rgba(255,255,255,.10)!important;--line2:rgba(255,255,255,.18)!important;
+    --own:#bdbdbd!important;--opp:#777!important;--green:#bdbdbd!important;
+    --gold:#e6e6e6!important;--accent:#f1f1f1!important;--accent-2:#aaa!important;
+  }
+
+  /* Neutralize the old teal gradients on interface chrome, not card artwork. */
+  #app .icon-btn:not(.add-deck-icon):not(#open-game-settings),
+  #app .btn:not(.primary):not(.danger):not(.danger-soft),
+  #app .btn.pill:not(.primary),
+  #app .sheet-action,
+  #app .filter-trigger,
+  #app .filter-tab:not(.active),
+  #app .subfilter-tab:not(.active),
+  #app .deck-tab:not(.active),
+  #app .game-menu-action,
+  #app .setting-select,
+  #app .field-select,
+  #app .advanced-select,
+  #app .home-action-icon {
+    color:var(--text-main)!important;
+    background:var(--surface-2)!important;background-image:none!important;
+    border-color:var(--surface-border)!important;box-shadow:none!important;
+    text-shadow:none!important;filter:none!important;
+  }
+  #app .filter-tab.active,
+  #app .subfilter-tab.active,
+  #app .deck-tab.active,
+  #app .phase-step.active {
+    color:#111315!important;background:#f2f3f4!important;
+    background-image:none!important;border-color:#fff!important;
+    box-shadow:none!important;text-shadow:none!important;
+  }
+  #app .player-hud,
+  #app .own-hud,
+  #app #duel-screen .duel-top .player-hud.opponent {
+    color:var(--text-main)!important;background:var(--surface-1)!important;
+    background-image:none!important;border-color:var(--surface-border)!important;
+    box-shadow:none!important;
+  }
+  #app .player-hud .hud-meter i,
+  #app .own-hud .hud-meter i {background:var(--accent-2)!important;}
+  #app .toast,#toast {
+    color:var(--text-main)!important;background:var(--surface-2)!important;
+    background-image:none!important;border:1px solid var(--surface-border)!important;
+    box-shadow:0 8px 24px #0009!important;
   }
 }
 </style>
