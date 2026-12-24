@@ -333,15 +333,7 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
 #setup-screen .player-character-art .character-art-monogram,#setup-screen .you-avatar-monogram {font-size:21px;font-weight:900;}
 
 /* Keep only life-point selection and the start action below the opponent carousel. */
-#setup-screen .setup-bottom {display:grid !important;grid-template-columns:minmax(0,1fr) !important;grid-template-areas:none !important;gap:10px !important;align-items:stretch;}
 #setup-screen .setup-bottom > .selected-opponent-card {display:none !important;}
-#setup-screen .setup-bottom > .lp-panel {display:grid !important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-width:0;min-height:68px;padding:12px 14px !important;border-radius:17px;}
-#setup-screen .lp-panel .eyebrow {margin:0 !important;white-space:nowrap;font-size:11px;}
-#setup-screen .lp-options {display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0;}
-#setup-screen .lp-choice {width:100%;min-width:0;min-height:46px !important;border-radius:13px !important;font-size:15px !important;}
-#setup-screen .setup-bottom > .start-wrap {grid-column:1/-1;width:100%;min-width:0;}
-#setup-screen #start-duel {width:100% !important;max-width:none !important;min-height:54px !important;background:#fff !important;color:#111 !important;border:1px solid #fff !important;box-shadow:0 8px 22px #0005 !important;}
-#setup-screen #start-duel:hover {background:#f2f3f4 !important;}
 
 /* Remove the legacy blue gear disc in AMOLED while keeping a neutral, visible control in Dark. */
 html[data-theme="dark"] #app #home-settings-gear {background:#1b1e21 !important;border:1px solid #454b50 !important;color:#f2f3f4 !important;box-shadow:0 8px 24px #0008 !important;}
@@ -365,7 +357,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 }
 @media (max-width:359px) {
  #setup-screen .character {flex-basis:94px;width:94px;min-width:94px;}
- #setup-screen .setup-bottom > .lp-panel {grid-template-columns:1fr;}
 }
 @media (prefers-reduced-motion:reduce) {
  #detail-overlay .detail-panel,#modal-backdrop .modal-card {animation:none !important;}
@@ -509,23 +500,13 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 #setup-screen .opponent-head { margin:0 2px 5px; }
 #setup-screen .character-track { padding:2px 2px 5px; }
 #setup-screen .character { min-height:68px; padding:4px 4px; background:rgba(255,255,255,.035); }
-#setup-screen .setup-bottom { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"opponent life" "start start"; gap:7px; align-items:stretch; }
-#setup-screen .selected-opponent-card,
-#setup-screen .lp-panel { min-height:54px !important; padding:6px 9px !important; border-radius:13px !important; background:rgba(255,255,255,.035) !important; border:1px solid rgba(255,255,255,.12) !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+#setup-screen .selected-opponent-card { min-height:54px !important; padding:6px 9px !important; border-radius:13px !important; background:rgba(255,255,255,.035) !important; border:1px solid rgba(255,255,255,.12) !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 #setup-screen .selected-opponent-card { gap:7px; }
 #setup-screen .selected-opponent-card .character-portrait { width:30px; height:30px; }
-#setup-screen .lp-panel { display:flex; align-items:center; justify-content:space-between; gap:6px; text-align:start; }
-#setup-screen .lp-panel .eyebrow { margin:0 !important; white-space:nowrap; }
-#setup-screen .lp-options { gap:5px; }
-#setup-screen .lp-choice { min-width:72px; min-height:44px; padding:4px 10px; font-size:13px; }
-#setup-screen .start-wrap { grid-column:1/-1; padding:0; }
-#setup-screen .start-duel { width:100%; min-width:0; min-height:46px; border-radius:999px; background:#fff !important; color:#101214 !important; border:1px solid #fff !important; box-shadow:0 5px 16px #0005 !important; }
-#setup-screen .start-duel:hover { background:#f1f2f3 !important; }
 @media (orientation:landscape) and (max-height:520px) {
   #setup-screen .opponent-panel { padding-block:2px !important; }
   #setup-screen .character { min-height:60px; }
-  #setup-screen .selected-opponent-card, #setup-screen .lp-panel { min-height:46px !important; }
-  #setup-screen .start-duel { min-height:42px; }
+  #setup-screen .selected-opponent-card { min-height:46px !important; }
 }
 
 /* Native Android select popups are replaced by in-page themed listboxes. */
@@ -597,8 +578,7 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
 /* Clean, compact opponent chooser and high-contrast white duel start. */
 #setup-screen .opponent-panel::before,
 #setup-screen .opponent-panel::after { display:none !important; }
-#setup-screen .setup-bottom > .selected-opponent-card,
-#setup-screen .setup-bottom > .lp-panel { min-width:0; }
+#setup-screen .setup-bottom > .selected-opponent-card { min-width:0; }
 #settings-screen .setting-row .custom-select-shell { flex:0 0 min(48%,170px); }
 #deck-detail-screen .target-select-label .custom-select-shell { width:min(120px,40vw); }
 #app[data-language="en"] .custom-select-option { text-align:left; direction:ltr; }
@@ -606,8 +586,8 @@ body:has(#app[data-theme="amoled"]), html:has(#app[data-theme="amoled"]) { backg
 #app[data-language="en"] .custom-select-chevron { inset-inline-start:auto; inset-inline-end:12px; }
 #settings-screen .setting-row > div:first-child { flex:1 1 auto; }
 
-@media (pointer:coarse) { .custom-select-trigger { min-height:44px !important; } #setup-screen .lp-choice { min-height:44px; } #setup-screen .setup-bottom > .selected-opponent-card, #setup-screen .setup-bottom > .lp-panel { min-height:54px !important; } }
-@media (orientation:landscape) and (max-height:520px) { #setup-screen .setup-shell { gap:6px !important; padding-block:2px !important; } #setup-screen .opponent-row { height:62px; min-height:62px; } #setup-screen .character-track { height:62px; min-height:0; padding-block:0 2px; } #setup-screen .character { height:58px; min-height:58px; padding:2px; gap:2px; } #setup-screen .character-portrait { width:27px; height:27px; } #setup-screen .character-name { font-size:7px; } #setup-screen .character-deck { font-size:6px; } #setup-screen .opponent-panel { padding-block:2px !important; } #setup-screen .start-duel { min-height:44px; } }
+@media (pointer:coarse) { .custom-select-trigger { min-height:44px !important; } #setup-screen .setup-bottom > .selected-opponent-card { min-height:54px !important; } }
+@media (orientation:landscape) and (max-height:520px) { #setup-screen .setup-shell { gap:6px !important; padding-block:2px !important; } #setup-screen .opponent-row { height:62px; min-height:62px; } #setup-screen .character-track { height:62px; min-height:0; padding-block:0 2px; } #setup-screen .character { height:58px; min-height:58px; padding:2px; gap:2px; } #setup-screen .character-portrait { width:27px; height:27px; } #setup-screen .character-name { font-size:7px; } #setup-screen .character-deck { font-size:6px; } #setup-screen .opponent-panel { padding-block:2px !important; } }
 @media (prefers-reduced-motion:reduce) {
   .custom-select-menu, .custom-select-option { transition:none !important; animation:none !important; }
 }
@@ -686,10 +666,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 
 /* Remove the repeated opponent identity card beside life points. The carousel above remains the selector. */
 #setup-screen .setup-bottom > .selected-opponent-card { display:none !important; }
-#setup-screen .setup-bottom { display:grid !important; grid-template-columns:minmax(0,1fr) !important; grid-template-areas:none !important; gap:9px !important; }
-#setup-screen .setup-bottom > .lp-panel,
-#setup-screen .setup-bottom > .start-wrap { grid-column:1 / -1 !important; width:100% !important; min-width:0 !important; }
-#setup-screen .setup-bottom > .lp-panel { justify-content:center; }
 
 /* Neutral graphite navigation and icons; remove the legacy blue header treatment. */
 #app .screen-head > button[data-back].icon-btn,
@@ -795,10 +771,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
   #setup-screen .opponent-row { display:grid !important; grid-template-columns:76px minmax(0,1fr) !important; gap:9px !important; align-items:stretch !important; min-height:126px !important; height:auto !important; }
   #setup-screen .opponent-row .dice-btn { width:76px !important; min-width:76px !important; height:auto !important; min-height:104px !important; align-self:stretch !important; z-index:1 !important; }
   #setup-screen .character-track { height:126px !important; min-height:126px !important; overflow-x:auto !important; overflow-y:hidden !important; }
-  #setup-screen .setup-bottom { display:grid !important; grid-template-columns:minmax(0,1fr) !important; grid-template-areas:none !important; gap:10px !important; margin-top:2px; }
-  #setup-screen .setup-bottom > .lp-panel { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) !important; align-items:center !important; width:100% !important; }
-  #setup-screen .setup-bottom > .start-wrap { display:flex !important; width:100% !important; }
-  #setup-screen #start-duel { width:100% !important; }
   @media (orientation:landscape) and (max-height:520px) {
     #setup-screen .setup-shell { gap:8px !important; padding-block:5px 12px !important; }
     #setup-screen .opponent-row { grid-template-columns:68px minmax(0,1fr) !important; min-height:102px !important; height:102px !important; }
@@ -807,9 +779,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
     #setup-screen .character { flex-basis:88px !important; width:88px !important; min-width:88px !important; height:90px !important; min-height:90px !important; grid-template-rows:48px auto auto !important; }
     #setup-screen .character .character-portrait { height:48px !important; }
     #setup-screen .character .character-deck { display:none !important; }
-    #setup-screen .setup-bottom > .lp-panel { min-height:54px !important; padding:6px 9px !important; }
-    #setup-screen .lp-choice { min-height:42px !important; }
-    #setup-screen #start-duel { min-height:46px !important; }
   }
 }
 
@@ -956,12 +925,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
  #app .duel-top .player-hud .player-info b{max-width:none;}
  #app .duel-top .player-hud .lp-readout{grid-column:3;grid-row:1;margin:0!important;justify-self:end;align-self:center;white-space:nowrap;direction:ltr;font-size:clamp(15px,2.2vw,21px);}
  #app .duel-top .player-hud .hud-meter{grid-column:1/-1;grid-row:2;position:relative;inset:auto;height:3px;width:100%;}
- #app #setup-screen .setup-bottom{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:none!important;align-items:center;gap:12px;}
- #app #setup-screen .setup-bottom>.lp-panel{display:grid!important;visibility:visible!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-width:0;}
- #app #setup-screen .lp-options{display:flex!important;align-items:center;justify-content:flex-end;gap:8px;min-width:0;}
- #app #setup-screen .lp-choice{min-width:94px;min-height:42px!important;border-radius:999px!important;}
- #app #setup-screen #start-duel{width:min(220px,100%)!important;max-width:220px!important;min-width:0!important;min-height:44px!important;padding:9px 18px!important;border-radius:999px!important;}
- @media(max-width:560px){#app #setup-screen .setup-bottom{grid-template-columns:minmax(0,1fr)!important;justify-items:stretch;}#app #setup-screen .setup-bottom>.lp-panel{grid-template-columns:auto minmax(0,1fr);}#app #setup-screen .setup-bottom>.start-wrap{justify-content:center;}#app #setup-screen #start-duel{width:min(220px,100%)!important;min-height:44px!important;}}
 }
 @layer app-overrides {
  #app #deck-detail-screen button[data-back]{background:var(--surface-2)!important;color:var(--text-main)!important;border-color:var(--surface-border-strong)!important;box-shadow:none!important;}
@@ -985,10 +948,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
  #app #decks-screen .delete-decks-icon .icon {width:19px;height:19px;stroke:currentColor!important;}
  #app #decks-screen .deck-add-button {background-image:none!important;}
  /* Keep the 4,000 / 8,000 choices on their own row and the start action beneath them in portrait and landscape. */
- #app #setup-screen .setup-bottom {display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;grid-template-areas:none!important;align-items:stretch!important;justify-items:stretch!important;gap:10px!important;}
- #app #setup-screen .setup-bottom>.lp-panel {display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;width:100%!important;min-width:0!important;}
- #app #setup-screen .setup-bottom>.start-wrap {display:flex!important;grid-column:1!important;width:100%!important;justify-content:center!important;}
- #app #setup-screen #start-duel {width:min(260px,100%)!important;max-width:260px!important;}
  /* The detail-sheet close button uses the same dark/AMOLED surfaces as other overlay controls. */
  html[data-theme="dark"] #app #detail-overlay .detail-panel>.detail-close {background:#1b1e21!important;background-image:none!important;color:#f2f3f4!important;border:1px solid #454b50!important;box-shadow:none!important;}
  html[data-theme="amoled"] #app #detail-overlay .detail-panel>.detail-close {background:#050505!important;background-image:none!important;color:#f5f5f5!important;border:1px solid #292929!important;box-shadow:none!important;}
