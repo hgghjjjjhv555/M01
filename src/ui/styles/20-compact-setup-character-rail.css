@@ -1,6 +1,6 @@
 /* Compact landscape setup rail.
    Sole owner of opponent character cards in short landscape viewports. */
-@layer app-overrides {
+@layer base {
   @media (max-height:520px) {
     #app[data-layout-orientation="landscape"] #setup-screen .setup-shell {
       gap:8px!important;
