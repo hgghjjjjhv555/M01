@@ -12,6 +12,7 @@ const filterGeometryOwners = new Map();
 const hudSurfaceRuleCounts = new Map();
 const themeSurfaceRuleCounts = new Map();
 const themeBackgroundCounts = new Map();
+const deckEmptySlotPropertyCounts = new Map();
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
@@ -104,6 +105,12 @@ for (const asset of assets) {
             ['html[data-theme="dark"]','html[data-theme="amoled"]'].includes(normalized(selector))) {
           const key = [normalized(selector), decl.prop.toLowerCase()].join('\u001f');
           rootThemeVariableCounts.set(key, (rootThemeVariableCounts.get(key) || 0) + 1);
+        }
+        if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+            normalized(selector) === '#app .deck-empty-slot' &&
+            ['color','border-color'].includes(decl.prop.toLowerCase())) {
+          const key=decl.prop.toLowerCase();
+          deckEmptySlotPropertyCounts.set(key,(deckEmptySlotPropertyCounts.get(key)||0)+1);
         }
         declarations++;
         if (decl.important) important++;
@@ -199,6 +206,11 @@ for (const selector of canonicalDeckSurfaceSelectors) {
   if(count!==1)throw new Error('deck surface selector must have one CSS14 owner rule: '+selector+' count='+count);
 }
 
+for (const property of ['color','border-color']) {
+  const count=deckEmptySlotPropertyCounts.get(property)||0;
+  if(count!==1)throw new Error('deck empty slot must have one CSS14 '+property+' declaration; count='+count);
+}
+
 const expectedThemeBackgrounds = [
   '#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
   '#app[data-theme="amoled"]','body:has(#app[data-theme="amoled"])','html:has(#app[data-theme="amoled"])'
@@ -281,6 +293,7 @@ const report = {
   hudSurfaceRuleCounts: Object.fromEntries([...hudSurfaceRuleCounts].map(([key,value]) => [key,value])),
   themeSurfaceRuleCounts: Object.fromEntries([...themeSurfaceRuleCounts].map(([key,value]) => [key,value])),
   themeBackgroundCounts: Object.fromEntries([...themeBackgroundCounts].map(([key,value]) => [key,value])),
+  deckEmptySlotPropertyCounts: Object.fromEntries([...deckEmptySlotPropertyCounts].map(([key,value]) => [key,value])),
   topConflicts: conflicts.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topExactRepeats: exactRepeats.sort((a, b) => b.occurrences - a.occurrences).slice(0, 80),
   topSelectors
