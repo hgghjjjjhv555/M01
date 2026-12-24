@@ -203,3 +203,14 @@ From the generated `css-ownership-report.json` artifact of run `51614590271`:
 - Component ownership remains: custom selects in CSS21; game-menu card, row, and action surfaces in CSS18.
 
 The remaining 246 conflict groups are not classified as defects. Some intentionally represent theme, orientation, or component-state overrides; they must be reviewed individually before any further deletion. The standalone HTML was regenerated from the manifest and its verification passed in both successful workflow runs.
+
+
+## Validation record — 24 December 2026 (r20)
+
+Commit `f4883d4020554edfac5ec237f8823c1dc4fdc985` removes the duplicate filter-trigger geometry rules from CSS14. The final layout rules (`.filter-trigger`, `.filter-trigger-icon`, and `.filter-count`) remain in CSS13; CSS01 continues to provide baseline component styles. CSS14 retains only the specific `.filter-trigger-icon .icon` glyph dimensions, which are not duplicated by CSS13. The ownership audit now verifies that CSS13 is present and CSS14 does not reintroduce these exact geometry selectors.
+
+GitHub Actions run `51615483390` passed all steps: source consolidation, standalone HTML rebuild and verification, all 22 CSS parses, CSS ownership/repeat audit, and Chromium portrait/landscape.
+
+The run's CSS audit reports 22 stylesheets, 235,278 characters, 1,679 rules, and 7,628 declarations (3,509 important). Unlayered rules remain zero. Conflicting selector/property groups decreased from 246 to 245 and exact repeated groups from 293 to 288. CSS14 is now 71,559 characters, 416 rules and 2,062 declarations — 94 characters, 3 rules and 9 declarations fewer than the preceding validated snapshot.
+
+This is a targeted deduplication, not a blanket CSS reset. CSS01's baseline and CSS13's final filter layout remain separate cascade layers by design. Physical Android validation remains outstanding.
