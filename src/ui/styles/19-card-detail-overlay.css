@@ -1,0 +1,183 @@
+/* M01 card-detail overlay.
+   This file owns card detail panel geometry, art/copy layout, close target and theme.
+   Duel HUD visibility while details are open remains in the duel presentation layer. */
+@layer base {
+  #detail-overlay {
+    display:none!important;
+    position:fixed!important;
+    inset:0!important;
+    z-index:var(--z-detail)!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    padding:12px!important;
+    pointer-events:none!important;
+    background:transparent!important;
+    background-image:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  #detail-overlay.open {display:flex!important;}
+  #detail-overlay .detail-panel {
+    position:fixed!important;
+    left:max(12px,env(safe-area-inset-left))!important;
+    right:auto!important;
+    top:50%!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    margin:0!important;
+    width:min(360px,calc(100vw - 24px))!important;
+    max-width:calc(100vw - 24px)!important;
+    max-height:calc(100dvh - 24px)!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    padding:16px!important;
+    border-radius:22px!important;
+    color:#f2f2f2!important;
+    background:#141414!important;
+    background-image:none!important;
+    border:1px solid #3a3a3a!important;
+    box-shadow:0 14px 42px #0009!important;
+    display:block!important;
+    direction:inherit!important;
+    pointer-events:auto!important;
+    animation:mtgDetailIn .22s cubic-bezier(.2,.85,.2,1) both!important;
+  }
+  #detail-overlay .detail-top {
+    display:grid!important;
+    grid-template-columns:clamp(94px,29vw,126px) minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:12px!important;
+  }
+  #detail-overlay .detail-art {
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:59/86!important;
+    flex:none!important;
+    align-self:start!important;
+    overflow:hidden!important;
+    border-radius:14px!important;
+    background:var(--surface-art,#25292d)!important;
+    border:1px solid var(--surface-border-strong,#687078)!important;
+  }
+  #detail-overlay .detail-art img {
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    display:block!important;
+    pointer-events:none!important;
+  }
+  #detail-overlay .detail-copy {
+    min-width:0!important;
+    padding-inline-end:30px!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+  }
+  #detail-overlay .detail-copy b {
+    display:block!important;
+    font-size:clamp(16px,3.7vw,21px)!important;
+    line-height:1.4!important;
+    margin:0 0 8px!important;
+    color:var(--text-main)!important;
+  }
+  #detail-overlay .detail-copy small {
+    font-size:12px!important;
+    color:var(--text-muted)!important;
+  }
+  #detail-overlay .detail-copy p {
+    font-size:clamp(12px,2.8vw,14px)!important;
+    line-height:1.75!important;
+    color:var(--text-main)!important;
+    margin-top:10px!important;
+    white-space:pre-wrap!important;
+    overflow-wrap:anywhere!important;
+  }
+  #detail-overlay .detail-footer {display:none!important;}
+  #detail-overlay .detail-close {
+    position:sticky!important;
+    float:right!important;
+    top:0!important;
+    right:auto!important;
+    left:0!important;
+    z-index:8!important;
+    display:grid!important;
+    place-items:center!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:0 0 0 auto!important;
+    padding:0!important;
+    border-radius:50%!important;
+    color:#f2f2f2!important;
+    background:#1b1e21!important;
+    background-image:none!important;
+    border:1px solid #454b50!important;
+    box-shadow:none!important;
+    pointer-events:auto!important;
+    touch-action:manipulation!important;
+  }
+  #detail-overlay .detail-close .icon {
+    color:currentColor!important;
+    stroke:currentColor!important;
+  }
+  html[data-theme="dark"] #detail-overlay .detail-panel,
+  body:has(#app[data-theme="dark"]) #detail-overlay .detail-panel {
+    color:#f2f2f2!important;
+    background:#141618!important;
+    background-image:none!important;
+    border-color:#3a4045!important;
+    box-shadow:0 14px 42px #0009!important;
+  }
+  html[data-theme="dark"] #detail-overlay .detail-close,
+  body:has(#app[data-theme="dark"]) #detail-overlay .detail-close {
+    color:#f2f3f4!important;
+    background:#1b1e21!important;
+    border-color:#454b50!important;
+  }
+  html[data-theme="amoled"] #detail-overlay .detail-panel,
+  body:has(#app[data-theme="amoled"]) #detail-overlay .detail-panel {
+    color:#f5f5f5!important;
+    background:#000!important;
+    background-image:none!important;
+    border-color:#292929!important;
+    box-shadow:0 18px 56px #000!important;
+  }
+  html[data-theme="amoled"] #detail-overlay .detail-close,
+  body:has(#app[data-theme="amoled"]) #detail-overlay .detail-close {
+    color:#f5f5f5!important;
+    background:#050505!important;
+    border-color:#292929!important;
+  }
+  @supports not (height:100dvh) {
+    #detail-overlay .detail-panel {max-height:calc(100vh - 24px)!important;}
+  }
+  @media (orientation:landscape) {
+    #detail-overlay .detail-panel {
+      width:min(420px,46vw,calc(100vw - 24px))!important;
+      max-height:calc(100dvh - 20px)!important;
+    }
+    #detail-overlay .detail-top {
+      grid-template-columns:clamp(100px,18vh,128px) minmax(0,1fr)!important;
+    }
+  }
+  @media (orientation:portrait) {
+    #detail-overlay .detail-panel {
+      width:min(360px,calc(100vw - 24px))!important;
+      max-height:calc(100dvh - 24px)!important;
+    }
+  }
+  @media (max-width:390px) {
+    #detail-overlay .detail-panel {width:calc(100vw - 20px)!important;left:10px!important;}
+    #detail-overlay .detail-top {grid-template-columns:clamp(84px,28vw,116px) minmax(0,1fr)!important;gap:10px!important;}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #detail-overlay .detail-panel {animation:none!important;transition:none!important;}
+  }
+}
+@keyframes mtgDetailIn {
+  from {opacity:0;transform:translateY(-48%) scale(.985);}
+  to {opacity:1;transform:translateY(-50%) scale(1);}
+}

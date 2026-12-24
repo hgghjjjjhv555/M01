@@ -43,6 +43,7 @@ try {
 
   await page.locator('[data-go="setup"]').click();
   await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
+  await page.waitForTimeout(260);
   const readSetupGeometry = () => page.evaluate(() => {
     const rect = selector => {
       const r = document.querySelector(selector).getBoundingClientRect();
@@ -291,8 +292,74 @@ try {
     assert.equal(themeColors[theme].newDeck, 'rgb(255, 255, 255)', `${theme} new-deck primary action`);
   }
 
+  const detailReport = {};
+  for (const mode of ['portrait','landscape']) {
+    if (mode==='portrait') {
+      await page.setViewportSize({width:390,height:844});
+    } else {
+      await page.setViewportSize({width:1280,height:720});
+    }
+    await page.evaluate(() => window.MTGOrientation?.apply());
+    await page.waitForTimeout(220);
+    await page.evaluate(() => window.openDetails('70781052',false));
+    await page.waitForFunction(() => document.querySelector('#detail-overlay')?.classList.contains('open'));
+    detailReport[mode] = await page.evaluate(() => {
+      const rect = selector => {
+        const r=document.querySelector(selector).getBoundingClientRect();
+        return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};
+      };
+      const panel=document.querySelector('#detail-overlay .detail-panel');
+      const close=document.querySelector('#detail-overlay .detail-close');
+      return {
+        orientation:document.querySelector('#app').dataset.layoutOrientation,
+        panel:rect('#detail-overlay .detail-panel'),
+        art:rect('#detail-overlay .detail-art'),
+        close:rect('#detail-overlay .detail-close'),
+        panelBackground:getComputedStyle(panel).backgroundColor,
+        closeBackground:getComputedStyle(close).backgroundColor,
+        closePointerEvents:getComputedStyle(close).pointerEvents
+      };
+    });
+    assert(detailReport[mode].panel.width>250,'detail panel should remain readable');
+    assert(detailReport[mode].panel.height>180,'detail panel should not collapse');
+    assert(detailReport[mode].panel.width<= (mode==='portrait'?370:430),'detail panel should stay within responsive width');
+    assert(detailReport[mode].close.width>=44 && detailReport[mode].close.height>=44,'detail close should retain a touch-sized target');
+    assert.equal(detailReport[mode].closePointerEvents,'auto');
+    if(mode==='portrait')assert.equal(detailReport[mode].orientation,'portrait');
+    else assert.equal(detailReport[mode].orientation,'landscape');
+    const closeBox=await page.locator('#detail-overlay .detail-close').boundingBox();
+    await page.touchscreen.tap(closeBox.x+closeBox.width/2,closeBox.y+closeBox.height/2);
+    await page.waitForFunction(() => !document.querySelector('#detail-overlay')?.classList.contains('open'));
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForTimeout(220);
+  const detailThemeReport=await page.evaluate(async () => {
+    const app=document.querySelector('#app'),html=document.documentElement;
+    const panel=document.querySelector('#detail-overlay .detail-panel');
+    const close=document.querySelector('#detail-overlay .detail-close');
+    const result={};
+    for(const theme of ['dark','amoled']){
+      app.dataset.theme=theme;html.dataset.theme=theme;
+      await new Promise(resolve=>setTimeout(resolve,280));
+      result[theme]={
+        panel:getComputedStyle(panel).backgroundColor,
+        border:getComputedStyle(panel).borderTopColor,
+        close:getComputedStyle(close).backgroundColor
+      };
+    }
+    app.dataset.theme='dark';html.dataset.theme='dark';
+    return result;
+  });
+  assert.equal(detailThemeReport.dark.panel,'rgb(20, 22, 24)');
+  assert.equal(detailThemeReport.dark.border,'rgb(58, 64, 69)');
+  assert.equal(detailThemeReport.dark.close,'rgb(27, 30, 33)');
+  assert.equal(detailThemeReport.amoled.panel,'rgb(0, 0, 0)');
+  assert.equal(detailThemeReport.amoled.border,'rgb(41, 41, 41)');
+  assert.equal(detailThemeReport.amoled.close,'rgb(5, 5, 5)');
+
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', setupPortrait, setupLandscape, portrait, landscape, controls, themeColors }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', setupPortrait, setupLandscape, portrait, landscape, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
 } finally {
   await browser.close();
 }

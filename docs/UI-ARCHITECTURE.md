@@ -34,6 +34,10 @@ The check mode verifies all template tokens, parses each classic script without 
 
 Chromium r5 succeeded at both 390×844 portrait and 1280×720 landscape. The measured portrait mat projected about 6px beyond the viewport edges, and the landscape mat projected about 10px into the hand row. r6 scales only the portrait mat by 3%, lifts the landscape mat by 22px in stage padding, moving its centered projection up about 11px, and adds regression assertions for viewport containment and no mat/hand overlap.
 
+## Card detail overlay ownership extraction
+
+`tools/refactor-card-detail-css.mjs` moves card-detail overlay/panel/art/copy/close selectors and the `mtgDetailIn` keyframe from CSS14 into `19-card-detail-overlay.css`, while leaving duel HUD visibility rules in their original owner. CSS19 defines the responsive side-panel width/height, theme surfaces and a 44×44 close target. Chromium opens details in portrait and landscape, checks panel bounds and Dark/AMOLED colors, and closes the sheet by touch.
+
 ## Duel setup action ownership extraction
 
 `tools/refactor-duel-setup-css.mjs` removes legacy setup-bottom, LP-panel, LP-choice, start-wrap and start-duel selector branches from CSS14/15. CSS17 is the sole final owner for the life-point selector and the Start action, including the neutral panel surface and hover state. Chromium now measures the LP panel and Start button in both 390×844 portrait and 1280×720 landscape before starting the duel.
