@@ -139,7 +139,7 @@ for (const asset of assets) {
         const duelCascadeContract=duelCascadeOwners[normalized(selector)];
         if (duelCascadeContract && ['src/ui/styles/14-legacy-consolidated-overrides.css',duelCascadeContract.owner].includes(asset.path) &&
             duelCascadeContract.properties.includes(decl.prop.toLowerCase())) {
-          const key=[asset.path,normalized(selector),decl.prop.toLowerCase()].join('\u001f');
+          const key=[asset.path,normalized(selector),decl.prop.toLowerCase(),conditions.join(' / ')].join('\u001f');
           duelCascadeOwnerCounts.set(key,(duelCascadeOwnerCounts.get(key)||0)+1);
         }
         declarations++;
@@ -262,15 +262,16 @@ for (const selector of canonicalSurfaceSelectors) {
 }
 
 const duelCascadeOwnership = [
-  { selector:'#app #duel-screen .duel-top', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['display','grid-template-rows','align-items','direction'] },
-  { selector:'#app #duel-screen .duel-top .duel-gear', owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', properties:['padding','margin','background','border','box-shadow'] },
-  { selector:'#app #duel-screen .duel-turn-info', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['grid-column','grid-row','justify-self','align-self','direction','min-width','font-size'] },
-  { selector:'#app #duel-screen #clock-label', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['display'] }
+  { selector:'#app #duel-screen .duel-top', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', conditions:'', properties:['display','grid-template-rows','align-items','direction'] },
+  { selector:'#app #duel-screen .duel-top .duel-gear', owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', conditions:'', properties:['padding','margin','background','border','box-shadow'] },
+  { selector:'#app #duel-screen .duel-turn-info', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', conditions:'', properties:['grid-column','grid-row','justify-self','align-self','direction','min-width','font-size'] },
+  { selector:'#app #duel-screen #clock-label', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', conditions:'', properties:['display'] }
 ];
 for (const contract of duelCascadeOwnership) {
   for (const property of contract.properties) {
-    const legacy=duelCascadeOwnerCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css',contract.selector,property].join('\u001f'))||0;
-    const owner=duelCascadeOwnerCounts.get([contract.owner,contract.selector,property].join('\u001f'))||0;
+    const context=contract.conditions||'';
+    const legacy=duelCascadeOwnerCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css',contract.selector,property,context].join('\u001f'))||0;
+    const owner=duelCascadeOwnerCounts.get([contract.owner,contract.selector,property,context].join('\u001f'))||0;
     if(legacy!==0||owner!==1)throw new Error('duel cascade declaration must be owned only by '+contract.owner+': '+contract.selector+' '+property+' CSS14='+legacy+' owner='+owner);
   }
 }
