@@ -343,6 +343,11 @@
     background:#fff!important;background-image:none!important;
     color:#111!important;border-color:#fff!important;
   }
+  #app button[data-back].icon-btn,
+  #app #decks-screen .delete-decks-icon {
+    transition:none!important;
+  }
+
   /* Root/app-scoped theme selectors outrank the legacy graphite back-button rule
      even when its selector and layer are both important. */
   html[data-theme="dark"] #app #decks-screen .deck-library-head>button[data-back].icon-btn,
