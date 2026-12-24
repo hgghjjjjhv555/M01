@@ -32,8 +32,8 @@
 }
 
 /* Landscape: reclaim the board's vertical room by sharing one bottom band
-   between the player's HUD (left) and the hand (right). Portrait keeps the
-   stacked hand/HUD layout above. */
+   between the player's HUD (left) and the hand (right). */
+@layer app-overrides {
 @container app-frame (orientation:landscape) and (max-height:520px) {
   #app #duel-screen .duel-shell {
     grid-template-areas:
@@ -71,4 +71,5 @@
     flex:0 1 var(--hw)!important;width:var(--hw)!important;
     height:calc(var(--hw) * 1.458)!important;margin-inline:-2px!important;
   }
+}
 }
