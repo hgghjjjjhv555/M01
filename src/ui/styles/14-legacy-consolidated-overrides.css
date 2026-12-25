@@ -758,7 +758,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
  /* The detail-sheet close button uses the same dark/AMOLED surfaces as other overlay controls. */
  /* Duel header: gear at the far left, turn count immediately to its right, opponent HUD after it. */
  #app #duel-screen .duel-top {;;}
- #app #duel-screen .duel-top .duel-gear {grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:start!important;}
+ #app #duel-screen .duel-top .duel-gear {align-self:start!important;}
  #app #duel-screen .duel-top .duel-gear .icon-btn {width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;color:var(--text-main)!important;box-shadow:none!important;}
  #app #duel-screen .duel-top .duel-gear .icon-btn:before,
  #app #duel-screen .duel-top .duel-gear .icon-btn:after {display:none!important;content:none!important;}
