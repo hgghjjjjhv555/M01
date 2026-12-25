@@ -2115,6 +2115,28 @@ for (const contract of css05SameFileCascadeOwners) {
   }
 }
 
+
+
+const finalContextualOwnerContracts = [
+  {file:'src/ui/styles/02-layout-and-responsive.css',selector:'.catalog-card',property:'height',conditions:'@container app-frame (max-width:900px) and (orientation:landscape)',layer:'base',value:'clamp(88px,22cqh,100px)',important:false},
+  {file:'src/ui/styles/02-layout-and-responsive.css',selector:'.catalog-card',property:'padding',conditions:'@container app-frame (max-width:900px) and (orientation:landscape)',layer:'base',value:'4px',important:false},
+  {file:'src/ui/styles/02-layout-and-responsive.css',selector:'.catalog-card',property:'gap',conditions:'@container app-frame (max-width:900px) and (orientation:landscape)',layer:'base',value:'6px',important:false},
+  {file:'src/ui/styles/02-layout-and-responsive.css',selector:'.catalog-card .card-art',property:'width',conditions:'@container app-frame (max-width:900px) and (orientation:landscape)',layer:'base',value:'clamp(48px,5.8cqw,56px)',important:false},
+  {file:'src/ui/styles/09-duel-presentation.css',selector:'#context-orb',property:'border',conditions:'',layer:'app-overrides',value:'3px solid transparent',important:false},
+  {file:'src/ui/styles/13-setup-layout-and-motion.css',selector:'.filter-tab',property:'unicode-bidi',conditions:'',layer:'app-overrides',value:'plaintext',important:false},
+  {file:'src/ui/styles/13-setup-layout-and-motion.css',selector:'.subfilter-tab',property:'unicode-bidi',conditions:'',layer:'app-overrides',value:'plaintext',important:false},
+  {file:'src/ui/styles/13-setup-layout-and-motion.css',selector:'.btn',property:'unicode-bidi',conditions:'',layer:'app-overrides',value:'isolate',important:false},
+  {file:'src/ui/styles/13-setup-layout-and-motion.css',selector:'.filter-trigger',property:'unicode-bidi',conditions:'',layer:'app-overrides',value:'isolate',important:false}
+];
+for (const contract of finalContextualOwnerContracts) {
+  const count=records.filter(item=>item.file===contract.file&&
+    item.selector===contract.selector&&item.property===contract.property&&
+    item.conditions===contract.conditions&&item.layer===contract.layer&&
+    item.value===contract.value&&item.important===contract.important).length;
+  if(count!==1)throw new Error('Contextual owner contract failed for '+contract.selector+' '+contract.property+
+    ': expected one '+contract.value+', found '+count);
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),

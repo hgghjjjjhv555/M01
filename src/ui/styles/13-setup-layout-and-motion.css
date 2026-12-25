@@ -115,6 +115,10 @@
 .filter-tab,
 .subfilter-tab {
     direction: rtl;
+  }
+
+  .btn,
+.filter-trigger {
     unicode-bidi: isolate;
   }
 

@@ -42,8 +42,8 @@
 .subfilter-tab{min-height:22px;padding:2px 8px;}
 .advanced-select{height:25px;min-width:80px;font-size:8px;}
 
-.catalog-card{height:clamp(72px,18cqh,88px);padding:3px;gap:4px;}
-.catalog-card .card-art{width:clamp(34px,4.2cqw,45px);}
+
+
 .catalog-card>b{font-size:7px;}
 .settings-grid{gap:6px;}
 .setting-row{min-height:47px;padding:7px 9px;}
