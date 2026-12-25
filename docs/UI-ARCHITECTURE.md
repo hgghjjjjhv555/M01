@@ -2,14 +2,14 @@
 
 ## Current verified state and consolidated roadmap — 25 December 2026 (Run #125)
 
-> This snapshot records the current source state at HEAD ffacf617b10fd3f01956e1150e40f023c510be48. The CSS measurements come from the Run #124 ownership artifact; no CSS source changed in Run #125. Runs #123–#125 passed all validation stages. Historical CSS classifications below are retained as dated evidence and must not be read as current totals.
+> The current application/source baseline is commit ffacf617b10fd3f01956e1150e40f023c510be48, validated by Run #125. The later commits c33c39459ee53907394d99eec60f4e0d938cdf74 and 47989ab43d3c41483a32cd4d3d63b302924dd6a4 update this document only; they do not change application source. CSS measurements come from the Run #124 ownership artifact; no CSS source changed in Run #125. Runs #123–#125 passed all application validation stages, and the documentation-only runs #126–#127 also passed. Historical CSS classifications below are dated snapshots, not current totals.
 
 ### Repository and branch baseline
 
 - Repository: hgghjjjjhv555/M01. Active work branch: ui/group-editor-and-duel-polish.
-- Current branch HEAD: ffacf617b10fd3f01956e1150e40f023c510be48; 175 commits ahead of main and 0 behind. The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d.
+- Latest application/source commit validated: ffacf617b10fd3f01956e1150e40f023c510be48 (Run #125). Documentation-only follow-ups: c33c39459ee53907394d99eec60f4e0d938cdf74 and 47989ab43d3c41483a32cd4d3d63b302924dd6a4. The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d.
 - No merge, branch deletion, or change to main has been performed. No pull request is open. Keep this branch as the working source until a separate integration proposal is requested and explicitly approved.
-- Latest validation: GitHub Actions Run #125, commit ffacf617b10f, success. Run URL: https://github.com/hgghjjjjhv555/M01/actions/runs/51706338744.
+- Latest application validation: GitHub Actions Run #125, commit ffacf617b10f, success. Run URL: https://github.com/hgghjjjjhv555/M01/actions/runs/51706338744. Documentation-only Run #126 and Run #127 also passed all workflow stages.
 - Runs #123, #124 and #125 all passed build equality, all CSS parsing, CSS ownership audit, and Chromium portrait/landscape. The nine screenshot files from #124 and #125 were compared pixel-for-pixel; all nine are identical.
 
 ### What the branch contains
