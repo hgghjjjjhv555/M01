@@ -295,6 +295,7 @@ try {
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(() => window.MTGOrientation?.apply());
   await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
+  await page.waitForTimeout(540); // respect the app's 520ms repeated-back guard after the previous navigation
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   await page.waitForTimeout(540);
