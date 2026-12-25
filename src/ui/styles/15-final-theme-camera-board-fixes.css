@@ -149,8 +149,8 @@
   #app #duel-screen #context-orb {
     position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;
     display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
-    width:auto!important;min-width:88px!important;max-width:120px!important;height:34px!important;min-height:34px!important;
-    padding:0 12px!important;margin:0!important;border:1px solid var(--surface-border-strong)!important;border-radius:10px!important;
+    width:auto!important;min-width:126px!important;max-width:min(190px,52vw)!important;height:38px!important;min-height:38px!important;
+    padding:0 16px!important;margin:0!important;border:1px solid var(--surface-border-strong)!important;border-radius:999px!important;
     background:var(--surface-2)!important;background-image:none!important;color:var(--text-main)!important;
     box-shadow:0 3px 9px #0007!important;transform:none!important;font-size:10px!important;font-weight:800!important;touch-action:manipulation!important;pointer-events:auto!important;
   }

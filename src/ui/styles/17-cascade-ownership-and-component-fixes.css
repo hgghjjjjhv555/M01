@@ -222,16 +222,16 @@
   #app #duel-screen .arena-mat .center-strip {
     grid-row:3!important;grid-column:1/-1!important;position:relative!important;
     display:flex!important;align-items:center!important;justify-content:center!important;
-    min-width:0!important;min-height:34px!important;pointer-events:auto!important;
+    min-width:0!important;min-height:38px!important;pointer-events:auto!important;
   }
   #app #duel-screen .arena-mat #context-orb,
   #app #duel-screen .arena-mat .center-strip #context-orb {
     position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
     display:inline-flex!important;align-items:center!important;justify-content:center!important;
-    width:auto!important;min-width:88px!important;max-width:120px!important;
-    height:34px!important;min-height:34px!important;max-height:34px!important;
-    margin:0 auto!important;padding:0 12px!important;transform:none!important;
-    border:1px solid var(--surface-border-strong)!important;border-radius:10px!important;
+    width:auto!important;min-width:126px!important;max-width:min(190px,52vw)!important;
+    height:38px!important;min-height:38px!important;max-height:38px!important;
+    margin:0 auto!important;padding:0 16px!important;transform:none!important;
+    border:1px solid var(--surface-border-strong)!important;border-radius:999px!important;
     background:var(--surface-2)!important;background-image:none!important;color:var(--text-main)!important;
     box-shadow:0 3px 9px #0007!important;touch-action:manipulation!important;pointer-events:auto!important;
   }
