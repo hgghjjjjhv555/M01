@@ -430,3 +430,26 @@
     #app #duel-screen .board-stage{padding-top:0!important;}
   }
 }
+
+/* Neutral interactive feedback for chrome controls in both Dark and AMOLED themes. */
+@layer app-overrides {
+  #app .icon-btn:not(.add-deck-icon):not(.deck-add-button):not(#open-game-settings):hover,
+  #app .btn:not(.primary):not(.danger):not(.danger-soft):hover,
+  #app .sheet-action:hover,
+  #app .filter-trigger:hover,
+  #app .filter-tab:not(.active):hover,
+  #app .subfilter-tab:not(.active):hover,
+  #app .deck-tab:not(.active):hover,
+  #app .setting-select:hover,
+  #app .field-select:hover,
+  #app .advanced-select:hover,
+  #app .custom-select-trigger:hover {
+    color:var(--text-main) !important;
+    background:var(--surface-hover) !important;
+    background-image:none !important;
+    border-color:var(--surface-border-strong) !important;
+    box-shadow:inset 0 0 0 1px var(--surface-border) !important;
+    text-shadow:none !important;
+    filter:none !important;
+  }
+}

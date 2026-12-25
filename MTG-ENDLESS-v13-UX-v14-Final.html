@@ -1506,9 +1506,13 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .filter-popover {
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
 }
-#app .library-item:hover, #app .character:hover,
-#app .library-item.selected, #app .character.selected {
+#app .library-item:hover, #app .character:hover, #app .character.selected {
   background:var(--surface-hover) !important; border-color:var(--surface-border-strong) !important;
+  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
+}
+#app #character-library-screen .library-item.selected {
+  background:var(--surface-3) !important;
+  border-color:var(--surface-border-strong) !important;
   box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
 }
 #app .deck-tile-art, #app .character-portrait, #app .library-item .character-portrait {
@@ -2702,6 +2706,29 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
     #app #duel-screen #opponent-hand-row{display:none!important;}
     #app[data-layout-orientation="landscape"] #duel-screen .board-stage,
     #app #duel-screen .board-stage{padding-top:0!important;}
+  }
+}
+
+/* Neutral interactive feedback for chrome controls in both Dark and AMOLED themes. */
+@layer app-overrides {
+  #app .icon-btn:not(.add-deck-icon):not(.deck-add-button):not(#open-game-settings):hover,
+  #app .btn:not(.primary):not(.danger):not(.danger-soft):hover,
+  #app .sheet-action:hover,
+  #app .filter-trigger:hover,
+  #app .filter-tab:not(.active):hover,
+  #app .subfilter-tab:not(.active):hover,
+  #app .deck-tab:not(.active):hover,
+  #app .setting-select:hover,
+  #app .field-select:hover,
+  #app .advanced-select:hover,
+  #app .custom-select-trigger:hover {
+    color:var(--text-main) !important;
+    background:var(--surface-hover) !important;
+    background-image:none !important;
+    border-color:var(--surface-border-strong) !important;
+    box-shadow:inset 0 0 0 1px var(--surface-border) !important;
+    text-shadow:none !important;
+    filter:none !important;
   }
 }
 </style>

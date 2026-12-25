@@ -734,6 +734,49 @@ try {
     'character library must use the shared silhouette when character art is absent: '+JSON.stringify(characterFallbacks.slice(0,5)));
   assert(characterFallbacks.every(item=>item.background==='rgb(23, 75, 136)'&&item.fill==='rgb(255, 223, 75)'),
     'character fallback must retain the blue background and yellow silhouette: '+JSON.stringify(characterFallbacks.slice(0,5)));
+  // Selected library cards and button hover states must remain distinct and neutral in both themes.
+  const libraryThemeStates=await page.evaluate(()=>{
+    const app=document.querySelector('#app'),root=document.documentElement;
+    const item=document.querySelector('#character-library-screen .library-item');
+    if(!app||!item)throw new Error('character library visual fixture is missing');
+    const oldApp=app.getAttribute('data-theme'),oldRoot=root.getAttribute('data-theme'),oldClass=item.className;
+    const values=[];
+    item.classList.add('selected');
+    for(const theme of ['dark','amoled']){
+      app.setAttribute('data-theme',theme);root.setAttribute('data-theme',theme);
+      const style=getComputedStyle(item);
+      values.push({theme,selectedBackground:style.backgroundColor,selectedBorder:style.borderColor});
+    }
+    item.className=oldClass;
+    if(oldApp===null)app.removeAttribute('data-theme');else app.setAttribute('data-theme',oldApp);
+    if(oldRoot===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',oldRoot);
+    return values;
+  });
+  assert.deepEqual(libraryThemeStates.map(x=>x.selectedBackground),['rgb(36, 40, 44)','rgb(17, 17, 17)'],
+    'selected character tile must use a distinct theme surface in Dark and AMOLED: '+JSON.stringify(libraryThemeStates));
+  const libraryOtherTab=page.locator('#character-library-screen [data-library-tab="custom"]');
+  const oldThemeState=await page.evaluate(()=>({app:document.querySelector('#app').getAttribute('data-theme'),root:document.documentElement.getAttribute('data-theme')}));
+  const neutralHoverStates=[];
+  for(const theme of ['dark','amoled']){
+    await page.evaluate(theme=>{
+      document.querySelector('#app').setAttribute('data-theme',theme);
+      document.documentElement.setAttribute('data-theme',theme);
+    },theme);
+    await libraryOtherTab.hover();
+    neutralHoverStates.push(await libraryOtherTab.evaluate(el=>{
+      const style=getComputedStyle(el);return {background:style.backgroundColor,border:style.borderColor,shadow:style.boxShadow};
+    }));
+  }
+  await page.mouse.move(0,0);
+  await page.evaluate(old=>{
+    const app=document.querySelector('#app'),root=document.documentElement;
+    if(old.app===null)app.removeAttribute('data-theme');else app.setAttribute('data-theme',old.app);
+    if(old.root===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',old.root);
+  },oldThemeState);
+  assert.deepEqual(neutralHoverStates.map(x=>x.background),['rgb(40, 45, 49)','rgb(21, 21, 21)'],
+    'button hover must use neutral Dark/AMOLED surfaces instead of the legacy teal treatment: '+JSON.stringify(neutralHoverStates));
+  assert(neutralHoverStates.every(x=>x.border==='rgb(104, 112, 120)'||x.border==='rgb(85, 85, 85)'),
+    'button hover border must follow the current neutral theme: '+JSON.stringify(neutralHoverStates));
   await touchTap('#character-library-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
   const nativeDeckSelect = page.locator('#user-deck-select');
