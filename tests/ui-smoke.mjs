@@ -351,7 +351,7 @@ try {
   const setupPortrait = await readSetupGeometry();
   assert.equal(setupPortrait.orientation,'portrait');
   assert(setupPortrait.lp.width > 300 && setupPortrait.lp.height >= 48,'portrait LP selector must remain visible and full-width');
-  assert(setupPortrait.start.y >= setupPortrait.lp.bottom - 1,'portrait Start action must be below LP choices');
+  assert(setupPortrait.start.y >= setupPortrait.lp.bottom + 8,'portrait Start action must be below LP choices');
   assert(setupPortrait.start.height <= 40,'portrait Start action must stay compact');
   assert.equal(setupPortrait.choices.length,2,'both LP choices must be available');
   assert(setupPortrait.choices.every(choice => choice.width >= 70 && choice.height >= 30),'both LP choices must remain visible and tappable');
@@ -364,7 +364,7 @@ try {
   const setupLandscape = await readSetupGeometry();
   assert.equal(setupLandscape.orientation,'landscape');
   assert(setupLandscape.lp.width > 300 && setupLandscape.lp.height >= 48,'landscape LP selector must remain visible and full-width');
-  assert(setupLandscape.start.y >= setupLandscape.lp.bottom - 1,'landscape Start action must be below LP choices');
+  assert(setupLandscape.start.y >= setupLandscape.lp.bottom + 8,'landscape Start action must be below LP choices');
   assert(setupLandscape.start.height <= 40 && setupLandscape.start.width <= 220,'landscape Start action must remain compact');
   assert.equal(setupLandscape.choices.length,2,'landscape must retain both LP choices');
   await page.screenshot({path:resolve(outputDir,'setup-landscape.png'),fullPage:false});
@@ -404,7 +404,7 @@ try {
   assert(setupCompactLandscape.character.height>=66 && setupCompactLandscape.character.height<=70,'compact landscape character tile height should stay near 68px: '+JSON.stringify(setupCompactLandscape));
   assert(setupCompactLandscape.portrait && setupCompactLandscape.portrait.width>=34 && setupCompactLandscape.portrait.height>=34,'compact landscape portrait art should remain square and readable');
   assert(parseFloat(setupCompactLandscape.nameFont)>=7.5,'compact landscape character name should remain readable');
-  assert(setupCompactLandscape.start.y>=setupCompactLandscape.lp.bottom-1,'compact landscape Start must remain below LP choices');
+  assert(setupCompactLandscape.start.y>=setupCompactLandscape.lp.bottom+8,'compact landscape Start must remain below LP choices');
   assert(setupCompactLandscape.start.height<=40,'compact landscape Start remains compact');
   assert(setupCompactLandscape.start.bottom<=setupCompactLandscape.app.bottom-4,'compact landscape Start must remain fully visible above the viewport bottom: '+JSON.stringify(setupCompactLandscape));
   await page.evaluate(() => window.showToast('رسالة اختبار موضع الإشعار'));
@@ -433,22 +433,56 @@ try {
   await page.waitForTimeout(120);
   const duelPolish = await page.evaluate(() => {
     const rect = selector => { const r=document.querySelector(selector).getBoundingClientRect(); return {width:r.width,height:r.height}; };
-    const phase=document.querySelector('#context-orb'),phaseStyle=getComputedStyle(phase);return {own:rect('#duel-screen .own-hud'),opponent:rect('#duel-screen .player-hud.opponent'),ownAvatarRadius:getComputedStyle(document.querySelector('#own-avatar')).borderRadius,opponentAvatarRadius:getComputedStyle(document.querySelector('#opponent-avatar')).borderRadius,handCard:rect('#duel-screen .hand-card'),phaseRadius:parseFloat(phaseStyle.borderTopLeftRadius),phaseHeight:phase.getBoundingClientRect().height,backImageSrc:document.querySelector('#arena-mat .corner-pile .card-back-image')?.getAttribute('src')||'',backGlyphDisplay:getComputedStyle(document.querySelector('#arena-mat .corner-pile .card-back-glyph')).display,backImageLoaded:document.querySelector('#arena-mat .corner-pile')?.classList.contains('card-back-loaded')||false};
+    const phase=document.querySelector('#context-orb'),phaseStyle=getComputedStyle(phase);return {own:rect('#duel-screen .own-hud'),opponent:rect('#duel-screen .player-hud.opponent'),ownAvatarRadius:getComputedStyle(document.querySelector('#own-avatar')).borderRadius,opponentAvatarRadius:getComputedStyle(document.querySelector('#opponent-avatar')).borderRadius,handCard:rect('#duel-screen .hand-card'),phaseRadius:parseFloat(phaseStyle.borderTopLeftRadius),phaseHeight:phase.getBoundingClientRect().height,phaseWidth:phase.getBoundingClientRect().width,phaseBorderRadius:phaseStyle.borderRadius,backImageSrc:document.querySelector('#arena-mat .corner-pile .card-back-image')?.getAttribute('src')||'',backGlyphDisplay:getComputedStyle(document.querySelector('#arena-mat .corner-pile .card-back-glyph')).display,backImageLoaded:document.querySelector('#arena-mat .corner-pile')?.classList.contains('card-back-loaded')||false};
   });
   assert(duelPolish.own.width < 250 && duelPolish.opponent.width < 250, 'both player HUDs should be compact');
   assert.equal(duelPolish.ownAvatarRadius,'50%');assert.equal(duelPolish.opponentAvatarRadius,'50%');
   assert(duelPolish.handCard.width >= 54, 'hand cards should be larger than before');
-  assert(duelPolish.phaseRadius >= duelPolish.phaseHeight / 2 - 1, 'phase control should have fully rounded pill ends: '+JSON.stringify({radius:duelPolish.phaseRadius,height:duelPolish.phaseHeight}));
+  assert(Math.abs(duelPolish.phaseWidth-duelPolish.phaseHeight)<=1&&duelPolish.phaseBorderRadius==='50%','phase control must be a true circle: '+JSON.stringify(duelPolish));
   assert(duelPolish.backImageSrc.includes('i.ebayimg.com'), 'face-down piles should request the official Yu-Gi-Oh card-back artwork');
   assert(duelPolish.backImageLoaded ? duelPolish.backGlyphDisplay==='none' : duelPolish.backGlyphDisplay!=='none', 'card-back fallback must remain visible until the official image loads');
   await touchTap('#hand-row .hand-card');
   await page.waitForFunction(() => document.querySelector('#action-overlay')?.classList.contains('open'));
-  const actionSheetReport=await page.evaluate(()=>({height:document.querySelector('#action-overlay .sheet').getBoundingClientRect().height,viewport:innerHeight,labels:[...document.querySelectorAll('#sheet-actions .sheet-action')].map(el=>el.innerText),closeBackground:getComputedStyle(document.querySelector('#close-action-sheet')).backgroundColor}));
+  const actionSheetReport=await page.evaluate(()=>{const close=document.querySelector('#close-action-sheet'),style=getComputedStyle(close),icon=getComputedStyle(close.querySelector('.icon')),rect=close.getBoundingClientRect();return {height:document.querySelector('#action-overlay .sheet').getBoundingClientRect().height,viewport:innerHeight,labels:[...document.querySelectorAll('#sheet-actions .sheet-action')].map(el=>el.innerText),closeBackground:style.backgroundColor,closeColor:style.color,closeImage:style.backgroundImage,iconStroke:icon.stroke,width:rect.width,heightX:rect.height};});
   assert(actionSheetReport.height < actionSheetReport.viewport*.55, 'card action sheet should not cover most of the field');
   assert(!actionSheetReport.labels.some(label=>label.includes('تفاصيل البطاقة')), 'details should stay on long-press only');
-  assert(!/rgb\(0, 1[0-9]{2},/.test(actionSheetReport.closeBackground), 'action-sheet close should not be blue');
+  assert(actionSheetReport.closeBackground==='rgb(27, 30, 33)'&&actionSheetReport.closeColor==='rgb(242, 243, 244)'&&actionSheetReport.closeImage==='none'&&actionSheetReport.iconStroke==='rgb(242, 243, 244)'&&actionSheetReport.width===36&&actionSheetReport.heightX===36,'action X must be neutral grey: '+JSON.stringify(actionSheetReport));
   await touchTap('#close-action-sheet');
   await page.waitForFunction(() => !document.querySelector('#action-overlay')?.classList.contains('open'));
+  const phaseSequence=[];
+  for(const expected of ['استعداد','رئيسية 1','هجوم','رئيسية 2','إنهاء']){
+    await touchTap('#context-orb');await page.waitForTimeout(35);const actual=await page.locator('#context-orb-label').innerText();phaseSequence.push(actual);
+    assert.equal(actual,expected,'phase control must advance Main 1 → Battle → Main 2 → End');
+  }
+  const cameraReport=await page.evaluate(()=>{
+    const select=document.querySelector('#setting-camera'),root=document.documentElement,mat=document.querySelector('#arena-mat');
+    const measure=value=>{select.value=String(value);select.dispatchEvent(new Event('change',{bubbles:true}));return {angle:getComputedStyle(root).getPropertyValue('--board-angle').trim(),transform:getComputedStyle(mat).transform};};
+    const at45=measure(45),at60=measure(60),restore=measure(25);return {at45,at60,restore};
+  });
+  assert.equal(cameraReport.at45.angle,'45deg','45 degree camera angle must be applied');
+  assert.equal(cameraReport.at60.angle,'60deg','60 degree camera angle must be applied');
+  assert.notEqual(cameraReport.at45.transform,cameraReport.at60.transform,'45° and 60° must create distinct board projections');
+  assert.equal(cameraReport.restore.angle,'25deg','camera test restores angle');
+  const boardGeometry=await page.evaluate(()=>{
+    const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    const style=getComputedStyle(document.querySelector('#arena-mat'));
+    const oppAvatar=box('#opponent-avatar'),oppLP=box('#top-opp-lp'),oppName=box('#opponent-label'),ownAvatar=box('#own-avatar'),ownLP=box('#bottom-own-lp'),ownName=box('#duel-screen .own-hud .player-info b');
+    return {columns:style.gridTemplateColumns.split(' ').length,ownHandCard:box('#hand-row .hand-card'),opponentHandCard:box('#opponent-hand-row .opponent-hand-card'),
+      graveOwn:box('[data-pile="grave-own"]'),banOwn:box('[data-pile="banished-own"]'),graveOpponent:box('[data-pile="grave-opponent"]'),banOpponent:box('[data-pile="banished-opponent"]'),
+      fieldOwn:box('[data-pile="field-own"]'),fieldOpponent:box('[data-pile="field-opponent"]'),deckOwn:box('[data-pile="deck-own"]'),deckOpponent:box('[data-pile="deck-opponent"]'),
+      oppAvatar,oppLP,oppName,ownAvatar,ownLP,ownName,ownAvatarSvg:document.querySelector('#own-avatar .default-profile-avatar svg')?.outerHTML||'',
+      setupAvatarSvg:document.querySelector('#you-avatar .default-profile-avatar svg')?.outerHTML||'',
+      defaultBackground:getComputedStyle(document.querySelector('#own-avatar .default-profile-avatar')).backgroundColor};
+  });
+  assert.equal(boardGeometry.columns,9,'arena mat has nine columns');
+  for(const pile of ['graveOwn','banOwn','graveOpponent','banOpponent','fieldOwn','fieldOpponent','deckOpponent']){
+    assert(Math.abs(boardGeometry[pile].width-boardGeometry.deckOwn.width)<=1&&Math.abs(boardGeometry[pile].height-boardGeometry.deckOwn.height)<=1,'all grave/banish/field/deck cells must be full card size: '+pile+' '+JSON.stringify(boardGeometry[pile]));
+  }
+  assert(boardGeometry.oppAvatar.x>boardGeometry.oppLP.x&&boardGeometry.oppLP.right<=boardGeometry.oppAvatar.x+1&&boardGeometry.oppName.bottom<=boardGeometry.oppLP.y+2,'opponent image to right and name/LP to left');
+  assert(boardGeometry.ownAvatar.right<=boardGeometry.ownName.x+1&&boardGeometry.ownName.bottom<=boardGeometry.ownLP.y+2,'own avatar, name and LP without overlap');
+  assert(boardGeometry.ownHandCard.width>=56&&boardGeometry.opponentHandCard.width>=40,'both hands enlarged');
+  assert(boardGeometry.ownAvatarSvg.includes('<circle')&&boardGeometry.ownAvatarSvg.includes('<path')&&boardGeometry.setupAvatarSvg.includes('<circle')&&boardGeometry.defaultBackground==='rgb(23, 75, 136)','same yellow avatar on blue at setup and duel');
+  await page.waitForTimeout(100);
 
   const portrait = await page.evaluate(() => {
     const rect = selector => {

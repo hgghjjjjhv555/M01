@@ -2142,7 +2142,7 @@ for (const contract of finalContextualOwnerContracts) {
 const css05SplitSharedRuleOwners = [
   {selector:'.player-hud',property:'--c',value:'var(--opp)'},
   {selector:'.own-hud',property:'--c',value:'var(--own)'},
-  {selector:'.zone',property:'width',value:'var(--ch)'},
+  {selector:'.zone',property:'width',value:'var(--cw)'},
   {selector:'.pile-btn',property:'width',value:'var(--cw)'}
 ];
 for (const contract of css05SplitSharedRuleOwners) {
@@ -2158,24 +2158,15 @@ for (const contract of css05SplitSharedRuleOwners) {
 /* Focused ownership contracts for the final CSS cascade audit. */
 const opponentAvatarSelector = '#app #duel-screen .duel-top .player-hud.opponent .player-avatar';
 for (const property of ['width','min-width','height','min-height']) {
-  const css15 = records.filter(item => item.file === 'src/ui/styles/15-final-theme-camera-board-fixes.css' &&
-    item.selector === opponentAvatarSelector && item.property === property && item.conditions === '');
-  const css16 = records.filter(item => item.file === 'src/ui/styles/16-duel-board-sizing.css' &&
-    item.selector === opponentAvatarSelector && item.property === property && item.conditions === '' &&
-    item.layer === 'app-overrides' && item.important === true && item.value === '34px');
-  if (css15.length !== 0 || css16.length !== 1) {
-    throw new Error('Opponent avatar size must be owned only by CSS16 at 34px: '+property+
-      ' CSS15='+css15.length+' CSS16='+css16.length);
-  }
+  const legacy=records.filter(item=>['src/ui/styles/15-final-theme-camera-board-fixes.css','src/ui/styles/16-duel-board-sizing.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file)&&item.selector===opponentAvatarSelector&&item.property===property&&item.conditions==='');
+  const owner=records.filter(item=>item.file==='src/ui/styles/17-cascade-ownership-and-component-fixes.css'&&item.selector===opponentAvatarSelector&&item.property===property&&item.conditions===''&&item.layer==='base'&&item.important===true&&item.value==='40px');
+  if(legacy.length!==0||owner.length!==1)throw new Error('Opponent avatar must have CSS17 as sole 40px owner: '+property);
 }
-const ownAvatarSelector = '#app #duel-screen #own-avatar';
+const ownAvatarSelector = '#app #duel-screen .own-hud .player-avatar';
 for (const property of ['width','min-width','height','min-height']) {
-  const own = records.filter(item => item.file === 'src/ui/styles/15-final-theme-camera-board-fixes.css' &&
-    item.selector === ownAvatarSelector && item.property === property && item.conditions === '' &&
-    item.layer === 'app-overrides' && item.important === true && item.value === '38px');
-  if (own.length !== 1) {
-    throw new Error('Own-player avatar must retain its explicit 38px owner: '+property+' count='+own.length);
-  }
+  const legacy=records.filter(item=>['src/ui/styles/15-final-theme-camera-board-fixes.css','src/ui/styles/16-duel-board-sizing.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file)&&item.selector===ownAvatarSelector&&item.property===property&&item.conditions==='');
+  const owner=records.filter(item=>item.file==='src/ui/styles/17-cascade-ownership-and-component-fixes.css'&&item.selector===ownAvatarSelector&&item.property===property&&item.conditions===''&&item.layer==='base'&&item.important===true&&item.value==='40px');
+  if(legacy.length!==0||owner.length!==1)throw new Error('Own avatar must have CSS17 as sole 40px owner: '+property);
 }
 for (const [theme] of [['dark'],['amoled']]) {
   const selector = 'html[data-theme="'+theme+'"] #app button[data-back].icon-btn';
@@ -2233,28 +2224,23 @@ if (reducedMotionScreenRule.length !== 1) throw new Error('Canonical screen anim
 /* CSS05 is the sole owner of duel board grid placements. */
 const boardGridPlacements = [
   {selector:'.pile-deck-opponent',column:'1',row:'1',transform:'rotate(-11deg)'},
-  {selector:'.pile-extra-opponent',column:'7',row:'1',transform:'rotate(11deg)'},
+  {selector:'.field-opponent',column:'2',row:'1'},
+  {selector:'.pile-extra-opponent',column:'9',row:'1',transform:'rotate(11deg)'},
+  {selector:'.opponent-banished-pile',column:'8',row:'2'},
+  {selector:'.opponent-grave-pile',column:'9',row:'2'},
+  {selector:'.own-banished-pile',column:'1',row:'4'},
+  {selector:'.own-grave-pile',column:'2',row:'4'},
   {selector:'.pile-extra-own',column:'1',row:'5',transform:'rotate(-11deg)'},
-  {selector:'.pile-deck-own',column:'7',row:'5',transform:'rotate(11deg)'},
-  {selector:'.opponent-side-stack',column:'1',row:'2'},
-  {selector:'.own-side-stack',column:'7',row:'4'},
-  {selector:'.field-opponent',column:'7',row:'2'},
-  {selector:'.field-own',column:'1',row:'4'}
+  {selector:'.field-own',column:'8',row:'5'},
+  {selector:'.pile-deck-own',column:'9',row:'5',transform:'rotate(11deg)'}
 ];
-for (const contract of boardGridPlacements) {
-  for (const [property,value] of [['grid-column',contract.column],['grid-row',contract.row]]) {
-    const stale = records.filter(item => item.file === 'src/ui/styles/01-foundation-and-components.css' &&
-      item.selector === contract.selector && item.property === property && item.conditions === '');
-    const owner = records.filter(item => item.file === 'src/ui/styles/05-duel-board.css' &&
-      item.selector === contract.selector && item.property === property && item.conditions === '' &&
-      item.layer === 'board' && item.important === false && item.value === value);
-    if (stale.length !== 0 || owner.length !== 1) throw new Error('CSS05 board placement owner mismatch: '+contract.selector+' '+property+' base='+stale.length+' board='+owner.length);
+for(const contract of boardGridPlacements){
+  for(const [property,value] of [['grid-column',contract.column],['grid-row',contract.row]]){
+    const stale=records.filter(item=>item.file==='src/ui/styles/01-foundation-and-components.css'&&item.selector===contract.selector&&item.property===property&&item.conditions==='');
+    const owner=records.filter(item=>item.file==='src/ui/styles/05-duel-board.css'&&item.selector===contract.selector&&item.property===property&&item.conditions===''&&item.layer==='board'&&item.important===false&&item.value===value);
+    if(stale.length!==0||owner.length!==1)throw new Error('CSS05 placement owner mismatch: '+contract.selector+' '+property);
   }
-  if (contract.transform) {
-    const transform = records.filter(item => item.file === 'src/ui/styles/01-foundation-and-components.css' &&
-      item.selector === contract.selector && item.property === 'transform' && item.value === contract.transform);
-    if (transform.length !== 1) throw new Error('Board pile rotation must remain intact: '+contract.selector);
-  }
+  if(contract.transform){const transform=records.filter(item=>item.file==='src/ui/styles/01-foundation-and-components.css'&&item.selector===contract.selector&&item.property==='transform'&&item.value===contract.transform);if(transform.length!==1)throw new Error('Pile rotation missing: '+contract.selector);}
 }
 
 /* Single-owner assertions for shared setup/control alignment values. */

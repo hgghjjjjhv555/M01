@@ -1,25 +1,9 @@
-
-@layer app-overrides {
-.duel-shell{direction:ltr;grid-template:"top top" auto "stage stage" minmax(0,1fr) "me hand" auto/auto minmax(0,1fr)!important;background:var(--surface-0,#0b0c0e)!important;}
-.duel-shell.tall{grid-template:"top" auto "stage" minmax(0,1fr) "hand" auto "me" auto/minmax(0,1fr)!important;}
-.duel-top{grid-area:top!important;flex-direction:row!important;direction:rtl;align-items:center!important;}.duel-top .player-hud{flex:0 1 300px!important;margin-inline-start:auto!important;}
-.board-stage{grid-area:stage!important;position:relative;isolation:isolate;}
-.hand-row{grid-area:hand!important;min-width:0;--hw:clamp(40px,min(13cqw,13cqh),84px)!important;height:calc(var(--hw)*1.458 + 10px)!important;align-items:flex-end!important;}
-.hand-card{flex-basis:var(--hw)!important;height:auto!important;}.hand-label{display:none;}
-.duel-bottom{grid-area:me!important;align-self:end;justify-self:start;margin:0!important;direction:rtl;}
-.own-hud{width:auto!important;margin:0!important;gap:10px;border-radius:30px 14px 14px 30px;direction:ltr;}.own-hud .lp-readout{font-size:24px;}.own-hud>div:nth-child(2){display:none!important;}
-.own-hud .player-avatar{width:48px;height:48px;border-radius:50%;background:var(--surface-2,#1b1e21) center/cover;cursor:pointer;font-size:0;border-color:var(--surface-border-strong,#687078);}
-.player-hud,.own-hud{background:var(--surface-1,#141618);border-color:var(--surface-border,#3a4045);}
-.lp-readout{color:var(--text-main,#f2f3f4);}
-#duel-screen{padding:0!important;}.duel-shell{height:100%!important;}.tall .duel-bottom{margin-top:10px!important;}
-.arena-mat{position:relative;--mid:52px!important;background:var(--arena-base,var(--surface-0,#0b0c0e))!important;border:1px solid var(--surface-border,#3a4045)!important;box-shadow:0 10px 26px #000b!important;border-radius:14px;}
-.arena-mat>canvas,.board-stage>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-.board-stage>canvas{z-index:var(--z-canvas);}.arena-mat>canvas{border-radius:14px;}
-.arena-mat .zone,.arena-mat .pile-btn{background:transparent;border:0;box-shadow:none;z-index:var(--z-board-element);}
-.arena-mat .corner-pile,.arena-mat .facedown{background:var(--surface-2,#1b1e21)!important;background-image:none!important;border:1px solid var(--surface-border-strong,#687078)!important;box-shadow:inset 0 1px #ffffff0a,2px 3px 6px #0008!important;}
-.arena-mat .corner-pile{width:var(--cw);justify-self:center;}.zone.has-card{box-shadow:0 6px 10px #000b!important;}
-.zone-label{font-size:9px;}.center-strip{z-index:var(--z-board-element);pointer-events:none;}.center-chip{border:1px solid #c9a45c55;}
-#context-orb{position:absolute;left:auto;right:max(8px,env(safe-area-inset-right));z-index:var(--z-floating);width:56px;height:56px;padding:3px;border-radius:50%;transform:translateY(-50%);display:grid;place-content:center;justify-items:center;gap:0;color:var(--text-main,#f2f3f4);background:radial-gradient(circle at 50% 30%,var(--orb-top,#303438),var(--orb-bottom,#111315) 72%) padding-box,conic-gradient(var(--orb-progress,#e5e8eb) var(--p,50%),var(--surface-border,#3a4045) 0) border-box;border:3px solid transparent;box-shadow:0 4px 14px #000c;}
-#context-orb .icon{width:16px;height:16px;transform:scaleX(-1);}#context-orb-label{font-size:10px;font-weight:800;direction:rtl;white-space:nowrap;}
-.tall #context-orb{width:48px;height:48px;}
+/* Canvas and card-layer support only. CSS05 owns grid positions; CSS17 owns geometry. */
+@layer app-overrides{
+ #app #duel-screen .arena-mat>canvas,#app #duel-screen .board-stage>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+ #app #duel-screen .board-stage>canvas{z-index:var(--z-canvas);}
+ #app #duel-screen .arena-mat>canvas{border-radius:14px;}
+ #app #duel-screen .arena-mat .zone,#app #duel-screen .arena-mat .pile-btn{z-index:var(--z-board-element);}
+ #app #duel-screen .arena-mat .center-strip{z-index:var(--z-board-element);pointer-events:none;}
+ #app #duel-screen .arena-mat .zone.has-card{box-shadow:0 6px 10px #000b;}
 }

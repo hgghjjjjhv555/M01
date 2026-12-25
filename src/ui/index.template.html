@@ -160,19 +160,15 @@
 <button aria-label="مجموعة الخصم" class="pile-btn corner-pile pile-deck-opponent" data-pile="deck-opponent" title="مجموعة الخصم"><span aria-hidden="true" class="card-back-glyph"></span><b>مجموعة</b><small id="opp-deck-count">38</small></button>
 <div aria-label="خانات السحر والفخ للخصم" class="zone-row" id="opp-back-row"></div>
 <button aria-label="المجموعة الإضافية للخصم" class="pile-btn corner-pile pile-extra-opponent" data-pile="extra-opponent" title="المجموعة الإضافية للخصم"><span aria-hidden="true" class="card-back-glyph extra-glyph"></span><b>إضافية</b><small id="opp-extra-count">15</small></button>
-<div aria-label="مناطق الخصم الجانبية" class="side-pile-stack opponent-side-stack">
-<button class="pile-btn side-pile banished-pile" data-pile="banished-opponent" title="المنفي للخصم"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-ban"></use></svg></span><b>منفي</b><small id="opp-banished-count">0</small></button>
-<button class="pile-btn side-pile grave-pile" data-pile="grave-opponent" title="مقبرة الخصم"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-grave"></use></svg></span><b>مقبرة</b><small id="opp-grave-count">0</small></button>
-</div>
+<button class="pile-btn side-pile banished-pile opponent-banished-pile" data-pile="banished-opponent" title="المنفي للخصم"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-ban"></use></svg></span><b>منفي</b><small id="opp-banished-count">0</small></button>
+<button class="pile-btn side-pile grave-pile opponent-grave-pile" data-pile="grave-opponent" title="مقبرة الخصم"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-grave"></use></svg></span><b>مقبرة</b><small id="opp-grave-count">0</small></button>
 <div aria-label="خانات وحوش الخصم" class="zone-row" id="opp-monster-row"></div>
 <button class="pile-btn field-pile field-opponent" data-pile="field-opponent" title="السحر الميداني للخصم"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-field"></use></svg></span><b>ميداني</b></button>
 <div class="center-strip"><span class="center-chip"><span id="phase-center">MAIN PHASE 1</span></span><button aria-label="المرحلة التالية" class="context-orb" id="context-orb" title="المرحلة التالية"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg><span class="context-orb-label" id="context-orb-label">التالي</span></button></div>
 <button class="pile-btn field-pile field-own" data-pile="field-own" title="السحر الميداني لك"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-field"></use></svg></span><b>ميداني</b></button>
 <div aria-label="خانات وحوشك" class="zone-row" id="own-monster-row"></div>
-<div aria-label="مناطقك الجانبية" class="side-pile-stack own-side-stack">
-<button class="pile-btn side-pile banished-pile" data-pile="banished-own" title="المنفي"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-ban"></use></svg></span><b>منفي</b><small id="own-banished-count">0</small></button>
-<button class="pile-btn side-pile grave-pile" data-pile="grave-own" title="مقبرتك"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-grave"></use></svg></span><b>مقبرة</b><small id="own-grave-count">0</small></button>
-</div>
+<button class="pile-btn side-pile banished-pile own-banished-pile" data-pile="banished-own" title="المنفي"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-ban"></use></svg></span><b>منفي</b><small id="own-banished-count">0</small></button>
+<button class="pile-btn side-pile grave-pile own-grave-pile" data-pile="grave-own" title="مقبرتك"><span class="pile-symbol"><svg class="icon" aria-hidden="true"><use href="#i-grave"></use></svg></span><b>مقبرة</b><small id="own-grave-count">0</small></button>
 <button aria-label="مجموعتك الإضافية" class="pile-btn corner-pile pile-extra-own" data-pile="extra-own" title="مجموعتك الإضافية"><span aria-hidden="true" class="card-back-glyph extra-glyph"></span><b>إضافية</b><small id="own-extra-count">0</small></button>
 <div aria-label="خانات السحر والفخ لك" class="zone-row" id="own-back-row"></div>
 <button aria-label="مجموعتك" class="pile-btn corner-pile pile-deck-own" data-pile="deck-own" title="مجموعتك"><span aria-hidden="true" class="card-back-glyph"></span><b>مجموعة</b><small id="own-deck-count">0</small></button>
@@ -194,7 +190,7 @@
 <div class="settings-group settings-gameplay-group" aria-labelledby="settings-gameplay-group-title">
 <h2 class="settings-group-title" id="settings-gameplay-group-title">إعدادات اللعبة</h2>
 <div class="setting-row" id="setting-bot-row"><div><b>ذكاء البوت</b><small>مستوى الصعوبة المفضل</small></div><select class="setting-select" id="setting-bot"><option value="easy">سهل</option><option value="normal" selected>متوسط</option><option value="hard">صعب</option><option value="expert">خبير</option></select></div>
-<div class="setting-row" id="setting-camera-row"><div><b>زاوية الكاميرا</b><small>زاوية ميل سطح الحلبة</small></div><select class="setting-select" id="setting-camera"><option value="20">20°</option><option value="25" selected>25°</option><option value="30">30°</option><option value="35">35°</option></select></div>
+<div class="setting-row" id="setting-camera-row"><div><b>زاوية الكاميرا</b><small>زاوية ميل سطح الحلبة</small></div><select class="setting-select" id="setting-camera"><option value="20">20°</option><option value="25" selected>25°</option><option value="30">30°</option><option value="35">35°</option><option value="45">45°</option><option value="60">60°</option></select></div>
 <div class="setting-row" id="setting-quality-row"><div><b>جودة الرسومات</b><small>دقة رسم الحلبة واستهلاك موارد الجهاز</small></div><select class="setting-select" id="setting-quality"><option value="high">عالية</option><option value="medium">متوسطة</option><option value="low">منخفضة</option></select></div>
 <div class="setting-row" id="setting-hologram-row"><div><b>الهولوغرام</b><small>طبقة الإضاءة واللمعان في الحلبة</small></div><button type="button" aria-label="الهولوغرام" aria-pressed="true" class="toggle on" data-setting-toggle="hologram"></button></div>
 <div class="setting-row" id="setting-effects-row"><div><b>المؤثرات المرئية</b><small>تشغيل التأثيرات داخل الحلبة</small></div><button type="button" aria-label="المؤثرات المرئية" aria-pressed="true" class="toggle on" data-setting-toggle="effects"></button></div>

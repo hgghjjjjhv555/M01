@@ -3,37 +3,12 @@
 #app #setup-screen .you-avatar{width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important;flex:none!important;display:grid!important;place-items:center!important;background:var(--surface-2)!important;border:1px solid var(--surface-border-strong)!important}
 #app #setup-screen .you-avatar .player-character-art,#app #setup-screen .you-avatar .character-art-slot,#app #setup-screen .you-avatar img{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:50%!important;overflow:hidden!important;object-fit:cover!important}
 #app #setup-screen .you-avatar-monogram,#app #setup-screen .you-avatar .character-art-monogram{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;color:var(--text-main)!important;background:var(--surface-2)!important;font-size:15px!important;font-weight:900!important}
-#app #setup-screen .start-wrap{margin-top:14px!important;padding-top:6px!important;padding-bottom:9px!important;min-height:56px!important;align-items:center!important;justify-content:center!important}
-#app #setup-screen .start-duel{min-height:44px!important;height:44px!important;min-width:min(240px,56vw)!important;padding-inline:24px!important;border-radius:999px!important;font-size:13px!important}
 #app #character-library-screen{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important}
 #app #character-library-screen .library-shell{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;height:max-content!important;min-height:100%!important;max-height:none!important;overflow:visible!important;justify-content:flex-start!important;align-self:stretch!important;padding-bottom:calc(22px + var(--safe-bottom))!important}
 #app #character-library-screen .library-list{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:12px!important}
-#app #duel-screen .duel-top .player-hud.opponent{width:min(224px,56vw)!important;max-width:224px!important;min-height:42px!important;padding:4px 6px!important;gap:5px!important;grid-template-columns:32px minmax(0,1fr) auto!important;grid-template-rows:auto 2px!important;border-radius:12px!important}
-#app #duel-screen .duel-top .player-hud.opponent .player-avatar{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important}
-#app #duel-screen .duel-top .player-hud.opponent .player-info b{font-size:10px!important;line-height:1.1!important}
 #app #duel-screen .duel-bottom .own-hud .player-info b{font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#app #duel-screen .duel-top .player-hud.opponent .player-info small{font-size:7px!important;line-height:1.1!important;color:var(--quiet)!important}
 #app #duel-screen .duel-bottom .own-hud .player-info small{display:block!important;font-size:7px!important;line-height:1.1!important;color:var(--quiet)!important}
-#app #duel-screen .duel-top .player-hud.opponent .lp-readout{font-size:clamp(14px,1.9vw,18px)!important}
-#app #duel-screen .duel-bottom{width:auto!important;min-width:0!important;min-height:0!important;justify-self:start!important;align-self:end!important;padding:0!important}
-#app #duel-screen .duel-bottom .own-hud{display:grid!important;width:min(224px,58vw)!important;max-width:224px!important;min-width:0!important;min-height:42px!important;height:auto!important;padding:4px 6px!important;gap:5px!important;grid-template-columns:32px minmax(0,1fr) auto!important;grid-template-rows:auto 2px!important;border-radius:12px!important;overflow:hidden!important;direction:ltr!important}
-#app #duel-screen .duel-bottom .own-hud .player-avatar{grid-column:1!important;grid-row:1!important;width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;border-radius:50%!important;overflow:hidden!important}
-#app #duel-screen .duel-bottom .own-hud .player-info{grid-column:2!important;grid-row:1!important;display:grid!important;align-content:center!important;gap:1px!important;min-width:0!important}
-#app #duel-screen .duel-bottom .own-hud .lp-readout{grid-column:3!important;grid-row:1!important;justify-self:end!important;font-size:clamp(14px,1.9vw,18px)!important;line-height:1!important;margin:0!important}
-#app #duel-screen .duel-bottom .own-hud .hud-meter{grid-column:1/-1!important;grid-row:2!important;position:relative!important;inset:auto!important;height:2px!important;width:100%!important}
-#app #duel-screen .player-avatar .character-art-slot,#app #duel-screen .player-avatar .character-art-slot img{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border-radius:50%!important;overflow:hidden!important;object-fit:cover!important}
-#app #duel-screen .default-profile-avatar{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;background:var(--surface-2)!important;color:var(--text-main)!important;font-size:10px!important;font-weight:900!important}
-#app #duel-screen .hand-row{--hw:clamp(54px,14cqw,76px)!important;min-height:calc(var(--hw)*1.458)!important;height:calc(var(--hw)*1.458 + 8px)!important;justify-content:center!important;gap:0!important;padding-inline:4px!important;overflow:visible!important}
-#app #duel-screen .hand-row .hand-card{flex:0 1 var(--hw)!important;width:var(--hw)!important;min-width:0!important;height:calc(var(--hw)*86/59)!important;max-height:none!important;margin-inline:-4px!important;border-radius:6px!important;overflow:hidden!important;border:1px solid #c6a46a!important;box-shadow:0 4px 11px #0009!important}
-#app #duel-screen .hand-row .hand-card img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
-#app #duel-screen .arena-mat{--g:2px!important;--mid:38px!important;--card-w:min(calc((100cqw - 10 * var(--g))/7),calc((100cqh - 7 * var(--g) - var(--mid,38px)) * .1715))!important;--card-h:calc(var(--card-w)*86/59)!important;grid-template-rows:var(--card-h) var(--card-h) var(--mid,34px) var(--card-h) var(--card-h)!important}
-#app #duel-screen .board-stage{padding-top:26px!important}
-#app #duel-screen .arena-mat #context-orb,#app #duel-screen .arena-mat .center-strip #context-orb{gap:9px!important;background:linear-gradient(180deg,var(--surface-2),var(--surface-1))!important;box-shadow:0 4px 12px #0008!important}
-#app #duel-screen .arena-mat #context-orb .icon{flex:none!important}
-#app #duel-screen .arena-mat #context-orb-label{display:inline!important;font-size:10px!important;font-weight:900!important;line-height:1!important;white-space:nowrap!important;color:inherit!important}
-#app #duel-screen .arena-mat .corner-pile{border-radius:4px!important;background-color:#2a100b!important;background-image:url("https://i.ebayimg.com/images/g/BGkAAOSw4y1lt8rR/s-l1200.jpg"),radial-gradient(ellipse at 50% 50%,#080606 0 27%,transparent 28%),repeating-conic-gradient(from 12deg at 50% 50%,#8c3c1f 0 8deg,#2b100b 8deg 17deg,#c16a32 17deg 22deg,#3d1710 22deg 31deg)!important;background-size:cover!important;background-position:center!important}
 
-#app #duel-screen .arena-mat .board-card-face.facedown{background-color:#2a100b!important;background-image:url("https://i.ebayimg.com/images/g/vfoAAeSwWxpqDZm~/s-l140.webp"),radial-gradient(ellipse at 50% 50%,#080606 0 27%,transparent 28%),repeating-conic-gradient(from 12deg at 50% 50%,#8c3c1f 0 8deg,#2b100b 8deg 17deg,#c16a32 17deg 22deg,#3d1710 22deg 31deg)!important;background-size:cover!important;background-position:center!important;border:1px solid #c18a53!important;box-shadow:inset 0 0 0 2px #1b0908,0 4px 8px #0009!important}
 #app #duel-screen .arena-mat .zone-label{display:grid!important;place-items:center!important;max-width:100%!important;color:var(--text-main)!important;opacity:.84!important;font-size:clamp(7px,.72cqw,9px)!important;line-height:1.1!important;font-weight:800!important;white-space:nowrap!important;direction:rtl!important;text-shadow:0 1px 3px #000!important}
 #app #action-overlay{align-items:flex-end!important;justify-content:center!important;padding:0 8px calc(8px + var(--safe-bottom))!important;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.38))!important}
 #app #action-overlay .sheet{width:min(100%,560px)!important;max-height:min(42dvh,360px)!important;margin:0 auto!important;padding:10px 12px calc(10px + var(--safe-bottom))!important;overflow:auto!important;border:1px solid var(--surface-border)!important;border-radius:18px 18px 12px 12px!important;background:var(--surface-1)!important;box-shadow:0 -10px 30px #0008!important}
@@ -43,8 +18,6 @@
 #app #action-overlay .sheet-actions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(105px,1fr))!important;gap:7px!important;align-content:start!important}
 #app #action-overlay .sheet-action{display:flex!important;flex:initial!important;min-width:0!important;min-height:44px!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:7px 9px!important;border-radius:12px!important;font-size:9px!important;background:var(--surface-2)!important;border:1px solid var(--surface-border)!important;color:var(--text-main)!important}
 #app #action-overlay .sheet-action .icon{width:17px!important;height:17px!important;flex:none!important}
-#app #action-overlay #close-action-sheet{display:grid!important;place-items:center!important;width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;color:var(--text-main)!important;background:var(--surface-2)!important;border:1px solid var(--surface-border-strong)!important;box-shadow:none!important}
-#app #action-overlay #close-action-sheet .icon{width:16px!important;height:16px!important;stroke:currentColor!important}
 #app #action-overlay .sheet-note{margin-top:7px!important;font-size:8px!important;line-height:1.4!important}
 }
 @layer app-overrides{
@@ -60,7 +33,6 @@
 #modal-backdrop .modal-actions{position:sticky!important;bottom:0!important;padding-top:8px!important;background:var(--surface-1)!important}
 }
 @layer app-overrides{
-#app #duel-screen .arena-mat .corner-pile{position:relative!important}
 #app #duel-screen .arena-mat .corner-pile .card-back-image{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
 #app #duel-screen .arena-mat .corner-pile.card-back-loaded .card-back-image{display:block}
 #app #duel-screen .arena-mat .corner-pile.card-back-loaded .card-back-glyph{display:none!important}
