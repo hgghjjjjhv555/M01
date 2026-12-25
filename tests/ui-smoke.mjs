@@ -966,7 +966,8 @@ try {
     const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
     const app=rect('#app'),stage=rect('#duel-screen .board-stage'),matElement=document.querySelector('#duel-screen .arena-mat');
     const mat=rect('#duel-screen .arena-mat'),hand=rect('#duel-screen .hand-row'),opponentHand=rect('#opponent-hand-row');
-    const own=rect('#duel-screen .own-hud'),opponent=rect('#duel-screen .duel-top .player-hud.opponent'),phase=rect('#context-orb');
+    const own=rect('#duel-screen .own-hud'),opponent=rect('#duel-screen .duel-top .player-hud.opponent'),phaseElement=document.querySelector('#context-orb'),phase=rect('#context-orb');
+    const phaseLayout={width:phaseElement.offsetWidth,height:phaseElement.offsetHeight};
     const ownAvatar=rect('#own-avatar'),ownName=rect('#duel-screen .own-hud .player-info b'),ownLifeLabel=rect('#duel-screen .own-hud .player-info small'),ownLP=rect('#bottom-own-lp');
     const opponentAvatar=rect('#opponent-avatar'),opponentName=rect('#duel-screen .player-hud.opponent .player-info b'),opponentLifeLabel=rect('#duel-screen .player-hud.opponent .player-info small'),opponentLP=rect('#top-opp-lp');
     const ownMonsterRow=rect('#own-monster-row'),opponentMonsterRow=rect('#opp-monster-row');
@@ -976,7 +977,7 @@ try {
     return {
       orientation:document.querySelector('#app').dataset.layoutOrientation,
       viewport:{width:innerWidth,height:innerHeight},
-      app,stage,mat,hand,opponentHand,own,opponent,phase,ownAvatar,ownName,ownLifeLabel,ownLP,opponentAvatar,opponentName,opponentLifeLabel,opponentLP,ownMonsterRow,opponentMonsterRow,piles,
+      app,stage,mat,hand,opponentHand,own,opponent,phase,phaseLayout,ownAvatar,ownName,ownLifeLabel,ownLP,opponentAvatar,opponentName,opponentLifeLabel,opponentLP,ownMonsterRow,opponentMonsterRow,piles,
       matLayout:{width:matElement.offsetWidth,height:matElement.offsetHeight,cardWidth:matStyle.getPropertyValue('--card-w'),cardHeight:matStyle.getPropertyValue('--card-h'),mid:matStyle.getPropertyValue('--mid'),transform:matStyle.transform},
       stagePaddingTop:stageStyle.paddingTop,
       avatarFallback:{own:!!ownDefault,opponent:!!opponentDefault,ownSvg:ownDefault?.querySelector('svg')?.outerHTML||'',opponentSvg:opponentDefault?.querySelector('svg')?.outerHTML||'',background:ownDefault?getComputedStyle(ownDefault).backgroundColor:'',ownFill:ownDefault?getComputedStyle(ownDefault.querySelector('circle')).fill:''},
@@ -1002,7 +1003,7 @@ try {
   for(const pile of ['grave-opponent','banished-opponent'])assert(duelCompactLandscape.piles[pile].right<=duelCompactLandscape.opponentMonsterRow.x+1,'opponent '+pile+' pile must remain to the left of opponent monster row: '+JSON.stringify(duelCompactLandscape.piles[pile]));
   assert(duelCompactLandscape.piles['field-own'].right<=duelCompactLandscape.ownMonsterRow.x+1&&Math.abs(duelCompactLandscape.piles['field-own'].y-duelCompactLandscape.ownMonsterRow.y)<=1,'own field spell zone must stay immediately left of own monster row: '+JSON.stringify(duelCompactLandscape.piles['field-own']));
   assert(duelCompactLandscape.piles['field-opponent'].x>=duelCompactLandscape.opponentMonsterRow.right-1&&Math.abs(duelCompactLandscape.piles['field-opponent'].y-duelCompactLandscape.opponentMonsterRow.y)<=1,'opponent field spell zone must stay immediately right of opponent monster row: '+JSON.stringify(duelCompactLandscape.piles['field-opponent']));
-  assert(duelCompactLandscape.phase.width>=40&&Math.abs(duelCompactLandscape.phase.width-duelCompactLandscape.phase.height)<=1&&duelCompactLandscape.phaseRadius==='50%','phase control must remain a visible circle: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.phase.width>=40&&duelCompactLandscape.phase.height>=40&&duelCompactLandscape.phaseLayout.width===duelCompactLandscape.phaseLayout.height&&duelCompactLandscape.phaseRadius==='50%','phase control must retain a square untransformed layout and a visible circular projected hit area: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.documentWidth<=811,'duel must not create horizontal page overflow: '+JSON.stringify(duelCompactLandscape));
   await page.screenshot({path:resolve(outputDir,'duel-landscape-811x384.png'),fullPage:false});
   // A hand monster has no legal summon/set actions during END. Advance through the real phase control
