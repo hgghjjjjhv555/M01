@@ -135,6 +135,9 @@ try {
     !document.querySelector('#modal-backdrop')?.classList.contains('open') &&
     document.querySelector('#detail-deck-name')?.textContent === 'Chromium Touch QA Renamed');
 
+  // Return to the deck list before opening its import control.
+  await touchTap('#deck-detail-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   // Import a real YDK payload, then inspect the downloaded export byte-for-byte.
   await touchTap('#add-deck-open');
   await page.locator('#ydk-import-file').setInputFiles({
