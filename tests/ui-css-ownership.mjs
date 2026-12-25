@@ -2137,6 +2137,23 @@ for (const contract of finalContextualOwnerContracts) {
     ': expected one '+contract.value+', found '+count);
 }
 
+
+
+const css05SplitSharedRuleOwners = [
+  {selector:'.player-hud',property:'--c',value:'var(--opp)'},
+  {selector:'.own-hud',property:'--c',value:'var(--own)'},
+  {selector:'.zone',property:'width',value:'var(--ch)'},
+  {selector:'.pile-btn',property:'width',value:'var(--cw)'}
+];
+for (const contract of css05SplitSharedRuleOwners) {
+  const count=records.filter(item=>item.file==='src/ui/styles/05-duel-board.css' &&
+    item.selector===contract.selector && item.property===contract.property &&
+    item.conditions==='' && item.layer==='board' && !item.important &&
+    item.value===contract.value).length;
+  if(count!==1)throw new Error('CSS05 split shared-rule owner failed for '+contract.selector+' '+contract.property+
+    ': expected '+contract.value+', found '+count);
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),
