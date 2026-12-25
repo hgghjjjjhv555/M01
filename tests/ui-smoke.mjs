@@ -191,6 +191,53 @@ try {
   assert(libraryScroll.height > libraryScroll.client && libraryScroll.top > 0, 'character library must scroll to later groups');
   await page.locator('#character-library-screen').evaluate(el => { el.scrollTop = 0; });
 
+  // Repeat the library scroll and tile-layout checks at the user's 811×384 landscape viewport.
+  await page.setViewportSize({ width:811, height:384 });
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
+  await page.waitForTimeout(180);
+  const libraryCompactLandscape = await page.evaluate(() => {
+    const screen=document.querySelector('#character-library-screen');
+    const list=screen.querySelector('.library-list');
+    const items=[...list.querySelectorAll('.library-item')];
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      orientation:document.querySelector('#app').dataset.layoutOrientation,
+      viewport:{width:innerWidth,height:innerHeight},
+      app:rect(document.querySelector('#app')),
+      screen:rect(screen),
+      screenOverflowY:getComputedStyle(screen).overflowY,
+      listOverflowY:getComputedStyle(list).overflowY,
+      columns:getComputedStyle(list).gridTemplateColumns.split(' ').length,
+      itemCount:items.length,
+      contentHeight:screen.scrollHeight,
+      clientHeight:screen.clientHeight,
+      maxItemRight:Math.max(...items.map(item=>item.getBoundingClientRect().right)),
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert.equal(libraryCompactLandscape.orientation,'landscape');
+  assert.deepEqual(libraryCompactLandscape.viewport,{width:811,height:384});
+  assert.equal(libraryCompactLandscape.screenOverflowY,'auto','character library screen must own vertical scrolling');
+  assert.equal(libraryCompactLandscape.listOverflowY,'visible','character library list must not create a competing nested scroller');
+  assert(libraryCompactLandscape.columns>=3,'character library must keep a usable multi-column grid at 811×384: '+JSON.stringify(libraryCompactLandscape));
+  assert(libraryCompactLandscape.itemCount>0&&libraryCompactLandscape.contentHeight>libraryCompactLandscape.clientHeight,'character library must contain scrollable groups in compact landscape: '+JSON.stringify(libraryCompactLandscape));
+  assert(libraryCompactLandscape.maxItemRight<=libraryCompactLandscape.screen.right+1,'character tiles must remain inside the screen width: '+JSON.stringify(libraryCompactLandscape));
+  assert(libraryCompactLandscape.documentWidth<=811,'character library must not create horizontal page overflow: '+JSON.stringify(libraryCompactLandscape));
+  const libraryLandscapeScroll=await page.locator('#character-library-screen').evaluate(el=>{
+    el.scrollTop=el.scrollHeight;
+    const last=el.querySelector('.library-item:last-child').getBoundingClientRect();
+    const box=el.getBoundingClientRect();
+    return {top:el.scrollTop,max:el.scrollHeight-el.clientHeight,lastBottom:last.bottom,screenBottom:box.bottom};
+  });
+  assert(libraryLandscapeScroll.top>0&&libraryLandscapeScroll.max>0,'character library must reach later rows in compact landscape: '+JSON.stringify(libraryLandscapeScroll));
+  assert(libraryLandscapeScroll.lastBottom<=libraryLandscapeScroll.screenBottom+1,'last character tile must remain reachable without a nested scroll area: '+JSON.stringify(libraryLandscapeScroll));
+  await page.locator('#character-library-screen').evaluate(el=>{el.scrollTop=0;});
+  await page.screenshot({path:resolve(outputDir,'character-library-landscape-811x384.png'),fullPage:false});
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
+
   // Export and re-import the actual JSON library; invalid input must leave all groups intact.
   const jsonDownloadPromise=page.waitForEvent('download');
   await touchTap('#library-export');
@@ -221,9 +268,69 @@ try {
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   assert.equal(await page.locator('#user-deck-grid .user-deck-tile').filter({hasText:'Chromium Touch QA Renamed'}).count(),1,'renamed group must persist after a full reload');
   assert.equal(await page.locator('#user-deck-grid .user-deck-tile').filter({hasText:'Chromium YDK QA'}).count(),1,'YDK-imported group must persist after a full reload');
+
+  // Verify the full deck-manager surface and its single scroll owner at 811×384.
+  await page.setViewportSize({width:811,height:384});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
+  await page.waitForTimeout(180);
+  const decksCompactLandscape=await page.evaluate(()=>{
+    const screen=document.querySelector('#decks-screen'),shell=screen.querySelector('.decks-shell');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    const tiles=[...screen.querySelectorAll('.deck-tile')];
+    return {
+      orientation:document.querySelector('#app').dataset.layoutOrientation,
+      viewport:{width:innerWidth,height:innerHeight},
+      screen:rect(screen),shell:rect(shell),
+      shellOverflowY:getComputedStyle(shell).overflowY,
+      contentHeight:shell.scrollHeight,clientHeight:shell.clientHeight,
+      tileCount:tiles.length,
+      maxTileRight:Math.max(...tiles.map(tile=>tile.getBoundingClientRect().right)),
+      screenRight:screen.getBoundingClientRect().right,
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert.equal(decksCompactLandscape.orientation,'landscape');
+  assert.equal(decksCompactLandscape.shellOverflowY,'auto','deck manager must own its vertical scroll');
+  assert(decksCompactLandscape.tileCount>0&&decksCompactLandscape.contentHeight>decksCompactLandscape.clientHeight,'deck manager sections must remain reachable by scrolling at 811×384: '+JSON.stringify(decksCompactLandscape));
+  assert(decksCompactLandscape.maxTileRight<=decksCompactLandscape.screenRight+1,'deck tiles must remain inside the manager screen: '+JSON.stringify(decksCompactLandscape));
+  assert(decksCompactLandscape.documentWidth<=811,'deck manager must not create horizontal page overflow: '+JSON.stringify(decksCompactLandscape));
+  await page.locator('#decks-screen .decks-shell').evaluate(el=>{el.scrollTop=el.scrollHeight;});
+  await page.screenshot({path:resolve(outputDir,'deck-manager-landscape-811x384.png'),fullPage:false});
+  await page.locator('#decks-screen .decks-shell').evaluate(el=>{el.scrollTop=0;});
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
   await page.waitForTimeout(540);
   await touchTap('#user-deck-grid .user-deck-tile');
   await page.waitForFunction(() => document.querySelector('#deck-detail-screen')?.classList.contains('active'));
+  await page.setViewportSize({width:811,height:384});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
+  await page.waitForTimeout(160);
+  const deckDetailCompactLandscape=await page.evaluate(()=>{
+    const screen=document.querySelector('#deck-detail-screen');
+    const shell=screen.querySelector('.deck-detail-shell');
+    const header=screen.querySelector('.deck-detail-head');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      orientation:document.querySelector('#app').dataset.layoutOrientation,
+      viewport:{width:innerWidth,height:innerHeight},
+      screen:rect(screen),shell:rect(shell),header:rect(header),
+      shellOverflowY:getComputedStyle(shell).overflowY,
+      shellScrollWidth:shell.scrollWidth,shellClientWidth:shell.clientWidth,
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert.equal(deckDetailCompactLandscape.orientation,'landscape');
+  assert(deckDetailCompactLandscape.shell.width>300&&deckDetailCompactLandscape.shell.height>0,'deck detail must retain its content frame at 811×384: '+JSON.stringify(deckDetailCompactLandscape));
+  assert(deckDetailCompactLandscape.header.x>=deckDetailCompactLandscape.screen.x-1&&deckDetailCompactLandscape.header.right<=deckDetailCompactLandscape.screen.right+1,'deck detail header must remain inside the screen: '+JSON.stringify(deckDetailCompactLandscape));
+  assert(deckDetailCompactLandscape.shellScrollWidth<=deckDetailCompactLandscape.shellClientWidth+1,'deck detail must not overflow horizontally inside its scroll frame: '+JSON.stringify(deckDetailCompactLandscape));
+  assert(deckDetailCompactLandscape.documentWidth<=811,'deck detail must not create horizontal page overflow: '+JSON.stringify(deckDetailCompactLandscape));
+  await page.screenshot({path:resolve(outputDir,'deck-detail-landscape-811x384.png'),fullPage:false});
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   await page.waitForTimeout(540);
@@ -369,7 +476,7 @@ try {
   assert.equal(setupLandscape.choices.length,2,'landscape must retain both LP choices');
   await page.screenshot({path:resolve(outputDir,'setup-landscape.png'),fullPage:false});
 
-  await page.setViewportSize({width:844,height:390});
+  await page.setViewportSize({width:811,height:384});
   await page.evaluate(() => window.MTGOrientation?.apply());
   await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
   await page.waitForTimeout(220);
@@ -557,6 +664,62 @@ try {
   assert(landscape.opponentHud.x > landscape.app.x + landscape.app.width * 0.45, 'opponent HUD should remain on the far right');
   assert(landscape.playerHud.x < landscape.app.x + landscape.app.width * 0.35, 'player HUD should remain at bottom-left');
   assert(landscape.hand.x > landscape.app.x + landscape.app.width * 0.20, 'player hand should share the bottom-right band');
+
+  // Validate the active duel and card-action sheet at the user's exact short-landscape viewport.
+  await page.setViewportSize({width:811,height:384});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
+  await page.waitForTimeout(180);
+  const duelCompactLandscape=await page.evaluate(()=>{
+    const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    const app=rect('#app'),mat=rect('#duel-screen .arena-mat'),hand=rect('#duel-screen .hand-row');
+    const own=rect('#duel-screen .own-hud'),opponent=rect('#duel-screen .duel-top .player-hud.opponent');
+    const phase=rect('#context-orb');
+    return {
+      orientation:document.querySelector('#app').dataset.layoutOrientation,
+      viewport:{width:innerWidth,height:innerHeight},
+      app,mat,hand,own,opponent,phase,
+      documentWidth:document.documentElement.scrollWidth,
+      phaseRadius:getComputedStyle(document.querySelector('#context-orb')).borderRadius
+    };
+  });
+  assert.equal(duelCompactLandscape.orientation,'landscape');
+  assert.deepEqual(duelCompactLandscape.viewport,{width:811,height:384});
+  assert(duelCompactLandscape.mat.width>=240&&duelCompactLandscape.mat.height>=160,'duel mat must remain usable at 811×384: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.mat.x>=duelCompactLandscape.app.x-1&&duelCompactLandscape.mat.right<=duelCompactLandscape.app.right+1,'duel mat must remain inside the mobile landscape frame: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.mat.bottom<=duelCompactLandscape.hand.y+2,'duel mat must not cover the player hand at 811×384: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.own.width<=230&&duelCompactLandscape.opponent.width<=230,'both player HUDs must remain compact at 811×384: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.phase.width>=40&&Math.abs(duelCompactLandscape.phase.width-duelCompactLandscape.phase.height)<=1&&duelCompactLandscape.phaseRadius==='50%','phase control must remain a visible circle: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.documentWidth<=811,'duel must not create horizontal page overflow: '+JSON.stringify(duelCompactLandscape));
+  await page.screenshot({path:resolve(outputDir,'duel-landscape-811x384.png'),fullPage:false});
+  await touchTap('#hand-row .hand-card');
+  await page.waitForFunction(() => document.querySelector('#action-overlay')?.classList.contains('open'));
+  const actionSheetCompactLandscape=await page.evaluate(()=>{
+    const sheet=document.querySelector('#action-overlay .sheet');
+    const close=document.querySelector('#close-action-sheet');
+    const buttons=[...document.querySelectorAll('#sheet-actions .sheet-action')];
+    const box=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      sheet:box(sheet),viewport:{width:innerWidth,height:innerHeight},
+      close:box(close),closeBackground:getComputedStyle(close).backgroundColor,
+      closeColor:getComputedStyle(close).color,
+      actionHeights:buttons.map(button=>button.getBoundingClientRect().height),
+      actionLabels:buttons.map(button=>button.innerText)
+    };
+  });
+  assert(actionSheetCompactLandscape.sheet.height<=actionSheetCompactLandscape.viewport.height*.62,'landscape action sheet must leave most of the duel board visible: '+JSON.stringify(actionSheetCompactLandscape));
+  assert(actionSheetCompactLandscape.close.width>=32&&actionSheetCompactLandscape.close.height>=32,'landscape action sheet close target must remain visible: '+JSON.stringify(actionSheetCompactLandscape));
+  assert.equal(actionSheetCompactLandscape.closeBackground,'rgb(27, 30, 33)');
+  assert.equal(actionSheetCompactLandscape.closeColor,'rgb(242, 243, 244)');
+  assert(actionSheetCompactLandscape.actionHeights.length>0&&actionSheetCompactLandscape.actionHeights.every(height=>height>=38),'landscape action choices must remain touchable: '+JSON.stringify(actionSheetCompactLandscape));
+  assert(actionSheetCompactLandscape.actionLabels.every(label=>label.trim().length>0),'landscape action labels must remain readable');
+  await page.screenshot({path:resolve(outputDir,'duel-action-sheet-landscape-811x384.png'),fullPage:false});
+  await touchTap('#close-action-sheet');
+  await page.waitForFunction(() => !document.querySelector('#action-overlay')?.classList.contains('open'));
+  await page.setViewportSize({width:1280,height:720});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForTimeout(160);
+
   await page.locator('#open-game-settings').click();
   await page.waitForFunction(() => document.querySelector('#game-settings-overlay')?.classList.contains('open'));
   const controls = await page.evaluate(() => {
@@ -769,7 +932,7 @@ try {
   assert.equal(detailThemeReport.amoled.close,'rgb(5, 5, 5)');
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
 } catch (error) {
   let snapshot = null;
   try {
