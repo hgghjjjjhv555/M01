@@ -331,9 +331,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #about-screen .screen-scroll { min-height:100%; height:max-content; }
   #editor-screen .catalog-page-shell { ; }
 
-  /* Card interaction menus stay local: the duel field is no longer darkened or blurred. */
-   #action-overlay .sheet {  background-image:none;   }
-
   /* Clear, high-contrast play/pause mark. */
 
   /* One consistent switch track and thumb for all on/off preferences. */
@@ -538,51 +535,13 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 
 
 @layer app-overrides {
-  /* The action sheet and detail panel are portalled outside #app, so use the root theme contract. */
-  #action-overlay.overlay {
-    position:fixed !important; inset:0 !important; display:none; align-items:center !important; justify-content:center !important;
-    padding:14px !important; background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
-    pointer-events:none !important; z-index:var(--z-action-sheet,900) !important;
-  }
-  #action-overlay.overlay.open { display:flex !important; }
-  #action-overlay .sheet {
-    position:relative !important; inset:auto !important; transform:none !important; pointer-events:auto !important;
-    width:min(540px,calc(100vw - 28px)) !important; max-width:540px !important;
-    max-height:min(76dvh,600px) !important; overflow:hidden !important; display:flex !important; flex-direction:column !important;
-    padding:16px !important; border-radius:25px !important;
-    color:var(--text-main,#f2f3f4) !important; background:var(--surface-1,#141618) !important;
-    border:1px solid var(--surface-border-strong,#687078) !important;
-    box-shadow:0 22px 65px #000c !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
-    animation:mtgActionSheetIn .2s cubic-bezier(.2,.8,.2,1) both;
-  }
-  #action-overlay .sheet-head { flex:0 0 auto; color:var(--text-main,#f2f3f4) !important; border-color:var(--surface-border,#3a4045) !important; }
-  #action-overlay .sheet-sub,#action-overlay .sheet-note { color:var(--text-muted,#aab0b5) !important; }
-  #action-overlay .sheet-actions {
-    display:grid !important; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)) !important;
-    flex:0 1 auto !important; min-height:0 !important; max-height:min(44dvh,360px) !important;
-    overflow-y:auto !important; overflow-x:hidden !important; gap:9px !important; padding:8px 2px !important;
-    touch-action:pan-y !important; overscroll-behavior:contain !important;
-  }
-  #action-overlay .sheet-action {
-    min-width:0 !important; min-height:56px !important; border-radius:16px !important; padding:10px 12px !important;
-    color:var(--text-main,#f2f3f4) !important; background:var(--surface-2,#1b1e21) !important;
-    border:1px solid var(--surface-border,#3a4045) !important; box-shadow:none !important;
-    display:flex !important; align-items:center !important; justify-content:flex-start !important; gap:10px !important;
-    text-align:start !important; white-space:normal !important; line-height:1.35 !important;
-  }
-  #action-overlay .sheet-action:active { transform:scale(.985); background:var(--surface-hover,#282d31) !important; }
   
   /* Card details remain independent from the player HUD behind them. */
    @media (orientation:portrait) {
-    #action-overlay.overlay { padding:12px !important; }
-    #action-overlay .sheet { width:min(500px,calc(100vw - 24px)) !important; max-height:min(74dvh,620px) !important; border-radius:24px !important; padding:14px !important; }
-    #action-overlay .sheet-actions { grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-height:46dvh !important; }
   }
   @media (orientation:landscape) {
-    #action-overlay .sheet { width:min(600px,calc(100vw - 32px)) !important; max-height:min(84dvh,560px) !important; }
-    #action-overlay .sheet-actions { grid-template-columns:repeat(3,minmax(0,1fr)) !important; max-height:55dvh !important; }
   }
-  @media (prefers-reduced-motion:reduce) { #action-overlay .sheet { animation:none !important; } }
+  @media (prefers-reduced-motion:reduce) { }
   @keyframes mtgActionSheetIn { from { opacity:0; transform:translateY(12px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 
 
@@ -595,18 +554,18 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 @layer app-overrides {
   /* Canonical theme contract for every portal, including dialogs outside #app. */
   html[data-theme="dark"] #modal-backdrop { background:rgba(0,0,0,.68) !important; backdrop-filter:blur(4px) !important; }
-  html[data-theme="amoled"] #modal-backdrop { background:rgba(0,0,0,.82) !important; backdrop-filter:none !important; }
-  html[data-theme="dark"] #modal-backdrop .modal-card, html[data-theme="dark"] #action-overlay .sheet {
+  html[data-theme="amoled"] #modal-backdrop { background:rgba(0,0,0,.82) !important; backdrop-filter:none !important; }html[data-theme="dark"] #modal-backdrop .modal-card
+{
     background:#141618 !important; background-image:none !important; color:#f2f3f4 !important;
     border-color:#3a4045 !important; box-shadow:0 18px 56px #000a !important;
-  }
-  html[data-theme="amoled"] #modal-backdrop .modal-card, html[data-theme="amoled"] #action-overlay .sheet {
+  }html[data-theme="amoled"] #modal-backdrop .modal-card
+{
     background:#000 !important; background-image:none !important; color:#f5f5f5 !important;
     border-color:#292929 !important; box-shadow:0 18px 56px #000 !important;
   }
-  #modal-backdrop .modal-actions .btn.primary { background:#f5f6f7 !important; color:#101214 !important; border:1px solid #fff !important; box-shadow:0 4px 14px #0005 !important; }
-  html[data-theme="dark"] #modal-backdrop .modal-actions .btn, html[data-theme="dark"] #action-overlay .sheet-action { background:#1b1e21 !important; color:#f2f3f4 !important; border-color:#3a4045 !important; }
-  html[data-theme="amoled"] #modal-backdrop .modal-actions .btn, html[data-theme="amoled"] #action-overlay .sheet-action { background:#090909 !important; color:#f5f5f5 !important; border-color:#292929 !important; }
+  #modal-backdrop .modal-actions .btn.primary { background:#f5f6f7 !important; color:#101214 !important; border:1px solid #fff !important; box-shadow:0 4px 14px #0005 !important; }html[data-theme="dark"] #modal-backdrop .modal-actions .btn
+{ background:#1b1e21 !important; color:#f2f3f4 !important; border-color:#3a4045 !important; }html[data-theme="amoled"] #modal-backdrop .modal-actions .btn
+{ background:#090909 !important; color:#f5f5f5 !important; border-color:#292929 !important; }
   html[data-theme="dark"] #home-settings-gear { background:#1b1e21 !important; background-image:none !important; border-color:#3a4045 !important; color:#f2f3f4 !important; box-shadow:none !important; }
   html[data-theme="amoled"] #home-settings-gear { background:#050505 !important; background-image:none !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:none !important; }
   @media (orientation:landscape) and (max-height:520px) {
@@ -625,11 +584,8 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
     #app #decks-screen .preset-section .deck-tile-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
   }
   @media (max-width:420px) and (orientation:portrait) {
-    #action-overlay .sheet { width:calc(100vw - 20px) !important; max-height:82dvh !important; padding:12px !important; border-radius:22px !important; }
-    #action-overlay .sheet-actions { grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-height:54dvh !important; }
   }
   @media (orientation:landscape) and (max-height:520px) {
-    #action-overlay .sheet { width:min(640px,calc(100vw - 24px)) !important; max-height:88dvh !important; }
   }
 }
 @layer app-overrides {

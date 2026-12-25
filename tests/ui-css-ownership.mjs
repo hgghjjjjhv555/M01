@@ -17,7 +17,7 @@ const supplementalCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
-const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set() };
+const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
   '#app #decks-screen .deck-tile.character-template-tile',
@@ -108,6 +108,7 @@ for (const asset of assets) {
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
       if (selector.includes('#setup-screen') && /(?:\.opponent-panel|\.opponent-head|\.opponent-row|\.character-track|\.character(?:$|[.#:\s>])|\.character-portrait|\.selected-opponent-card)/.test(selector)) componentOwners.setupOpponentRail.add(asset.path);
       if (selector.includes('#setup-screen') && /(?:\.you-identity|\.you-avatar|\.player-character-art|\.you-panel\s*$)/.test(selector)) componentOwners.setupPlayerIdentity.add(asset.path);
+      if (selector.includes('#action-overlay') && !selector.includes('#duel-screen') && !selector.includes('#close-action-sheet')) componentOwners.actionSheet.add(asset.path);
       rule.walkDecls(decl => {
         if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
             ['#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
@@ -611,7 +612,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/19-card-detail-overlay.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "var(--surface-1,#141618)"
@@ -622,7 +623,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/19-card-detail-overlay.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "1px solid var(--surface-border-strong,#687078)"
@@ -633,7 +634,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/19-card-detail-overlay.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "0 22px 65px #000c"
@@ -855,17 +856,17 @@ const css14ExactSingleContracts = [
   {selector:'#setup-screen .setup-bottom > .selected-opponent-card',properties:['display'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
   {selector:'#settings-screen .settings-grid',properties:['gap']},
   {selector:'#settings-screen .setting-row > div:first-child',properties:['flex']},
-  {selector:'#action-overlay.overlay',properties:['background','backdrop-filter','-webkit-backdrop-filter']},
+  {selector:'#action-overlay.overlay',properties:['background','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/19-card-detail-overlay.css'},
   {selector:'#app #character-library-screen .library-list',properties:['grid-template-columns']},
   {selector:'#app #decks-screen .preset-section .deck-tile-grid',properties:['grid-template-columns']},
   {selector:'#setup-screen .opponent-row',properties:['grid-template-columns','gap'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
   {selector:'body:has(#detail-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
   {selector:'body:has(#action-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
   {selector:'#app #decks-screen .deck-add-button',properties:['background-image']},
-  {selector:'html[data-theme="dark"] #action-overlay .sheet',properties:['background','color','border-color']},
-  {selector:'html[data-theme="amoled"] #action-overlay .sheet',properties:['background','color','border-color']},
-  {selector:'html[data-theme="dark"] #action-overlay .sheet-action',properties:['background','border-color','color']},
-  {selector:'html[data-theme="amoled"] #action-overlay .sheet-action',properties:['background','border-color','color']},
+  {selector:'html[data-theme="dark"] #action-overlay .sheet',properties:['background','color','border-color'],file:'src/ui/styles/19-card-detail-overlay.css'},
+  {selector:'html[data-theme="amoled"] #action-overlay .sheet',properties:['background','color','border-color'],file:'src/ui/styles/19-card-detail-overlay.css'},
+  {selector:'html[data-theme="dark"] #action-overlay .sheet-action',properties:['background','border-color','color'],file:'src/ui/styles/19-card-detail-overlay.css'},
+  {selector:'html[data-theme="amoled"] #action-overlay .sheet-action',properties:['background','border-color','color'],file:'src/ui/styles/19-card-detail-overlay.css'},
   {selector:'html[data-theme="dark"] #modal-backdrop .modal-card',properties:['background','color']},
   {selector:'html[data-theme="amoled"] #modal-backdrop .modal-card',properties:['background','color']}
 ];
@@ -1227,13 +1228,22 @@ for (const contract of css14ExactSingleContracts) {
   }
 }
 
+const actionSheetLegacyRecords=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  item.selector.includes('#action-overlay') && !item.selector.includes('#duel-screen'));
+if(actionSheetLegacyRecords.length!==0)throw new Error('Action-sheet surface rules must not remain in CSS14: '+JSON.stringify(actionSheetLegacyRecords.slice(0,8)));
+const actionSheetSurface=records.filter(item=>item.file==='src/ui/styles/19-card-detail-overlay.css' &&
+  item.selector==='#action-overlay .sheet' && item.property==='background' && item.conditions==='' &&
+  item.layer==='app-overrides' && item.important===true && item.value==='var(--surface-1,#141618)');
+if(actionSheetSurface.length!==1)throw new Error('CSS19 must own the action-sheet base surface exactly once; found '+actionSheetSurface.length);
+
 const expectedOwners = {
   customSelect:'src/ui/styles/21-custom-select-components.css',
   gameMenuCard:'src/ui/styles/18-game-settings-dialog.css',
   gameMenuRow:'src/ui/styles/18-game-settings-dialog.css',
   gameMenuAction:'src/ui/styles/18-game-settings-dialog.css',
   setupOpponentRail:'src/ui/styles/20-compact-setup-character-rail.css',
-  setupPlayerIdentity:'src/ui/styles/20-compact-setup-character-rail.css'
+  setupPlayerIdentity:'src/ui/styles/20-compact-setup-character-rail.css',
+  actionSheet:'src/ui/styles/19-card-detail-overlay.css'
 };
 for (const [component, expected] of Object.entries(expectedOwners)) {
   const actual = [...componentOwners[component]];
