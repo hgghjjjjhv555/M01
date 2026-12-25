@@ -58,7 +58,7 @@ The latest functional hardening and compact-landscape CSS correction are impleme
 
 ### Current CSS ownership map and verified metrics
 
-CSS source and ownership metrics are verified by Run #171. The Run #171 artifact reports:
+CSS source and ownership metrics are verified by Run #177. The Run #177 artifact reports:
 
 | Measure | Current value |
 |---|---:|
@@ -79,7 +79,7 @@ CSS source and ownership metrics are verified by Run #171. The Run #171 artifact
   3. .catalog-advanced-filters grid-template-columns: fixed five-column base versus CSS14 responsive auto-fit columns.
   4. .deck-card-thumb img object-fit: base cover versus CSS14 contain !important.
   Preserve these differences unless the actual design intent changes; do not remove them merely to force a zero-conflict report.
-- CSS15 reports 16,007 characters, 56 rules and 435 selector-expanded declarations (all important). CSS16 reports 3,255 characters, 19 rules and 68 important declarations. CSS17 remains the canonical owner for the shared switch/music and theme ownership fixes, and now owns the specificity-correct short-landscape board-stage padding override (60px at max-height 520px).
+- CSS15 reports 16,007 characters, 56 rules and 435 selector-expanded declarations (all important). CSS16 reports 3,255 characters, 19 rules and 68 important declarations. CSS17 reports 36,847 characters, 126 rules and 1,421 declarations (all important). It remains the canonical owner for the shared switch/music and theme ownership fixes, and owns the specificity-correct short-landscape board-stage padding override (60px at max-height 520px).
 - CSS18 owns the game-settings/exit-dialog surfaces, rows, actions, selects and volume presentation; Run #124 reports 12,001 characters, 58 rules and 277 selector-expanded declarations. CSS17 retains switch/music-control geometry.
 - CSS19 owns the card-detail overlay and touch-sized close control. CSS20 owns compact-landscape setup character-rail/toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers; Run #124 reports 9,833 characters, 57 rules and 220 selector-expanded declarations.
 - The CSS ownership audit now requires zero exact-repeat groups and explicitly whitelists the four contextual differences above. Run #171 reduced the conflict count from 41 to 4. Run #177's scoped CSS17 correction changes only the short-landscape board-stage top padding; CSS05 and the standard portrait/landscape duel layouts remain unchanged in pixel comparison.
@@ -100,6 +100,10 @@ The intermediate failed runs are retained here so that the validation record exp
 - Run #124 (commit 77c880d5): passed all stages after adding rollback for the remaining high-impact deck-edit/storage-failure paths.
 - Run #125 (commit ffacf617): passed all stages after correcting the active-deck selector and deck-tile behavior when a storage write is rejected.
 - Run #171 (commit 21118704): passed all stages after consolidating global icon, theme-token, button, screen-scroll and character-library CSS ownership outside the duel board. The audit reports four intentional conflict groups and zero exact repeats. Duel portrait/landscape and card-detail portrait/landscape screenshots are pixel-identical to Run #170.
+- Run #172 (documentation commit f5788ff3): documentation-only update passed the regular validation workflow.
+- Runs #173–#175 (compact viewport test development): these failures exposed test assumptions, not app regressions—the manager's root screen is the scroll owner, the original duel-mat minimum was too high, and a hand monster in END phase correctly has no legal actions. The corrections and precise findings are recorded in the Compact-landscape viewport section at the start of this file.
+- Run #176 (commit 89a7c926): passed full Chromium coverage at 811×384 for library, manager, deck detail, setup, ordinary-tap action sheet and in-duel settings.
+- Run #177 (commit 7a2f1cc5): passed all stages after correcting the compact landscape board-stage selector precedence in CSS17 and synchronizing the standalone HTML. Current totals: four contextual conflict groups and zero exact-repeat groups. Standard portrait/landscape and card-detail screenshots are pixel-identical to Run #176.
 
 
 ### CSS14/CSS15 work completed in this pass
@@ -112,7 +116,7 @@ The intermediate failed runs are retained here so that the validation record exp
 6. \`4a9047b\` removed only the back-button selector from CSS15's shared icon rule; it retained the deck-add, delete-deck and add-deck selectors. The test asserts that the CSS15 back-button declarations are absent and that the CSS14 base-layer important owner remains. Run #93 passed.
 7. Screenshot artifacts were compared across successful cleanup stages: all nine matching PNGs were pixel-identical between #89 and #92, and again between #92 and #93. This covers the captured card-detail, deck-back, duel and setup portrait/landscape states. It does not prove untested states or physical Android rendering.
 
-Across the corrected CSS14 cleanups, CSS14 fell from 67,195 characters before this sequence to 64,691 characters now. The latest 4 remaining conflicts are preserved because they represent active design differences, not dead declarations.
+At the end of the historical CSS14 cleanup sequence, CSS14 had fallen from 67,195 to 64,691 characters. The later Run #171 ownership consolidation reduced it to 64,579 characters, still the current size in Run #177. The four remaining conflicts are preserved because they represent active design differences, not dead declarations.
 
 ### CSS15/CSS16/CSS21 and same-file cleanup after run #93
 
