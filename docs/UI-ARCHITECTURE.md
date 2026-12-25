@@ -686,3 +686,12 @@ The css-ownership-report.json artifact reports:
 The expanded tests use Playwright Chromium with mobile/touch emulation. They are not a physical Android device test. Hardware scrolling, native touch-and-hold, device rotation, and persistence after a real app restart remain to be checked on an Android device.
 
 The active branch remains ui/group-editor-and-duel-polish at 7bd56931b89c3854e0692071e498f5cbce937319. main remains 62401e3fc66746d013bb882c9df48ef0c519634d; no merge or pull request was performed.
+
+
+### r32 follow-up — selecting a saved custom character deck
+
+Run #193 (`51814175074`) adds a real selection step after the custom character deck is created and rendered. Chromium taps the new custom-library tile, waits for navigation back to Duel Setup, and verifies the deck picker now selects the saved custom deck ID and displays the name “Chromium Character QA”. The measured report confirms the active screen is setup-screen and the selected option is the newly created custom deck. The test then reopens the character library and continues the existing export/import and deck-manager checks.
+
+Run #193 passed every workflow step: standalone HTML verification, all 23 CSS parses, the four-conflict/zero-exact-repeat ownership audit, Chromium portrait/landscape and touchscreen flows, and artifact upload. This extends Run #191's create-and-render coverage to the actual choose-this-custom-deck action; no application source or CSS changed in this follow-up.
+
+Current branch head after this test-only addition: 448dbec0bceaff3785f107e8ee7031c622345d68. main remains 62401e3fc66746d013bb882c9df48ef0c519634d; no merge or pull request was performed.
