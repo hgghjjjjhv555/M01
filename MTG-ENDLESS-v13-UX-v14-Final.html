@@ -1024,7 +1024,6 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
     direction: ltr;
     grid-template-columns: minmax(0, 1fr) minmax(184px, auto) minmax(0, 1fr);
     grid-template-areas: "opponent life start";
-    align-items: center;
   }
 
   .selected-opponent-card {
@@ -1051,12 +1050,10 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   .lp-options {
     direction: rtl;
     align-items: center;
-    justify-content: center;
     flex-wrap: nowrap;
   }
 
   .lp-choice {
-    direction: ltr;
     unicode-bidi: isolate;
     font-variant-numeric: tabular-nums;
     flex: 0 1 auto;
@@ -1070,7 +1067,6 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
     width: 100%;
     min-width: 0;
     direction: rtl;
-    justify-content: center;
   }
 
   .start-duel {
@@ -1119,8 +1115,6 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   }
 
   .btn {
-    align-items: center;
-    justify-content: center;
     gap: .55em;
   }
 
@@ -1133,9 +1127,6 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   .filter-trigger {
     display: inline-flex;
     flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
     white-space: nowrap;
   }
 
@@ -1161,10 +1152,13 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
   }
 
   .catalog-category-tabs,
-.filter-tabs,
 .subfilter-tabs {
     direction: rtl;
     align-items: center;
+  }
+
+  .filter-tabs {
+    direction: rtl;
   }
 
   .filter-tab,

@@ -2257,6 +2257,27 @@ for (const contract of boardGridPlacements) {
   }
 }
 
+/* Single-owner assertions for shared setup/control alignment values. */
+const setupControlOwners = [
+  {selector:'.setup-bottom',property:'align-items',value:'center',owner:'src/ui/styles/01-foundation-and-components.css'},
+  {selector:'.lp-options',property:'justify-content',value:'center',owner:'src/ui/styles/01-foundation-and-components.css'},
+  {selector:'.start-wrap',property:'justify-content',value:'center',owner:'src/ui/styles/01-foundation-and-components.css'},
+  {selector:'.filter-trigger',property:'align-items',value:'center',owner:'src/ui/styles/01-foundation-and-components.css'},
+  {selector:'.filter-trigger',property:'justify-content',value:'center',owner:'src/ui/styles/01-foundation-and-components.css'},
+  {selector:'.filter-trigger',property:'gap',value:'8px',owner:'src/ui/styles/01-foundation-and-components.css'},
+  {selector:'.btn',property:'align-items',value:'center',owner:'src/ui/styles/11-buttons-and-controls.css'},
+  {selector:'.btn',property:'justify-content',value:'center',owner:'src/ui/styles/11-buttons-and-controls.css'},
+  {selector:'.lp-choice',property:'direction',value:'ltr',owner:'src/ui/styles/11-buttons-and-controls.css'},
+  {selector:'.filter-tabs',property:'align-items',value:'center',owner:'src/ui/styles/11-buttons-and-controls.css'}
+];
+for (const contract of setupControlOwners) {
+  const legacy = records.filter(item => item.file === 'src/ui/styles/13-setup-layout-and-motion.css' &&
+    item.selector === contract.selector && item.property === contract.property && item.conditions === '');
+  const owner = records.filter(item => item.file === contract.owner && item.selector === contract.selector &&
+    item.property === contract.property && item.conditions === '' && item.value === contract.value);
+  if (legacy.length !== 0 || owner.length !== 1) throw new Error('Setup/control style ownership mismatch: '+contract.selector+' '+contract.property+' legacy='+legacy.length+' owner='+owner.length);
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),

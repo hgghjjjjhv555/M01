@@ -28,7 +28,6 @@
     direction: ltr;
     grid-template-columns: minmax(0, 1fr) minmax(184px, auto) minmax(0, 1fr);
     grid-template-areas: "opponent life start";
-    align-items: center;
   }
 
   .selected-opponent-card {
@@ -55,12 +54,10 @@
   .lp-options {
     direction: rtl;
     align-items: center;
-    justify-content: center;
     flex-wrap: nowrap;
   }
 
   .lp-choice {
-    direction: ltr;
     unicode-bidi: isolate;
     font-variant-numeric: tabular-nums;
     flex: 0 1 auto;
@@ -74,7 +71,6 @@
     width: 100%;
     min-width: 0;
     direction: rtl;
-    justify-content: center;
   }
 
   .start-duel {
@@ -123,8 +119,6 @@
   }
 
   .btn {
-    align-items: center;
-    justify-content: center;
     gap: .55em;
   }
 
@@ -137,9 +131,6 @@
   .filter-trigger {
     display: inline-flex;
     flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
     white-space: nowrap;
   }
 
@@ -165,10 +156,13 @@
   }
 
   .catalog-category-tabs,
-.filter-tabs,
 .subfilter-tabs {
     direction: rtl;
     align-items: center;
+  }
+
+  .filter-tabs {
+    direction: rtl;
   }
 
   .filter-tab,
