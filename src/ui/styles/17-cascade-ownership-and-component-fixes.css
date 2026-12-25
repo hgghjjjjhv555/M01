@@ -350,6 +350,8 @@
     }
     #app #setup-screen .character-track {min-height:126px!important;height:126px!important;}
   }
+}
+
 @layer base {
   /* Central owner for switch/music motion preferences after legacy extraction. */
   @media (prefers-reduced-motion: reduce) {
