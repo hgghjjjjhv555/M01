@@ -132,9 +132,9 @@ for (const asset of assets) {
           newDeckSurfaceCounts.set(key,(newDeckSurfaceCounts.get(key)||0)+1);
         }
         const duelCascadeOwners = {
-          '#app #duel-screen .duel-top': { owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['display','grid-template-rows','align-items','direction'] },
+          '#app #duel-screen .duel-top': { owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', properties:['display','grid-template-columns','grid-template-rows','align-items','gap','direction'] },
           '#app #duel-screen .duel-top .duel-gear': { owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', properties:['padding','margin','background','border','box-shadow'] },
-          '#app #duel-screen .duel-turn-info': { owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['grid-column','grid-row','justify-self','align-self','direction','min-width','font-size'] },
+          '#app #duel-screen .duel-turn-info': { owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', properties:['grid-column','grid-row','min-width','white-space'] },
           '#app #duel-screen #clock-label': { owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', properties:['display'] }
         };
         const duelCascadeContract=duelCascadeOwners[normalized(selector)];
@@ -147,18 +147,16 @@ for (const asset of assets) {
           '.catalog-advanced-filters label': {owner:'src/ui/styles/01-foundation-and-components.css',conditions:'',properties:['min-width']},
           '.catalog-advanced-filters .advanced-select': {owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width']},
           '.screen.active': {owner:'src/ui/styles/13-setup-layout-and-motion.css',conditions:'',properties:['backface-visibility']},
-          '#app #duel-screen .duel-top': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',properties:['flex-direction']},
-          '#app #duel-screen .duel-bottom': {owner:'src/ui/styles/16-duel-board-sizing.css',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',properties:['justify-content']},
           'html[data-theme="dark"] #app #decks-screen .delete-decks-icon': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
           'html[data-theme="amoled"] #app #decks-screen .delete-decks-icon': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
-          '#app #duel-screen .duel-top .player-hud.opponent': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['grid-column','grid-row','min-width','margin','direction']},
-          '#app #duel-screen .duel-top .player-hud.opponent .player-avatar': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['display','place-items']},
-          '#app #duel-screen .duel-top .player-hud.opponent .player-info': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['display','grid-template-columns','min-width']},
-          '#app #duel-screen .duel-top .player-hud.opponent .player-info b': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['display','line-height']},
-          '#app #duel-screen .duel-top .player-hud.opponent .player-info small': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['display','font-size']},
-          '#app #duel-screen .duel-top .player-hud.opponent .lp-readout': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['line-height','white-space','direction']},
-          '#app #duel-screen .duel-top .player-hud.opponent .hud-meter': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['width','height']},
-          '#app #duel-screen #context-orb': {owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['justify-content']}
+          '#app #duel-screen .duel-top .player-hud.opponent': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['grid-column','grid-row','min-width','margin','direction']},
+          '#app #duel-screen .duel-top .player-hud.opponent .player-avatar': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['width','height','overflow']},
+          '#app #duel-screen .duel-top .player-hud.opponent .player-info': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['display']},
+          '#app #duel-screen .duel-top .player-hud.opponent .player-info b': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['grid-column','grid-row','line-height','white-space','text-overflow']},
+          '#app #duel-screen .duel-top .player-hud.opponent .player-info small': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['display','grid-column','grid-row','font-size']},
+          '#app #duel-screen .duel-top .player-hud.opponent .lp-readout': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['grid-column','grid-row','line-height','white-space','direction']},
+          '#app #duel-screen .duel-top .player-hud.opponent .hud-meter': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['width','height']},
+          '#app #duel-screen .arena-mat #context-orb': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['width','height','border-radius']}
         };
         const supplementalContract=supplementalCascadeOwners[normalized(selector)];
         if (supplementalContract && ['src/ui/styles/14-legacy-consolidated-overrides.css',supplementalContract.owner].includes(asset.path) &&
@@ -1311,9 +1309,9 @@ for (const selector of canonicalSurfaceSelectors) {
 }
 
 const duelCascadeOwnership = [
-  { selector:'#app #duel-screen .duel-top', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', conditions:'', properties:['display','grid-template-rows','align-items','direction'] },
+  { selector:'#app #duel-screen .duel-top', owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', conditions:'', properties:['display','grid-template-columns','grid-template-rows','align-items','gap','direction'] },
   { selector:'#app #duel-screen .duel-top .duel-gear', owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', conditions:'', properties:['padding','margin','background','border','box-shadow'] },
-  { selector:'#app #duel-screen .duel-turn-info', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', conditions:'', properties:['grid-column','grid-row','justify-self','align-self','direction','min-width','font-size'] },
+  { selector:'#app #duel-screen .duel-turn-info', owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css', conditions:'', properties:['grid-column','grid-row','min-width','white-space'] },
   { selector:'#app #duel-screen #clock-label', owner:'src/ui/styles/15-final-theme-camera-board-fixes.css', conditions:'', properties:['display'] }
 ];
 for (const contract of duelCascadeOwnership) {
@@ -1329,18 +1327,16 @@ const supplementalCascadeOwnership = [
   {selector:'.catalog-advanced-filters label',owner:'src/ui/styles/01-foundation-and-components.css',conditions:'',properties:['min-width']},
   {selector:'.catalog-advanced-filters .advanced-select',owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width']},
   {selector:'.screen.active',owner:'src/ui/styles/13-setup-layout-and-motion.css',conditions:'',properties:['backface-visibility']},
-  {selector:'#app #duel-screen .duel-top',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',properties:['flex-direction']},
-  {selector:'#app #duel-screen .duel-bottom',owner:'src/ui/styles/16-duel-board-sizing.css',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',properties:['justify-content']},
   {selector:'html[data-theme="dark"] #app #decks-screen .delete-decks-icon',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
   {selector:'html[data-theme="amoled"] #app #decks-screen .delete-decks-icon',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
-  {selector:'#app #duel-screen .duel-top .player-hud.opponent',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['grid-column','grid-row','min-width','margin','direction']},
-  {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-avatar',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['display','place-items']},
-  {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-info',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['display','grid-template-columns','min-width']},
-  {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-info b',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['display','line-height']},
-  {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-info small',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['display','font-size']},
-  {selector:'#app #duel-screen .duel-top .player-hud.opponent .lp-readout',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['line-height','white-space','direction']},
-  {selector:'#app #duel-screen .duel-top .player-hud.opponent .hud-meter',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['width','height']},
-  {selector:'#app #duel-screen #context-orb',owner:'src/ui/styles/15-final-theme-camera-board-fixes.css',conditions:'',properties:['justify-content']}
+  {selector:'#app #duel-screen .duel-top .player-hud.opponent',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['grid-column','grid-row','min-width','margin','direction']},
+  {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-avatar',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['width','height','overflow']},
+  {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-info',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['display']},
+  {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-info b',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['grid-column','grid-row','line-height','white-space','text-overflow']},
+  {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-info small',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['display','grid-column','grid-row','font-size']},
+  {selector:'#app #duel-screen .duel-top .player-hud.opponent .lp-readout',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['grid-column','grid-row','line-height','white-space','direction']},
+  {selector:'#app #duel-screen .duel-top .player-hud.opponent .hud-meter',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['width','height']},
+  {selector:'#app #duel-screen .arena-mat #context-orb',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['width','height','border-radius']}
 ];
 for (const contract of supplementalCascadeOwnership) {
   for (const property of contract.properties) {
