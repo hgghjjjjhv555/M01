@@ -110,12 +110,14 @@ try {
   await page.waitForTimeout(140);
   const settingsCompactLandscape=await page.evaluate(()=>{
     const screen=document.querySelector('#settings-screen');
-    const scroll=screen.querySelector('.screen-scroll');
+    const content=screen.querySelector('.screen-scroll');
     const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
     return {
-      screen:rect(screen),scroll:rect(scroll),
-      scrollHeight:scroll.scrollHeight,clientHeight:scroll.clientHeight,
-      overflowY:getComputedStyle(scroll).overflowY,
+      screen:rect(screen),content:rect(content),
+      screenOverflowY:getComputedStyle(screen).overflowY,
+      contentOverflowY:getComputedStyle(content).overflowY,
+      screenScrollHeight:screen.scrollHeight,screenClientHeight:screen.clientHeight,
+      contentHeight:content.scrollHeight,
       rowCount:screen.querySelectorAll('.setting-row').length,
       rows:[...screen.querySelectorAll('.setting-row')].map(rect),
       volume:rect(screen.querySelector('#setting-music-volume').closest('.music-volume-row')),
@@ -123,19 +125,21 @@ try {
     };
   });
   assert(settingsCompactLandscape.rowCount>=9,'settings must retain the screen, gameplay and audio controls');
-  assert(settingsCompactLandscape.scrollHeight>settingsCompactLandscape.clientHeight,'compact settings must expose all groups through vertical scrolling: '+JSON.stringify(settingsCompactLandscape));
+  assert.equal(settingsCompactLandscape.screenOverflowY,'auto','settings screen must own vertical scrolling');
+  assert(settingsCompactLandscape.screenScrollHeight>settingsCompactLandscape.screenClientHeight,'compact settings must expose all groups through the screen scroll owner: '+JSON.stringify(settingsCompactLandscape));
+  assert.equal(settingsCompactLandscape.contentOverflowY,'visible','settings content must not create a competing nested scroller');
   assert(settingsCompactLandscape.volume.width>200,'music volume control must retain a usable width: '+JSON.stringify(settingsCompactLandscape));
   assert(settingsCompactLandscape.documentWidth<=811,'settings must not create horizontal page overflow');
   await page.screenshot({path:resolve(outputDir,'settings-landscape-811x384.png'),fullPage:false});
-  const settingsBottom=await page.locator('#settings-screen .screen-scroll').evaluate(el=>{
+  const settingsBottom=await page.locator('#settings-screen').evaluate(el=>{
     el.scrollTop=el.scrollHeight;
     const volume=document.querySelector('#setting-music-volume').closest('.music-volume-row').getBoundingClientRect();
     const viewport=el.getBoundingClientRect();
-    return {scrollTop:el.scrollTop,maxScroll:el.scrollHeight-el.clientHeight,volumeBottom:volume.bottom,scrollBottom:viewport.bottom};
+    return {scrollTop:el.scrollTop,maxScroll:el.scrollHeight-el.clientHeight,volumeBottom:volume.bottom,screenBottom:viewport.bottom};
   });
-  assert(settingsBottom.maxScroll>0&&settingsBottom.scrollTop>0,'settings must scroll to the audio controls at 811×384: '+JSON.stringify(settingsBottom));
-  assert(settingsBottom.volumeBottom<=settingsBottom.scrollBottom+1,'music volume row must remain reachable at the bottom of settings: '+JSON.stringify(settingsBottom));
-  await page.locator('#settings-screen .screen-scroll').evaluate(el=>{el.scrollTop=0;});
+  assert(settingsBottom.maxScroll>0&&settingsBottom.scrollTop>0,'settings screen must scroll to the audio controls at 811×384: '+JSON.stringify(settingsBottom));
+  assert(settingsBottom.volumeBottom<=settingsBottom.screenBottom+1,'music volume row must remain reachable at the bottom of settings: '+JSON.stringify(settingsBottom));
+  await page.locator('#settings-screen').evaluate(el=>{el.scrollTop=0;});
   await touchTap('#settings-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
 
