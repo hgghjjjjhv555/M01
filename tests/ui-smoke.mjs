@@ -708,6 +708,15 @@ try {
   assert(duelCompactLandscape.phase.width>=40&&Math.abs(duelCompactLandscape.phase.width-duelCompactLandscape.phase.height)<=1&&duelCompactLandscape.phaseRadius==='50%','phase control must remain a visible circle: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.documentWidth<=811,'duel must not create horizontal page overflow: '+JSON.stringify(duelCompactLandscape));
   await page.screenshot({path:resolve(outputDir,'duel-landscape-811x384.png'),fullPage:false});
+  // A hand monster has no legal summon/set actions during END. Advance through the real phase control
+  // until MAIN1 so this test proves the ordinary tap opens a populated action sheet.
+  for(let step=0;step<6;step++){
+    const currentPhase=(await page.locator('#context-orb-label').innerText()).trim();
+    if(currentPhase==='رئيسية 1')break;
+    await touchTap('#context-orb');
+  }
+  const actionTestPhase=(await page.locator('#context-orb-label').innerText()).trim();
+  assert.equal(actionTestPhase,'رئيسية 1','action-sheet test must enter MAIN1 using the visible phase control');
   await touchTap('#hand-row .hand-card');
   await page.waitForFunction(() => document.querySelector('#action-overlay')?.classList.contains('open'));
   const actionSheetCompactLandscape=await page.evaluate(()=>{
@@ -727,7 +736,8 @@ try {
   assert(actionSheetCompactLandscape.close.width>=32&&actionSheetCompactLandscape.close.height>=32,'landscape action sheet close target must remain visible: '+JSON.stringify(actionSheetCompactLandscape));
   assert.equal(actionSheetCompactLandscape.closeBackground,'rgb(27, 30, 33)');
   assert.equal(actionSheetCompactLandscape.closeColor,'rgb(242, 243, 244)');
-  assert(actionSheetCompactLandscape.actionHeights.length>0&&actionSheetCompactLandscape.actionHeights.every(height=>height>=38),'landscape action choices must remain touchable: '+JSON.stringify(actionSheetCompactLandscape));
+  assert(actionSheetCompactLandscape.actionHeights.length>0,'ordinary hand-card tap in MAIN1 must produce at least one legal action: '+JSON.stringify(actionSheetCompactLandscape));
+  assert(actionSheetCompactLandscape.actionHeights.every(height=>height>=38),'landscape action choices must remain touchable: '+JSON.stringify(actionSheetCompactLandscape));
   assert(actionSheetCompactLandscape.actionLabels.every(label=>label.trim().length>0),'landscape action labels must remain readable');
   await page.screenshot({path:resolve(outputDir,'duel-action-sheet-landscape-811x384.png'),fullPage:false});
   await touchTap('#close-action-sheet');
