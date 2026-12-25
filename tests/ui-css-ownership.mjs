@@ -808,7 +808,7 @@ const canonicalDuelGeometryContracts = [
   {selector:'#app #duel-screen .arena-mat #context-orb',conditions:'',properties:['width','height','border-radius']},
   {selector:'#app #duel-screen .hand-row',conditions:'',properties:['--hw','height','min-height']},
   {selector:'#app #duel-screen .hand-row .hand-card',conditions:'',properties:['width','height']},
-  {selector:'#app #action-overlay #close-action-sheet',conditions:'',properties:['width','height','background','color','border-radius']}
+  {selector:'#action-overlay #close-action-sheet',conditions:'',properties:['width','height','background','color','border-radius']}
 ];
 for(const contract of canonicalDuelGeometryContracts){
  for(const property of contract.properties){
@@ -1182,7 +1182,7 @@ const css14LaterOwnerContracts = [
   {selector:'#app #duel-screen .arena-mat #context-orb',property:'width',conditions:'',layer:'base',important:true,owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css'},
   {selector:'#app #duel-screen .arena-mat #context-orb',property:'height',conditions:'',layer:'base',important:true,owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css'},
   {selector:'#app #duel-screen .arena-mat #context-orb',property:'border-radius',conditions:'',layer:'base',important:true,owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css'},
-  {selector:'#app #action-overlay #close-action-sheet',property:'background',conditions:'',layer:'base',important:true,owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css'}
+  {selector:'#action-overlay #close-action-sheet',property:'background',conditions:'',layer:'base',important:true,owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css'}
 ];
 const cssAssetOrder = new Map(assets.map((asset,index)=>[asset.path,index]));
 const css14AssetOrder = cssAssetOrder.get('src/ui/styles/14-legacy-consolidated-overrides.css');
