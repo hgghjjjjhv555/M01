@@ -34,7 +34,7 @@ function deckTile(deck,kind='user'){
  b.addEventListener('click',()=>{
   if(!preset&&userDeckSelectionMode){toggleUserDeckSelection(deck.id);return;}
   selectedUserDeckIds.clear();userDeckSelectionMode=false;renderDeckList(true);
-  if(preset){let d=decks.find(x=>String(x.characterId)===String(deck.characterId));if(!d){d={id:'preset-'+deck.characterId,name:deck.name,characterId:deck.characterId,avatarCharacterId:deck.characterId,main:[],extra:[],side:[]};decks.push(d);saveState();}else if(d.avatarCharacterId===undefined||d.avatarCharacterId===null){d.avatarCharacterId=deck.characterId;saveState();}setActiveDeck(d.id);}
+  if(preset){let d=decks.find(x=>String(x.characterId)===String(deck.characterId));if(!d){d={id:'preset-'+deck.characterId,name:deck.name,characterId:deck.characterId,avatarCharacterId:deck.characterId,main:[],extra:[],side:[]};decks.push(d);if(!saveState()){decks.pop();return;}}else if(d.avatarCharacterId===undefined||d.avatarCharacterId===null){const previousAvatar=d.avatarCharacterId;d.avatarCharacterId=deck.characterId;if(!saveState()){d.avatarCharacterId=previousAvatar;return;}}if(!setActiveDeck(d.id))return;}
   else setActiveDeck(deck.id);
   showScreen('deck-detail');
  });
@@ -151,7 +151,7 @@ function renderLibrary(force=false){
    button.append(characterArtSlot(character||{id:'custom',initial:'✦'},'library-character-art character-art-slot'));
    const name=document.createElement('b');name.textContent=item.name;
    const meta=document.createElement('small');meta.textContent=`${deck.main.length} رئيسية · ${deck.extra.length} إضافية · مجموعة محفوظة`;
-   button.append(name,meta);button.addEventListener('click',()=>{setActiveDeck(deck.id);if(routeStack.at(-1)==='character-library')history.back();else showScreen('setup');showToast(`تم اختيار ${item.name} لمجموعتك.`);});root.appendChild(button);
+   button.append(name,meta);button.addEventListener('click',()=>{if(!setActiveDeck(deck.id))return;if(routeStack.at(-1)==='character-library')history.back();else showScreen('setup');showToast(`تم اختيار ${item.name} لمجموعتك.`);});root.appendChild(button);
   });
   if(!customCharacterDecks.length){const empty=document.createElement('div');empty.className='deck-empty';empty.textContent='لا توجد مجموعات شخصية معدلة بعد.';root.appendChild(empty);}
  }
