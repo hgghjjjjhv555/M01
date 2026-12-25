@@ -464,6 +464,23 @@ try {
   assert(customLibraryPopulatedLandscape.documentWidth<=811,'populated custom library must not create horizontal page overflow');
   await page.screenshot({path:resolve(outputDir,'character-library-custom-populated-landscape-811x384.png'),fullPage:false});
 
+  // Select the saved custom deck through its real library tile and verify the setup deck picker updates.
+  const customDeckId=await page.locator('#library-list .library-item[data-deck-id]').getAttribute('data-deck-id');
+  await touchTap('#library-list .library-item[data-deck-id]');
+  await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
+  const customLibrarySelection=await page.evaluate(()=>{
+    const select=document.querySelector('#user-deck-select');
+    return {
+      screen:document.querySelector('.screen.active')?.id,
+      selectedDeckId:select?.value,
+      selectedOption:select?.selectedOptions?.[0]?.textContent?.trim()||''
+    };
+  });
+  assert.equal(customLibrarySelection.selectedDeckId,customDeckId,'selecting the custom library tile must activate its saved deck');
+  assert(customLibrarySelection.selectedOption.includes('Chromium Character QA'),'setup deck picker must display the selected custom deck name');
+  await touchTap('#open-character-library');
+  await page.waitForFunction(() => document.querySelector('#character-library-screen')?.classList.contains('active'));
+
   await touchTap('#character-library-screen [data-library-tab="characters"]');
   await page.waitForFunction(() => document.querySelector('#character-library-screen [data-library-tab="characters"]')?.classList.contains('active'));
   await page.locator('#character-library-screen').evaluate(el=>{el.scrollTop=0;});
@@ -1235,7 +1252,7 @@ try {
   assert.equal(detailThemeReport.amoled.close,'rgb(5, 5, 5)');
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', homeCompactLandscape, settingsCompactLandscape, aboutCompactLandscape, catalogCompactLandscape, catalogDetailCompactLandscape, customLibraryCompactLandscape, customLibraryPopulatedLandscape, libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, compactSettings, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', homeCompactLandscape, settingsCompactLandscape, aboutCompactLandscape, catalogCompactLandscape, catalogDetailCompactLandscape, customLibraryCompactLandscape, customLibraryPopulatedLandscape, customLibrarySelection, libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, compactSettings, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
 } catch (error) {
   let snapshot = null;
   try {
