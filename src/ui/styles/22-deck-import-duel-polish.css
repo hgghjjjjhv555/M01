@@ -60,7 +60,7 @@
 #modal-backdrop .modal-actions{position:sticky!important;bottom:0!important;padding-top:8px!important;background:var(--surface-1)!important}
 }
 @layer app-overrides{
-#app #duel-screen .arena-mat .corner-pile{position:relative!important;overflow:hidden!important;border-radius:4px!important}
+#app #duel-screen .arena-mat .corner-pile{position:relative!important}
 #app #duel-screen .arena-mat .corner-pile .card-back-image{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
 #app #duel-screen .arena-mat .corner-pile.card-back-loaded .card-back-image{display:block}
 #app #duel-screen .arena-mat .corner-pile.card-back-loaded .card-back-glyph{display:none!important}
