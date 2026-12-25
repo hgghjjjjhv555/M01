@@ -2,12 +2,12 @@
 
 ## Current verified state and consolidated roadmap — 25 December 2026
 
-> This is the authoritative snapshot after successful validation run #103. Older r10–r30 records below are preserved as historical evidence; their measurements and next-step statements are not current.
+> This snapshot records the latest CSS-source validation (#103), the documentation-only validation (#104), and the complete classification of the #103 CSS ownership report. Older r10–r30 records below are preserved as historical evidence; their measurements and next-step statements are not current.
 
 ### Repository and branch baseline
 
 - Repository: \`hgghjjjjhv555/M01\`. Active work branch: \`ui/group-editor-and-duel-polish\`.
-- Current branch HEAD: 0a553fa27501d927bf2c9d9cf6b523d2663ae047, 153 commits ahead of main and 0 behind. The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d. No merge to main has been performed or approved.
+- Current branch HEAD: a6a71f38a37745ab5d0a4f64ad774ec0e6b3162f, 154 commits ahead of main and 0 behind. The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d. No merge to main has been performed or approved.
 - The original 130 branch-only commits were reviewed through individual diffs during the initial audit. Follow-on documentation, CI hardening, CSS ownership and cleanup commits have also been reviewed through this snapshot. Failed intermediate attempts are retained in the validation history rather than omitted.
 - The original 130 branch-only commits were reviewed through individual diffs during the initial audit. Subsequent documentation, CI hardening, CSS ownership and cleanup commits have also been reviewed. Failed intermediate attempts remain documented.
 - Follow-on source and validation commits after run #99:
@@ -48,7 +48,7 @@ No root \`server.js\`, \`package.json\`, package lock, or separate root \`index.
 - CSS15 no longer assigns \`currentColor\` to the back-button icon selector; the selector was removed from its multi-selector icon rule because CSS14's \`base !important\` declaration wins. The CSS15 styling for deck-add, delete-deck and add-deck icons is preserved.
 - CSS05 retains its final board geometry in later base-layer declarations; five earlier values were removed under owner assertions, and shared HUD/zone sizing properties were split by selector without changing their effective values. Latest CSS05 size is 6,111 characters, 62 rules and 255 selector-expanded declarations. CSS09 keeps the final transparent context-orb border. CSS02 retains the later compact-landscape catalog dimensions. CSS13 now scopes bidi isolation only to buttons and the filter trigger while filter tabs retain plaintext behavior. JavaScript remains 11 ordered files: icons, pointer routing, navigation core, catalogue rendering, deck/character views, main application state/actions and in-app self-tests, navigation listeners, duel presentation, orientation controller, and final custom-control/language helpers. No JavaScript runtime source was changed in this cleanup sequence. Preserve order, shared globals, event ownership and persisted-state compatibility.
 
-Latest passing ownership audit in run #103 reports:
+Latest source ownership audit (source validation run #103; the same unchanged CSS snapshot was re-reported in documentation-only run #104) reports:
 
 | Measure | Current value |
 |---|---:|
@@ -126,8 +126,92 @@ The #103 report contains 73 conflict groups and 70 exact-repeat groups across al
 - **Run #101** — 51693118479, commit 11b7a9d: passed standalone equality, all 22 CSS parsers, ownership assertions and Chromium. Metrics: 224,769 CSS characters, 1,638 rules, 7,215 selector-expanded declarations, 3,198 important declarations, 75 conflicts and 70 exact repeats.
 - **Run #102** — 51693605938, commit 870bc23: standalone equality and CSS parse passed; ownership failed only because an earlier test was tied to source line numbers which shifted after the CSS05 split. Chromium was skipped. This was test brittleness, not a CSS parse failure.
 - **Run #103** — 51693875996, commit 0a553fa: passed all stages after the test correction. Log confirms 33 inline assets byte-for-byte current, all 22 stylesheets parsed, ownership passed and Chromium selfTest passed. Metrics: 224,794 CSS characters, 1,640 rules, 7,213 selector-expanded declarations, 3,198 important declarations, 73 conflicts and 70 exact repeats.
+- **Run #104** — 51694467226, commit a6a71f3: documentation-only update; the read-only validation workflow passed. Its artifact reproduced the same 22-file CSS ownership report and unchanged #103 metrics. No CSS or JavaScript source changed in #104.
 - Pixel comparison found all nine screenshots identical between #101 and #103.
 - Durable run pages: https://github.com/hgghjjjjhv555/M01/actions/runs/51690630477, https://github.com/hgghjjjjhv555/M01/actions/runs/51691024691, https://github.com/hgghjjjjhv555/M01/actions/runs/51691133249, https://github.com/hgghjjjjhv555/M01/actions/runs/51691579789, https://github.com/hgghjjjjhv555/M01/actions/runs/51691930007, https://github.com/hgghjjjjhv555/M01/actions/runs/51692621523, https://github.com/hgghjjjjhv555/M01/actions/runs/51693118479, https://github.com/hgghjjjjhv555/M01/actions/runs/51693605938 and https://github.com/hgghjjjjhv555/M01/actions/runs/51693875996.
+
+### Complete CSS conflict and exact-repeat classification — report snapshot from run #104
+
+This section classifies every entry in \`allConflicts\` and \`allExactRepeats\` in the workflow artifact \`css-ownership-report.json\`. The report was generated at 2026-12-25 00:31:46 UTC from the unchanged CSS source validated by run #103; run #104 only refreshed this document. IDs below are the report's ordered row numbers for this snapshot, not permanent source identifiers.
+
+#### Classification method and how to read the counts
+
+- The audit parses all 22 manifest-ordered stylesheets, splits comma-separated selectors into individual selector records, and keys each record by selector, property and enclosing at-rule context. Each declaration retains its source file, line, cascade layer, value and \`!important\` flag.
+- The declared layer order in CSS00 is \`base, base-top, theme, background, board, icons, screens, touch, app-overrides\`. For normal declarations, later layers have priority. For important declarations, layer priority reverses: earlier layers win. Within the same layer, specificity and then source order still matter. Container/media/keyframe contexts must not be collapsed into one global comparison.
+- A conflict group is an audit overlap, not a proven defect. The 73 groups comprise 70 groups with different values and three groups where the values match but the \`!important\` status differs (#50, #52 and #65). The \`.icon\` width, height and stroke-width groups (#01–03) each have three declarations, so those three groups have three occurrences; the other 70 groups have two.
+- An exact-repeat group has two cross-file occurrences with one normalized value and the same importance flag. All 70 exact-repeat groups meet that definition; 58 are normal declarations and 12 are \`!important\`. None is a same-file repeated group. They can still be intentional ownership reassertions, so they are not automatically safe to delete.
+- The one remaining same-file conflict is #32: \`.catalog-card>b\` declares \`display:block\` followed by \`display:-webkit-box\` in the same rule. This is the deliberate WebKit line-clamp fallback and must be preserved.
+
+#### Conflict register — all 73 groups
+
+| IDs | Selector and property | Evidence / interpretation | Disposition |
+|---|---|---|---|
+| 01–03 | \`.icon\`: \`width\`, \`height\`, \`stroke-width\` | CSS01 base uses 18px/18px/1.7; CSS03 theme and CSS06 icons use 20px/20px/1.8. Three occurrences per group; the later specialized icon layers converge on the same presentation. | Intentional layered icon sizing. Preserve; consider documenting CSS06 as the final icon owner rather than deleting a default blindly. |
+| 04–14 | \`:root\`: \`--bg\`, \`--bg2\`, \`--panel\`, \`--panel2\`, \`--panel3\`, \`--line\`, \`--line2\`, \`--r-sm\`, \`--r-md\`, \`--r-lg\`, \`--r-xl\` | CSS01 supplies base tokens; CSS03 theme supplies the active visual palette and smaller radius scale. | Intentional theme override. Preserve both default and theme values. |
+| 15–16 | \`html min-height\`; \`body min-height\` | CSS01 defaults (100%/100dvh) are reset to 0 by CSS10's viewport/app-frame contract. | Intentional frame reset. Preserve; test safe-area and small viewport behavior on device. |
+| 17 | \`body background\` | CSS01 radial baseline differs from the dedicated CSS04 background treatment. | Intentional background ownership. Preserve the dedicated background layer. |
+| 18–19 | \`@keyframes screenIn\`: \`from transform\`, \`to transform\` | CSS01 and CSS13 define different transforms under the same keyframe name; CSS13 is later in the manifest. This is a keyframe-name collision, not an ordinary declaration-layer winner. | Review as a possible stale keyframe. Do not remove until all CSS/JS references and screen-entry behavior are checked in Chromium and on device. |
+| 20 | \`.icon flex\` | CSS01 uses \`0 0 auto\`; CSS06 uses \`none\`. These are semantically equivalent flex shorthands (both compute to 0 0 auto). | Not a visual conflict. Normalize only as a separately tested style cleanup; no priority. |
+| 21 | \`:root --gold\` | CSS01's muted-gold default is replaced by CSS03's active theme gold. | Intentional theme token. Preserve. |
+| 22–23 | \`#app min-height\`; \`.screen-scroll width\` | CSS10 sets the frame min-height to 0; CSS13 constrains the setup scroll width. Other later, screen-specific width rules exist in CSS14, so width must be judged per screen/context. | Intentional responsive/frame behavior. Preserve; do not infer one width winner for every screen. |
+| 24–26 | \`.player-avatar\`: \`border-radius\`, \`border\`, \`font-weight\` | CSS01 generic avatar is circular with a light border and weight 900; CSS05 gives duel-board avatars a 9px radius, board-color border and weight 800. | Intentional component-context override. Preserve. |
+| 27 | \`.setup-bottom grid-template-columns\` | CSS01 uses asymmetric side minima; CSS13 uses flexible side columns and a protected center life-point column. | Intentional setup layout correction. Preserve. |
+| 28–29 | \`.start-duel\`: \`min-height\`, \`min-width\` | CSS13 raises the target to 48px and removes the base minimum width so it can fit the setup grid. | Intentional touch/layout correction. Preserve. |
+| 30–31 | \`.player-avatar\`: \`width\`, \`height\` | CSS01 uses 28px; CSS05 uses 30px for the board context. | Intentional board geometry. Preserve. |
+| 32 | \`.catalog-card>b display\` | Same CSS01 rule contains \`display:block\` followed by \`display:-webkit-box\` for the two-line WebKit clamp. | Required compatibility fallback. Preserve both declarations in order. |
+| 33 | \`:root font-family\` | CSS01 generic stack is superseded by CSS03's Tajawal/Cairo Arabic-aware theme stack. | Intentional typography/theme ownership. Preserve. |
+| 34–37 | \`.deck-tile-copy b\`: \`font-size\`, \`overflow\`, \`text-overflow\`, \`white-space\` | CSS07 changes 10px/hidden/ellipsis/nowrap to 11px/visible/clip/normal so deck titles can wrap instead of being truncated. | Intentional readability override. Preserve; include long Arabic and Latin deck names in visual QA. |
+| 38 | \`.filter-trigger display\` | CSS01's \`flex\` becomes CSS13's \`inline-flex\`, allowing the trigger to size as an inline control. | Intentional control geometry. Preserve. |
+| 39 | \`.catalog-filter-drawer max-height\` | CSS01 27cqh versus CSS14 45cqh \`!important\`. | Intentional responsive override; one of CSS14's four retained conflicts. Preserve unless drawer design changes. |
+| 40 | \`.catalog-advanced-filters grid-template-columns\` | CSS01 fixed five-column layout versus CSS14 \`auto-fit\` responsive columns \`!important\`. | Intentional responsive override; one of CSS14's four retained conflicts. Preserve. |
+| 41 | \`.deck-card-thumb img object-fit\` | CSS02 \`cover\` versus CSS14 \`contain !important\`, chosen to show complete card artwork. | Intentional artwork treatment; one of CSS14's four retained conflicts. Preserve. |
+| 42–43 | \`button:focus-visible\`: \`outline\`, \`outline-offset\` | CSS11 white 2px/3px focus ring versus CSS08 touch-layer gold 2px/2px. | Intentional focus presentation override. Preserve, but verify contrast and keyboard visibility in both themes. |
+| 44 | \`.btn gap\` | CSS11 fixed 9px versus CSS13 relative \`.55em\`. | Intentional type-relative control spacing. Preserve. |
+| 45 | \`.icon-btn min-width\` | CSS11 38px versus CSS08 touch-layer 44px. | Intentional hit-target floor. Preserve the 44px target. |
+| 46–48 | \`.icon-btn\`: \`border-radius\`, \`background\`, \`border\` | CSS11 base control geometry is replaced by CSS03 theme treatment (12px radius, themed gradient and line token). | Intentional theme surface. Preserve. |
+| 49 | \`.duel-shell height\` | CSS05 board sizing uses 100cqh; CSS09 presentation sets 100% \`!important\` inside the app frame. | Intentional duel frame fit. Preserve; verify rotated and compact-landscape cases physically. |
+| 50 | \`.duel-top align-items\` | Both declarations say \`center\`; CSS09 additionally marks its value \`!important\`. | Same visual value; importance-only overlap. Do not classify as a visible defect. |
+| 51–52 | \`.duel-top .player-hud\`: \`flex\`, \`margin-inline-start\` | CSS09 sets \`0 1 300px !important\`; \`margin-inline-start:auto\` remains the same value but gains importance. | Intentional HUD sizing/placement. Preserve; #52 is importance-only. |
+| 53 | \`.player-hud background\` | CSS05 board panel token is replaced by CSS09's surface token. | Intentional duel HUD theme. Preserve. |
+| 54–57 | \`.own-hud\`: \`gap\`, \`border-radius\`, \`background\`, \`width\` | CSS09 changes the own-player HUD spacing, capsule profile, surface and width for the presentation layout. | Intentional presentation override. Preserve. |
+| 58–63 | \`.arena-mat\`: \`border-radius\`, \`border\`, \`background\`, \`box-shadow\`; \`.zone.has-card box-shadow\`; \`.center-chip border\` | CSS09 replaces the older board texture/edge glow with the current flatter surface, card-zone shadow and accent divider. | Intentional duel visual design. Preserve pending any deliberate board redesign. |
+| 64–66 | \`.hand-row\`: \`--hw\`, \`align-items\`, \`height\` | CSS09 changes card width scaling and saves vertical space; #65 keeps \`flex-end\` but adds \`!important\`. | Intentional hand sizing/positioning. Preserve; #65 is importance-only. |
+| 67 | \`button:active filter\` | CSS08 supplies \`brightness(1.2)\`; CSS13 later sets \`filter:none\`, suppressing that touch-layer active feedback. | Verify interaction intent. This may be deliberate to prevent a visual filter, but it is the clearest user-feedback question; test real press/release on touch hardware before changing. |
+| 68 | \`.screen.active animation\` | CSS13 uses \`screenIn\`; CSS14 later uses \`ux-screen-enter\` in the same app-overrides layer. The latter is the expected active-screen animation owner. | Likely stale CSS13 assignment/keyframes. Confirm transitions and reduced-motion behavior before removal; retain CSS14's reduced-motion rule. This is the fourth retained CSS14 conflict. |
+| 69–72 | Opponent \`.player-avatar\`: \`width\`, \`min-width\`, \`height\`, \`min-height\` | CSS15 declares 38px \`!important\`; CSS16 later declares 34px \`!important\` for the same opponent selector/context. CSS15 also shares a rule with \`#own-avatar\`, so deleting the declaration from the grouped rule can unintentionally change the own avatar. | Strong cleanup candidate only after splitting the shared selector and adding separate owner guards for opponent and own avatar. CSS16's 34px is the current opponent winner by same-layer source order. |
+| 73 | Dark-theme \`.own-hud background\` | CSS15 app-overrides \`#141618 !important\` versus CSS17 base-layer \`#1b1e21 !important\`. Important layer priority reverses, so CSS17's earlier base layer wins. | Candidate stale CSS15 declaration. Split shared theme selectors before pruning and guard both Dark and AMOLED HUD surfaces. |
+
+#### Exact-repeat register — all 70 groups
+
+All 70 rows below are exact cross-file repeats (two occurrences, one normalized value and matching importance). The ID ranges refer to the report order.
+
+| IDs | Repeated selectors / properties | Files | Classification |
+|---|---|---|---|
+| 01–04 | \`html margin\`; \`body margin\`; \`#app position\`; \`#app overflow\` | CSS01 / CSS10 | Root/frame baseline is reasserted by app-frame ownership. Harmless today; future consolidation candidate if CSS10 is kept as canonical frame owner. |
+| 05–07 | \`.screen overscroll-behavior\`; \`@keyframes screenIn from opacity\`; \`@keyframes screenIn to opacity\` | CSS01 / CSS13 | Screen scrolling reassertion plus same-name keyframe opacity repeats. Keep scrolling ownership; review the keyframe family with conflicts #18–19 and #68. |
+| 08–11 | \`.icon fill\`, \`stroke\`, \`stroke-linecap\`, \`stroke-linejoin\` | CSS01 / CSS06 | Shared SVG glyph baseline repeated in icon layer. Same values, no visual defect; possible ownership consolidation later. |
+| 12–13 | \`.filter-trigger justify-content\`; \`.lp-options justify-content\` | CSS01 / CSS13 | Same-value layout reaffirmation across base/setup layers. Low-risk future cleanup only with owner tests. |
+| 14–20 | \`html width/height/overflow\`; \`body width/height/overflow\`; \`#app height\` | CSS01 / CSS10 | App-frame dimensions are deliberately repeated. CSS10 is the explicit frame owner; remove only after verifying base fallback requirements. |
+| 21–22 | \`.player-avatar display\`; \`place-items\` | CSS01 / CSS05 | Generic and board avatar alignment agree; retaining base fallback is reasonable. |
+| 23–24, 27, 44, 47–49, 54–57 | \`.character-track touch-action/overscroll-behavior-x\`; \`.deck-preview touch-action\`; \`.deck-tile-grid overscroll-behavior\`; \`.catalog-results-scroll overscroll-behavior\`; \`button cursor/-webkit-tap-highlight-color\`; \`svg.icon\`, \`.card-art-image\`, \`.board-card-image\`, \`.art-glyph pointer-events\` | CSS01/CSS08, CSS11/CSS08, CSS08/CSS10 | Touch/scroll/hit-testing contracts are repeated at relevant owners. Do not remove without native gesture and nested-scroller tests. |
+| 25–26, 45–46, 50–53 | \`.setup-bottom align-items\`; \`.start-wrap justify-content\`; \`.filter-trigger align-items/gap\`; \`.btn align-items/justify-content\`; \`.lp-choice direction\`; \`.filter-tabs align-items\` | CSS01/CSS13, CSS11/CSS13 | Same-value component layout reaffirmations. Low priority; retain until component owners are consolidated. |
+| 28–43 | Eight duel grid children (\`.pile-deck-opponent\`, \`.pile-extra-opponent\`, \`.pile-extra-own\`, \`.pile-deck-own\`, \`.opponent-side-stack\`, \`.own-side-stack\`, \`.field-opponent\`, \`.field-own\`) each repeat \`grid-column\` and \`grid-row\` | CSS01 / CSS05 | Sixteen exact placement repeats. CSS05 board layer is the natural canonical owner; future cleanup candidate after tests confirm every pile/field position in both orientations. |
+| 58–59 | \`#app visibility:visible !important\`; \`#home-screen::before pointer-events:none\` | CSS09/CSS10; CSS10/CSS13 | Visibility is an explicit app-frame safeguard; decorative pseudo-element hit-testing is harmless reassertion. Preserve until overlay/orientation and home interaction tests cover both. |
+| 60–70 | Dark/AMOLED back-button \`color\`, \`background\`, \`background-image\`, \`box-shadow\`; Dark own-HUD \`border-color\`; AMOLED own-HUD \`background\` and \`border-color\` | CSS15 / CSS17 | Eleven identical \`!important\` theme repeats. CSS17 base-layer important rules win over CSS15 app-overrides important rules. Strong deduplication candidate, but CSS15 rules contain grouped selectors; split and guard each back-button/HUD target independently first. |
+
+Counts reconcile exactly: 70 repeated groups = 58 normal + 12 important. Within the duel grid-placement family, the 16 groups are eight selectors multiplied by two properties. Within the theme-repeat family, IDs 60–67 are eight back-button properties (four per theme), and IDs 68–70 are three own-HUD properties.
+
+#### Prioritized follow-up, without source deletion in this classification pass
+
+1. **High — validate interaction feedback:** inspect #67 (\`button:active filter:none\`) on actual touch hardware and confirm whether active feedback is intentionally removed. Keep the focus-ring override #42–43 and verify contrast in Dark/AMOLED.
+2. **High — safely isolate competing theme owners:** review #60–70 and #73. CSS17 is the winner for identical important repeats and the Dark own-HUD background; before removing CSS15 declarations, split any comma-grouped selectors and add owner tests for each separate target.
+3. **High — split avatar ownership before cleanup:** review #69–72. The 34px opponent declaration in CSS16 wins over CSS15's 38px, but CSS15's shared selector also styles \`#own-avatar\`; isolate the opponent selector before changing it.
+4. **Medium — resolve screen animation ownership:** inspect #18–19, #68 and exact repeats #06–07. Verify all references to \`screenIn\`, \`ux-screen-enter\`, screen activation and reduced-motion; only then remove dead assignments/keyframes.
+5. **Medium — consolidate the 16 board placement repeats:** make CSS05 the explicit owner for the eight board grid children, preserving CSS01 fallbacks only if a real non-duel use exists. Add portrait/landscape assertions for each zone/pile.
+6. **Low — root/frame and touch reaffirmations:** consider consolidating #01–04 and #14–20 under CSS10 only after confirming no independent document/embed use. Keep touch and pointer contracts (#23–24, #27, #44, #47–49, #54–57) until native gesture tests exist.
+7. **Preserve by design:** theme token overrides, the four CSS14 contextual differences, the CSS01 WebKit display fallback, responsive setup/catalog geometry, focus rings and the duel board/HUD presentation differences. A zero-conflict report is not the goal.
+
+This classification is a source/layer/context review, not a claim that every entry has been exercised on every device. The report does not replace computed-style checks for every state, and Chromium mobile emulation is not physical Android validation. No CSS or JavaScript source was edited as part of this classification; it only changes the audit record and next-step ordering.
 
 ### What the passing tests do not prove
 
@@ -151,7 +235,7 @@ The #103 report contains 73 conflict groups and 70 exact-repeat groups across al
 
 Completed with current-source and passing-run evidence: 22 CSS/11 JS modular source layout; ordered standalone builder; CSS ownership migrations through CSS21; read-only serialized CI; immutable action pins; exact direct dependency versions; CSS14 reduction to four intentional conflicts; CSS15/CSS16 dominated declaration cleanup; CSS21 stale menu/flex cleanup; exact-repeat cleanup across CSS01/CSS02/CSS13; CSS05 board and shared-rule cleanup; CSS09 stale border cleanup; CSS13 RTL bidi ownership; owner-guard tests; build/parse/ownership/Chromium validation; pixel-identical screenshots through #103.
 
-Still remaining: decide on package manifest/lockfile; classify the 73 total conflict groups and 70 exact-repeat groups across all CSS files where appropriate; preserve the four intentional CSS14 conflicts and the CSS01 WebKit fallback; review migration scripts in isolated test conditions; physical Android QA; persistence/import/export/restart testing.
+Still remaining: decide on package manifest/lockfile; perform the targeted follow-up checks identified by the completed 73-conflict/70-repeat classification; preserve intentional CSS14 overrides and the CSS01 WebKit fallback; review migration scripts in isolated test conditions; physical Android QA; persistence/import/export/restart testing.
 
 Not established: real game rules/card effects, AI, multiplayer/network services, exhaustive deck import/export and recovery behavior, Android physical-device correctness, or final product readiness.
 
@@ -159,7 +243,7 @@ Not established: real game rules/card effects, AI, multiplayer/network services,
 
 1. **Finish CI reproducibility.** Decide whether the repository will maintain Node-based tooling; if yes, add the minimal package manifest and lock file, retain read-only CI and pinned action SHAs, and validate local and Actions installs. Do not reintroduce CI-side source mutation.
 2. **Close CSS14 with an explicit stopping decision.** The four remaining conflicts are intentional differences for filter-drawer height, advanced-filter columns, thumbnail object-fit and active-screen animation. Keep them unless the UI design itself changes. Do not chase a zero-conflict count at the cost of removing intended overrides.
-3. **Classify the remaining CSS-wide conflicts/repeats.** 73 conflict groups and 70 exact-repeat groups remain across the full stylesheet set. Use exact cascade context and actual asset order; prioritize user-visible components and owner boundaries. Change only proven dead declarations and add assertions.
+3. **Complete the targeted CSS follow-up from the classification.** The 73 conflict groups and 70 exact-repeat groups are now classified in this document. Next, verify the small set of possible stale owners (screen animation, button active feedback, opponent-avatar sizing, and CSS15/CSS17 theme repeats) with focused ownership assertions and browser interaction checks. Do not optimize the aggregate count or remove intentional layer/context overrides.
 4. **Validate on actual Android hardware.** Test the standalone file on the target phone(s): native touch/long-press, nested scrolling, custom dropdowns, portrait/landscape rotation, safe areas, group/deck workflows, settings/dialogs/card details and Dark/AMOLED. Record device/browser/version, viewport and evidence.
 5. **Add persistence and user-data coverage.** Verify group/deck create, rename, delete, selection, import/export, malformed import, restart persistence and recovery from interrupted writes. Ensure synthetic QA data is isolated and removed.
 6. **Define the real duel/runtime boundary.** Identify the intended rules/effects engine before adding gameplay, AI or multiplayer claims. Test actual card/duel paths rather than substituting UI-only self-tests.
