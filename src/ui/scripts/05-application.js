@@ -685,6 +685,18 @@ test('life-point choices update state, visual selection, accessibility, and duel
  test('long-press registration is delegated and does not add per-control pointer listeners',()=>{const b=document.createElement('button');const before=b.onpointerdown;const off=PointerRouter.registerLongPress(b,()=>{});if(b.onpointerdown!==before)throw Error('per-element inline pointer handler');off();});
  test('main navigation contains three horizontal actions and standalone settings gear',()=>{if(document.querySelectorAll('#home-screen .home-nav [data-go]').length!==3||!$('home-settings-gear'))throw Error('home actions');});
  test('41 independent character profiles render',()=>{if(opponents.length!==41||new Set(opponents.map(c=>c.name)).size!==41)throw Error('roster');});
+ test('character rail keeps individual fallback initials separate from profile avatars',()=>{
+  const tiles=[...$('character-track').querySelectorAll('.character')];
+  if(tiles.length!==41)throw Error('character rail count');
+  tiles.forEach((tile,index)=>{
+   const source=opponents[index],art=tile.querySelector('.character-portrait'),image=art?.querySelector('img'),mark=art?.querySelector('.character-art-monogram');
+   if(!art||art.querySelector('.default-profile-avatar'))throw Error('profile avatar fallback leaked into character rail: '+index);
+   if(source.imageUrl||source.portraitUrl||source.image){if(!image)throw Error('character image missing: '+index);}
+   else if(!mark||mark.textContent!==(source.initial||'✦'))throw Error('character-specific fallback missing: '+index);
+  });
+  const profile=document.createElement('div');setDefaultDuelAvatar(profile);
+  if(!profile.querySelector('.default-profile-avatar svg'))throw Error('profile fallback silhouette missing');
+ });
  test('41 character presets render in deck manager',()=>{if($('preset-deck-grid').children.length!==41)throw Error('preset count');});
  test('player character library is separate from opponent choice',()=>{const before=selectedOpponent;selectPlayerCharacterDeck(opponents[0]);if(selectedOpponent!==before||activeDeck().characterId!==opponents[0].id)throw Error('player/opponent selection coupled');});
  test('deck cards count and render consistently',()=>{const d=activeDeck(),old=[...d.main];d.main=[fallbackCards[0].id,fallbackCards[1].id];renderDeckDetail();if($('detail-main-count').textContent!=='2 / 60'||$('detail-main-grid').querySelectorAll('.deck-card-thumb').length!==2)throw Error('count mismatch');d.main=old;renderDeckDetail();});

@@ -12,11 +12,11 @@ function createDefaultProfileAvatar(){
 }
 function characterArtSlot(character,className='character-art-slot'){
  const slot=document.createElement('span');slot.className=className;slot.dataset.characterId=String(character?.id??'');slot.setAttribute('aria-hidden','true');
- const showDefault=()=>slot.replaceChildren(createDefaultProfileAvatar());
+ const showMonogram=()=>{const mark=document.createElement('span');mark.className='character-art-monogram';mark.textContent=character?.initial||'✦';slot.replaceChildren(mark);};
  const imageUrl=character?.imageUrl||character?.portraitUrl||character?.image||'';
  if(typeof imageUrl==='string'&&imageUrl.trim()){
-  const img=document.createElement('img');img.src=imageUrl;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=showDefault;slot.appendChild(img);
- }else showDefault();
+  const img=document.createElement('img');img.src=imageUrl;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=showMonogram;slot.appendChild(img);
+ }else showMonogram();
  return slot;
 }
 function deckAvatarCharacter(deck){const id=deck?.avatarCharacterId??deck?.characterId;return id===null||id===undefined?null:opponents.find(character=>String(character.id)===String(id))||null;}
