@@ -695,3 +695,18 @@ Run #193 (`51814175074`) adds a real selection step after the custom character d
 Run #193 passed every workflow step: standalone HTML verification, all 23 CSS parses, the four-conflict/zero-exact-repeat ownership audit, Chromium portrait/landscape and touchscreen flows, and artifact upload. This extends Run #191's create-and-render coverage to the actual choose-this-custom-deck action; no application source or CSS changed in this follow-up.
 
 Current branch head after this test-only addition: 448dbec0bceaff3785f107e8ee7031c622345d68. main remains 62401e3fc66746d013bb882c9df48ef0c519634d; no merge or pull request was performed.
+
+### r33 — custom-character library JSON round-trip and reload persistence
+
+Test commit `3e9aff282400b5dde110c384ce8f6d8f5e2edea6` extends the existing real UI journey to cover the custom-character library record, not only ordinary deck records. The Chromium test now asserts that the exported JSON contains both:
+- the `customCharacterDecks` entry named “Chromium Character QA” with the exact saved `deckId`;
+- the matching deck object in `decks` with that same ID and name.
+
+After importing that exported JSON through the visible file input, the test opens the custom-library tab and confirms exactly one tile is rendered with the unchanged deck ID and saved name. It then attempts an invalid over-limit JSON import and verifies that this rejected import leaves the already imported custom-character tile and reference intact.
+
+The first run, #195 (`51817629842`), passed standalone build verification, all CSS parsing, and CSS ownership audit, and progressed through the new custom-character export/import/reload assertions. It failed only at the final pre-existing back-navigation assertion: the new test returned to the deck manager from Duel Setup directly, leaving the route stack as home → setup → decks, while the final test expected home → decks. The observed active screen after one back action was setup, consistent with that route stack; this was a test-sequence assumption, not a defect in the application back button.
+
+Test-only commit `247b642e2819b7d87aefa8fe6350e97f92b7513b` restores the original navigation baseline after the persistence check: return from Setup to the lobby, then open the deck manager from the lobby. Run #196 (`51817882859`) passed the complete workflow, including standalone HTML verification, all 23 stylesheet parses, CSS ownership/repeated-declaration audit, the full Chromium portrait/landscape touchscreen journey, and artifact upload. The run's report shows the custom deck was created, rendered and selected; the JSON round-trip, rejected-import preservation, post-reload library rendering and post-reload selection assertions all completed without failure.
+
+Run #196 artifact: `17859924261` (2,310,611 bytes; retained through 1 January 2027).
+No application source or CSS changed in r33; only `tests/ui-smoke.mjs` and this validation record changed. The active branch is `ui/group-editor-and-duel-polish`; main remains `62401e3fc66746d013bb882c9df48ef0c519634d`. No pull request or merge was created.
