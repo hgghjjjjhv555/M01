@@ -794,6 +794,385 @@ for (const contract of css14DominatedCascadeContracts) {
     ': losing='+losingCount+' owner='+contract.ownerFile+' ownerCount='+ownerCount);
 }
 
+
+const css15Css16DominatedContracts = [
+  {
+    "selector": "#app #setup-screen .opponent-row .dice-btn",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "display",
+      "place-items",
+      "width",
+      "min-width",
+      "height",
+      "min-height",
+      "padding",
+      "margin",
+      "border",
+      "border-radius",
+      "color",
+      "background",
+      "background-image",
+      "box-shadow",
+      "filter"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #setup-screen .opponent-row .dice-btn>span:not(.dice-face)",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "display"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #setup-screen .opponent-row .dice-face",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "display",
+      "place-items",
+      "width",
+      "height",
+      "font-size"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #setup-screen .opponent-row .dice-face .icon",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "width",
+      "height",
+      "stroke"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #setup-screen .opponent-row .dice-btn:hover",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "background",
+      "box-shadow",
+      "filter"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #setup-screen .opponent-row .dice-btn:active",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "background",
+      "box-shadow",
+      "filter"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .duel-shell",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "gap"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .duel-top",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "gap"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen #open-game-settings",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "display",
+      "place-items",
+      "width",
+      "min-width",
+      "height",
+      "min-height",
+      "padding",
+      "margin",
+      "border",
+      "border-radius",
+      "background",
+      "background-image",
+      "color",
+      "box-shadow",
+      "filter"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen #open-game-settings::before",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "display",
+      "content",
+      "background",
+      "box-shadow"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .duel-gear::before",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "display",
+      "content",
+      "background",
+      "box-shadow"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen #open-game-settings::after",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "display",
+      "content",
+      "background",
+      "box-shadow"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .duel-gear::after",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "display",
+      "content",
+      "background",
+      "box-shadow"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen #open-game-settings .icon",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "width",
+      "height",
+      "stroke"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .duel-top .player-hud.opponent",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "box-shadow"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .own-hud",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "min-height",
+      "padding",
+      "gap"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .own-hud .player-avatar",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "width",
+      "height"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .arena-mat",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "--g"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .arena-mat .center-strip",
+    "conditions": "",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/17-cascade-ownership-and-component-fixes.css",
+    "ownerLayer": "base",
+    "properties": [
+      "grid-row",
+      "grid-column",
+      "position",
+      "display",
+      "align-items",
+      "justify-content",
+      "min-width",
+      "pointer-events"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .duel-top",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "grid-area"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .board-stage",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "grid-area"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .hand-row",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "grid-area"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .duel-bottom",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "grid-area"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .arena-mat",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "loserFile": "src/ui/styles/15-final-theme-camera-board-fixes.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "--mid"
+    ],
+    "sameFileLoserValue": null
+  },
+  {
+    "selector": "#app #duel-screen .hand-row",
+    "conditions": "@container app-frame (orientation:landscape) and (max-height:520px)",
+    "loserFile": "src/ui/styles/16-duel-board-sizing.css",
+    "loserLayer": "app-overrides",
+    "ownerFile": "src/ui/styles/16-duel-board-sizing.css",
+    "ownerLayer": "app-overrides",
+    "properties": [
+      "--hw"
+    ],
+    "sameFileLoserValue": "clamp(30px,5.4cqw,42px)"
+  }
+];
+const cssDominatedAssetOrder = new Map(assets.map((asset,index)=>[asset.path,index]));
+for (const contract of css15Css16DominatedContracts) {
+  const loserOrder=cssDominatedAssetOrder.get(contract.loserFile),ownerOrder=cssDominatedAssetOrder.get(contract.ownerFile);
+  if(loserOrder===undefined||ownerOrder===undefined||ownerOrder<loserOrder)throw new Error('Owner order invalid: '+contract.selector);
+  for (const property of contract.properties) {
+    const matching=(item,file,layer)=>item.file===file&&item.selector===contract.selector&&item.property===property&&
+      item.conditions===contract.conditions&&item.layer===layer&&item.important===true;
+    const losers=records.filter(item=>matching(item,contract.loserFile,contract.loserLayer)&&
+      (contract.sameFileLoserValue===null||item.value===contract.sameFileLoserValue));
+    const owners=records.filter(item=>matching(item,contract.ownerFile,contract.ownerLayer));
+    if(losers.length!==0||owners.length!==1)throw new Error('Superseded CSS owner contract failed: '+contract.selector+' '+property+' old='+losers.length+' owner='+owners.length);
+  }
+}
+
 const css14ExactSingleContracts = [
   {selector:'#app .catalog-panel',properties:['color','background','border-color']},
   {selector:'#app .catalog-selection-bar',properties:['color','background','border-color']},

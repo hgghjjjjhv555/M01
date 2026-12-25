@@ -27,7 +27,7 @@
   @container app-frame (orientation:landscape) and (max-height:520px) {
     #app #duel-screen .arena-mat {--mid:24px!important;}
     #app #duel-screen .board-stage {padding-top:30px!important;}
-    #app #duel-screen .hand-row {--hw:clamp(30px,5.4cqw,42px)!important;}
+
   }
 }
 
