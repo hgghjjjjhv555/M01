@@ -963,6 +963,7 @@ try {
   await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
   await page.waitForTimeout(180);
   await page.evaluate(() => document.querySelector('#toast')?.classList.remove('show'));
+  await page.waitForTimeout(240);
   const duelCompactLandscape=await page.evaluate(()=>{
     const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
     const app=rect('#app'),stage=rect('#duel-screen .board-stage'),matElement=document.querySelector('#duel-screen .arena-mat');
