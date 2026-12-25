@@ -41,7 +41,7 @@
 .filter-tab{min-height:25px;padding:3px 10px;}
 .subfilter-tab{min-height:22px;padding:2px 8px;}
 .advanced-select{height:25px;min-width:80px;font-size:8px;}
-.card-grid{gap:5px;}
+
 .catalog-card{height:clamp(72px,18cqh,88px);padding:3px;gap:4px;}
 .catalog-card .card-art{width:clamp(34px,4.2cqw,45px);}
 .catalog-card>b{font-size:7px;}

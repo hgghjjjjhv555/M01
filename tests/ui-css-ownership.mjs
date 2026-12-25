@@ -2076,6 +2076,26 @@ for (const contract of css21DominatedContracts) {
   if(all.length!==1||owner!==1)throw new Error('CSS21 superseded contract failed for '+contract.selector+' '+contract.property+
     ': total='+all.length+' expected owner at line='+contract.ownerLine+' value='+contract.ownerValue);
 }
+
+
+const sameFileDuplicateCleanupContracts = [
+  {selector:'0%',property:'transform',conditions:'@keyframes homeAurora',layer:'base',value:'translate3d(-2%,1%,0) scale(1)',important:false},
+  {selector:'100%',property:'transform',conditions:'@keyframes homeAurora',layer:'base',value:'translate3d(3%,-2%,0) scale(1.08)',important:false},
+  {selector:'.card-grid',property:'gap',conditions:'@container app-frame (max-width:900px) and (orientation:landscape)',layer:'base',value:'5px',important:false},
+  {selector:'.screen-scroll',property:'min-width',conditions:'',layer:'app-overrides',value:'0',important:false}
+];
+for (const contract of sameFileDuplicateCleanupContracts) {
+  const count=records.filter(item=>item.file===(
+    contract.conditions==='@keyframes homeAurora'?'src/ui/styles/01-foundation-and-components.css':
+    contract.conditions.startsWith('@container')?'src/ui/styles/02-layout-and-responsive.css':
+    'src/ui/styles/13-setup-layout-and-motion.css') &&
+    item.selector===contract.selector && item.property===contract.property &&
+    item.conditions===contract.conditions && item.layer===contract.layer &&
+    item.value===contract.value && item.important===contract.important).length;
+  if(count!==1)throw new Error('Same-file exact duplicate cleanup contract failed for '+contract.selector+' '+contract.property+
+    ': expected 1 surviving declaration, found '+count);
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),
