@@ -2683,6 +2683,28 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
     box-shadow:0 3px 10px #0006!important;
   }
 }
+
+
+/* Canonical owner: aligned deck toolbar and reclaimed roomy-landscape board height. */
+@layer base {
+  #app #deck-detail-screen .deck-detail-head{display:grid!important;grid-template-columns:44px 40px minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;padding:4px 0 8px!important;direction:rtl!important;}
+  #app #deck-detail-screen .deck-detail-head>[data-back]{grid-column:1!important;grid-row:1!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;align-self:center!important;justify-self:center!important;margin:0!important;transform:none!important;}
+  #app #deck-detail-screen #rename-deck{grid-column:2!important;grid-row:1!important;display:grid!important;place-items:center!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;flex:none!important;align-self:center!important;justify-self:center!important;margin:0!important;padding:0!important;transform:none!important;border-radius:50%!important;background:var(--surface-2)!important;color:var(--text-main)!important;border:1px solid var(--surface-border-strong)!important;box-shadow:none!important;}
+  #app #deck-detail-screen .deck-detail-head>.head-copy{grid-column:3!important;grid-row:1!important;min-width:0!important;width:100%!important;align-self:center!important;}
+  #app #deck-detail-screen .deck-name-line{display:flex!important;align-items:center!important;gap:7px!important;min-height:0!important;width:100%!important;}
+  #app #deck-detail-screen #detail-deck-name{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;}
+  #app #deck-detail-screen #open-export-menu{grid-column:4!important;grid-row:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;justify-self:end!important;min-height:44px!important;height:44px!important;margin:0!important;padding:0 14px!important;transform:none!important;border-radius:999px!important;white-space:nowrap!important;}
+  #app #deck-detail-screen #open-export-menu .deck-export-icon{display:inline-grid!important;place-items:center!important;width:28px!important;height:28px!important;flex:0 0 28px!important;margin-inline-start:2px!important;transform:none!important;}
+  #app #duel-screen .context-orb .context-orb-label{display:block!important;max-width:100%!important;font-size:8px!important;line-height:1!important;font-weight:900!important;white-space:nowrap!important;text-align:center!important;color:inherit!important;}
+  #app #duel-screen .opponent-hand-row-header{display:none!important;}
+  @container app-frame (orientation:landscape) and (min-height:521px){
+    #app #duel-screen .duel-top{grid-template-columns:42px 62px minmax(0,1fr) minmax(0,240px)!important;grid-template-rows:minmax(84px,auto)!important;min-height:84px!important;}
+    #app #duel-screen .duel-top .player-hud.opponent{grid-column:4!important;grid-row:1!important;width:min(100%,240px)!important;max-width:240px!important;justify-self:end!important;}
+    #app #duel-screen .duel-top .opponent-hand-row-header{display:flex!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;grid-column:3!important;grid-row:1!important;align-self:center!important;justify-self:center!important;align-items:flex-start!important;justify-content:center!important;width:max-content!important;max-width:100%!important;height:82px!important;margin:0 auto!important;transform:none!important;overflow:visible!important;}
+    #app #duel-screen #opponent-hand-row{display:none!important;}
+    #app #duel-screen .board-stage{padding-top:0!important;}
+  }
+}
 </style>
 <style data-file="18-game-settings-dialog.css">
 @layer base {
@@ -5829,25 +5851,3 @@ applySettings();})();
 
 </body>
 </html>
-
-
-/* Canonical owner: aligned deck toolbar and reclaimed roomy-landscape board height. */
-@layer base {
-  #app #deck-detail-screen .deck-detail-head{display:grid!important;grid-template-columns:44px 40px minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;padding:4px 0 8px!important;direction:rtl!important;}
-  #app #deck-detail-screen .deck-detail-head>[data-back]{grid-column:1!important;grid-row:1!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;align-self:center!important;justify-self:center!important;margin:0!important;transform:none!important;}
-  #app #deck-detail-screen #rename-deck{grid-column:2!important;grid-row:1!important;display:grid!important;place-items:center!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;flex:none!important;align-self:center!important;justify-self:center!important;margin:0!important;padding:0!important;transform:none!important;border-radius:50%!important;background:var(--surface-2)!important;color:var(--text-main)!important;border:1px solid var(--surface-border-strong)!important;box-shadow:none!important;}
-  #app #deck-detail-screen .deck-detail-head>.head-copy{grid-column:3!important;grid-row:1!important;min-width:0!important;width:100%!important;align-self:center!important;}
-  #app #deck-detail-screen .deck-name-line{display:flex!important;align-items:center!important;gap:7px!important;min-height:0!important;width:100%!important;}
-  #app #deck-detail-screen #detail-deck-name{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;}
-  #app #deck-detail-screen #open-export-menu{grid-column:4!important;grid-row:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;justify-self:end!important;min-height:44px!important;height:44px!important;margin:0!important;padding:0 14px!important;transform:none!important;border-radius:999px!important;white-space:nowrap!important;}
-  #app #deck-detail-screen #open-export-menu .deck-export-icon{display:inline-grid!important;place-items:center!important;width:28px!important;height:28px!important;flex:0 0 28px!important;margin-inline-start:2px!important;transform:none!important;}
-  #app #duel-screen .context-orb .context-orb-label{display:block!important;max-width:100%!important;font-size:8px!important;line-height:1!important;font-weight:900!important;white-space:nowrap!important;text-align:center!important;color:inherit!important;}
-  #app #duel-screen .opponent-hand-row-header{display:none!important;}
-  @container app-frame (orientation:landscape) and (min-height:521px){
-    #app #duel-screen .duel-top{grid-template-columns:42px 62px minmax(0,1fr) minmax(0,240px)!important;grid-template-rows:minmax(84px,auto)!important;min-height:84px!important;}
-    #app #duel-screen .duel-top .player-hud.opponent{grid-column:4!important;grid-row:1!important;width:min(100%,240px)!important;max-width:240px!important;justify-self:end!important;}
-    #app #duel-screen .duel-top .opponent-hand-row-header{display:flex!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;grid-column:3!important;grid-row:1!important;align-self:center!important;justify-self:center!important;align-items:flex-start!important;justify-content:center!important;width:max-content!important;max-width:100%!important;height:82px!important;margin:0 auto!important;transform:none!important;overflow:visible!important;}
-    #app #duel-screen #opponent-hand-row{display:none!important;}
-    #app #duel-screen .board-stage{padding-top:0!important;}
-  }
-}
