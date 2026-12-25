@@ -1,16 +1,35 @@
 # UI source layout and build contract
 
-## Current verified state and consolidated roadmap — 25 December 2026 (Run #171)
+## Current verified state and consolidated roadmap — 25 December 2026 (Run #177)
 
-> The current application/source baseline is commit 211187047d0641b400ff73bcca394ae5c473ce09, validated by Run #171. This commit consolidates global CSS ownership outside the duel board, removes dominated defaults and retains only four audited contextual CSS differences. The CSS ownership artifact from Run #171 is the current metrics source. The earlier Run #104/Run #112/Run #115/Run #124 snapshots and Runs #123–#127 remain historical validation evidence, not current totals.
+> The current application/source baseline is commit 7a2f1cc555f4d9135f3b2a9b5ccda8c119366697, validated by Run #177. It includes the Run #171 CSS ownership cleanup plus a narrowly scoped compact-landscape duel-board sizing correction for 811×384. The CSS ownership artifact from Run #177 is the current metrics source. The earlier Run #104/Run #112/Run #115/Run #124 snapshots and Runs #123–#127 remain historical validation evidence, not current totals.
+
+### Compact-landscape viewport validation — Runs #173–#177
+
+Run #176 introduced exact 811×384 Chromium coverage for the character library, deck manager, deck detail, setup, duel board, ordinary-tap card-action sheet and in-duel settings. Run #177 re-ran the complete suite after the compact-board correction; **Run #177 passed**. This is browser emulation at the requested viewport size, not a physical Android-device test.
+
+- Character Library at 811×384: 41 character-group tiles, three columns, the screen owns vertical scrolling, the list itself stays overflow-visible, and document width remains 811px.
+- Deck Manager: 45 deck tiles are present. `#decks-screen` is the sole vertical scroll owner; `.decks-shell` intentionally remains overflow-visible and grows to content height (6,454px in this fixture). The last tile is reachable at the bottom; no horizontal page overflow.
+- Deck detail: the 788px content/header frame stays within the 811px viewport; its content does not overflow horizontally.
+- Setup: compact landscape was changed from the prior 844×390 test size to 811×384 and passed the existing layout/touch assertions.
+- Card action sheet: the test advances through the real phase control to MAIN1 before tapping a hand card, because an END-phase hand monster correctly has no legal actions. A normal tap opens the sheet with two actual actions; both are 56px high. The close target is 36×36px with graphite background and light icon. The screenshot waits for the 180ms entrance animation.
+- In-duel settings: the dialog remains inside the viewport at x=185.5, y=4, width=440 and height=376px. Its content is 459px high inside a 374px scroll client, so the Exit control remains reachable by internal scrolling; compact setting rows retain at least 38px height.
+- Duel board: Run #176 diagnosed an effective 74px board-stage top padding caused by the more-specific landscape rule overriding the intended compact rule. The resulting projected mat was 148.4×123.2px. Run #177 corrected the selector precedence in CSS17 so the short-landscape override is effective at 60px. The new mat measures 170.9×135.8px (layout box 167×148px), remains inside the stage, does not overlap the player hand, and the page has no horizontal overflow.
+- Regression comparison: Run #177 portrait duel, 1280×720 landscape duel, portrait card detail and landscape card detail screenshots are pixel-identical to Run #176. The board sizing change is restricted to the landscape short-height container query; these four comparison images confirm the other tested layouts did not change.
+
+Validation trail:
+- Run #173 failed because the first new test incorrectly expected `.decks-shell` itself to scroll; inspection proved the screen is the intended scroll owner. No application CSS defect was found.
+- Run #174 failed an over-strict 240×160px duel-mat minimum. The measurement exposed the compact board-stage specificity issue; it was not a regression in other layouts.
+- Run #175 reached the action sheet in END phase, where no legal hand-monster actions exist, so the test expectation was invalid. The test now advances using the real phase button to MAIN1 and checks that actions are populated.
+- Run #176 passed the complete 811×384 suite before the board sizing correction. Run #177 passed again with the correction and the generated standalone HTML synchronized.
 
 ### Repository and branch baseline
 
 - Repository: hgghjjjjhv555/M01. Active work branch: ui/group-editor-and-duel-polish.
-- Latest application/source commit validated: 211187047d0641b400ff73bcca394ae5c473ce09 (Run #171). The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d.
+- Latest application/source commit validated: 7a2f1cc555f4d9135f3b2a9b5ccda8c119366697 (Run #177). The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d.
 - No merge, branch deletion, or change to main has been performed. No pull request is open. Keep this branch as the working source until a separate integration proposal is requested and explicitly approved.
-- Latest application validation: GitHub Actions Run #171, commit 211187047d06, success. Run URL: https://github.com/hgghjjjjhv555/M01/actions/runs/51801108493. Build equality, all 23 CSS parses, CSS ownership audit, and Chromium portrait/landscape passed.
-- Run #171 passed build equality, all CSS parsing, CSS ownership audit, and Chromium portrait/landscape. Its duel portrait and landscape screenshots are pixel-identical to Run #170; both card-detail screenshots are also pixel-identical.
+- Latest application validation: GitHub Actions Run #177, commit 7a2f1cc555f4, success. Run URL: https://github.com/hgghjjjjhv555/M01/actions/runs/51803894852. Build equality, all 23 CSS parses, CSS ownership audit, and Chromium portrait/landscape plus compact 811×384 checks passed.
+- Run #177 also passed the full 811×384 interaction/layout suite. Its standard portrait/landscape duel and card-detail screenshots are pixel-identical to Run #176; only the targeted short-landscape board sizing changed.
 
 ### What the branch contains
 
@@ -26,7 +45,7 @@ The project still has one modular source system and one generated standalone del
 
 ### Functional reliability and persisted group data
 
-The latest functional hardening was implemented directly on this branch; the generated HTML is synchronized with the modular sources and is verified by Run #171.
+The latest functional hardening and compact-landscape CSS correction are implemented directly on this branch; the generated HTML is synchronized with the modular sources and is verified by Run #177.
 
 - saveState now reports a local-storage write failure instead of failing silently. Critical group operations do not report success after a rejected write.
 - Group creation and rename roll back their in-memory changes when persistence fails. Bulk group deletion also restores the previous groups, custom-character links, active group and selection state when storage rejects the write.
@@ -44,7 +63,7 @@ CSS source and ownership metrics are verified by Run #171. The Run #171 artifact
 | Measure | Current value |
 |---|---:|
 | Stylesheets | 23 |
-| Total CSS characters | 220,657 |
+| Total CSS characters | 220,694 |
 | CSS rules | 1,617 |
 | Selector-expanded declarations | 7,070 |
 | Important declarations | 3,225 |
@@ -60,10 +79,10 @@ CSS source and ownership metrics are verified by Run #171. The Run #171 artifact
   3. .catalog-advanced-filters grid-template-columns: fixed five-column base versus CSS14 responsive auto-fit columns.
   4. .deck-card-thumb img object-fit: base cover versus CSS14 contain !important.
   Preserve these differences unless the actual design intent changes; do not remove them merely to force a zero-conflict report.
-- CSS15 reports 16,007 characters, 56 rules and 435 selector-expanded declarations (all important). CSS16 reports 3,255 characters, 19 rules and 68 important declarations. CSS17 remains the canonical owner for the shared switch/music and theme ownership fixes.
+- CSS15 reports 16,007 characters, 56 rules and 435 selector-expanded declarations (all important). CSS16 reports 3,255 characters, 19 rules and 68 important declarations. CSS17 remains the canonical owner for the shared switch/music and theme ownership fixes, and now owns the specificity-correct short-landscape board-stage padding override (60px at max-height 520px).
 - CSS18 owns the game-settings/exit-dialog surfaces, rows, actions, selects and volume presentation; Run #124 reports 12,001 characters, 58 rules and 277 selector-expanded declarations. CSS17 retains switch/music-control geometry.
 - CSS19 owns the card-detail overlay and touch-sized close control. CSS20 owns compact-landscape setup character-rail/toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers; Run #124 reports 9,833 characters, 57 rules and 220 selector-expanded declarations.
-- The CSS ownership audit now requires zero exact-repeat groups and explicitly whitelists the four contextual differences above. Run #171 reduced the conflict count from 41 to 4 without changing CSS05 duel-board geometry or CSS17 duel presentation ownership.
+- The CSS ownership audit now requires zero exact-repeat groups and explicitly whitelists the four contextual differences above. Run #171 reduced the conflict count from 41 to 4. Run #177's scoped CSS17 correction changes only the short-landscape board-stage top padding; CSS05 and the standard portrait/landscape duel layouts remain unchanged in pixel comparison.
 - CSS03 owns root theme tokens and icon-button theme geometry; CSS06 owns global icon dimensions; CSS08 owns button focus and touch hit-area defaults; CSS13 owns button spacing, active-filter neutrality and filter-trigger layout; CSS22 owns the character-library scroll handoff. These ownership assertions now guard against regression.
 - Historical Run #104/Run #112/Run #115/Run #124 measurements and registers remain below as dated snapshots. Do not quote their older conflict totals as current.
 
