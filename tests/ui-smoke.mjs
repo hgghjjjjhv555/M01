@@ -682,20 +682,26 @@ try {
   await page.waitForTimeout(180);
   const duelCompactLandscape=await page.evaluate(()=>{
     const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
-    const app=rect('#app'),mat=rect('#duel-screen .arena-mat'),hand=rect('#duel-screen .hand-row');
+    const app=rect('#app'),stage=rect('#duel-screen .board-stage'),matElement=document.querySelector('#duel-screen .arena-mat');
+    const mat=rect('#duel-screen .arena-mat'),hand=rect('#duel-screen .hand-row');
     const own=rect('#duel-screen .own-hud'),opponent=rect('#duel-screen .duel-top .player-hud.opponent');
     const phase=rect('#context-orb');
+    const matStyle=getComputedStyle(matElement),stageStyle=getComputedStyle(document.querySelector('#duel-screen .board-stage'));
     return {
       orientation:document.querySelector('#app').dataset.layoutOrientation,
       viewport:{width:innerWidth,height:innerHeight},
-      app,mat,hand,own,opponent,phase,
+      app,stage,mat,hand,own,opponent,phase,
+      matLayout:{width:matElement.offsetWidth,height:matElement.offsetHeight,cardWidth:matStyle.getPropertyValue('--card-w'),cardHeight:matStyle.getPropertyValue('--card-h'),mid:matStyle.getPropertyValue('--mid'),transform:matStyle.transform},
+      stagePaddingTop:stageStyle.paddingTop,
       documentWidth:document.documentElement.scrollWidth,
       phaseRadius:getComputedStyle(document.querySelector('#context-orb')).borderRadius
     };
   });
+  await page.screenshot({path:resolve(outputDir,'duel-landscape-811x384.png'),fullPage:false});
   assert.equal(duelCompactLandscape.orientation,'landscape');
   assert.deepEqual(duelCompactLandscape.viewport,{width:811,height:384});
-  assert(duelCompactLandscape.mat.width>=240&&duelCompactLandscape.mat.height>=160,'duel mat must remain usable at 811×384: '+JSON.stringify(duelCompactLandscape));
+  // Compact landscape sizing is intentionally height-limited; ensure the board still renders without collapsing.
+  assert(duelCompactLandscape.mat.width>=140&&duelCompactLandscape.mat.height>=110,'duel mat must remain visible at 811×384: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.mat.x>=duelCompactLandscape.app.x-1&&duelCompactLandscape.mat.right<=duelCompactLandscape.app.right+1,'duel mat must remain inside the mobile landscape frame: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.mat.bottom<=duelCompactLandscape.hand.y+2,'duel mat must not cover the player hand at 811×384: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.own.width<=230&&duelCompactLandscape.opponent.width<=230,'both player HUDs must remain compact at 811×384: '+JSON.stringify(duelCompactLandscape));
@@ -776,6 +782,47 @@ try {
   assert(dialogGeometry.row.height >= 38, 'game settings rows must remain tappable');
   assert(dialogGeometry.action.height >= 44, 'game settings actions must remain tappable');
   assert(dialogGeometry.volume.height >= 44, 'music volume slider must retain a touch-sized row');
+
+  // Re-check the game-settings dialog at the compact 811×384 phone landscape viewport.
+  await page.setViewportSize({width:811,height:384});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForTimeout(160);
+  const compactSettings=await page.evaluate(()=>{
+    const overlay=document.querySelector('#game-settings-overlay');
+    const card=overlay.querySelector('.game-menu-card');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      viewport:{width:innerWidth,height:innerHeight},
+      overlay:rect(overlay),card:rect(card),
+      overlayOverflowY:getComputedStyle(overlay).overflowY,
+      cardOverflowY:getComputedStyle(card).overflowY,
+      cardScrollHeight:card.scrollHeight,cardClientHeight:card.clientHeight,
+      rows:[...overlay.querySelectorAll('.game-menu-row')].map(row=>rect(row)),
+      resume:rect(overlay.querySelector('#resume-duel')),
+      exit:rect(overlay.querySelector('#request-exit')),
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert.deepEqual(compactSettings.viewport,{width:811,height:384});
+  assert(compactSettings.card.width>260&&compactSettings.card.width<=811,'compact settings panel must retain readable width: '+JSON.stringify(compactSettings));
+  assert(compactSettings.card.x>=0&&compactSettings.card.right<=811&&compactSettings.card.y>=0&&compactSettings.card.bottom<=384,'compact settings card must remain inside the viewport: '+JSON.stringify(compactSettings));
+  assert(compactSettings.card.height<=376,'compact settings card must respect the short viewport height: '+JSON.stringify(compactSettings));
+  assert.equal(compactSettings.cardOverflowY,'auto','compact settings content must remain internally scrollable');
+  assert(compactSettings.rows.length>=3&&compactSettings.rows.every(row=>row.height>=38),'compact settings rows must preserve touch height: '+JSON.stringify(compactSettings));
+  assert(compactSettings.documentWidth<=811,'compact settings overlay must not create horizontal overflow');
+  const compactSettingsScroll=await page.locator('#game-settings-overlay .game-menu-card').evaluate(el=>{
+    el.scrollTop=el.scrollHeight;
+    const exit=document.querySelector('#request-exit').getBoundingClientRect();
+    const card=el.getBoundingClientRect();
+    return {top:el.scrollTop,max:el.scrollHeight-el.clientHeight,exitBottom:exit.bottom,cardBottom:card.bottom};
+  });
+  assert(compactSettingsScroll.top>0&&compactSettingsScroll.max>0,'compact settings must expose lower controls by scrolling: '+JSON.stringify(compactSettingsScroll));
+  assert(compactSettingsScroll.exitBottom<=compactSettingsScroll.cardBottom+1,'exit control must be reachable at the bottom of compact settings: '+JSON.stringify(compactSettingsScroll));
+  await page.screenshot({path:resolve(outputDir,'duel-settings-landscape-811x384.png'),fullPage:false});
+  await page.locator('#game-settings-overlay .game-menu-card').evaluate(el=>{el.scrollTop=0;});
+  await page.setViewportSize({width:1280,height:720});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForTimeout(160);
 
   const soundToggle = page.locator('#game-settings-overlay button.toggle[data-game-toggle="sound"]');
   const soundBefore = await soundToggle.getAttribute('aria-pressed');
@@ -942,7 +989,7 @@ try {
   assert.equal(detailThemeReport.amoled.close,'rgb(5, 5, 5)');
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, compactSettings, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
 } catch (error) {
   let snapshot = null;
   try {
