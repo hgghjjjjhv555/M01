@@ -282,8 +282,9 @@ try {
       orientation:document.querySelector('#app').dataset.layoutOrientation,
       viewport:{width:innerWidth,height:innerHeight},
       screen:rect(screen),shell:rect(shell),
+      screenOverflowY:getComputedStyle(screen).overflowY,
       shellOverflowY:getComputedStyle(shell).overflowY,
-      contentHeight:shell.scrollHeight,clientHeight:shell.clientHeight,
+      screenScrollHeight:screen.scrollHeight,screenClientHeight:screen.clientHeight,
       tileCount:tiles.length,
       maxTileRight:Math.max(...tiles.map(tile=>tile.getBoundingClientRect().right)),
       screenRight:screen.getBoundingClientRect().right,
@@ -291,13 +292,22 @@ try {
     };
   });
   assert.equal(decksCompactLandscape.orientation,'landscape');
-  assert.equal(decksCompactLandscape.shellOverflowY,'auto','deck manager must own its vertical scroll');
-  assert(decksCompactLandscape.tileCount>0&&decksCompactLandscape.contentHeight>decksCompactLandscape.clientHeight,'deck manager sections must remain reachable by scrolling at 811×384: '+JSON.stringify(decksCompactLandscape));
+  // The screen is the sole scroll owner; the inner shell deliberately grows to max-content.
+  assert.equal(decksCompactLandscape.screenOverflowY,'auto','deck manager screen must own its vertical scroll');
+  assert.equal(decksCompactLandscape.shellOverflowY,'visible','deck manager content shell must not create a nested scroller');
+  assert(decksCompactLandscape.tileCount>0&&decksCompactLandscape.screenScrollHeight>decksCompactLandscape.screenClientHeight,'deck manager sections must remain reachable by scrolling at 811×384: '+JSON.stringify(decksCompactLandscape));
   assert(decksCompactLandscape.maxTileRight<=decksCompactLandscape.screenRight+1,'deck tiles must remain inside the manager screen: '+JSON.stringify(decksCompactLandscape));
   assert(decksCompactLandscape.documentWidth<=811,'deck manager must not create horizontal page overflow: '+JSON.stringify(decksCompactLandscape));
-  await page.locator('#decks-screen .decks-shell').evaluate(el=>{el.scrollTop=el.scrollHeight;});
+  const deckManagerScroll=await page.locator('#decks-screen').evaluate(el=>{
+    el.scrollTop=el.scrollHeight;
+    const last=[...el.querySelectorAll('.deck-tile')].at(-1).getBoundingClientRect();
+    const screen=el.getBoundingClientRect();
+    return {top:el.scrollTop,max:el.scrollHeight-el.clientHeight,lastBottom:last.bottom,screenBottom:screen.bottom};
+  });
+  assert(deckManagerScroll.top>0&&deckManagerScroll.max>0,'deck manager must scroll to later sections at 811×384: '+JSON.stringify(deckManagerScroll));
+  assert(deckManagerScroll.lastBottom<=deckManagerScroll.screenBottom+1,'last deck tile must be reachable at the bottom of the manager: '+JSON.stringify(deckManagerScroll));
   await page.screenshot({path:resolve(outputDir,'deck-manager-landscape-811x384.png'),fullPage:false});
-  await page.locator('#decks-screen .decks-shell').evaluate(el=>{el.scrollTop=0;});
+  await page.locator('#decks-screen').evaluate(el=>{el.scrollTop=0;});
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(() => window.MTGOrientation?.apply());
   await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
