@@ -77,6 +77,93 @@ try {
   await page.emulateMedia({ reducedMotion:'no-preference' });
   assert.equal(await screenAnimationName(),'ux-screen-enter','normal motion must restore the canonical screen entry animation');
 
+  // Verify the home lobby, global settings and About page at the user's 811×384 landscape viewport.
+  await page.setViewportSize({width:811,height:384});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
+  await page.waitForTimeout(180);
+  const homeCompactLandscape=await page.evaluate(()=>{
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    const screen=document.querySelector('#home-screen'),layout=screen.querySelector('.home-layout');
+    return {
+      orientation:document.querySelector('#app').dataset.layoutOrientation,
+      viewport:{width:innerWidth,height:innerHeight},
+      screen:rect(screen),layout:rect(layout),
+      brand:rect(screen.querySelector('.home-brand')),
+      nav:rect(screen.querySelector('.home-nav')),
+      buttons:[...screen.querySelectorAll('.home-action')].map(rect),
+      gear:rect(document.querySelector('#home-settings-gear')),
+      scrollWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert.equal(homeCompactLandscape.orientation,'landscape');
+  assert.deepEqual(homeCompactLandscape.viewport,{width:811,height:384});
+  assert.equal(homeCompactLandscape.buttons.length,3,'lobby must retain all three primary destinations');
+  assert(homeCompactLandscape.brand.width>250&&homeCompactLandscape.brand.height>0,'lobby brand must remain visible in compact landscape: '+JSON.stringify(homeCompactLandscape));
+  assert(homeCompactLandscape.buttons.every(box=>box.width>=140&&box.height>=50&&box.x>=0&&box.right<=811&&box.y>=0&&box.bottom<=384),'all lobby destinations must remain touchable and inside the viewport: '+JSON.stringify(homeCompactLandscape));
+  assert(homeCompactLandscape.gear.width>=44&&homeCompactLandscape.gear.height>=44&&homeCompactLandscape.gear.x>=0&&homeCompactLandscape.gear.right<=811,'lobby settings control must retain a full touch target: '+JSON.stringify(homeCompactLandscape));
+  assert(homeCompactLandscape.scrollWidth<=811,'lobby must not create horizontal page overflow: '+JSON.stringify(homeCompactLandscape));
+  await page.screenshot({path:resolve(outputDir,'home-lobby-landscape-811x384.png'),fullPage:false});
+
+  await touchTap('#home-settings-gear');
+  await page.waitForFunction(() => document.querySelector('#settings-screen')?.classList.contains('active'));
+  await page.waitForTimeout(140);
+  const settingsCompactLandscape=await page.evaluate(()=>{
+    const screen=document.querySelector('#settings-screen');
+    const scroll=screen.querySelector('.screen-scroll');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      screen:rect(screen),scroll:rect(scroll),
+      scrollHeight:scroll.scrollHeight,clientHeight:scroll.clientHeight,
+      overflowY:getComputedStyle(scroll).overflowY,
+      rowCount:screen.querySelectorAll('.setting-row').length,
+      rows:[...screen.querySelectorAll('.setting-row')].map(rect),
+      volume:rect(screen.querySelector('#setting-music-volume').closest('.music-volume-row')),
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert(settingsCompactLandscape.rowCount>=9,'settings must retain the screen, gameplay and audio controls');
+  assert(settingsCompactLandscape.scrollHeight>settingsCompactLandscape.clientHeight,'compact settings must expose all groups through vertical scrolling: '+JSON.stringify(settingsCompactLandscape));
+  assert(settingsCompactLandscape.volume.width>200,'music volume control must retain a usable width: '+JSON.stringify(settingsCompactLandscape));
+  assert(settingsCompactLandscape.documentWidth<=811,'settings must not create horizontal page overflow');
+  await page.screenshot({path:resolve(outputDir,'settings-landscape-811x384.png'),fullPage:false});
+  const settingsBottom=await page.locator('#settings-screen .screen-scroll').evaluate(el=>{
+    el.scrollTop=el.scrollHeight;
+    const volume=document.querySelector('#setting-music-volume').closest('.music-volume-row').getBoundingClientRect();
+    const viewport=el.getBoundingClientRect();
+    return {scrollTop:el.scrollTop,maxScroll:el.scrollHeight-el.clientHeight,volumeBottom:volume.bottom,scrollBottom:viewport.bottom};
+  });
+  assert(settingsBottom.maxScroll>0&&settingsBottom.scrollTop>0,'settings must scroll to the audio controls at 811×384: '+JSON.stringify(settingsBottom));
+  assert(settingsBottom.volumeBottom<=settingsBottom.scrollBottom+1,'music volume row must remain reachable at the bottom of settings: '+JSON.stringify(settingsBottom));
+  await page.locator('#settings-screen .screen-scroll').evaluate(el=>{el.scrollTop=0;});
+  await touchTap('#settings-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+
+  await touchTap('#home-screen .home-action[data-go="about"]');
+  await page.waitForFunction(() => document.querySelector('#about-screen')?.classList.contains('active'));
+  const aboutCompactLandscape=await page.evaluate(()=>{
+    const screen=document.querySelector('#about-screen'),scroll=screen.querySelector('.screen-scroll');
+    const panel=screen.querySelector('.about-panel'),button=panel.querySelector('[data-go="home"]');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      screen:rect(screen),scroll:rect(scroll),panel:rect(panel),button:rect(button),
+      scrollHeight:scroll.scrollHeight,clientHeight:scroll.clientHeight,
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert(aboutCompactLandscape.panel.width>260&&aboutCompactLandscape.panel.width<=811,'About panel must remain readable at 811×384: '+JSON.stringify(aboutCompactLandscape));
+  assert(aboutCompactLandscape.button.width>=120&&aboutCompactLandscape.button.height>=38,'About return action must remain touchable: '+JSON.stringify(aboutCompactLandscape));
+  assert(aboutCompactLandscape.documentWidth<=811,'About page must not create horizontal page overflow');
+  await page.locator('#about-screen .screen-scroll').evaluate(el=>{el.scrollTop=el.scrollHeight;});
+  const aboutReturn=await page.locator('#about-screen [data-go="home"]').boundingBox();
+  assert(aboutReturn&&aboutReturn.y>=0&&aboutReturn.y+aboutReturn.height<=384,'About return action must remain reachable at the bottom of the short viewport');
+  await page.screenshot({path:resolve(outputDir,'about-landscape-811x384.png'),fullPage:false});
+  await touchTap('#about-screen [data-go="home"]');
+  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
+
   // The active filter stays neutral, while the button's scale transition remains visible.
   await page.evaluate(() => {
     const button=document.createElement('button');
@@ -123,6 +210,84 @@ try {
   assert(templateGeometry.artBeforeCopy,'character template name must remain below the artwork');
   await touchTap('#user-deck-grid .user-deck-tile');
   await page.waitForFunction(() => document.querySelector('#deck-detail-screen')?.classList.contains('active'));
+
+  // Exercise the full catalogue, responsive filter drawer and card detail at 811×384.
+  await page.setViewportSize({width:811,height:384});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'landscape');
+  await page.waitForTimeout(160);
+  await touchTap('#open-full-catalog');
+  await page.waitForFunction(() => document.querySelector('#editor-screen')?.classList.contains('active'));
+  await page.waitForTimeout(180);
+  await touchTap('#filter-toggle');
+  await page.waitForFunction(() => document.querySelector('#filter-toggle')?.getAttribute('aria-expanded')==='true');
+  const catalogCompactLandscape=await page.evaluate(()=>{
+    const screen=document.querySelector('#editor-screen');
+    const shell=screen.querySelector('.catalog-page-shell');
+    const drawer=document.querySelector('#catalog-filter-drawer');
+    const scroll=document.querySelector('#catalog-scroll');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      viewport:{width:innerWidth,height:innerHeight},
+      screen:rect(screen),shell:rect(shell),
+      head:rect(screen.querySelector('.catalog-page-head')),
+      search:rect(screen.querySelector('.catalog-search-row')),
+      tabs:rect(screen.querySelector('.catalog-category-tabs')),
+      drawer:rect(drawer),
+      meta:rect(screen.querySelector('.catalog-meta')),
+      results:rect(scroll),
+      footer:rect(screen.querySelector('.catalog-selection-bar')),
+      drawerOverflowY:getComputedStyle(drawer).overflowY,
+      drawerScrollHeight:drawer.scrollHeight,
+      drawerClientHeight:drawer.clientHeight,
+      selectCount:drawer.querySelectorAll('.advanced-select').length,
+      selectBoxes:[...drawer.querySelectorAll('.advanced-select')].map(rect),
+      resultColumns:getComputedStyle(document.querySelector('#catalog-grid')).gridTemplateColumns.split(' ').length,
+      mountedCards:document.querySelectorAll('#catalog-grid .catalog-card').length,
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert.deepEqual(catalogCompactLandscape.viewport,{width:811,height:384});
+  assert.equal(await page.locator('#catalog-filter-drawer').evaluate(el=>el.classList.contains('open')),true);
+  assert(catalogCompactLandscape.head.bottom<=catalogCompactLandscape.search.y+2&&catalogCompactLandscape.search.bottom<=catalogCompactLandscape.tabs.y+2,'catalog header and search must keep separate rows: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.drawer.width>300&&catalogCompactLandscape.drawer.x>=0&&catalogCompactLandscape.drawer.right<=811,'catalog filter drawer must remain within screen width: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.drawer.height>0&&catalogCompactLandscape.drawer.height<=184,'catalog filter drawer must respect its compact-height budget: '+JSON.stringify(catalogCompactLandscape));
+  assert.equal(catalogCompactLandscape.selectCount,5,'all five advanced filter controls must remain present');
+  assert(catalogCompactLandscape.selectBoxes.every(box=>box.width>=80&&box.x>=0&&box.right<=811&&box.y>=catalogCompactLandscape.drawer.y-1&&box.bottom<=catalogCompactLandscape.drawer.bottom+1),'advanced filter selects must fit within the drawer: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.results.height>=35&&catalogCompactLandscape.results.y>=catalogCompactLandscape.drawer.bottom-1,'catalog result area must retain visible space below the filter drawer: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.resultColumns>=4,'catalog cards must retain a multi-column grid in compact landscape: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.footer.height>0&&catalogCompactLandscape.footer.bottom<=384+1,'catalog selection bar must remain visible at the bottom of the viewport');
+  assert(catalogCompactLandscape.documentWidth<=811,'catalog page must not create horizontal page overflow');
+  await page.screenshot({path:resolve(outputDir,'card-catalog-filters-landscape-811x384.png'),fullPage:false});
+  await touchTap('#filter-toggle');
+  await page.waitForFunction(() => document.querySelector('#filter-toggle')?.getAttribute('aria-expanded')==='false');
+  await page.evaluate(() => window.openDetails('70781052',false));
+  await page.waitForFunction(() => document.querySelector('#detail-overlay')?.classList.contains('open'));
+  await page.waitForTimeout(260);
+  const catalogDetailCompactLandscape=await page.evaluate(()=>{
+    const panel=document.querySelector('#detail-overlay .detail-panel');
+    const art=document.querySelector('#detail-overlay .detail-art');
+    const close=document.querySelector('#detail-overlay .detail-close');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      panel:rect(panel),art:rect(art),close:rect(close),
+      opacity:Number(getComputedStyle(panel).opacity),
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert(catalogDetailCompactLandscape.panel.width>250&&catalogDetailCompactLandscape.panel.right<=811,'card detail must remain readable and inside the compact landscape viewport: '+JSON.stringify(catalogDetailCompactLandscape));
+  assert(catalogDetailCompactLandscape.panel.y>=0&&catalogDetailCompactLandscape.panel.bottom<=384,'card detail panel must remain within the short viewport: '+JSON.stringify(catalogDetailCompactLandscape));
+  assert(catalogDetailCompactLandscape.art.width>=90&&catalogDetailCompactLandscape.art.height>100,'card artwork must remain visible in compact landscape: '+JSON.stringify(catalogDetailCompactLandscape));
+  assert(catalogDetailCompactLandscape.close.width>=44&&catalogDetailCompactLandscape.close.height>=44,'card-detail close control must retain a touch target');
+  assert(catalogDetailCompactLandscape.opacity>=.99&&catalogDetailCompactLandscape.documentWidth<=811,'card-detail overlay must settle without horizontal overflow');
+  await page.screenshot({path:resolve(outputDir,'card-detail-landscape-811x384.png'),fullPage:false});
+  await touchTap('#detail-overlay .detail-close');
+  await page.waitForFunction(() => !document.querySelector('#detail-overlay')?.classList.contains('open'));
+  await touchTap('#editor-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#deck-detail-screen')?.classList.contains('active'));
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(() => window.MTGOrientation?.apply());
+  await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   await page.waitForTimeout(540);
@@ -234,6 +399,27 @@ try {
   assert(libraryLandscapeScroll.lastBottom<=libraryLandscapeScroll.screenBottom+1,'last character tile must remain reachable without a nested scroll area: '+JSON.stringify(libraryLandscapeScroll));
   await page.locator('#character-library-screen').evaluate(el=>{el.scrollTop=0;});
   await page.screenshot({path:resolve(outputDir,'character-library-landscape-811x384.png'),fullPage:false});
+  await touchTap('#character-library-screen [data-library-tab="custom"]');
+  await page.waitForFunction(() => document.querySelector('#character-library-screen [data-library-tab="custom"]')?.classList.contains('active'));
+  const customLibraryCompactLandscape=await page.evaluate(()=>{
+    const screen=document.querySelector('#character-library-screen');
+    const list=screen.querySelector('#library-list');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    return {
+      viewport:{width:innerWidth,height:innerHeight},
+      screen:rect(screen),list:rect(list),
+      itemCount:list.querySelectorAll('.library-item').length,
+      scrollHeight:screen.scrollHeight,clientHeight:screen.clientHeight,
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert.deepEqual(customLibraryCompactLandscape.viewport,{width:811,height:384});
+  assert(customLibraryCompactLandscape.list.width>300&&customLibraryCompactLandscape.list.x>=0&&customLibraryCompactLandscape.list.right<=811,'custom character library must remain within viewport width: '+JSON.stringify(customLibraryCompactLandscape));
+  assert(customLibraryCompactLandscape.documentWidth<=811,'custom character library must not create horizontal page overflow');
+  await page.screenshot({path:resolve(outputDir,'character-library-custom-landscape-811x384.png'),fullPage:false});
+  await touchTap('#character-library-screen [data-library-tab="characters"]');
+  await page.waitForFunction(() => document.querySelector('#character-library-screen [data-library-tab="characters"]')?.classList.contains('active'));
+  await page.locator('#character-library-screen').evaluate(el=>{el.scrollTop=0;});
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(() => window.MTGOrientation?.apply());
   await page.waitForFunction(() => document.querySelector('#app')?.dataset.layoutOrientation === 'portrait');
@@ -1002,7 +1188,7 @@ try {
   assert.equal(detailThemeReport.amoled.close,'rgb(5, 5, 5)');
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, compactSettings, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', homeCompactLandscape, settingsCompactLandscape, aboutCompactLandscape, catalogCompactLandscape, catalogDetailCompactLandscape, customLibraryCompactLandscape, libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, compactSettings, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
 } catch (error) {
   let snapshot = null;
   try {
