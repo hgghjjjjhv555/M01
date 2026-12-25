@@ -65,3 +65,25 @@
   }
   body:has(#app[data-layout-orientation="landscape"]) #toast.show {transform:translate(-50%,0)!important;}
 }
+
+
+@layer app-overrides {
+  @media (max-height:520px) and (orientation:landscape) {
+    body:has(#app[data-layout-orientation="landscape"] #setup-screen.active) #toast {
+      left:12px!important;right:auto!important;top:auto!important;
+      bottom:calc(12px + var(--safe-bottom))!important;width:min(32vw,220px)!important;
+      max-width:min(32vw,220px)!important;transform:translateY(18px)!important;
+    }
+    body:has(#app[data-layout-orientation="landscape"] #setup-screen.active) #toast.show {
+      transform:translateY(0)!important;
+    }
+    body:has(#app[data-layout-orientation="landscape"] #duel-screen.active) #toast {
+      left:132px!important;right:auto!important;top:60px!important;bottom:auto!important;
+      width:min(24vw,220px)!important;max-width:min(24vw,220px)!important;
+      transform:translateY(-18px)!important;text-align:center!important;
+    }
+    body:has(#app[data-layout-orientation="landscape"] #duel-screen.active) #toast.show {
+      transform:translateY(0)!important;
+    }
+  }
+}
