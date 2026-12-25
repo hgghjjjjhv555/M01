@@ -2459,6 +2459,10 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #app .default-profile-avatar circle,#app .default-profile-avatar path{fill:#ffdf4b!important;stroke:none!important;}
   /* Orientation controller owns the layout mode; do not rely on container-query
      orientation alone because the duel screen may be hidden during transitions. */
+  /* Keep both player HUDs close to the real viewport edges in landscape. */
+  #app[data-layout-orientation="landscape"] #duel-screen{
+    padding-left:0!important;padding-right:0!important;
+  }
   #app[data-layout-orientation="landscape"] #duel-screen .duel-shell{
     grid-template-areas:"top top" "stage stage" "me hand"!important;
     grid-template-columns:minmax(160px,24%) minmax(0,1fr)!important;
