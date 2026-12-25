@@ -724,6 +724,16 @@ try {
   assert(Math.abs(libraryGeometry.tileRatio-.65)<.09,'character library tile must keep the 0.65 portrait ratio: '+JSON.stringify(libraryGeometry));
   assert(Math.abs(libraryGeometry.artRatio-1)<.08&&libraryGeometry.artAspectRatio==='1 / 1','character library artwork must remain square: '+JSON.stringify(libraryGeometry));
   assert(libraryGeometry.artBeforeName,'character library name must remain below the artwork');
+  const characterFallbacks=await page.locator('#character-library-screen .library-character-art').evaluateAll(arts=>arts.map(art=>{
+    const avatar=art.querySelector('.default-profile-avatar');
+    return {avatar:!!avatar,svg:!!avatar?.querySelector('svg'),monogram:!!art.querySelector('.character-art-monogram'),
+      background:avatar?getComputedStyle(avatar).backgroundColor:'',
+      fill:avatar?getComputedStyle(avatar.querySelector('circle')).fill:''};
+  }));
+  assert(characterFallbacks.length>0&&characterFallbacks.every(item=>item.avatar&&item.svg&&!item.monogram),
+    'character library must use the shared silhouette when character art is absent: '+JSON.stringify(characterFallbacks.slice(0,5)));
+  assert(characterFallbacks.every(item=>item.background==='rgb(23, 75, 136)'&&item.fill==='rgb(255, 223, 75)'),
+    'character fallback must retain the blue background and yellow silhouette: '+JSON.stringify(characterFallbacks.slice(0,5)));
   await touchTap('#character-library-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
   const nativeDeckSelect = page.locator('#user-deck-select');

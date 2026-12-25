@@ -4056,17 +4056,25 @@ window.addEventListener('orientationchange',()=>{if(currentScreen==='editor')sch
 let deckListRenderKey = '';
 let deckDetailRenderKey = '';
 let libraryRenderKey = '';
+function createDefaultProfileAvatar(){
+ const badge=document.createElement('span');badge.className='default-profile-avatar';badge.setAttribute('aria-hidden','true');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 64 64');svg.setAttribute('role','presentation');
+ const head=document.createElementNS('http://www.w3.org/2000/svg','circle');head.setAttribute('cx','32');head.setAttribute('cy','20');head.setAttribute('r','12');
+ const shoulders=document.createElementNS('http://www.w3.org/2000/svg','path');shoulders.setAttribute('d','M7 60c1.8-14.2 11.2-23 25-23s23.2 8.8 25 23H7z');
+ svg.append(head,shoulders);badge.appendChild(svg);return badge;
+}
 function characterArtSlot(character,className='character-art-slot'){
  const slot=document.createElement('span');slot.className=className;slot.dataset.characterId=String(character?.id??'');slot.setAttribute('aria-hidden','true');
+ const showDefault=()=>slot.replaceChildren(createDefaultProfileAvatar());
  const imageUrl=character?.imageUrl||character?.portraitUrl||character?.image||'';
  if(typeof imageUrl==='string'&&imageUrl.trim()){
-  const img=document.createElement('img');img.src=imageUrl;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>{img.remove();const mark=document.createElement('span');mark.className='character-art-monogram';mark.textContent=character?.initial||'✦';slot.appendChild(mark);};slot.appendChild(img);
- }else{const mark=document.createElement('span');mark.className='character-art-monogram';mark.textContent=character?.initial||'✦';slot.appendChild(mark);}
+  const img=document.createElement('img');img.src=imageUrl;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=showDefault;slot.appendChild(img);
+ }else showDefault();
  return slot;
 }
 function deckAvatarCharacter(deck){const id=deck?.avatarCharacterId??deck?.characterId;return id===null||id===undefined?null:opponents.find(character=>String(character.id)===String(id))||null;}
 function profilePhotoUrl(){try{const value=localStorage.getItem('mtg-avatar');return typeof value==='string'&&value.startsWith('data:image/')?value:'';}catch{return '';}}
-function setDefaultDuelAvatar(avatar){const badge=document.createElement('span');badge.className='default-profile-avatar';badge.setAttribute('aria-hidden','true');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 64 64');svg.setAttribute('role','presentation');const head=document.createElementNS('http://www.w3.org/2000/svg','circle');head.setAttribute('cx','32');head.setAttribute('cy','20');head.setAttribute('r','12');const shoulders=document.createElementNS('http://www.w3.org/2000/svg','path');shoulders.setAttribute('d','M7 60c1.8-14.2 11.2-23 25-23s23.2 8.8 25 23H7z');svg.append(head,shoulders);badge.appendChild(svg);avatar.replaceChildren(badge);avatar.style.backgroundImage='none';}
+function setDefaultDuelAvatar(avatar){avatar.replaceChildren(createDefaultProfileAvatar());avatar.style.backgroundImage='none';}
 function renderDuelAvatar(avatar,character,fallbackLabel,isPlayer=false){if(!avatar)return;avatar.replaceChildren();avatar.dataset.characterId=isPlayer?'':(character?String(character.id):'');avatar.setAttribute('aria-label',isPlayer?'صورة اللاعب':(character?'صورة: '+character.name:fallbackLabel));const imageUrl=isPlayer?profilePhotoUrl():(character?.imageUrl||character?.portraitUrl||character?.image||'');if(typeof imageUrl==='string'&&imageUrl.trim()){const slot=document.createElement('span');slot.className='character-art-slot player-character-art';const image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';image.decoding='async';image.onerror=()=>setDefaultDuelAvatar(avatar);slot.appendChild(image);avatar.appendChild(slot);avatar.style.backgroundImage='none';}else setDefaultDuelAvatar(avatar);}
 function renderPlayerIdentity(){
  const avatar=$('you-avatar');if(!avatar)return;
