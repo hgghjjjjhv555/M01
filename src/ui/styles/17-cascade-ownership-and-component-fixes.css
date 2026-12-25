@@ -215,7 +215,7 @@
   #app #setup-screen .opponent-row .dice-btn:active {background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;}
 
   /* Circular phase control occupies a reserved square lane. */
-  #app #duel-screen .arena-mat .center-strip{min-height:var(--mid,64px)!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+  #app #duel-screen .arena-mat .center-strip{min-height:var(--mid,64px)!important;}
   #app #duel-screen .arena-mat #context-orb,#app #duel-screen .arena-mat .center-strip #context-orb{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;grid-template-rows:15px 1fr!important;gap:2px!important;width:58px!important;min-width:58px!important;max-width:58px!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0 auto!important;padding:3px!important;transform:none!important;box-sizing:border-box!important;border:2px solid var(--surface-border-strong)!important;border-radius:50%!important;background:radial-gradient(circle at 50% 28%,#343a40,#111417 78%)!important;background-image:none!important;color:var(--text-main)!important;box-shadow:0 4px 12px #0009!important;touch-action:manipulation!important;pointer-events:auto!important;}
   #app #duel-screen .arena-mat #context-orb .icon{display:block!important;width:15px!important;height:15px!important;stroke:currentColor!important;transform:scaleX(-1)!important;}
   #app #duel-screen .arena-mat #context-orb-label{display:block!important;max-width:100%!important;font-size:9px!important;line-height:1!important;font-weight:900!important;white-space:nowrap!important;color:inherit!important;text-align:center!important;}
