@@ -2278,6 +2278,17 @@ for (const contract of setupControlOwners) {
   if (legacy.length !== 0 || owner.length !== 1) throw new Error('Setup/control style ownership mismatch: '+contract.selector+' '+contract.property+' legacy='+legacy.length+' owner='+owner.length);
 }
 
+/* button:active filter suppression preserves transform press feedback. */
+const touchFilter = records.filter(item => item.file === 'src/ui/styles/08-touch-and-hit-testing.css' &&
+  item.selector === 'button:active' && item.property === 'filter' && item.value === 'brightness(1.2)' && item.conditions === '');
+const filterOverride = records.filter(item => item.file === 'src/ui/styles/13-setup-layout-and-motion.css' &&
+  item.selector === 'button:active' && item.property === 'filter' && item.value === 'none' && item.conditions === '');
+const pressTransform = records.filter(item => item.file === 'src/ui/styles/11-buttons-and-controls.css' &&
+  item.selector === '.btn:active' && item.property === 'transform' && item.value === 'scale(.975)' && item.conditions === '');
+if (touchFilter.length !== 1 || filterOverride.length !== 1 || pressTransform.length !== 1) {
+  throw new Error('Button press feedback contract changed: touch filter='+touchFilter.length+' filter reset='+filterOverride.length+' transform feedback='+pressTransform.length);
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),

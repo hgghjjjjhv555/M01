@@ -73,6 +73,32 @@ try {
   await page.emulateMedia({ reducedMotion:'no-preference' });
   assert.equal(await screenAnimationName(),'ux-screen-enter','normal motion must restore the canonical screen entry animation');
 
+  // The active filter stays neutral, while the button's scale transition remains visible.
+  await page.evaluate(() => {
+    const button=document.createElement('button');
+    button.id='css-active-feedback-test';
+    button.className='btn';
+    button.textContent='Press QA';
+    button.style.cssText='position:fixed;left:12px;top:12px;z-index:99999;';
+    document.body.appendChild(button);
+  });
+  const feedbackButton=page.locator('#css-active-feedback-test');
+  const feedbackBox=await feedbackButton.boundingBox();
+  assert(feedbackBox,'active feedback fixture must have a visible hit area');
+  await page.mouse.move(feedbackBox.x+feedbackBox.width/2,feedbackBox.y+feedbackBox.height/2);
+  await page.mouse.down();
+  try {
+    await page.waitForTimeout(220);
+    const activeStyle=await feedbackButton.evaluate(element=>{
+      const style=getComputedStyle(element);
+      return {filter:style.filter,scale:new DOMMatrixReadOnly(style.transform).a};
+    });
+    assert.equal(activeStyle.filter,'none','pressed buttons must not receive the legacy brightness filter');
+    assert(activeStyle.scale<1,'pressed buttons must retain the scale feedback');
+  } finally {
+    await page.mouse.up();
+    await feedbackButton.evaluate(element=>element.remove());
+  }
   // Exercise real touchscreen input through group navigation, opening, creation and back.
   await touchTap('#home-screen .home-action[data-go="decks"]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
