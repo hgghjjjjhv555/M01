@@ -1,24 +1,24 @@
 # UI source layout and build contract
 
-## Current verified state and consolidated roadmap — 25 December 2026 (Run #125)
+## Current verified state and consolidated roadmap — 25 December 2026 (Run #171)
 
-> The current application/source baseline is commit ffacf617b10fd3f01956e1150e40f023c510be48, validated by Run #125. The later commits c33c39459ee53907394d99eec60f4e0d938cdf74 and 47989ab43d3c41483a32cd4d3d63b302924dd6a4 update this document only; they do not change application source. CSS measurements come from the Run #124 ownership artifact; no CSS source changed in Run #125. Runs #123–#125 passed all application validation stages, and the documentation-only runs #126–#127 also passed. Historical CSS classifications below are dated snapshots, not current totals.
+> The current application/source baseline is commit 211187047d0641b400ff73bcca394ae5c473ce09, validated by Run #171. This commit consolidates global CSS ownership outside the duel board, removes dominated defaults and retains only four audited contextual CSS differences. The CSS ownership artifact from Run #171 is the current metrics source. The earlier Run #104/Run #112/Run #115/Run #124 snapshots and Runs #123–#127 remain historical validation evidence, not current totals.
 
 ### Repository and branch baseline
 
 - Repository: hgghjjjjhv555/M01. Active work branch: ui/group-editor-and-duel-polish.
-- Latest application/source commit validated: ffacf617b10fd3f01956e1150e40f023c510be48 (Run #125). Documentation-only follow-ups: c33c39459ee53907394d99eec60f4e0d938cdf74 and 47989ab43d3c41483a32cd4d3d63b302924dd6a4. The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d.
+- Latest application/source commit validated: 211187047d0641b400ff73bcca394ae5c473ce09 (Run #171). The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d.
 - No merge, branch deletion, or change to main has been performed. No pull request is open. Keep this branch as the working source until a separate integration proposal is requested and explicitly approved.
-- Latest application validation: GitHub Actions Run #125, commit ffacf617b10f, success. Run URL: https://github.com/hgghjjjjhv555/M01/actions/runs/51706338744. Documentation-only Run #126 and Run #127 also passed all workflow stages.
-- Runs #123, #124 and #125 all passed build equality, all CSS parsing, CSS ownership audit, and Chromium portrait/landscape. The nine screenshot files from #124 and #125 were compared pixel-for-pixel; all nine are identical.
+- Latest application validation: GitHub Actions Run #171, commit 211187047d06, success. Run URL: https://github.com/hgghjjjjhv555/M01/actions/runs/51801108493. Build equality, all 23 CSS parses, CSS ownership audit, and Chromium portrait/landscape passed.
+- Run #171 passed build equality, all CSS parsing, CSS ownership audit, and Chromium portrait/landscape. Its duel portrait and landscape screenshots are pixel-identical to Run #170; both card-detail screenshots are also pixel-identical.
 
 ### What the branch contains
 
-The project still has one modular source system and one generated standalone delivery file. The manifest registers 22 ordered CSS assets and 11 ordered JavaScript assets (33 inline assets in the standalone output). The template, manifest, source files and builder are the source of truth; do not edit the standalone HTML by hand.
+The project still has one modular source system and one generated standalone delivery file. The manifest registers 23 ordered CSS assets and 11 ordered JavaScript assets (34 inline assets in the standalone output). The template, manifest, source files and builder are the source of truth; do not edit the standalone HTML by hand.
 
 - Template: src/ui/index.template.html.
 - Asset order: src/ui/manifest.json. Do not alphabetize it; CSS cascade order and JavaScript initialization order are behaviorally significant.
-- CSS sources: src/ui/styles/00 through 21.
+- CSS sources: src/ui/styles/00 through 22.
 - JavaScript sources: src/ui/scripts/00 through 10.
 - Builder/checker: tools/build-ui.mjs. Use node tools/build-ui.mjs to rebuild and node tools/build-ui.mjs --check to verify byte-for-byte output.
 - Standalone deliverable: MTG-ENDLESS-v13-UX-v14-Final.html.
@@ -26,7 +26,7 @@ The project still has one modular source system and one generated standalone del
 
 ### Functional reliability and persisted group data
 
-The latest functional hardening was implemented directly on this branch; the generated HTML was synchronized with the modular sources and is verified by Run #125.
+The latest functional hardening was implemented directly on this branch; the generated HTML is synchronized with the modular sources and is verified by Run #171.
 
 - saveState now reports a local-storage write failure instead of failing silently. Critical group operations do not report success after a rejected write.
 - Group creation and rename roll back their in-memory changes when persistence fails. Bulk group deletion also restores the previous groups, custom-character links, active group and selection state when storage rejects the write.
@@ -39,31 +39,33 @@ The latest functional hardening was implemented directly on this branch; the gen
 
 ### Current CSS ownership map and verified metrics
 
-CSS source is unchanged from the zero-repeat audit validated in Run #115 and re-reported by Run #124. The Run #124 artifact reports:
+CSS source and ownership metrics are verified by Run #171. The Run #171 artifact reports:
 
 | Measure | Current value |
 |---|---:|
-| Stylesheets | 22 |
-| Total CSS characters | 223,626 |
-| CSS rules | 1,634 |
-| Selector-expanded declarations | 7,125 |
-| Important declarations | 3,179 |
+| Stylesheets | 23 |
+| Total CSS characters | 220,657 |
+| CSS rules | 1,617 |
+| Selector-expanded declarations | 7,070 |
+| Important declarations | 3,225 |
 | Unlayered rules | 0 |
-| Selector/property groups | 7,057 |
-| Conflict groups | 65 |
+| Selector/property groups | 7,066 |
+| Conflict groups | 4 |
 | Exact repeated groups | 0 |
 
 - CSS00 declares cascade layers. CSS01–CSS13 provide foundation, responsive layout, controls, navigation, setup, touch and presentation rules.
-- CSS14 (14-legacy-consolidated-overrides.css) remains the largest legacy override file; it is not retired. Run #124 reports 64,691 characters, 394 rules, 1,761 selector-expanded declarations and 966 important declarations. Three contextual conflicts remain:
-  1. .catalog-filter-drawer max-height: base 27cqh versus CSS14 45cqh !important.
-  2. .catalog-advanced-filters grid-template-columns: fixed five-column base versus CSS14 responsive auto-fit columns.
-  3. .deck-card-thumb img object-fit: base cover versus CSS14 contain !important.
-  Preserve these differences unless the actual design intent changes; do not remove them just to make the conflict counter smaller.
+- CSS14 (14-legacy-consolidated-overrides.css) remains the largest legacy override file; it is not retired. Run #171 reports 64,579 characters, 394 rules, 1,756 declarations and 962 important declarations. Four contextual differences remain and are explicitly whitelisted by the ownership test:
+  1. .catalog-card>b display: block versus -webkit-box, retaining the WebKit line-clamp fallback.
+  2. .catalog-filter-drawer max-height: base 27cqh versus CSS14 45cqh !important.
+  3. .catalog-advanced-filters grid-template-columns: fixed five-column base versus CSS14 responsive auto-fit columns.
+  4. .deck-card-thumb img object-fit: base cover versus CSS14 contain !important.
+  Preserve these differences unless the actual design intent changes; do not remove them merely to force a zero-conflict report.
 - CSS15 reports 16,007 characters, 56 rules and 435 selector-expanded declarations (all important). CSS16 reports 3,255 characters, 19 rules and 68 important declarations. CSS17 remains the canonical owner for the shared switch/music and theme ownership fixes.
 - CSS18 owns the game-settings/exit-dialog surfaces, rows, actions, selects and volume presentation; Run #124 reports 12,001 characters, 58 rules and 277 selector-expanded declarations. CSS17 retains switch/music-control geometry.
 - CSS19 owns the card-detail overlay and touch-sized close control. CSS20 owns compact-landscape setup character-rail/toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers; Run #124 reports 9,833 characters, 57 rules and 220 selector-expanded declarations.
-- The final repeated app-visibility declaration was removed in Run #115. The CSS ownership test now requires zero exact-repeat groups. The remaining 65 conflict groups are audit overlaps (often intentional layer, theme or responsive differences), not a count of confirmed defects.
-- The historical 73-conflict/70-exact-repeat register from Run #104 is retained below as a frozen historical snapshot. The Run #112 snapshot later showed 65/31; Run #115 superseded it with 65/0. Do not quote the older counts as current.
+- The CSS ownership audit now requires zero exact-repeat groups and explicitly whitelists the four contextual differences above. Run #171 reduced the conflict count from 41 to 4 without changing CSS05 duel-board geometry or CSS17 duel presentation ownership.
+- CSS03 owns root theme tokens and icon-button theme geometry; CSS06 owns global icon dimensions; CSS08 owns button focus and touch hit-area defaults; CSS13 owns button spacing, active-filter neutrality and filter-trigger layout; CSS22 owns the character-library scroll handoff. These ownership assertions now guard against regression.
+- Historical Run #104/Run #112/Run #115/Run #124 measurements and registers remain below as dated snapshots. Do not quote their older conflict totals as current.
 
 ### Validation history after Run #115 — functional and navigation hardening
 
@@ -78,6 +80,7 @@ The intermediate failed runs are retained here so that the validation record exp
 - Run #123 (commit 4fbbb5bf): passed all workflow stages after the navigation fix and complete standalone synchronization.
 - Run #124 (commit 77c880d5): passed all stages after adding rollback for the remaining high-impact deck-edit/storage-failure paths.
 - Run #125 (commit ffacf617): passed all stages after correcting the active-deck selector and deck-tile behavior when a storage write is rejected.
+- Run #171 (commit 21118704): passed all stages after consolidating global icon, theme-token, button, screen-scroll and character-library CSS ownership outside the duel board. The audit reports four intentional conflict groups and zero exact repeats. Duel portrait/landscape and card-detail portrait/landscape screenshots are pixel-identical to Run #170.
 
 
 ### CSS14/CSS15 work completed in this pass
@@ -283,9 +286,9 @@ This classification is a source/layer/context review, not a claim that every ent
 
 ### Completed, remaining and not-yet-proven
 
-Completed with current-source and passing-run evidence: 22 CSS/11 JS modular source layout; ordered standalone builder; CSS ownership migrations through CSS21; read-only serialized CI; immutable action pins; zero exact-repeat CSS groups; three intentional contextual CSS14 overrides retained; CSS18 settings-dialog ownership; CSS21 custom-select ownership; CSS15/CSS16 avatar/theme ownership; CSS14 screen animation as the sole active-screen owner with reduced-motion coverage; neutral button press-filter behavior and transform feedback; safe group create/rename/delete behavior; YDK and JSON import/export round trips; invalid JSON import preservation; browser reload persistence; route-history normalization after reload; rollback of selected deck/catalogue/library changes when local persistence fails; 89 internal self-tests; Run #125 full build/parse/ownership/Chromium pass; nine screenshots pixel-identical between Runs #124 and #125.
+Completed with current-source and passing-run evidence: 23 CSS/11 JS modular source layout; ordered standalone builder; CSS ownership migrations through CSS21; read-only serialized CI; immutable action pins; zero exact-repeat CSS groups; four intentional contextual differences retained; global theme/icon/button/filter-trigger/character-library ownership consolidated outside the duel board; CSS18 settings-dialog ownership; CSS21 custom-select ownership; CSS15/CSS16 avatar/theme ownership; CSS14 screen animation as the sole active-screen owner with reduced-motion coverage; neutral button press-filter behavior and transform feedback; safe group create/rename/delete behavior; YDK and JSON import/export round trips; invalid JSON import preservation; browser reload persistence; route-history normalization after reload; rollback of selected deck/catalogue/library changes when local persistence fails; 89 internal self-tests; Run #171 full build/parse/ownership/Chromium pass; four remaining contextual CSS differences; duel portrait/landscape and card-detail portrait/landscape screenshots pixel-identical between Runs #170 and #171.
 
-Still remaining: physical Android QA; process-kill/restart and interrupted-write verification on the actual target device; broader import compatibility/fuzz testing; decide on package manifest/lockfile; verify locally packaged character/card artwork; resolve product/game identity and the active card-data provider; continue CSS14 only where an explicit owner/test justifies a small change.
+Still remaining: physical Android QA; process-kill/restart and interrupted-write verification on the actual target device; broader import compatibility/fuzz testing; decide on package manifest/lockfile; verify locally packaged character/card artwork; resolve product/game identity and the active card-data provider; preserve the four documented CSS contextual differences unless a concrete regression justifies changing them.
 
 Not established: full Yu-Gi-Oh or MTG rules/effects implementation, AI, multiplayer/network services, full offline resource packaging, Android physical-device correctness, exhaustive deck/library file compatibility, or final product readiness.
 
@@ -296,12 +299,12 @@ Not established: full Yu-Gi-Oh or MTG rules/effects implementation, AI, multipla
 3. **Close the reproducibility gap.** Decide whether repository tooling should have a minimal package.json/package-lock.json; keep the app itself dependency-free and preserve read-only CI.
 4. **Settle the game/resource identity before offline packaging.** Confirm whether the delivered product is Yu-Gi-Oh or MTG, make the active provider and card schema consistent with that decision, and inventory the real local card and character artwork. Do not present the current fallback/demo database as a complete offline catalogue.
 5. **Define the actual duel/runtime boundary.** Select the intended rules/effects engine, then test real card/duel paths before claiming AI, full gameplay or multiplayer support.
-6. **Continue CSS14 only with evidence.** Preserve the three contextual differences and existing fallback/touch/accessibility contracts. Do not pursue a zero-conflict report as a goal.
+6. **Preserve the remaining four CSS contextual differences.** They are documented and whitelisted; change them only when a real UI regression is demonstrated. Keep duel-board geometry and touch/accessibility contracts protected.
 7. **Keep main unchanged.** Prepare an integration proposal only after device validation and only when explicitly requested. Do not merge without approval.
 
 ### Scope of this documentation update
 
-This revision records the validated state through Run #125: the Run #115 zero-exact-repeat CSS audit; functional storage-failure rollback; YDK and JSON import/export round trips; invalid-library preservation; reload persistence and route-history normalization; 89 internal self-tests; Runs #123–#125 passing full validation; and pixel-identical screenshots between Runs #124 and #125. Failed intermediate runs #116–#122 and their causes are documented in the current validation section. The r10–r30, Run #104 and Run #112 registers remain historical evidence. UI-ARCHITECTURE.md remains the single maintained UI architecture, validation history and roadmap reference; UI-CONSOLIDATION-PLAN.md remains deleted.
+This revision records the validated state through Run #171: global CSS ownership consolidation outside the duel board; reduction from 41 conflict groups to four documented contextual differences; zero exact repeated groups; synchronized standalone HTML; and a full build/parse/ownership/Chromium pass. Duel and card-detail screenshots are pixel-identical between Runs #170 and #171. The functional storage/import/export/reload work and historical failed-run records remain documented below. The r10–r30, Run #104 and Run #112 registers remain historical evidence. UI-ARCHITECTURE.md remains the single maintained UI architecture, validation history and roadmap reference; UI-CONSOLIDATION-PLAN.md remains deleted.
 
 ## Purpose
 
