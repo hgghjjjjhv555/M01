@@ -393,7 +393,7 @@ try {
   assert.deepEqual(libraryCompactLandscape.viewport,{width:811,height:384});
   assert.equal(libraryCompactLandscape.screenOverflowY,'auto','character library screen must own vertical scrolling');
   assert.equal(libraryCompactLandscape.listOverflowY,'visible','character library list must not create a competing nested scroller');
-  assert(libraryCompactLandscape.columns>=3,'character library must keep a usable multi-column grid at 811×384: '+JSON.stringify(libraryCompactLandscape));
+  assert.equal(libraryCompactLandscape.columns,5,'compact landscape character library must use five readable portrait columns: '+JSON.stringify(libraryCompactLandscape));
   assert(libraryCompactLandscape.itemCount>0&&libraryCompactLandscape.contentHeight>libraryCompactLandscape.clientHeight,'character library must contain scrollable groups in compact landscape: '+JSON.stringify(libraryCompactLandscape));
   assert(libraryCompactLandscape.maxItemRight<=libraryCompactLandscape.screen.right+1,'character tiles must remain inside the screen width: '+JSON.stringify(libraryCompactLandscape));
   assert(libraryCompactLandscape.documentWidth<=811,'character library must not create horizontal page overflow: '+JSON.stringify(libraryCompactLandscape));
@@ -446,6 +446,7 @@ try {
     return {
       viewport:{width:innerWidth,height:innerHeight},
       screen:screenBox,list:rect(list),tile:rect(tile),
+      columns:getComputedStyle(list).gridTemplateColumns.split(' ').length,
       itemCount:list.querySelectorAll('.library-item[data-deck-id]').length,
       tileText:tile.textContent,
       emptyVisible:!!list.querySelector('.deck-empty'),
@@ -454,9 +455,10 @@ try {
     };
   });
   assert.deepEqual(customLibraryPopulatedLandscape.viewport,{width:811,height:384});
+  assert.equal(customLibraryPopulatedLandscape.columns,5,'custom library must share the five-column compact grid');
   assert.equal(customLibraryPopulatedLandscape.itemCount,1,'creating a custom character deck must add one library tile');
   assert(customLibraryPopulatedLandscape.tileText.includes('Chromium Character QA'),'custom library tile must display the saved name');
-  assert(customLibraryPopulatedLandscape.tile.width>=180&&customLibraryPopulatedLandscape.tile.height>=56,'custom library tile must remain readable at compact landscape size: '+JSON.stringify(customLibraryPopulatedLandscape));
+  assert(customLibraryPopulatedLandscape.tile.width>=120&&customLibraryPopulatedLandscape.tile.height>=120&&customLibraryPopulatedLandscape.tile.height<=280,'custom library tile must retain portrait artwork while fitting compact landscape: '+JSON.stringify(customLibraryPopulatedLandscape));
   assert(customLibraryPopulatedLandscape.tile.x>=0&&customLibraryPopulatedLandscape.tile.right<=811&&customLibraryPopulatedLandscape.tile.y>=0&&customLibraryPopulatedLandscape.tile.bottom<=384,'custom library tile must remain inside the viewport: '+JSON.stringify(customLibraryPopulatedLandscape));
   assert(!customLibraryPopulatedLandscape.emptyVisible,'saved custom character deck must replace the empty state');
   assert(customLibraryPopulatedLandscape.documentWidth<=811,'populated custom library must not create horizontal page overflow');

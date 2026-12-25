@@ -798,3 +798,10 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
  #app #duel-screen .duel-bottom {;;}
 }
 }
+
+@layer app-overrides {
+/* Five columns preserve portrait cards in compact landscape without the cramped six-column variant. */
+@media (orientation:landscape) and (max-height:520px) {
+  #app #character-library-screen .library-list { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+}
+}
