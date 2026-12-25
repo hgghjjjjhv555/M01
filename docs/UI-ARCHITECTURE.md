@@ -636,3 +636,53 @@ Commit `c36839d14f89b1738cccef6ca63e41731b04a56e` removed 20 exact duplicate dec
 Run `51643941395` passed every workflow step, including all CSS ownership assertions and Chromium portrait/landscape. The report now shows 22 stylesheets, 233,189 characters, 1,672 rules, 7,526 declarations, 3,412 important declarations, zero unlayered rules, 235 conflicting selector/property groups and 211 exact repeated groups. CSS14 is 69,470 characters, 409 rules, 1,960 declarations and 1,085 important declarations, with 135 conflict groups and 68 exact-repeat groups.
 
 Compared with r29, r30 removed 504 characters and 20 declarations from CSS14, and reduced total exact repeated groups by 20; conflict groups were unchanged because this pass only removed identical values. The generated standalone HTML was rebuilt and verified by the workflow.
+
+
+## Validation record — 25 December 2026 (r31–r32)
+
+### Compact landscape expansion — 811×384
+
+Runs 51805677478 through 51808223782 expanded the Chromium touchscreen smoke suite from the previously validated duel/deck screens to cover the lobby, global settings, About page, full card catalogue, advanced filters, card details, and both tabs of the character library at 811×384.
+
+The intermediate failures are retained because they distinguish test assumptions from confirmed UI defects:
+
+- Run #180 (08aafab3) initially required the lobby settings button to measure exactly 44 CSS pixels. Chromium returned 43.997px because of subpixel transform rounding; the button was not undersized in its authored CSS. Run #181 (87cf4728) changed the lower bound to 43.5px.
+- Run #181 then exposed an incorrect settings-scroll assertion. The screen #settings-screen, not its .screen-scroll child, owns vertical scrolling. The child intentionally remains overflow:visible and grows to the full 960px content height. Run #182 (6ec4a7b8) now asserts the correct owner and verifies that the music-volume row is reachable at the bottom of the screen scroll.
+- Run #182 exposed another test-target mistake: the five native .advanced-select elements are intentionally clipped/hidden to 1px because the application renders custom listbox triggers on top of them. The test was changed to measure the visible .custom-select-shell.is-advanced-select .custom-select-trigger controls instead of treating the hidden source selects as visible controls.
+- Runs #183–#186 progressively tuned the compact catalogue filter drawer. The first 20dvh height did not contain the 44px custom triggers; 26dvh and then 28dvh still left the last control partially beyond the drawer. At 28.5dvh, all five visible triggers fit within the drawer tolerance, at least 50px remains for the results region, and the 62px selection bar remains inside the viewport. Run #186's remaining failure was a missing arrow function in the test expression (width => width <= 1.1), not an application failure.
+- Run #187 reached the two-step back-navigation sequence and timed out because the test issued the second back tap inside the application's 520ms repeated-navigation guard. The guard was kept intact; the test now waits 540ms before the next back action.
+- Run #188 (dd660402) passed the expanded smoke suite. It verifies the lobby's three primary actions, settings scrolling, About return action, filter drawer, card detail overlay and close target, deck screens, duel, ordinary-tap action sheet and in-duel settings.
+
+### Custom character-library card regression and repair
+
+Run #189 (d2aca09d) added an actual user-interface flow that creates a custom character-deck copy, rather than testing only the empty tab. This exposed a real compact-landscape defect: with three columns, a custom library tile measured approximately 254×391px in an 811×384 viewport. The card extended below the screen, so the name and metadata were not visible without scrolling.
+
+The first five-column implementation in Run #190 (d6506be4) produced the required geometry but temporarily added a fifth CSS ownership conflict by appending a competing rule at the end of CSS14. The ownership audit correctly rejected that duplicate, before Chromium ran. No audit exception was added.
+
+Run #191 (7bd56931) contains the final implementation. The five-column value is integrated into the existing landscape/short-height responsive owner in CSS14, and the later wide-screen three-column rule is scoped so it does not override the compact-landscape layout. The deck-manager preset grid retains its independent three-column rule.
+
+The successful Chromium report and screenshots establish these exact results:
+
+- Character library: 41 character entries, five columns, screen is the vertical scroll owner, no horizontal page overflow. Content height is 2,347px at a 384px client height; the last row remains reachable by scrolling.
+- Custom library empty state: the explicit empty-state message remains visible before any custom character deck is created.
+- Custom library populated state: creating Chromium Character QA through the visible button and save dialog produces exactly one library tile. At 811×384 the tile measures 148.06×227.78px, from y=118 to y=345.78, and remains fully inside the viewport. Its character artwork, saved name and deck metadata are visible; the empty-state message disappears.
+- Catalogue filters: the drawer measures about 109.44px high; all five custom triggers measure about 149×44px and fit inside it. The result area retains 50px, and the 62px selection bar ends at approximately y=381.44, inside the 384px viewport.
+- Card details: panel width about 373px, artwork 100×145.75px, and close control 44×44px; all remain inside the viewport.
+- Lobby: all three primary buttons measure about 221×56px and remain inside the viewport; no horizontal overflow.
+- Settings: the screen itself owns scrolling (972px scroll height / 384px client height); the audio controls are reachable at the bottom.
+- The About page return action, the 45-tile deck manager, deck detail, duel board, two 56px action-sheet choices, and the scrollable in-duel settings modal also pass.
+
+### r31–r32 final CSS audit snapshot
+
+Run #191 passed every workflow step: standalone HTML byte-for-byte verification, all 23 CSS parses, CSS ownership/repeated-declaration audit, Chromium portrait/landscape tests, and artifact upload.
+
+The css-ownership-report.json artifact reports:
+
+- 23 stylesheets; 221,444 total characters; 1,620 rules; 7,074 declarations (3,229 important declarations).
+- Zero unlayered rules.
+- Four conflicting selector/property groups and zero exact repeated groups. The four retained groups are the previously classified contextual/fallback or responsive pairs; the compact library change did not add a new conflict.
+- CSS14: 65,329 characters, 397 rules, 1,760 declarations and 966 important declarations.
+
+The expanded tests use Playwright Chromium with mobile/touch emulation. They are not a physical Android device test. Hardware scrolling, native touch-and-hold, device rotation, and persistence after a real app restart remain to be checked on an Android device.
+
+The active branch remains ui/group-editor-and-duel-polish at 7bd56931b89c3854e0692071e498f5cbce937319. main remains 62401e3fc66746d013bb882c9df48ef0c519634d; no merge or pull request was performed.
