@@ -1568,6 +1568,27 @@ for (const contract of css05SplitSharedRuleOwners) {
 }
 
 
+const duelAvatarStyleContracts = [
+  {selector:'.player-hud .player-avatar',property:'width',value:'30px'},
+  {selector:'.player-hud .player-avatar',property:'height',value:'30px'},
+  {selector:'.player-hud .player-avatar',property:'border-radius',value:'9px'},
+  {selector:'.player-hud .player-avatar',property:'border',value:'2px solid var(--c)'},
+  {selector:'.player-hud .player-avatar',property:'font-weight',value:'800'},
+  {selector:'.own-hud .player-avatar',property:'width',value:'30px'},
+  {selector:'.own-hud .player-avatar',property:'height',value:'30px'},
+  {selector:'.own-hud .player-avatar',property:'border-radius',value:'9px'},
+  {selector:'.own-hud .player-avatar',property:'border',value:'2px solid var(--c)'},
+  {selector:'.own-hud .player-avatar',property:'font-weight',value:'800'}
+];
+for(const contract of duelAvatarStyleContracts){
+  const owner=records.filter(item=>item.file==='src/ui/styles/05-duel-board.css'&&item.selector===contract.selector&&
+    item.property===contract.property&&item.conditions===''&&item.layer==='board'&&!item.important&&item.value===contract.value);
+  const unscoped=records.filter(item=>item.file==='src/ui/styles/05-duel-board.css'&&item.selector==='.player-avatar'&&
+    item.property===contract.property&&item.conditions==='');
+  if(owner.length!==1||unscoped.length!==0)throw new Error('CSS05 must own only HUD-scoped avatar '+contract.selector+' '+contract.property+
+    ': scoped='+owner.length+' unscoped='+unscoped.length);
+}
+
 /* Focused ownership contracts for the final CSS cascade audit. */
 const opponentAvatarSelector = '#app #duel-screen .duel-top .player-hud.opponent .player-avatar';
 for (const property of ['width','min-width','height','min-height']) {
@@ -1657,6 +1678,14 @@ for(const contract of boardGridPlacements){
 }
 
 /* Single-owner assertions for shared setup/control alignment values. */
+const setupGridColumnOwner = records.filter(item=>item.file==='src/ui/styles/13-setup-layout-and-motion.css'&&
+  item.selector==='.setup-bottom'&&item.property==='grid-template-columns'&&item.conditions===''&&
+  item.layer==='app-overrides'&&item.important===false&&
+  item.value==='minmax(0, 1fr) minmax(184px, auto) minmax(0, 1fr)');
+const setupGridLegacy = records.filter(item=>item.file==='src/ui/styles/01-foundation-and-components.css'&&
+  item.selector==='.setup-bottom'&&item.property==='grid-template-columns'&&item.conditions==='');
+if(setupGridColumnOwner.length!==1||setupGridLegacy.length!==0)throw new Error('CSS13 must be sole owner of the setup grid columns: owner='+setupGridColumnOwner.length+' legacy='+setupGridLegacy.length);
+
 const setupControlOwners = [
   {selector:'.setup-bottom',property:'align-items',value:'center',owner:'src/ui/styles/01-foundation-and-components.css'},
   {selector:'.lp-options',property:'justify-content',value:'center',owner:'src/ui/styles/01-foundation-and-components.css'},

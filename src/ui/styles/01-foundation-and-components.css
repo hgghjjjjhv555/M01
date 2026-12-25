@@ -228,7 +228,7 @@ body{min-height:100dvh;background:radial-gradient(ellipse at 50% 44%,#18202a 0%,
 .character-portrait{width:40px;height:40px;font-size:13px;}
 .character-name{font-size:9px;}
 .character-deck{font-size:7px;}
-.setup-bottom{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(190px,1fr);align-items:center;gap:10px;}
+.setup-bottom{display:grid;align-items:center;gap:10px;}
 .lp-panel{padding:9px 12px;min-height:58px;border-radius:15px;align-items:center;gap:10px;}
 .lp-panel{display:block;text-align:center;}
 .lp-options{gap:6px;}
