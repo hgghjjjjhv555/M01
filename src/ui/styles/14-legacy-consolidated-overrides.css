@@ -430,9 +430,9 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 
 /* Compact landscape catalogue: keep the advanced filters scrollable without pushing results and the save bar off-screen. */
 @media (orientation:landscape) and (max-height:520px) {
-  #app[data-layout-orientation="landscape"] #editor-screen .catalog-page-shell { gap:3px !important; }
+  #app[data-layout-orientation="landscape"] #editor-screen .catalog-page-shell { gap:1px !important; }
   #app[data-layout-orientation="landscape"] #editor-screen #catalog-filter-drawer {
-    max-height:20dvh !important;
+    max-height:26dvh !important;
     overflow-y:auto !important;
   }
   #app[data-layout-orientation="landscape"] #editor-screen .catalog-results-scroll { min-height:50px !important; }
