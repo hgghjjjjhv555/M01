@@ -1501,8 +1501,8 @@ for (const contract of sameFileDuplicateCleanupContracts) {
 const css05SameFileCascadeOwners = [
   {selector:'.arena-mat',property:'--cw',conditions:'',value:'calc(var(--ch) * 59 / 86)'},
   {selector:'.arena-mat',property:'--ch',conditions:'',value:'min(calc((100cqh - 7 * var(--g) - var(--mid,42px)) / 4),calc((100cqw - 10 * var(--g)) / 7))'},
-  {selector:'.arena-mat',property:'grid-template-columns',conditions:'',value:'repeat(7,var(--ch))'},
-  {selector:'.zone-row',property:'grid-template-columns',conditions:'',value:'repeat(5,var(--ch))'},
+  {selector:'.arena-mat',property:'grid-template-columns',conditions:'',value:'repeat(9,var(--cw))'},
+  {selector:'.zone-row',property:'grid-template-columns',conditions:'',value:'repeat(5,var(--cw))'},
   {selector:'.duel-shell',property:'grid-template-columns',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',value:'150px minmax(0,1fr)'}
 ];
 for (const contract of css05SameFileCascadeOwners) {
