@@ -1853,6 +1853,16 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 #editor-screen .catalog-end-note { pointer-events:none; }
 #editor-screen .catalog-card { touch-action:manipulation; }
 
+/* Compact landscape catalogue: keep the advanced filters scrollable without pushing results and the save bar off-screen. */
+@media (orientation:landscape) and (max-height:520px) {
+  #app[data-layout-orientation="landscape"] #editor-screen .catalog-page-shell { gap:3px !important; }
+  #app[data-layout-orientation="landscape"] #editor-screen #catalog-filter-drawer {
+    max-height:20dvh !important;
+    overflow-y:auto !important;
+  }
+  #app[data-layout-orientation="landscape"] #editor-screen .catalog-results-scroll { min-height:50px !important; }
+}
+
 /* Smaller, more deliberate duel setup blocks. */
 #setup-screen .opponent-panel { min-height:0 !important; padding:5px 0 2px !important; border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 #setup-screen .opponent-head { margin:0 2px 5px; }

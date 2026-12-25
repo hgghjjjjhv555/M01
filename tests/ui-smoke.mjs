@@ -244,8 +244,9 @@ try {
       drawerOverflowY:getComputedStyle(drawer).overflowY,
       drawerScrollHeight:drawer.scrollHeight,
       drawerClientHeight:drawer.clientHeight,
-      selectCount:drawer.querySelectorAll('.advanced-select').length,
-      selectBoxes:[...drawer.querySelectorAll('.advanced-select')].map(rect),
+      selectCount:drawer.querySelectorAll('.custom-select-shell.is-advanced-select').length,
+      selectBoxes:[...drawer.querySelectorAll('.custom-select-shell.is-advanced-select')].map(shell=>rect(shell.querySelector('.custom-select-trigger'))),
+      nativeSourceWidths:[...drawer.querySelectorAll('select.advanced-select')].map(select=>select.getBoundingClientRect().width),
       resultColumns:getComputedStyle(document.querySelector('#catalog-grid')).gridTemplateColumns.split(' ').length,
       mountedCards:document.querySelectorAll('#catalog-grid .catalog-card').length,
       documentWidth:document.documentElement.scrollWidth
@@ -255,10 +256,12 @@ try {
   assert.equal(await page.locator('#catalog-filter-drawer').evaluate(el=>el.classList.contains('open')),true);
   assert(catalogCompactLandscape.head.bottom<=catalogCompactLandscape.search.y+2&&catalogCompactLandscape.search.bottom<=catalogCompactLandscape.tabs.y+2,'catalog header and search must keep separate rows: '+JSON.stringify(catalogCompactLandscape));
   assert(catalogCompactLandscape.drawer.width>300&&catalogCompactLandscape.drawer.x>=0&&catalogCompactLandscape.drawer.right<=811,'catalog filter drawer must remain within screen width: '+JSON.stringify(catalogCompactLandscape));
-  assert(catalogCompactLandscape.drawer.height>0&&catalogCompactLandscape.drawer.height<=184,'catalog filter drawer must respect its compact-height budget: '+JSON.stringify(catalogCompactLandscape));
-  assert.equal(catalogCompactLandscape.selectCount,5,'all five advanced filter controls must remain present');
-  assert(catalogCompactLandscape.selectBoxes.every(box=>box.width>=80&&box.x>=0&&box.right<=811&&box.y>=catalogCompactLandscape.drawer.y-1&&box.bottom<=catalogCompactLandscape.drawer.bottom+1),'advanced filter selects must fit within the drawer: '+JSON.stringify(catalogCompactLandscape));
-  assert(catalogCompactLandscape.results.height>=35&&catalogCompactLandscape.results.y>=catalogCompactLandscape.drawer.bottom-1,'catalog result area must retain visible space below the filter drawer: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.drawer.height>0&&catalogCompactLandscape.drawer.height<=80,'compact landscape filter drawer must fit its 20dvh budget: '+JSON.stringify(catalogCompactLandscape));
+  assert.equal(catalogCompactLandscape.drawerOverflowY,'auto','advanced filters must remain internally scrollable');
+  assert.equal(catalogCompactLandscape.selectCount,5,'all five visible custom filter controls must remain present');
+  assert(catalogCompactLandscape.selectBoxes.every(box=>box.width>=100&&box.height>=38&&box.x>=0&&box.right<=811&&box.y>=catalogCompactLandscape.drawer.y-1&&box.bottom<=catalogCompactLandscape.drawer.bottom+1),'visible custom filter triggers must fit within the drawer: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.nativeSourceWidths.every(width<=1.1),'the original native selects should remain visually hidden behind custom triggers: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.results.height>=50&&catalogCompactLandscape.results.y>=catalogCompactLandscape.drawer.bottom-1,'catalog result area must retain visible space below the filter drawer: '+JSON.stringify(catalogCompactLandscape));
   assert(catalogCompactLandscape.resultColumns>=4,'catalog cards must retain a multi-column grid in compact landscape: '+JSON.stringify(catalogCompactLandscape));
   assert(catalogCompactLandscape.footer.height>0&&catalogCompactLandscape.footer.bottom<=384+1,'catalog selection bar must remain visible at the bottom of the viewport');
   assert(catalogCompactLandscape.documentWidth<=811,'catalog page must not create horizontal page overflow');
