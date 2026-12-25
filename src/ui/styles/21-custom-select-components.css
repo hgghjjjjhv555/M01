@@ -12,13 +12,9 @@
 #app .custom-select-option[aria-selected="true"] { background:#f1f3f4 !important; color:#111315 !important; }
 }
 
-@layer app-overrides {
-body:has(#app[data-theme="dark"]) .custom-select-menu { background:#17191b !important; color:#f2f3f4 !important; border-color:#555d63 !important; }
-}
 
-@layer app-overrides {
-body:has(#app[data-theme="amoled"]) .custom-select-menu { background:#000 !important; color:#f5f5f5 !important; border-color:#383838 !important; }
-}
+
+
 
 @layer app-overrides {
 html[data-theme="dark"] .custom-select-menu,
@@ -161,9 +157,7 @@ html[data-theme="amoled"] .custom-select-option[aria-selected="true"] { backgrou
 #app[data-theme="amoled"] .custom-select-option[aria-selected="true"] { background:#f5f5f5; color:#000; }
 }
 
-@layer app-overrides {
-#settings-screen .setting-row .custom-select-shell { flex:0 0 min(48%,170px); }
-}
+
 
 @layer app-overrides {
 #deck-detail-screen .target-select-label .custom-select-shell { width:min(120px,40vw); }

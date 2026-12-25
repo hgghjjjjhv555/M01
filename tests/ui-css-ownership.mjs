@@ -2056,6 +2056,27 @@ for (const property of obsoleteBackButtonIconDeclarations) {
   if(css15Count!==0 || css14OwnerCount!==1)throw new Error('Back-button icon cascade owner mismatch for '+property+': CSS15='+css15Count+' CSS14 base owner='+css14OwnerCount);
 }
 
+
+
+const css21DominatedContracts = [
+  {selector:'body:has(#app[data-theme="dark"]) .custom-select-menu',property:'background',oldValue:'#17191b',ownerValue:'#141618',important:true},
+  {selector:'body:has(#app[data-theme="dark"]) .custom-select-menu',property:'color',oldValue:'#f2f3f4',ownerValue:'#f2f3f4',important:true},
+  {selector:'body:has(#app[data-theme="dark"]) .custom-select-menu',property:'border-color',oldValue:'#555d63',ownerValue:'#3a4045',important:true},
+  {selector:'body:has(#app[data-theme="amoled"]) .custom-select-menu',property:'background',oldValue:'#000',ownerValue:'#000',important:true},
+  {selector:'body:has(#app[data-theme="amoled"]) .custom-select-menu',property:'color',oldValue:'#f5f5f5',ownerValue:'#f5f5f5',important:true},
+  {selector:'body:has(#app[data-theme="amoled"]) .custom-select-menu',property:'border-color',oldValue:'#383838',ownerValue:'#292929',important:true},
+  {selector:'#settings-screen .setting-row .custom-select-shell',property:'flex',oldValue:'0 0 min(48%,170px)',ownerValue:'0 0 min(46%,320px)',important:false}
+];
+for (const contract of css21DominatedContracts) {
+  const base=item=>item.file==='src/ui/styles/21-custom-select-components.css' &&
+    item.selector===contract.selector && item.property===contract.property &&
+    item.conditions==='' && item.layer==='app-overrides' && item.important===contract.important;
+  const stale=records.filter(item=>base(item)&&item.value===contract.oldValue).length;
+  const owner=records.filter(item=>base(item)&&item.value===contract.ownerValue).length;
+  if(stale!==0||owner!==1)throw new Error('CSS21 superseded contract failed for '+contract.selector+' '+contract.property+
+    ': stale='+stale+' owner='+owner);
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),
