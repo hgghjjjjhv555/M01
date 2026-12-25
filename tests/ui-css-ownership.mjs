@@ -2230,6 +2230,33 @@ const reducedMotionScreenRule = records.filter(item =>
 );
 if (reducedMotionScreenRule.length !== 1) throw new Error('Canonical screen animation must retain its reduced-motion override');
 
+/* CSS05 is the sole owner of duel board grid placements. */
+const boardGridPlacements = [
+  {selector:'.pile-deck-opponent',column:'1',row:'1',transform:'rotate(-11deg)'},
+  {selector:'.pile-extra-opponent',column:'7',row:'1',transform:'rotate(11deg)'},
+  {selector:'.pile-extra-own',column:'1',row:'5',transform:'rotate(-11deg)'},
+  {selector:'.pile-deck-own',column:'7',row:'5',transform:'rotate(11deg)'},
+  {selector:'.opponent-side-stack',column:'1',row:'2'},
+  {selector:'.own-side-stack',column:'7',row:'4'},
+  {selector:'.field-opponent',column:'7',row:'2'},
+  {selector:'.field-own',column:'1',row:'4'}
+];
+for (const contract of boardGridPlacements) {
+  for (const [property,value] of [['grid-column',contract.column],['grid-row',contract.row]]) {
+    const stale = records.filter(item => item.file === 'src/ui/styles/01-foundation-and-components.css' &&
+      item.selector === contract.selector && item.property === property && item.conditions === '');
+    const owner = records.filter(item => item.file === 'src/ui/styles/05-duel-board.css' &&
+      item.selector === contract.selector && item.property === property && item.conditions === '' &&
+      item.layer === 'board' && item.important === false && item.value === value);
+    if (stale.length !== 0 || owner.length !== 1) throw new Error('CSS05 board placement owner mismatch: '+contract.selector+' '+property+' base='+stale.length+' board='+owner.length);
+  }
+  if (contract.transform) {
+    const transform = records.filter(item => item.file === 'src/ui/styles/01-foundation-and-components.css' &&
+      item.selector === contract.selector && item.property === 'transform' && item.value === contract.transform);
+    if (transform.length !== 1) throw new Error('Board pile rotation must remain intact: '+contract.selector);
+  }
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),
