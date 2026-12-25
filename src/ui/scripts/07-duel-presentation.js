@@ -1,16 +1,5 @@
 
 (()=>{const shell=document.querySelector('.duel-shell'),stage=shell.querySelector('.board-stage'),mat=$('arena-mat'),orb=$('context-orb'),app=$('app');
-const cardBackImageUrl='https://i.ebayimg.com/images/g/BGkAAOSw4y1lt8rR/s-l1200.jpg';
-mat.querySelectorAll('.corner-pile').forEach(pile=>{
- const image=document.createElement('img');
- image.className='card-back-image';
- image.alt='';
- image.setAttribute('aria-hidden','true');
- image.addEventListener('load',()=>pile.classList.add('card-back-loaded'),{once:true});
- image.addEventListener('error',()=>{pile.classList.remove('card-back-loaded');pile.classList.add('card-back-fallback');},{once:true});
- image.src=cardBackImageUrl;
- pile.prepend(image);
-});
 /* The phase control stays inside .center-strip at the centre of the mat. */
 const bg=stage.insertBefore(document.createElement('canvas'),mat),mc=mat.insertBefore(document.createElement('canvas'),mat.firstChild);
 function ctx(c){const w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight),cap=w<700?1.5:2,d=settings.quality==='low'?1:settings.quality==='medium'?1.25:Math.min(devicePixelRatio||1,cap),pw=Math.max(1,Math.round(w*d)),ph=Math.max(1,Math.round(h*d));if(c.width!==pw)c.width=pw;if(c.height!==ph)c.height=ph;const x=c.getContext('2d',{alpha:false});x.setTransform(d,0,0,d,0,0);return[x,w,h]}

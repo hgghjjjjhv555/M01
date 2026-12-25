@@ -792,7 +792,15 @@ textarea{font-family:var(--ui-font)}
 .pile-btn{width:var(--cw);}
  .board-card-face{position:absolute;inset:1px;border-radius:4px;overflow:hidden;}.board-card-image{width:100%;height:100%;object-fit:cover;}
 .zone.defense .board-card-face{transform:rotate(90deg);}
-.board-card-face.facedown,.corner-pile{background:var(--surface-2,#1b1e21)!important;background-image:none!important;border:1px solid var(--surface-border-strong,#687078)!important;box-shadow:inset 0 1px #ffffff0a,2px 3px 6px #0008;}
+.board-card-face.facedown,.corner-pile{
+ background:#1b0e0a!important;
+ background-image:
+  radial-gradient(ellipse at 50% 46%,#140a08 0 12%,transparent 13%),
+  repeating-conic-gradient(from 12deg at 50% 50%,#7f321d 0 8deg,#28100c 8deg 17deg,#b35d2a 17deg 22deg,#3d1710 22deg 31deg),
+  radial-gradient(ellipse at 50% 45%,#9b4b24,#421912 68%,#170a08)!important;
+ border:1px solid #bd8751!important;
+ box-shadow:inset 0 0 0 1px #e1ad6b55,2px 3px 6px #0008;
+}
 .corner-pile b,.card-back-glyph{display:none;}.corner-pile small{position:absolute;bottom:2px;padding:0 5px;border-radius:6px;background:#000c;font-weight:800;font-size:11px;}
  .side-pile{height:var(--ch);min-height:0;flex-direction:column;justify-content:center;}.side-pile b{display:block;}
 .center-strip{display:flex;align-items:center;justify-content:center;gap:10px;}.center-chip{display:flex;gap:8px;padding:5px 12px;border-radius:99px;background:var(--surface-2,#1b1e21);border:1px solid var(--surface-border,#3a4045);color:var(--text-main,#f2f3f4);font-size:11px;direction:rtl;}
@@ -3601,12 +3609,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 #modal-backdrop .ydk-import-file-name{display:block!important;color:var(--quiet)!important;font-size:9px!important;min-height:14px!important}
 #modal-backdrop .modal-actions{position:sticky!important;bottom:0!important;padding-top:8px!important;background:var(--surface-1)!important}
 }
-@layer app-overrides{
-#app #duel-screen .arena-mat .corner-pile .card-back-image{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
-#app #duel-screen .arena-mat .corner-pile.card-back-loaded .card-back-image{display:block}
-#app #duel-screen .arena-mat .corner-pile.card-back-loaded .card-back-glyph{display:none!important}
-#app #duel-screen .arena-mat .corner-pile.card-back-fallback .card-back-glyph{display:block!important}
-}
 @layer app-overrides{@media (max-height:520px) and (orientation:landscape){#app #action-overlay .sheet{max-height:58dvh!important;padding:8px 10px!important}#app #action-overlay .sheet-action{min-height:38px!important}#modal-backdrop .ydk-import-code{min-height:66px!important}}}
 </style>
 <meta name="m01-ui-revision" content="m01-ui-20261224-r13"/>
@@ -4898,7 +4900,7 @@ test('life-point choices update state, visual selection, accessibility, and duel
  test('deck and character tiles are driven by theme surface variables, not teal literals',()=>{const css=[...document.styleSheets].flatMap(sh=>{try{return [...sh.cssRules].map(r=>r.cssText)}catch{return []}}).join('\n');if(!css.includes('--surface-card')||!css.includes('#app .deck-tile'))throw Error('theme contract missing');});
  test('41 character-deck tiles and section borders follow Dark and AMOLED tokens',()=>{const prior=settings.theme;try{for(const theme of ['dark','amoled']){settings.theme=theme;applySettings();const tile=$('preset-deck-grid').querySelector('.deck-tile'),section=$('preset-deck-grid').closest('.preset-section');if($('preset-deck-grid').querySelectorAll('.deck-tile').length!==41)throw Error('character template count');const tileBg=getComputedStyle(tile).backgroundColor,edge=getComputedStyle(section).borderTopColor;const expected=theme==='amoled'?'rgb(5, 5, 5)':'rgb(23, 25, 27)',border=theme==='amoled'?'rgb(41, 41, 41)':'rgb(58, 64, 69)';if(tileBg!==expected||edge!==border)throw Error(`${theme} deck theme mismatch ${tileBg} ${edge}`);}}finally{settings.theme=prior;applySettings();}});
  test('filter drawer and portalled dropdowns use the selected theme, without teal or blue gradients',()=>{const prior=settings.theme,probe=document.createElement('div');probe.className='custom-select-menu';probe.textContent='Theme QA';probe.hidden=false;document.body.appendChild(probe);try{for(const theme of ['dark','amoled']){settings.theme=theme;applySettings();const menu=getComputedStyle(probe),drawer=getComputedStyle($('catalog-filter-drawer'));if(menu.backgroundImage!=='none')throw Error(`${theme} menu retained gradient`);if(theme==='amoled'&&menu.backgroundColor!=='rgb(0, 0, 0)')throw Error('AMOLED dropdown is not black');if(theme==='dark'&&menu.backgroundColor!=='rgb(20, 22, 24)')throw Error('dark dropdown is not graphite');const db=drawer.backgroundColor;if(theme==='amoled'&&db!=='rgb(5, 5, 5)'&&db!=='rgb(0, 0, 0)')throw Error('AMOLED filter drawer');}}finally{probe.remove();settings.theme=prior;applySettings();}});
- test('duel arena and facedown piles follow the chosen neutral theme',()=>{const prior=settings.theme;try{for(const theme of ['dark','amoled']){settings.theme=theme;applySettings();const mat=getComputedStyle($('arena-mat')),pile=$('arena-mat').querySelector('.corner-pile');const bg=mat.backgroundColor;if(theme==='amoled'&&bg!=='rgb(0, 0, 0)')throw Error('AMOLED arena is not black');if(theme==='dark'&&bg!=='rgb(16, 18, 20)')throw Error('dark arena is not graphite');if(pile&&getComputedStyle(pile).backgroundImage!=='none')throw Error('facedown pile retains legacy colored image');}}finally{settings.theme=prior;applySettings();}});
+ test('duel arena and facedown piles follow the chosen neutral theme',()=>{const prior=settings.theme;try{for(const theme of ['dark','amoled']){settings.theme=theme;applySettings();const mat=getComputedStyle($('arena-mat')),pile=$('arena-mat').querySelector('.corner-pile');const bg=mat.backgroundColor;if(theme==='amoled'&&bg!=='rgb(0, 0, 0)')throw Error('AMOLED arena is not black');if(theme==='dark'&&bg!=='rgb(16, 18, 20)')throw Error('dark arena is not graphite');if(pile&&!getComputedStyle(pile).backgroundImage.includes('repeating-conic-gradient'))throw Error('facedown pile must use the local spiral card-back pattern');}}finally{settings.theme=prior;applySettings();}});
  test('settings and in-duel switches share identical on and off colors plus geometry',()=>{const a=$('settings-screen').querySelector('[data-setting-toggle="effects"]'),b=$('game-settings-overlay').querySelector('[data-game-toggle="effects"]');for(const el of [a,b])el.classList.remove('on');const measure=e=>{const s=getComputedStyle(e),track=getComputedStyle(e,'::before'),knob=getComputedStyle(e,'::after');return [s.width,s.height,track.backgroundColor,knob.left,knob.right,knob.backgroundColor].join('|')};const offA=measure(a),offB=measure(b);for(const el of [a,b])el.classList.add('on');const onA=measure(a),onB=measure(b);syncSettingControls();if(offA!==offB||onA!==onB||offA===onA||!offA.includes('rgb(48, 55, 61)')||!onA.includes('rgb(244, 246, 247)'))throw Error('switches differ or state colors are incorrect');});
  test('deck import action is circular and visible; new-deck action is white',()=>{const previous=currentScreen;showScreen('decks',false);const b=$('add-deck-open'),r=b.getBoundingClientRect(),style=getComputedStyle(b),create=getComputedStyle($('new-deck'));if(style.borderRadius!=='50%'||r.top<0||r.height<44)throw Error(`import button geometry ${style.borderRadius} ${r.top}`);if(create.backgroundColor!=='rgb(255, 255, 255)')throw Error('new deck button is not pure white');showScreen(previous,false);});
  test('phase advance control is centred inside the duel mat and advances the phase',()=>{const previous=currentScreen,wasStarted=duelStarted,oldPhase=phase;duelStarted=true;showScreen('duel',false);const orb=$('context-orb'),strip=document.querySelector('#duel-screen .arena-mat .center-strip');try{if(!strip||orb.parentElement!==strip)throw Error('phase control is outside the centre strip');const r=orb.getBoundingClientRect(),b=strip.getBoundingClientRect();if(!r.width||Math.abs((r.left+r.width/2)-(b.left+b.width/2))>4||Math.abs((r.top+r.height/2)-(b.top+b.height/2))>4)throw Error('phase control is not centred in the mat strip');phase='DRAW';advancePhase();if(phase!=='STANDBY')throw Error('phase did not advance');}finally{phase=oldPhase;showScreen(previous,false);duelStarted=wasStarted;renderDuel();}});
@@ -4944,17 +4946,6 @@ history.replaceState({screen:currentScreen},'','#'+currentScreen);
 </script>
 <script data-file="duel-presentation.js">
 (()=>{const shell=document.querySelector('.duel-shell'),stage=shell.querySelector('.board-stage'),mat=$('arena-mat'),orb=$('context-orb'),app=$('app');
-const cardBackImageUrl='https://i.ebayimg.com/images/g/BGkAAOSw4y1lt8rR/s-l1200.jpg';
-mat.querySelectorAll('.corner-pile').forEach(pile=>{
- const image=document.createElement('img');
- image.className='card-back-image';
- image.alt='';
- image.setAttribute('aria-hidden','true');
- image.addEventListener('load',()=>pile.classList.add('card-back-loaded'),{once:true});
- image.addEventListener('error',()=>{pile.classList.remove('card-back-loaded');pile.classList.add('card-back-fallback');},{once:true});
- image.src=cardBackImageUrl;
- pile.prepend(image);
-});
 /* The phase control stays inside .center-strip at the centre of the mat. */
 const bg=stage.insertBefore(document.createElement('canvas'),mat),mc=mat.insertBefore(document.createElement('canvas'),mat.firstChild);
 function ctx(c){const w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight),cap=w<700?1.5:2,d=settings.quality==='low'?1:settings.quality==='medium'?1.25:Math.min(devicePixelRatio||1,cap),pw=Math.max(1,Math.round(w*d)),ph=Math.max(1,Math.round(h*d));if(c.width!==pw)c.width=pw;if(c.height!==ph)c.height=ph;const x=c.getContext('2d',{alpha:false});x.setTransform(d,0,0,d,0,0);return[x,w,h]}
