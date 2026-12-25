@@ -508,6 +508,9 @@ try {
   assert(landscape.mat.width >= 280 && landscape.mat.height >= 220, `landscape mat is too small: ${JSON.stringify(landscape.mat)}`);
   await page.screenshot({ path: resolve(outputDir, 'duel-landscape.png'), fullPage: false });
   assert(landscape.mat.bottom <= landscape.hand.y + 1, `landscape mat overlaps hand by ${(landscape.mat.bottom-landscape.hand.y).toFixed(1)}px (mat bottom ${landscape.mat.bottom}, hand top ${landscape.hand.y}, stage padding ${landscape.stagePaddingTop})`);
+  assert(landscape.playerHud.width <= 230, 'player HUD must stay compact in landscape: '+JSON.stringify(landscape.playerHud));
+  assert(landscape.playerHud.x <= landscape.app.x + 12, 'player HUD must sit at the far left in landscape: '+JSON.stringify(landscape.playerHud));
+  assert(landscape.opponentHud.width <= 230, 'opponent HUD must stay compact in landscape: '+JSON.stringify(landscape.opponentHud));
   assert(landscape.opponentHud.x > landscape.app.x + landscape.app.width * 0.45, 'opponent HUD should remain on the far right');
   assert(landscape.playerHud.x < landscape.app.x + landscape.app.width * 0.35, 'player HUD should remain at bottom-left');
   assert(landscape.hand.x > landscape.app.x + landscape.app.width * 0.20, 'player hand should share the bottom-right band');
