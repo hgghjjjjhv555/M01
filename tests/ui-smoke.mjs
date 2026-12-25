@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
@@ -128,8 +128,72 @@ try {
   await page.waitForFunction(() =>
     !document.querySelector('#modal-backdrop')?.classList.contains('open') &&
     document.querySelector('#deck-detail-screen')?.classList.contains('active'));
+  await touchTap('#rename-deck');
+  await page.locator('#rename-deck-field').fill('Chromium Touch QA Renamed');
+  await touchTap(page.locator('#modal-actions button').first());
+  await page.waitForFunction(() =>
+    !document.querySelector('#modal-backdrop')?.classList.contains('open') &&
+    document.querySelector('#detail-deck-name')?.textContent === 'Chromium Touch QA Renamed');
+
+  // Import a real YDK payload, then inspect the downloaded export byte-for-byte.
+  await page.locator('#ydk-import-file').setInputFiles({
+    name:'Chromium YDK QA.ydk',
+    mimeType:'text/plain',
+    buffer:Buffer.from('#main\\n46986414\\n#extra\\n23995346\\n!side\\n44095762\\n')
+  });
+  await page.waitForFunction(() =>
+    document.querySelector('#deck-detail-screen')?.classList.contains('active') &&
+    document.querySelector('#detail-deck-name')?.textContent === 'Chromium YDK QA');
+  assert.equal(await page.locator('#detail-main-count').innerText(),'1 / 60');
+  assert.equal(await page.locator('#detail-extra-count').innerText(),'1 / 15');
+  assert.equal(await page.locator('#detail-side-count').innerText(),'1 / 15');
+  const ydkDownloadPromise=page.waitForEvent('download');
+  await touchTap('#open-export-menu');
+  await touchTap(page.locator('#modal-actions button').nth(2));
+  const ydkDownload=await ydkDownloadPromise;
+  const ydkPath=await ydkDownload.path();
+  const ydkText=await readFile(ydkPath,'utf8');
+  assert(ydkText.includes('#main\\n46986414'),'YDK export must contain the imported Main Deck card');
+  assert(ydkText.includes('#extra\\n23995346'),'YDK export must contain the imported Extra Deck card');
+  assert(ydkText.includes('!side\\n44095762'),'YDK export must contain the imported Side Deck card');
+
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  await touchTap('#decks-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  await touchTap('#home-screen .home-action[data-go="setup"]');
+  await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
+  await touchTap('#open-character-library');
+  await page.waitForFunction(() => document.querySelector('#character-library-screen')?.classList.contains('active'));
+
+  // Export and re-import the actual JSON library; invalid input must leave all groups intact.
+  const jsonDownloadPromise=page.waitForEvent('download');
+  await touchTap('#library-export');
+  const jsonDownload=await jsonDownloadPromise;
+  const jsonPath=await jsonDownload.path();
+  const exportedLibrary=JSON.parse(await readFile(jsonPath,'utf8'));
+  assert(exportedLibrary.decks.some(item=>item.name==='Chromium Touch QA Renamed'),'JSON export must include the renamed group');
+  assert(exportedLibrary.decks.some(item=>item.name==='Chromium YDK QA'&&item.main[0]==='46986414'),'JSON export must retain imported card data');
+  await page.locator('#library-import-file').setInputFiles({
+    name:'Chromium library round-trip.json',
+    mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify(exportedLibrary))
+  });
+  await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('تم استيراد مكتبة المجموعات.'));
+  const invalidLibrary={format:'mtg-endless-library',version:1,decks:[{id:'invalid-over-limit',name:'Invalid',main:Array(61).fill('1'),extra:[],side:[]}],customCharacterDecks:[]};
+  await page.locator('#library-import-file').setInputFiles({
+    name:'Chromium invalid library.json',
+    mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify(invalidLibrary))
+  });
+  await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('ملف المكتبة غير صالح'));
+  assert(await page.evaluate(() => [...document.querySelectorAll('#user-deck-select option')].some(option=>option.textContent==='Chromium Touch QA Renamed')),'invalid JSON import must preserve existing groups');
+  await page.reload({waitUntil:'load'});
+  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  await touchTap('#home-screen .home-action[data-go="decks"]');
+  await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  assert.equal(await page.locator('#user-deck-grid .user-deck-tile').filter({hasText:'Chromium Touch QA Renamed'}).count(),1,'renamed group must persist after a full reload');
+  assert.equal(await page.locator('#user-deck-grid .user-deck-tile').filter({hasText:'Chromium YDK QA'}).count(),1,'YDK-imported group must persist after a full reload');
   await page.waitForTimeout(540);
   await touchTap('#user-deck-grid .user-deck-tile');
   await page.waitForFunction(() => document.querySelector('#deck-detail-screen')?.classList.contains('active'));
@@ -138,11 +202,11 @@ try {
   await page.waitForTimeout(540);
 
   // Exercise long-press selection and the real trash flow with touch, using only the synthetic QA deck.
-  const qaDeck = page.locator('#user-deck-grid .user-deck-tile').filter({ hasText:'Chromium Touch QA' });
+  const qaDeck = page.locator('#user-deck-grid .user-deck-tile').filter({ hasText:'Chromium Touch QA Renamed' });
   assert.equal(await qaDeck.count(),1,'the synthetic touch-QA group must exist before deletion tests');
   await pointerHold(qaDeck,650);
   await page.waitForFunction(() => [...document.querySelectorAll('#user-deck-grid .user-deck-tile')]
-    .some(tile=>tile.textContent.includes('Chromium Touch QA')&&tile.classList.contains('selected')));
+    .some(tile=>tile.textContent.includes('Chromium Touch QA Renamed')&&tile.classList.contains('selected')));
   assert(await qaDeck.evaluate(tile=>tile.classList.contains('selected')),'long press must select the QA group');
   await touchTap('#select-all-user-decks');
   await page.waitForFunction(() => {
@@ -155,7 +219,7 @@ try {
   await touchTap('#delete-selected-user-decks');
   await page.waitForFunction(() => {
     const selected=[...document.querySelectorAll('#user-deck-grid .user-deck-tile.selected')];
-    return selected.length===1&&selected[0].textContent.includes('Chromium Touch QA');
+    return selected.length===1&&selected[0].textContent.includes('Chromium Touch QA Renamed');
   });
   await touchTap('#delete-selected-user-decks');
   await page.waitForFunction(() => document.querySelector('#modal-backdrop')?.classList.contains('open'));
@@ -169,7 +233,7 @@ try {
   await touchTap(page.locator('#modal-actions button').first());
   await page.waitForFunction(() => !document.querySelector('#modal-backdrop')?.classList.contains('open'));
   await page.waitForFunction(() =>
-    ![...document.querySelectorAll('#user-deck-grid .user-deck-tile')].some(tile=>tile.textContent.includes('Chromium Touch QA')));
+    ![...document.querySelectorAll('#user-deck-grid .user-deck-tile')].some(tile=>tile.textContent.includes('Chromium Touch QA Renamed')));
   assert(await page.locator('#decks-screen').evaluate(el=>el.classList.contains('active')),'deleting a group must keep the deck manager open');
 
   const deckBackDiagnostic = await page.locator('#decks-screen [data-back]').evaluate(el => {

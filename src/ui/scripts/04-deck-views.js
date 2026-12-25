@@ -67,6 +67,7 @@ function toggleSelectAllUserDecks(){
 function deleteSelectedUserDecks(){
  const ids=new Set([...selectedUserDeckIds].filter(id=>decks.some(deck=>deck.id===id&&!deck.characterId)));
  if(!ids.size)return;
+ const previous={decks,customCharacterDecks,activeDeckId,selected:[...selectedUserDeckIds],mode:userDeckSelectionMode};
  openModal('هل تريد حذف المجموعات المحددة؟',`<p>سيتم حذف <b>${ids.size}</b> من مجموعاتك فقط. لن تتأثر مجموعات الشخصيات، ولا يمكن التراجع بعد الحذف.</p>`,[
   {label:'نعم، احذف',primary:true,action:()=>{
    const activeRemoved=ids.has(activeDeckId);
@@ -74,8 +75,13 @@ function deleteSelectedUserDecks(){
    customCharacterDecks=customCharacterDecks.filter(item=>!ids.has(item.deckId));
    if(!decks.length)decks.push({id:'my-deck',name:'مجموعتك',main:[],extra:[],side:[]});
    if(activeRemoved||!decks.some(deck=>deck.id===activeDeckId))activeDeckId=decks[0].id;
+   if(!saveState()){
+    decks=previous.decks;customCharacterDecks=previous.customCharacterDecks;activeDeckId=previous.activeDeckId;
+    selectedUserDeckIds.clear();previous.selected.forEach(id=>selectedUserDeckIds.add(id));userDeckSelectionMode=previous.mode;
+    renderDeckSelectors();renderDeckList(true);renderDeckDetail(true);return;
+   }
    selectedUserDeckIds.clear();userDeckSelectionMode=false;
-   closeModal();saveState();renderDeckSelectors();renderDeckList(true);renderDeckDetail(true);
+   closeModal();renderDeckSelectors();renderDeckList(true);renderDeckDetail(true);
    showToast('تم حذف المجموعات المحددة.');
   }},
   {label:'لا',action:closeModal}
