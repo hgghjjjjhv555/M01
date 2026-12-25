@@ -966,7 +966,7 @@ try {
     const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
     const app=rect('#app'),stage=rect('#duel-screen .board-stage'),matElement=document.querySelector('#duel-screen .arena-mat');
     const mat=rect('#duel-screen .arena-mat'),hand=rect('#duel-screen .hand-row'),opponentHand=rect('#opponent-hand-row');
-    const own=rect('#duel-screen .own-hud'),opponent=rect('#duel-screen .duel-top .player-hud.opponent');
+    const own=rect('#duel-screen .own-hud'),opponent=rect('#duel-screen .duel-top .player-hud.opponent'),phase=rect('#context-orb');
     const ownAvatar=rect('#own-avatar'),ownName=rect('#duel-screen .own-hud .player-info b'),ownLifeLabel=rect('#duel-screen .own-hud .player-info small'),ownLP=rect('#bottom-own-lp');
     const opponentAvatar=rect('#opponent-avatar'),opponentName=rect('#duel-screen .player-hud.opponent .player-info b'),opponentLifeLabel=rect('#duel-screen .player-hud.opponent .player-info small'),opponentLP=rect('#top-opp-lp');
     const ownMonsterRow=rect('#own-monster-row'),opponentMonsterRow=rect('#opp-monster-row');
