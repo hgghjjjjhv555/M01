@@ -2697,7 +2697,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #app #deck-detail-screen #open-export-menu .deck-export-icon{display:inline-grid!important;place-items:center!important;width:28px!important;height:28px!important;flex:0 0 28px!important;margin-inline-start:2px!important;transform:none!important;}
   #app #duel-screen .context-orb .context-orb-label{display:block!important;max-width:100%!important;font-size:8px!important;line-height:1!important;font-weight:900!important;white-space:nowrap!important;text-align:center!important;color:inherit!important;}
   #app #duel-screen .opponent-hand-row-header{display:none!important;}
-  @container app-frame (orientation:landscape) and (min-height:521px){
+  @media (orientation:landscape) and (min-height:600px){
     #app #duel-screen .duel-top{grid-template-columns:42px 62px minmax(0,1fr) minmax(0,240px)!important;grid-template-rows:minmax(84px,auto)!important;min-height:84px!important;}
     #app #duel-screen .duel-top .player-hud.opponent{grid-column:4!important;grid-row:1!important;width:min(100%,240px)!important;max-width:240px!important;justify-self:end!important;}
     #app #duel-screen .duel-top .opponent-hand-row-header{display:flex!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;grid-column:3!important;grid-row:1!important;align-self:center!important;justify-self:center!important;align-items:flex-start!important;justify-content:center!important;width:max-content!important;max-width:100%!important;height:82px!important;margin:0 auto!important;transform:none!important;overflow:visible!important;}
