@@ -87,3 +87,261 @@
     }
   }
 }
+
+
+/* Setup character chooser and player identity: migrated from the legacy override file. */
+@layer app-overrides {
+
+
+/* Horizontal opponent carousel keeps one generously sized character card per stop. */
+#setup-screen .opponent-panel
+{}
+}
+
+@layer app-overrides {
+#setup-screen .opponent-row
+{grid-template-columns:76px minmax(0,1fr) !important;gap:9px !important;}
+}
+
+@layer app-overrides {
+#setup-screen .opponent-row .dice-btn
+{padding:8px 5px;gap:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:17px;position:relative;}
+}
+
+@layer app-overrides {
+#setup-screen .opponent-row .dice-face
+{width:34px;height:34px;display:grid;place-items:center;font-size:24px;}
+}
+
+@layer app-overrides {
+#setup-screen .character-track
+{min-width:0;display:flex;align-items:stretch;gap:9px;;scroll-snap-type:x proximity;}
+}
+
+@layer app-overrides {
+#setup-screen .character
+{flex:0 0 104px;width:104px;min-width:104px;height:114px;;;display:grid;grid-template-rows:66px auto auto;align-content:start;justify-items:center;gap:4px;border-radius:15px;scroll-snap-align:center;}
+}
+
+@layer app-overrides {
+#setup-screen .character .character-portrait
+{width:100%;height:66px;min-width:0;min-height:0;border-radius:10px !important;font-size:22px;}
+}
+
+@layer app-overrides {
+#setup-screen .character .character-name
+{width:100%;font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
+}
+
+@layer app-overrides {
+#setup-screen .character .character-deck
+{width:100%;font-size:8px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}
+}
+
+@layer app-overrides {
+#setup-screen .character.selected
+{border-color:var(--surface-border-strong) !important;box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;background:var(--surface-hover) !important;}
+}
+
+@layer app-overrides {
+
+
+/* Player portrait follows the selected deck identity, including mixed copies of character decks. */
+#setup-screen .you-avatar
+{width:52px !important;height:52px !important;border-radius:14px !important;display:grid;place-items:center;background:var(--surface-art) !important;border:1px solid var(--surface-border-strong) !important;color:var(--text-main) !important;}
+}
+
+@layer app-overrides {
+#setup-screen .player-character-art
+{width:100%;height:100%;border:0;border-radius:0;}
+}
+
+@layer app-overrides {
+#setup-screen .player-character-art .character-art-monogram,
+#setup-screen .you-avatar-monogram
+{font-size:21px;font-weight:900;}
+}
+
+@layer app-overrides {
+@media (max-width:359px) {
+#setup-screen .character
+{flex-basis:94px;width:94px;min-width:94px;}
+}
+}
+
+@layer app-overrides {
+
+
+/* Smaller, more deliberate duel setup blocks. */
+#setup-screen .opponent-panel
+{ min-height:0 !important; padding:5px 0 2px !important; border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+}
+
+@layer app-overrides {
+#setup-screen .opponent-head
+{ margin:0 2px 5px; }
+}
+
+@layer app-overrides {
+#setup-screen .character-track
+{ padding:2px 2px 5px; }
+}
+
+@layer app-overrides {
+#setup-screen .character
+{ min-height:68px; padding:4px 4px; background:rgba(255,255,255,.035); }
+}
+
+@layer app-overrides {
+#setup-screen .selected-opponent-card
+{ min-height:54px !important; padding:6px 9px !important; border-radius:13px !important; background:rgba(255,255,255,.035) !important; border:1px solid rgba(255,255,255,.12) !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+}
+
+@layer app-overrides {
+#setup-screen .selected-opponent-card
+{ gap:7px; }
+}
+
+@layer app-overrides {
+#setup-screen .selected-opponent-card .character-portrait
+{ width:30px; height:30px; }
+}
+
+@layer app-overrides {
+@media (orientation:landscape) and (max-height:520px) {
+#setup-screen .selected-opponent-card
+{ min-height:46px !important; }
+}
+}
+
+@layer app-overrides {
+
+
+/* Clean, compact opponent chooser and high-contrast white duel start. */
+#setup-screen .opponent-panel::before,
+#setup-screen .opponent-panel::after
+{ display:none !important; }
+}
+
+@layer app-overrides {
+#setup-screen .setup-bottom > .selected-opponent-card
+{ min-width:0; }
+}
+
+@layer app-overrides {
+@media (pointer:coarse) {
+#setup-screen .setup-bottom > .selected-opponent-card
+{ min-height:54px !important; }
+}
+}
+
+@layer base {
+
+
+/* A single, direction-independent switch geometry for every settings surface. */
+
+/* Music is a dedicated play/pause action; its appearance is consistent in both menus. */
+
+/* Remove the repeated opponent identity card beside life points. The carousel above remains the selector. */
+#setup-screen .setup-bottom > .selected-opponent-card
+{ display:none !important; }
+}
+
+@layer app-overrides {
+#setup-screen .opponent-panel
+{ overflow:visible !important; min-width:0 !important; }
+}
+
+@layer app-overrides {
+#setup-screen .opponent-row
+{ display:grid !important; align-items:stretch !important; min-height:126px !important; height:auto !important; }
+}
+
+@layer app-overrides {
+#setup-screen .opponent-row .dice-btn
+{ width:76px !important; min-width:76px !important; height:auto !important; min-height:104px !important; align-self:stretch !important; z-index:1 !important; }
+}
+
+@layer app-overrides {
+#setup-screen .character-track
+{ height:126px !important; min-height:126px !important; overflow-x:auto !important; overflow-y:hidden !important; }
+}
+
+@layer app-overrides {
+
+
+  /* Player identity is a vertical stack: label, selected character portrait, deck name. */
+  #setup-screen .you-panel
+{
+    display:grid !important; grid-template-columns:minmax(76px,94px) minmax(0,1fr) 46px !important;
+    grid-template-areas:"identity deck library" !important; align-items:center !important; gap:10px !important;
+    min-height:98px !important; padding:9px 11px !important;
+  }
+}
+
+@layer app-overrides {
+#setup-screen .you-identity
+{ grid-area:identity; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:4px !important; min-width:0 !important; }
+}
+
+@layer app-overrides {
+#setup-screen .you-identity > b
+{ order:0; font-size:12px !important; line-height:1.1; }
+}
+
+@layer app-overrides {
+#setup-screen .you-identity > .you-avatar
+{ order:1; width:58px !important; height:58px !important; min-width:58px !important; min-height:58px !important; margin:2px 0 !important; }
+}
+
+@layer app-overrides {
+#setup-screen .you-identity > small
+{ order:2; max-width:100%; font-size:8px !important; line-height:1.2; text-align:center; white-space:normal !important; overflow-wrap:anywhere; }
+}
+
+@layer app-overrides {
+#setup-screen #user-deck-select
+{ width:100% !important; min-width:0 !important; }
+}
+
+@layer app-overrides {
+#setup-screen #open-character-library
+{ grid-area:library; width:44px !important; min-width:44px !important; height:44px !important; }
+}
+
+@layer app-overrides {
+@media (orientation:landscape) and (max-height:520px) {
+#setup-screen .you-panel
+{ grid-template-columns:minmax(72px,84px) minmax(0,1fr) 44px !important; min-height:84px !important; padding:5px 8px !important; }
+}
+}
+
+@layer app-overrides {
+@media (orientation:landscape) and (max-height:520px) {
+#setup-screen .you-identity > .you-avatar
+{ width:46px !important; height:46px !important; min-width:46px !important; min-height:46px !important; }
+}
+}
+
+@layer app-overrides {
+
+
+  /* Character tile and library geometry is consolidated with its base component rules above. */
+   #setup-screen .you-avatar
+{ overflow:hidden !important; }
+}
+
+@layer app-overrides {
+#setup-screen .you-avatar .player-character-art
+{ display:block !important; width:100% !important; height:100% !important; border:0 !important; border-radius:inherit !important; }
+}
+
+@layer app-overrides {
+#setup-screen .you-avatar .player-character-art img
+{ width:100% !important; height:100% !important; object-fit:cover !important; }
+}
+
+@layer app-overrides {
+#setup-screen .you-avatar .player-character-art .character-art-monogram
+{ font-size:20px !important; }
+}

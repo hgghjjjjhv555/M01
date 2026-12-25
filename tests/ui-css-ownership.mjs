@@ -17,7 +17,7 @@ const supplementalCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
-const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set() };
+const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
   '#app #decks-screen .deck-tile.character-template-tile',
@@ -106,6 +106,8 @@ for (const asset of assets) {
       if (/\.game-menu-card\b/.test(selector)) componentOwners.gameMenuCard.add(asset.path);
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
+      if (selector.includes('#setup-screen') && /(?:\.opponent-panel|\.opponent-head|\.opponent-row|\.character-track|\.character(?:$|[.#:\s>])|\.character-portrait|\.selected-opponent-card)/.test(selector)) componentOwners.setupOpponentRail.add(asset.path);
+      if (selector.includes('#setup-screen') && /(?:\.you-panel|\.you-identity|\.you-avatar|\.player-character-art)/.test(selector)) componentOwners.setupPlayerIdentity.add(asset.path);
       rule.walkDecls(decl => {
         if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
             ['#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
@@ -466,7 +468,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "0"
@@ -477,7 +479,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "visible"
@@ -488,7 +490,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "stretch"
@@ -499,7 +501,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "126px"
@@ -510,7 +512,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "76px"
@@ -521,7 +523,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "76px"
@@ -532,7 +534,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "104px"
@@ -543,7 +545,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "1"
@@ -554,7 +556,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "126px"
@@ -565,7 +567,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "126px"
@@ -576,7 +578,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "auto"
@@ -587,7 +589,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "hidden"
@@ -598,7 +600,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": false,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/20-compact-setup-character-rail.css",
     "ownerLayer": "app-overrides",
     "ownerImportant": true,
     "ownerValue": "hidden"
@@ -850,13 +852,13 @@ const css14ExactSingleContracts = [
   {selector:'#app .arena-mat',properties:['background','box-shadow']},
   {selector:'#app .arena-mat .corner-pile',properties:['background','border','box-shadow']},
   {selector:'#app .arena-mat .facedown',properties:['background','border','box-shadow']},
-  {selector:'#setup-screen .setup-bottom > .selected-opponent-card',properties:['display']},
+  {selector:'#setup-screen .setup-bottom > .selected-opponent-card',properties:['display'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
   {selector:'#settings-screen .settings-grid',properties:['gap']},
   {selector:'#settings-screen .setting-row > div:first-child',properties:['flex']},
   {selector:'#action-overlay.overlay',properties:['background','backdrop-filter','-webkit-backdrop-filter']},
   {selector:'#app #character-library-screen .library-list',properties:['grid-template-columns']},
   {selector:'#app #decks-screen .preset-section .deck-tile-grid',properties:['grid-template-columns']},
-  {selector:'#setup-screen .opponent-row',properties:['grid-template-columns','gap']},
+  {selector:'#setup-screen .opponent-row',properties:['grid-template-columns','gap'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
   {selector:'body:has(#detail-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
   {selector:'body:has(#action-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
   {selector:'#app #decks-screen .deck-add-button',properties:['background-image']},
@@ -894,6 +896,7 @@ const css14SupersededContracts = [
   {
     "selector": "#setup-screen .character-track",
     "property": "padding",
+    "file": "src/ui/styles/20-compact-setup-character-rail.css",
     "conditions": "",
     "layer": "app-overrides",
     "important": false
@@ -901,6 +904,7 @@ const css14SupersededContracts = [
   {
     "selector": "#setup-screen .character",
     "property": "min-height",
+    "file": "src/ui/styles/20-compact-setup-character-rail.css",
     "conditions": "",
     "layer": "app-overrides",
     "important": false
@@ -908,6 +912,7 @@ const css14SupersededContracts = [
   {
     "selector": "#setup-screen .character",
     "property": "padding",
+    "file": "src/ui/styles/20-compact-setup-character-rail.css",
     "conditions": "",
     "layer": "app-overrides",
     "important": false
@@ -1173,7 +1178,8 @@ const css14SupersededContracts = [
   }
 ];
 for (const contract of css14SupersededContracts) {
-  const count=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  const ownerFile=contract.file||'src/ui/styles/14-legacy-consolidated-overrides.css';
+  const count=records.filter(item=>item.file===ownerFile &&
     item.selector===contract.selector && item.property===contract.property &&
     item.conditions===contract.conditions && item.layer===contract.layer &&
     item.important===contract.important).length;
@@ -1214,7 +1220,8 @@ for (const contract of css14LaterOwnerContracts) {
 
 for (const contract of css14ExactSingleContracts) {
   for (const property of contract.properties) {
-    const count=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+    const ownerFile=contract.file||'src/ui/styles/14-legacy-consolidated-overrides.css';
+    const count=records.filter(item=>item.file===ownerFile &&
       item.selector===contract.selector && item.property===property && item.conditions==='').length;
     if(count!==1)throw new Error('CSS14 duplicate property should have one remaining declaration: '+contract.selector+' '+property+' count='+count);
   }
@@ -1224,7 +1231,9 @@ const expectedOwners = {
   customSelect:'src/ui/styles/21-custom-select-components.css',
   gameMenuCard:'src/ui/styles/18-game-settings-dialog.css',
   gameMenuRow:'src/ui/styles/18-game-settings-dialog.css',
-  gameMenuAction:'src/ui/styles/18-game-settings-dialog.css'
+  gameMenuAction:'src/ui/styles/18-game-settings-dialog.css',
+  setupOpponentRail:'src/ui/styles/20-compact-setup-character-rail.css',
+  setupPlayerIdentity:'src/ui/styles/20-compact-setup-character-rail.css'
 };
 for (const [component, expected] of Object.entries(expectedOwners)) {
   const actual = [...componentOwners[component]];
