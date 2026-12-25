@@ -496,12 +496,21 @@ try {
   const exportedLibrary=JSON.parse(await readFile(jsonPath,'utf8'));
   assert(exportedLibrary.decks.some(item=>item.name==='Chromium Touch QA Renamed'),'JSON export must include the renamed group');
   assert(exportedLibrary.decks.some(item=>item.name==='Chromium YDK QA'&&item.main[0]==='46986414'),'JSON export must retain imported card data');
+  const exportedCustomCharacter=exportedLibrary.customCharacterDecks?.find(item=>item.name==='Chromium Character QA'&&item.deckId===customDeckId);
+  assert(exportedCustomCharacter,'JSON export must preserve the custom-character library entry and its deck ID');
+  const exportedCustomDeck=exportedLibrary.decks.find(item=>item.id===customDeckId);
+  assert(exportedCustomDeck&&exportedCustomDeck.name==='Chromium Character QA','JSON export must include the deck record referenced by the custom-character entry');
   await page.locator('#library-import-file').setInputFiles({
     name:'Chromium library round-trip.json',
     mimeType:'application/json',
     buffer:Buffer.from(JSON.stringify(exportedLibrary))
   });
   await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('تم استيراد مكتبة المجموعات.'));
+  await touchTap('#character-library-screen [data-library-tab="custom"]');
+  await page.waitForFunction(() => document.querySelector('#character-library-screen [data-library-tab="custom"]')?.classList.contains('active'));
+  assert.equal(await page.locator('#library-list .library-item[data-deck-id]').count(),1,'JSON round-trip import must restore exactly one custom-character library tile');
+  assert.equal(await page.locator('#library-list .library-item[data-deck-id]').getAttribute('data-deck-id'),customDeckId,'JSON round-trip import must preserve the custom-character deck ID');
+  assert((await page.locator('#library-list .library-item[data-deck-id]').innerText()).includes('Chromium Character QA'),'JSON round-trip import must restore the custom-character name in the visible library');
   const invalidLibrary={format:'mtg-endless-library',version:1,decks:[{id:'invalid-over-limit',name:'Invalid',main:Array(61).fill('1'),extra:[],side:[]}],customCharacterDecks:[]};
   await page.locator('#library-import-file').setInputFiles({
     name:'Chromium invalid library.json',
@@ -510,6 +519,8 @@ try {
   });
   await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('ملف المكتبة غير صالح'));
   assert(await page.evaluate(() => [...document.querySelectorAll('#user-deck-select option')].some(option=>option.textContent==='Chromium Touch QA Renamed')),'invalid JSON import must preserve existing groups');
+  assert.equal(await page.locator('#library-list .library-item[data-deck-id]').count(),1,'a rejected import must leave the already imported custom-character library intact');
+  assert.equal(await page.locator('#library-list .library-item[data-deck-id]').getAttribute('data-deck-id'),customDeckId,'a rejected import must not change the custom-character deck reference');
   await page.reload({waitUntil:'load'});
   await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
   assert.equal(await page.evaluate(() => history.state?.screen),'home','reload must reset stale route history to the visible home screen');
@@ -518,6 +529,25 @@ try {
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   assert.equal(await page.locator('#user-deck-grid .user-deck-tile').filter({hasText:'Chromium Touch QA Renamed'}).count(),1,'renamed group must persist after a full reload');
   assert.equal(await page.locator('#user-deck-grid .user-deck-tile').filter({hasText:'Chromium YDK QA'}).count(),1,'YDK-imported group must persist after a full reload');
+
+  // Reopen the custom-character library after a real page reload and select the persisted deck again.
+  await touchTap('#decks-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  await touchTap('#home-screen .home-action[data-go="setup"]');
+  await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
+  await touchTap('#open-character-library');
+  await page.waitForFunction(() => document.querySelector('#character-library-screen')?.classList.contains('active'));
+  await touchTap('#character-library-screen [data-library-tab="custom"]');
+  await page.waitForFunction(() => document.querySelector('#character-library-screen [data-library-tab="custom"]')?.classList.contains('active'));
+  assert.equal(await page.locator('#library-list .library-item[data-deck-id]').count(),1,'custom-character library entry must persist after a full page reload');
+  assert.equal(await page.locator('#library-list .library-item[data-deck-id]').getAttribute('data-deck-id'),customDeckId,'persisted custom-character entry must retain the same deck ID after reload');
+  assert((await page.locator('#library-list .library-item[data-deck-id]').innerText()).includes('Chromium Character QA'),'persisted custom-character entry must retain its saved name after reload');
+  await touchTap('#library-list .library-item[data-deck-id]');
+  await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
+  assert.equal(await page.locator('#user-deck-select').inputValue(),customDeckId,'persisted custom-character tile must still activate the correct deck after reload');
+  assert((await page.locator('#user-deck-select option:checked').innerText()).includes('Chromium Character QA'),'setup deck picker must display the persisted custom-character name after reload');
+  await touchTap('#setup-screen [data-go="decks"]');
+  await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
 
   // Verify the full deck-manager surface and its single scroll owner at 811×384.
   await page.setViewportSize({width:811,height:384});
