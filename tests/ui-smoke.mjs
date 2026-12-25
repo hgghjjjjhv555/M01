@@ -468,6 +468,7 @@ try {
     const style=getComputedStyle(document.querySelector('#arena-mat'));
     const oppAvatar=box('#opponent-avatar'),oppLP=box('#top-opp-lp'),oppName=box('#opponent-label'),ownAvatar=box('#own-avatar'),ownLP=box('#bottom-own-lp'),ownName=box('#duel-screen .own-hud .player-info b');
     return {columns:style.gridTemplateColumns.split(' ').length,ownHandCard:box('#hand-row .hand-card'),opponentHandCard:box('#opponent-hand-row .opponent-hand-card'),
+      ownMonsterRow:box('#own-monster-row'),opponentMonsterRow:box('#opp-monster-row'),
       graveOwn:box('[data-pile="grave-own"]'),banOwn:box('[data-pile="banished-own"]'),graveOpponent:box('[data-pile="grave-opponent"]'),banOpponent:box('[data-pile="banished-opponent"]'),
       fieldOwn:box('[data-pile="field-own"]'),fieldOpponent:box('[data-pile="field-opponent"]'),deckOwn:box('[data-pile="deck-own"]'),deckOpponent:box('[data-pile="deck-opponent"]'),
       oppAvatar,oppLP,oppName,ownAvatar,ownLP,ownName,ownAvatarSvg:document.querySelector('#own-avatar .default-profile-avatar svg')?.outerHTML||'',
@@ -480,6 +481,11 @@ try {
   }
   assert(boardGeometry.oppAvatar.x>boardGeometry.oppLP.x&&boardGeometry.oppLP.right<=boardGeometry.oppAvatar.x+1&&boardGeometry.oppName.bottom<=boardGeometry.oppLP.y+2,'opponent image to right and name/LP to left');
   assert(boardGeometry.ownAvatar.right<=boardGeometry.ownName.x+1&&boardGeometry.ownName.bottom<=boardGeometry.ownLP.y+2,'own avatar, name and LP without overlap');
+  assert(boardGeometry.graveOpponent.x<boardGeometry.opponentMonsterRow.x&&boardGeometry.banOpponent.x<boardGeometry.opponentMonsterRow.x,'opponent graveyard and banish zones must sit left of the monster row');
+  assert(boardGeometry.graveOwn.x>=boardGeometry.ownMonsterRow.right-1&&boardGeometry.banOwn.x>=boardGeometry.ownMonsterRow.right-1,'own graveyard and banish zones must sit right of the monster row');
+  assert(boardGeometry.fieldOpponent.x>boardGeometry.opponentMonsterRow.right-1&&Math.abs(boardGeometry.fieldOpponent.y-boardGeometry.opponentMonsterRow.y)<=1,'opponent field spell zone is to the right of its monster row');
+  assert(boardGeometry.fieldOwn.x<boardGeometry.ownMonsterRow.x+1&&Math.abs(boardGeometry.fieldOwn.y-boardGeometry.ownMonsterRow.y)<=1,'own field spell zone is to the left of its monster row');
+  assert(boardGeometry.deckOwn.y>boardGeometry.ownMonsterRow.y&&boardGeometry.deckOpponent.y<boardGeometry.opponentMonsterRow.y,'main decks remain at the back corners');
   assert(boardGeometry.ownHandCard.width>=56&&boardGeometry.opponentHandCard.width>=40,'both hands enlarged');
   assert(boardGeometry.ownAvatarSvg.includes('<circle')&&boardGeometry.ownAvatarSvg.includes('<path')&&boardGeometry.setupAvatarSvg.includes('<circle')&&boardGeometry.defaultBackground==='rgb(23, 75, 136)','same yellow avatar on blue at setup and duel');
   await page.waitForTimeout(100);

@@ -777,15 +777,15 @@ textarea{font-family:var(--ui-font)}
 .board-stage{container-type:size;min-height:0;display:grid;place-items:center;perspective:1100px;}
 .arena-mat{--g:clamp(3px,min(1cqw,1.2cqh),8px);direction:ltr;display:grid;grid-template-rows:var(--ch) var(--ch) var(--mid,42px) var(--ch) var(--ch);gap:var(--g);padding:var(--g);border-radius:16px;border:1px solid #7aa6d655;background:radial-gradient(circle at 50% 50%,#24476a,transparent 60%),repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 6px),#122237;box-shadow:inset 0 0 30px #0009,0 9px 0 #08101c,0 24px 38px #000a;transform:rotateX(calc(var(--board-angle,30deg) * .5));transform-style:preserve-3d;}
 .zone-row{display:grid;grid-column:3/8;gap:var(--g);}
-#opp-back-row,.pile-deck-opponent,.pile-extra-opponent,.field-opponent{grid-row:1;}
-#opp-monster-row,.opponent-banished-pile,.opponent-grave-pile{grid-row:2;}
+#opp-back-row,.pile-deck-opponent,.pile-extra-opponent{grid-row:1;}
+#opp-monster-row,.opponent-banished-pile,.opponent-grave-pile,.field-opponent{grid-row:2;}
 .center-strip{grid-row:3;grid-column:1/-1;}
-#own-monster-row,.own-banished-pile,.own-grave-pile{grid-row:4;}
-#own-back-row,.pile-extra-own,.pile-deck-own,.field-own{grid-row:5;}
-.pile-deck-opponent{grid-column:1;}.field-opponent{grid-column:2;}.pile-extra-opponent{grid-column:9;}
-.opponent-banished-pile{grid-column:8;}.opponent-grave-pile{grid-column:9;}
-.own-banished-pile{grid-column:1;}.own-grave-pile{grid-column:2;}
-.pile-extra-own{grid-column:1;}.field-own{grid-column:8;}.pile-deck-own{grid-column:9;}
+#own-monster-row,.own-banished-pile,.own-grave-pile,.field-own{grid-row:4;}
+#own-back-row,.pile-extra-own,.pile-deck-own{grid-row:5;}
+.pile-deck-opponent{grid-column:1;}.field-opponent{grid-column:8;}.pile-extra-opponent{grid-column:9;}
+.opponent-grave-pile{grid-column:1;}.opponent-banished-pile{grid-column:2;}
+.own-banished-pile{grid-column:8;}.own-grave-pile{grid-column:9;}
+.pile-extra-own{grid-column:1;}.field-own{grid-column:2;}.pile-deck-own{grid-column:9;}
 .zone,.pile-btn{--c:var(--own);box-sizing:border-box;height:var(--ch);padding:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--text-muted,#aab0b5);font-size:clamp(8px,2.3cqw,11px);border-radius:6px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:#07101ea8;box-shadow:inset 0 3px 8px #000a,0 1px #ffffff14;}
 [data-owner=opponent],[class*=opponent]>.pile-btn,.pile-btn[data-pile$=opponent]{--c:var(--opp);}
 .zone.has-card{box-shadow:0 5px 9px #000b,0 0 10px color-mix(in srgb,var(--c) 55%,transparent);transform:translateZ(6px);}.zone-label{opacity:.35;}

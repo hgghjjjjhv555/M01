@@ -1623,14 +1623,14 @@ if (reducedMotionScreenRule.length !== 1) throw new Error('Canonical screen anim
 /* CSS05 is the sole owner of duel board grid placements. */
 const boardGridPlacements = [
   {selector:'.pile-deck-opponent',column:'1',row:'1',transform:'rotate(-11deg)'},
-  {selector:'.field-opponent',column:'2',row:'1'},
+  {selector:'.field-opponent',column:'8',row:'2'},
   {selector:'.pile-extra-opponent',column:'9',row:'1',transform:'rotate(11deg)'},
-  {selector:'.opponent-banished-pile',column:'8',row:'2'},
-  {selector:'.opponent-grave-pile',column:'9',row:'2'},
-  {selector:'.own-banished-pile',column:'1',row:'4'},
-  {selector:'.own-grave-pile',column:'2',row:'4'},
+  {selector:'.opponent-grave-pile',column:'1',row:'2'},
+  {selector:'.opponent-banished-pile',column:'2',row:'2'},
+  {selector:'.own-banished-pile',column:'8',row:'4'},
+  {selector:'.own-grave-pile',column:'9',row:'4'},
   {selector:'.pile-extra-own',column:'1',row:'5',transform:'rotate(-11deg)'},
-  {selector:'.field-own',column:'8',row:'5'},
+  {selector:'.field-own',column:'2',row:'4'},
   {selector:'.pile-deck-own',column:'9',row:'5',transform:'rotate(11deg)'}
 ];
 for(const contract of boardGridPlacements){
