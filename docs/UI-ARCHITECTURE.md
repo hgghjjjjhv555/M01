@@ -1,6 +1,6 @@
 # UI source layout and build contract
 
-## Latest verified follow-up — 26 December 2026 (Run 51851616622)
+## Previous verified follow-up — character-avatar fallback isolation (26 December 2026, Run 51851616622)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Current verified source commit: `11b7e5ee6d9cf22e15f53e8eacebb83b5aa83a4e`.
@@ -11,6 +11,20 @@
 - Data limitation: the 41 built-in roster records currently provide IDs, names, themes and initials, but no individual image URLs. Therefore the restored behavior is the prior character-specific initial for records without art; the renderer still displays an individual image if an image URL is later supplied. Do not substitute the shared profile silhouette for the 41 character slots.
 - Regression coverage: the in-app self-test checks all 41 setup entries against their own image/initial and verifies the profile silhouette still exists on the avatar path. The Chromium smoke test checks the horizontal setup rail contains 41 entries and none inherits `.default-profile-avatar`; the character-library check now enforces the same separation.
 - Updated files: `src/ui/scripts/04-deck-views.js`, `src/ui/scripts/05-application.js`, `tests/ui-smoke.mjs`, and the generated standalone `MTG-ENDLESS-v13-UX-v14-Final.html`. The build step verified the standalone is byte-for-byte current.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No merge was performed.
+
+## Latest verified follow-up — setup character component ownership (26 December 2026, Run 51856667001)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Verified source commit: `0c08404772b136ec226267f5fe7ca95f0db581e2`.
+- Validation: [GitHub Actions Run 51856667001](https://github.com/hgghjjjjhv555/M01/actions/runs/51856667001) passed all stages: standalone build equality (34 inline assets), parsing all 23 stylesheets, CSS ownership/repeat audit, and Chromium portrait, landscape, and compact-landscape UI tests. The in-app `selfTest` result is `pass`.
+- Current CSS report: 23 stylesheets, 227,389 characters, 1,632 rules, 7,218 declarations, 3,396 important declarations, zero unlayered rules, zero conflicting selector/property groups, and zero exact repeated groups.
+- Component migration: 56 setup-character/player-identity rules were moved out of the legacy/dispersed stylesheets into `src/ui/styles/20-compact-setup-character-rail.css`: 43 from CSS14, one from CSS15, nine from CSS17, and three from CSS22. CSS20 is now the sole audited owner of the setup opponent rail/dice/character-card component and the setup player-avatar/identity component. CSS17 continues to own the separate LP-choice and duel-start controls.
+- CSS14 decreased from 64,309 to 57,579 characters (6,730 fewer), from 390 to 347 rules, and from 1,722 to 1,550 declarations. Its important declarations decreased from 949 to 857. The file remains a legacy override stylesheet and still needs further classification; this pass does not claim it is retired.
+- Updated component file sizes: CSS15 1,929 characters; CSS17 39,805; CSS20 15,511; CSS22 5,392. The responsive compact-rail rules, dice styling, character tile/portrait typography, selected state, player identity stack and avatar image presentation now live together in CSS20 with their original cascade-layer and media/container contexts retained.
+- Visual verification: Chromium screenshots for Setup at portrait, landscape, and 811×384 compact landscape were reviewed. The horizontal rail still shows the character-specific initials/images, the selected character remains distinct, and the player's circular default avatar remains the blue background/yellow silhouette. This preserves the earlier JS fallback separation; the 41 built-in roster entries still have no individual image URLs, so initials remain their fallback until portraits are supplied.
+- The first two migration attempts exposed additional stylesheet owners in CSS15/CSS17 and then CSS22; those ownership-audit failures were corrected by moving the remaining dice and player-avatar rules. Chromium did not run during those failed audit attempts. Run 51856667001 is the complete passing run after all four stylesheet sources were consolidated.
+- The generated standalone `MTG-ENDLESS-v13-UX-v14-Final.html` is synchronized byte-for-byte with the modular sources.
 - `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No merge was performed.
 
 ## Previous verified baseline and consolidated roadmap — 25 December 2026 (Run #177)
@@ -71,32 +85,32 @@ The latest functional hardening and compact-landscape CSS correction are impleme
 
 ### Current CSS ownership map and verified metrics
 
-CSS source and ownership metrics are verified by Run #177. The Run #177 artifact reports:
+CSS source and ownership metrics are verified by Run 51856667001. Its artifact reports:
 
 | Measure | Current value |
 |---|---:|
 | Stylesheets | 23 |
-| Total CSS characters | 220,694 |
-| CSS rules | 1,617 |
-| Selector-expanded declarations | 7,070 |
-| Important declarations | 3,225 |
+| Total CSS characters | 227,389 |
+| CSS rules | 1,632 |
+| Selector-expanded declarations | 7,218 |
+| Important declarations | 3,396 |
 | Unlayered rules | 0 |
-| Selector/property groups | 7,066 |
-| Conflict groups | 4 |
+| Selector/property groups | 7,218 |
+| Conflict groups | 0 |
 | Exact repeated groups | 0 |
 
 - CSS00 declares cascade layers. CSS01–CSS13 provide foundation, responsive layout, controls, navigation, setup, touch and presentation rules.
-- CSS14 (14-legacy-consolidated-overrides.css) remains the largest legacy override file; it is not retired. Run #171 reports 64,579 characters, 394 rules, 1,756 declarations and 962 important declarations. Four contextual differences remain and are explicitly whitelisted by the ownership test:
+- CSS14 (14-legacy-consolidated-overrides.css) remains the largest legacy override file; it is not retired. The latest run reports 57,579 characters, 347 rules, 1,550 declarations and 857 important declarations. Four contextual differences remain documented and explicitly whitelisted by the ownership test:
   1. .catalog-card>b display: block versus -webkit-box, retaining the WebKit line-clamp fallback.
   2. .catalog-filter-drawer max-height: base 27cqh versus CSS14 45cqh !important.
   3. .catalog-advanced-filters grid-template-columns: fixed five-column base versus CSS14 responsive auto-fit columns.
   4. .deck-card-thumb img object-fit: base cover versus CSS14 contain !important.
   Preserve these differences unless the actual design intent changes; do not remove them merely to force a zero-conflict report.
-- CSS15 reports 16,007 characters, 56 rules and 435 selector-expanded declarations (all important). CSS16 reports 3,255 characters, 19 rules and 68 important declarations. CSS17 reports 36,847 characters, 126 rules and 1,421 declarations (all important). It remains the canonical owner for the shared switch/music and theme ownership fixes, and owns the specificity-correct short-landscape board-stage padding override (60px at max-height 520px).
+- CSS15 reports 1,929 characters after the setup dice alignment rule moved to CSS20. CSS16 reports 3,255 characters. CSS17 reports 39,805 characters after the setup dice controls and short-landscape opponent-rail sizing moved to CSS20; it remains the owner for shared switch/music, theme, setup LP/Start controls and the short-landscape duel-board correction.
 - CSS18 owns the game-settings/exit-dialog surfaces, rows, actions, selects and volume presentation; Run #124 reports 12,001 characters, 58 rules and 277 selector-expanded declarations. CSS17 retains switch/music-control geometry.
-- CSS19 owns the card-detail overlay and touch-sized close control. CSS20 owns compact-landscape setup character-rail/toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers; Run #124 reports 9,833 characters, 57 rules and 220 selector-expanded declarations.
+- CSS19 owns the card-detail overlay and touch-sized close control. CSS20 (15,511 characters) is the sole audited owner of the setup opponent rail, dice action, character cards/portraits, responsive compact rail, player identity stack and setup avatar image styling; it also owns setup toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers; Run #124 reports 9,833 characters, 57 rules and 220 selector-expanded declarations.
 - The CSS ownership audit now requires zero exact-repeat groups and explicitly whitelists the four contextual differences above. Run #171 reduced the conflict count from 41 to 4. Run #177's scoped CSS17 correction changes only the short-landscape board-stage top padding; CSS05 and the standard portrait/landscape duel layouts remain unchanged in pixel comparison.
-- CSS03 owns root theme tokens and icon-button theme geometry; CSS06 owns global icon dimensions; CSS08 owns button focus and touch hit-area defaults; CSS13 owns button spacing, active-filter neutrality and filter-trigger layout; CSS22 owns the character-library scroll handoff. These ownership assertions now guard against regression.
+- CSS03 owns root theme tokens and icon-button theme geometry; CSS06 owns global icon dimensions; CSS08 owns button focus and touch hit-area defaults; CSS13 owns button spacing, active-filter neutrality and filter-trigger layout; CSS22 owns the character-library scroll handoff and deck-import polish, not the setup player avatar. The setup character/player component owner assertions require CSS20 and reject setup rail/avatar rules left behind in CSS14, CSS15, CSS17 or CSS22.
 - Historical Run #104/Run #112/Run #115/Run #124 measurements and registers remain below as dated snapshots. Do not quote their older conflict totals as current.
 
 ### Validation history after Run #115 — functional and navigation hardening
