@@ -622,7 +622,7 @@ try {
   assert.equal(deckDetailCompactLandscape.orientation,'landscape');
   assert(deckDetailCompactLandscape.shell.width>300&&deckDetailCompactLandscape.shell.height>0,'deck detail must retain its content frame at 811×384: '+JSON.stringify(deckDetailCompactLandscape));
   assert(deckDetailCompactLandscape.header.x>=deckDetailCompactLandscape.screen.x-1&&deckDetailCompactLandscape.header.right<=deckDetailCompactLandscape.screen.right+1,'deck detail header must remain inside the screen: '+JSON.stringify(deckDetailCompactLandscape));
-  assert.deepEqual(deckDetailCompactLandscape.headerChildren,['icon-btn','mini-icon-btn','head-copy','btn small subtle deck-export-button']);
+  assert.deepEqual(deckDetailCompactLandscape.headerChildren,['icon-btn','rename-deck','head-copy','open-export-menu']);
   assert(deckDetailCompactLandscape.rename.x<deckDetailCompactLandscape.back.x&&deckDetailCompactLandscape.rename.right<=deckDetailCompactLandscape.back.x+2,'rename must sit immediately left of the back button: '+JSON.stringify(deckDetailCompactLandscape));
   assert(deckDetailCompactLandscape.exportButton.x<deckDetailCompactLandscape.title.x,'export must stay at the far left of the RTL toolbar: '+JSON.stringify(deckDetailCompactLandscape));
   const toolbarCenters=[deckDetailCompactLandscape.back,deckDetailCompactLandscape.rename,deckDetailCompactLandscape.exportButton].map(box=>box.y+box.height/2);
