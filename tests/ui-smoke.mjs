@@ -161,6 +161,7 @@ try {
 
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  await page.waitForTimeout(540);
   await touchTap('#decks-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
   await touchTap('#home-screen .home-action[data-go="setup"]');
