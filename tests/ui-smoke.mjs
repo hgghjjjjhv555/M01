@@ -754,7 +754,7 @@ try {
   });
   assert.deepEqual(libraryThemeStates.map(x=>x.selectedBackground),['rgb(36, 40, 44)','rgb(17, 17, 17)'],
     'selected character tile must use a distinct theme surface in Dark and AMOLED: '+JSON.stringify(libraryThemeStates));
-  const libraryOtherTab=page.locator('#character-library-screen [data-library-tab="custom"]');
+  const libraryOtherTab=page.locator('#character-library-screen .filter-tab:not(.active)');
   const oldThemeState=await page.evaluate(()=>({app:document.querySelector('#app').getAttribute('data-theme'),root:document.documentElement.getAttribute('data-theme')}));
   const neutralHoverStates=[];
   for(const theme of ['dark','amoled']){
