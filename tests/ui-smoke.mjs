@@ -701,7 +701,9 @@ try {
   assert.equal(duelCompactLandscape.orientation,'landscape');
   assert.deepEqual(duelCompactLandscape.viewport,{width:811,height:384});
   // Compact landscape sizing is intentionally height-limited; ensure the board still renders without collapsing.
-  assert(duelCompactLandscape.mat.width>=140&&duelCompactLandscape.mat.height>=110,'duel mat must remain visible at 811×384: '+JSON.stringify(duelCompactLandscape));
+  assert.equal(duelCompactLandscape.stagePaddingTop,'60px','compact landscape override must defeat the more specific 74px default');
+  assert(duelCompactLandscape.matLayout.width>=160,'duel mat must grow at the 811×384 viewport: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.mat.width>=160&&duelCompactLandscape.mat.height>=110,'duel mat must remain large and visible at 811×384: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.mat.x>=duelCompactLandscape.app.x-1&&duelCompactLandscape.mat.right<=duelCompactLandscape.app.right+1,'duel mat must remain inside the mobile landscape frame: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.mat.bottom<=duelCompactLandscape.hand.y+2,'duel mat must not cover the player hand at 811×384: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.own.width<=230&&duelCompactLandscape.opponent.width<=230,'both player HUDs must remain compact at 811×384: '+JSON.stringify(duelCompactLandscape));
@@ -719,6 +721,7 @@ try {
   assert.equal(actionTestPhase,'رئيسية 1','action-sheet test must enter MAIN1 using the visible phase control');
   await touchTap('#hand-row .hand-card');
   await page.waitForFunction(() => document.querySelector('#action-overlay')?.classList.contains('open'));
+  await page.waitForTimeout(220); // allow the sheet's 180ms entrance animation to finish before screenshot
   const actionSheetCompactLandscape=await page.evaluate(()=>{
     const sheet=document.querySelector('#action-overlay .sheet');
     const close=document.querySelector('#close-action-sheet');
