@@ -710,3 +710,44 @@ Test-only commit `247b642e2819b7d87aefa8fe6350e97f92b7513b` restores the origina
 
 Run #196 artifact: `17859924261` (2,310,611 bytes; retained through 1 January 2027).
 No application source or CSS changed in r33; only `tests/ui-smoke.mjs` and this validation record changed. The active branch is `ui/group-editor-and-duel-polish`; main remains `62401e3fc66746d013bb882c9df48ef0c519634d`. No pull request or merge was created.
+
+### r34 — compact-landscape duel-board enlargement and HUD/zone verification
+
+The short-landscape duel board previously reserved `60px` of the board stage for the opponent hand. At the user's `811×384` viewport, the hand sat inside that reserved top area while the center of the duel's top bar remained unused. That unnecessarily reduced the container height available to calculate the card-cell dimensions.
+
+Source commit `d5915b66ca9bcb4d9700648bdc83c36ed009f737` updates the existing short-landscape container rule in `src/ui/styles/17-cascade-ownership-and-component-fixes.css`:
+- The board stage top padding changes from `60px` to `0`.
+- The opponent hand is moved to `top:-58px`, into the free center lane of the top HUD row between the turn indicator and opponent HUD.
+- The center phase lane remains `40px`; card aspect ratio and board row/column structure are not changed.
+
+The test now measures the real `811×384` layout and guards the main interaction/placement contracts: opponent hand stays above the stage; the mat remains inside the viewport and above the player's hand; both HUDs remain compact; player/opponent avatar, name, “Life Points” label and numeric LP occupy separate positions; the yellow-on-blue default SVG avatar is present for both players when no personal photo is stored; both graveyards and banish piles remain on the correct outer sides of their monster rows; each field-spell zone remains on the correct side of its monster row; and the phase control keeps a square 58×58px untransformed layout with a circular projected surface.
+
+#### Measured result at 811×384
+
+The previous successful baseline (Run #197, `51818373578`) measured the mat at about `170.87×135.76px` in its transformed viewport rectangle, with an untransformed layout box of `167×148px`. After the hand relocation, Runs #201–#203 report:
+- Mat transformed viewport rectangle: `267.99×189.15px`.
+- Mat untransformed layout box: `260×208px`.
+- Opponent hand: `216×58px`, at `x=297.5,y=10`, ending exactly at the stage top (`y=68`); it does not cover the field.
+- Player HUD: `191.27×54px`, at `x=7,y=301.63`; opponent HUD: `210×54px`, at `x=594,y=10`.
+- Player avatar: `36×36px`; opponent avatar: `40×40px`. Both default SVG silhouettes render with blue `rgb(23,75,136)` backgrounds and yellow `rgb(255,223,75)` head fill.
+- Names, LP labels and LP values remain in distinct vertical cells for both players; no overlap assertions fail.
+- Mat bottom remains at about `271.16px`; player hand begins at `283.27px`, leaving about `12.1px` separation.
+- The action sheet remains `540×171.39px`; its neutral close button is `36×36px` with background `rgb(27,30,33)` and foreground `rgb(242,243,244)`. The two action choices are `56px` high.
+- No horizontal document overflow at 811px.
+
+The width of the transformed mat increased by about 57% versus the previous 811×384 baseline, and its transformed height by about 39%. The actual card aspect ratio remains unchanged; the gain comes from reclaiming stage height rather than stretching the card artwork.
+
+#### Validation attempts and retained failure causes
+
+- Run #198 (`51820523242`), commit `d5915b66`: failed at the generated standalone-build check because the source CSS had changed but `MTG-ENDLESS-v13-UX-v14-Final.html` had not yet been regenerated. No CSS parsing or Chromium tests ran in this attempt.
+- Commit `f34e7659f148b4e1056c66ba87f653eba5c5f0a4` regenerated the embedded CSS17 block in the standalone HTML. The workflow then confirmed byte-for-byte build equality.
+- Run #199 (`51820909777`): build, CSS parsing and ownership audit passed. Chromium reached the enlarged-duel measurement but the test had not locally declared the phase rectangle, so it read the global phase label string instead. This was an incomplete test measurement, not a layout regression.
+- Run #200 (`51821353253`): after adding the local phase rectangle, the assertion compared the transformed bounding rectangle to a strict 1px circle tolerance. The 3D projection produced a `1.17px` width/height difference even though the untransformed button layout was exactly `58×58px`. The test was corrected to assert the original layout box dimensions, while still checking that the projected control remains at least 40px in both dimensions and has a 50% border radius.
+- Run #201 (`51821754653`) passed the full workflow, including standalone build, all 23 CSS parses, CSS ownership audit, and Chromium portrait/landscape.
+- Run #202 (`51822206629`) passed the full workflow after hiding the transient toast before capturing the compact-landscape duel screenshot.
+- The first Run #202 screenshot still caught the toast's opacity transition in progress. Test-only commit `040f4577043a89a3ca03cc08ab4b413a78f04329` waits 240ms after removing the toast's visible class, so the saved screenshot represents the unobstructed board.
+- Run #203 (`51822557431`) passed every workflow step, including the clean screenshot and artifact upload. Its artifact is `17862702451` (2,352,181 bytes; retained until 1 January 2027).
+
+The final CSS audit for Run #203 reports 23 stylesheets, 221,461 characters, 1,620 rules, 7,075 declarations, 3,230 important declarations, zero unlayered rules, four classified contextual/fallback conflicts and zero exact repeated groups. CSS17 is 36,864 characters, 126 rules and 1,422 declarations; the compact-board change adds no new CSS ownership conflict.
+
+This remains a Playwright Chromium touch-emulation result, not a physical Android device test. Hardware scroll, native touch, rotation and device-specific viewport/browser chrome still need verification on the actual phone. The active branch remains `ui/group-editor-and-duel-polish`; main remains `62401e3fc66746d013bb882c9df48ef0c519634d`. No PR or merge was created.
