@@ -35,7 +35,7 @@ function deckTile(deck,kind='user'){
   if(!preset&&userDeckSelectionMode){toggleUserDeckSelection(deck.id);return;}
   selectedUserDeckIds.clear();userDeckSelectionMode=false;renderDeckList(true);
   if(preset){let d=decks.find(x=>String(x.characterId)===String(deck.characterId));if(!d){d={id:'preset-'+deck.characterId,name:deck.name,characterId:deck.characterId,avatarCharacterId:deck.characterId,main:[],extra:[],side:[]};decks.push(d);if(!saveState()){decks.pop();return;}}else if(d.avatarCharacterId===undefined||d.avatarCharacterId===null){const previousAvatar=d.avatarCharacterId;d.avatarCharacterId=deck.characterId;if(!saveState()){d.avatarCharacterId=previousAvatar;return;}}if(!setActiveDeck(d.id))return;}
-  else setActiveDeck(deck.id);
+  else if(!setActiveDeck(deck.id))return;
   showScreen('deck-detail');
  });
  if(!preset)bindLongPress(b,()=>{userDeckSelectionMode=true;selectedUserDeckIds.add(deck.id);renderDeckList(true);});
