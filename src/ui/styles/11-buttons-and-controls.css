@@ -1,6 +1,6 @@
 
 @layer base {
-button{color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{color:inherit;border:0}
 button:focus-visible,
 input:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 button:disabled{opacity:.38;cursor:not-allowed}

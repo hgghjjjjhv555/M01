@@ -1,4 +1,4 @@
 
-@layer icons{.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+@layer icons{.icon{width:20px;height:20px;flex:none;stroke-width:1.8;vertical-align:middle}
 .home-action-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(#2b466d,#16263f);color:var(--gold)}
 .home-action-icon .icon,.deck-tile-art .icon,.character-portrait .icon{width:24px;height:24px}.pile-symbol{display:grid;place-items:center;color:var(--c)}.pile-symbol .icon{width:16px;height:16px}}

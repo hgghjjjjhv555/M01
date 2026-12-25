@@ -2289,6 +2289,58 @@ if (touchFilter.length !== 1 || filterOverride.length !== 1 || pressTransform.le
   throw new Error('Button press feedback contract changed: touch filter='+touchFilter.length+' filter reset='+filterOverride.length+' transform feedback='+pressTransform.length);
 }
 
+/* One canonical source owner for every formerly repeated CSS record. */
+const canonicalOwners = [
+  {selector:'html',property:'margin',value:'0',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'body',property:'margin',value:'0',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'#app',property:'position',value:'relative',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'#app',property:'overflow',value:'hidden',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'.screen',property:'overscroll-behavior',value:'contain',file:'src/ui/styles/01-foundation-and-components.css',layer:'base',important:false},
+  {selector:'.icon',property:'fill',value:'none',file:'src/ui/styles/01-foundation-and-components.css',layer:'base',important:false},
+  {selector:'.icon',property:'stroke',value:'currentColor',file:'src/ui/styles/01-foundation-and-components.css',layer:'base',important:false},
+  {selector:'.icon',property:'stroke-linecap',value:'round',file:'src/ui/styles/01-foundation-and-components.css',layer:'base',important:false},
+  {selector:'.icon',property:'stroke-linejoin',value:'round',file:'src/ui/styles/01-foundation-and-components.css',layer:'base',important:false},
+  {selector:'html',property:'width',value:'100%',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'html',property:'height',value:'100%',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'html',property:'overflow',value:'hidden',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'body',property:'width',value:'100%',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'body',property:'height',value:'100%',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'body',property:'overflow',value:'hidden',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'#app',property:'height',value:'100dvh',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false},
+  {selector:'.player-avatar',property:'display',value:'grid',file:'src/ui/styles/01-foundation-and-components.css',layer:'base',important:false},
+  {selector:'.player-avatar',property:'place-items',value:'center',file:'src/ui/styles/01-foundation-and-components.css',layer:'base',important:false},
+  {selector:'.character-track',property:'touch-action',value:'pan-x',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'.character-track',property:'overscroll-behavior-x',value:'contain',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'.deck-preview',property:'touch-action',value:'pan-x',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'.deck-tile-grid',property:'overscroll-behavior',value:'contain',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'.catalog-results-scroll',property:'overscroll-behavior',value:'contain',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'button',property:'cursor',value:'pointer',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'button',property:'-webkit-tap-highlight-color',value:'transparent',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'svg.icon',property:'pointer-events',value:'none',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'.card-art-image',property:'pointer-events',value:'none',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'.board-card-image',property:'pointer-events',value:'none',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'.art-glyph',property:'pointer-events',value:'none',file:'src/ui/styles/08-touch-and-hit-testing.css',layer:'touch',important:false},
+  {selector:'#home-screen::before',property:'pointer-events',value:'none',file:'src/ui/styles/10-orientation-and-app-frame.css',layer:'app-overrides',important:false}
+];
+for (const contract of canonicalOwners) {
+  const matches=records.filter(item=>item.selector===contract.selector && item.property===contract.property && item.conditions==='');
+  if (matches.length!==1 || matches[0].file!==contract.file || matches[0].layer!==contract.layer ||
+      matches[0].value!==contract.value || matches[0].important!==contract.important) {
+    throw new Error('CSS canonical owner mismatch: '+contract.selector+' '+contract.property+' count='+matches.length+' expected='+contract.file);
+  }
+}
+const legacyPseudoPointerOwners=records.filter(item=>item.file==='src/ui/styles/01-foundation-and-components.css' &&
+  ['#app:before','#app:after','#home-screen:before'].includes(item.selector) && item.property==='pointer-events' && item.value==='none');
+if (legacyPseudoPointerOwners.length!==0) throw new Error('Legacy single-colon decorative pseudo pointer rules must be removed in favor of CSS10');
+if (exactRepeats.length!==1 || exactRepeats[0].selector!=='#app' || exactRepeats[0].property!=='visibility') {
+  throw new Error('Only the intentional CSS09/CSS10 app visibility safeguard may remain repeated; found '+exactRepeats.length);
+}
+const appVisibilityOwners=records.filter(item=>item.selector==='#app' && item.property==='visibility' && item.conditions==='' && item.value==='visible' && item.important);
+if (appVisibilityOwners.length!==2 || !appVisibilityOwners.some(item=>item.file==='src/ui/styles/09-duel-presentation.css') ||
+    !appVisibilityOwners.some(item=>item.file==='src/ui/styles/10-orientation-and-app-frame.css')) {
+  throw new Error('The retained app visibility safeguard must exist once in CSS09 and once in CSS10');
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),

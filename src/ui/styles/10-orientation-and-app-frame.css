@@ -59,8 +59,7 @@ html, body {
 @container app-frame (max-width: 699px) {.screen { padding-inline: 12px; }#home-screen { overflow: auto; }.setup-options { grid-template-columns: 1fr; gap: 8px; }.deck-summary { order: -1; }.deck-workspace { grid-template-columns: 1fr; grid-template-rows: minmax(260px,1fr) minmax(180px,.7fr); }.settings-grid { grid-template-columns: 1fr; }.card-grid { grid-template-columns: repeat(auto-fill,minmax(76px,1fr)); }.orientation-setting-note { grid-column: 1 / -1; }}
 @container app-frame (min-width: 700px) and (max-height: 520px) {.screen { padding-top: calc(6px + var(--safe-top)); padding-bottom: calc(6px + var(--safe-bottom)); }.duel-shell:not(.tall) { grid-template-columns: 150px minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto; }.hand-row { --hw: clamp(40px,14cqh,70px); height: calc(var(--hw) * .9); align-items: flex-start; }.hand-card { flex-basis: var(--hw); height: calc(var(--hw) * 1.458); }.duel-top .player-info small, .own-hud > div:nth-child(2) { display: none; }.duel-top .player-info b { max-width: 52px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.duel-top .lp-readout, .own-hud .lp-readout { font-size: 18px; }}
 #app::before, #app::after, #home-screen::before,
-.board-stage > canvas, .arena-mat > canvas,
-svg.icon, .card-art-image, .board-card-image, .art-glyph {
+.board-stage > canvas, .arena-mat > canvas {
   pointer-events: none;
 }
 select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 220px); }
