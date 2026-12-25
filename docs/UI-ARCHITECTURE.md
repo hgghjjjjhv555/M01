@@ -1,18 +1,5 @@
 # UI source layout and build contract
 
-## Previous verified follow-up — character-avatar fallback isolation (26 December 2026, Run 51851616622)
-
-- Working branch: `ui/group-editor-and-duel-polish`.
-- Current verified source commit: `11b7e5ee6d9cf22e15f53e8eacebb83b5aa83a4e`.
-- Validation: [GitHub Actions Run 51851616622](https://github.com/hgghjjjjhv555/M01/actions/runs/51851616622) passed the complete workflow: standalone build equality (34 inline assets), parsing all 23 stylesheets, CSS ownership audit, and Chromium portrait/landscape UI tests.
-- Latest CSS report: 23 stylesheets, 225,448 characters, 1,631 rules, 7,218 declarations, 3,396 important declarations, zero unlayered rules, zero conflicting selector/property groups, and zero exact repeated groups. CSS14 remains the largest legacy stylesheet at 64,309 characters, 390 rules and 1,722 declarations.
-- Character-art regression diagnosis: commit `15a2fdf` changed the shared `characterArtSlot()` fallback to use the blue/yellow profile silhouette. That renderer is reused by the 41-character horizontal setup rail and character-library/preset art, so an avatar-specific fallback leaked into all generic character-art slots when no image URL was present.
-- Correction in `src/ui/scripts/04-deck-views.js`: generic character art again prefers a supplied image and falls back to the character's own `.character-art-monogram` initial (including image-load failure). The separate `createDefaultProfileAvatar()` / `setDefaultDuelAvatar()` path remains responsible for circular player/opponent profile avatars.
-- Data limitation: the 41 built-in roster records currently provide IDs, names, themes and initials, but no individual image URLs. Therefore the restored behavior is the prior character-specific initial for records without art; the renderer still displays an individual image if an image URL is later supplied. Do not substitute the shared profile silhouette for the 41 character slots.
-- Regression coverage: the in-app self-test checks all 41 setup entries against their own image/initial and verifies the profile silhouette still exists on the avatar path. The Chromium smoke test checks the horizontal setup rail contains 41 entries and none inherits `.default-profile-avatar`; the character-library check now enforces the same separation.
-- Updated files: `src/ui/scripts/04-deck-views.js`, `src/ui/scripts/05-application.js`, `tests/ui-smoke.mjs`, and the generated standalone `MTG-ENDLESS-v13-UX-v14-Final.html`. The build step verified the standalone is byte-for-byte current.
-- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No merge was performed.
-
 ## Latest verified follow-up — setup character component ownership (26 December 2026, Run 51856667001)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
@@ -25,6 +12,19 @@
 - Visual verification: Chromium screenshots for Setup at portrait, landscape, and 811×384 compact landscape were reviewed. The horizontal rail still shows the character-specific initials/images, the selected character remains distinct, and the player's circular default avatar remains the blue background/yellow silhouette. This preserves the earlier JS fallback separation; the 41 built-in roster entries still have no individual image URLs, so initials remain their fallback until portraits are supplied.
 - The first two migration attempts exposed additional stylesheet owners in CSS15/CSS17 and then CSS22; those ownership-audit failures were corrected by moving the remaining dice and player-avatar rules. Chromium did not run during those failed audit attempts. Run 51856667001 is the complete passing run after all four stylesheet sources were consolidated.
 - The generated standalone `MTG-ENDLESS-v13-UX-v14-Final.html` is synchronized byte-for-byte with the modular sources.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No merge was performed.
+
+## Previous verified follow-up — character-avatar fallback isolation (26 December 2026, Run 51851616622)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Current verified source commit: `11b7e5ee6d9cf22e15f53e8eacebb83b5aa83a4e`.
+- Validation: [GitHub Actions Run 51851616622](https://github.com/hgghjjjjhv555/M01/actions/runs/51851616622) passed the complete workflow: standalone build equality (34 inline assets), parsing all 23 stylesheets, CSS ownership audit, and Chromium portrait/landscape UI tests.
+- Latest CSS report: 23 stylesheets, 225,448 characters, 1,631 rules, 7,218 declarations, 3,396 important declarations, zero unlayered rules, zero conflicting selector/property groups, and zero exact repeated groups. CSS14 remains the largest legacy stylesheet at 64,309 characters, 390 rules and 1,722 declarations.
+- Character-art regression diagnosis: commit `15a2fdf` changed the shared `characterArtSlot()` fallback to use the blue/yellow profile silhouette. That renderer is reused by the 41-character horizontal setup rail and character-library/preset art, so an avatar-specific fallback leaked into all generic character-art slots when no image URL was present.
+- Correction in `src/ui/scripts/04-deck-views.js`: generic character art again prefers a supplied image and falls back to the character's own `.character-art-monogram` initial (including image-load failure). The separate `createDefaultProfileAvatar()` / `setDefaultDuelAvatar()` path remains responsible for circular player/opponent profile avatars.
+- Data limitation: the 41 built-in roster records currently provide IDs, names, themes and initials, but no individual image URLs. Therefore the restored behavior is the prior character-specific initial for records without art; the renderer still displays an individual image if an image URL is later supplied. Do not substitute the shared profile silhouette for the 41 character slots.
+- Regression coverage: the in-app self-test checks all 41 setup entries against their own image/initial and verifies the profile silhouette still exists on the avatar path. The Chromium smoke test checks the horizontal setup rail contains 41 entries and none inherits `.default-profile-avatar`; the character-library check now enforces the same separation.
+- Updated files: `src/ui/scripts/04-deck-views.js`, `src/ui/scripts/05-application.js`, `tests/ui-smoke.mjs`, and the generated standalone `MTG-ENDLESS-v13-UX-v14-Final.html`. The build step verified the standalone is byte-for-byte current.
 - `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No merge was performed.
 
 ## Previous verified baseline and consolidated roadmap — 25 December 2026 (Run #177)
