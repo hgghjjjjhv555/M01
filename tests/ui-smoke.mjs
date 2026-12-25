@@ -193,6 +193,8 @@ try {
   assert(await page.evaluate(() => [...document.querySelectorAll('#user-deck-select option')].some(option=>option.textContent==='Chromium Touch QA Renamed')),'invalid JSON import must preserve existing groups');
   await page.reload({waitUntil:'load'});
   await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  assert.equal(await page.evaluate(() => history.state?.screen),'home','reload must reset stale route history to the visible home screen');
+  assert.equal(await page.evaluate(() => location.hash),'#home','reload must align the URL hash with the visible home screen');
   await touchTap('#home-screen .home-action[data-go="decks"]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   assert.equal(await page.locator('#user-deck-grid .user-deck-tile').filter({hasText:'Chromium Touch QA Renamed'}).count(),1,'renamed group must persist after a full reload');
