@@ -792,6 +792,20 @@ for (const contract of css14DominatedCascadeContracts) {
 }
 
 
+const setupButtonDimensionContracts = [
+  {property:'min-height',value:'48px'},
+  {property:'min-width',value:'0'}
+];
+for(const contract of setupButtonDimensionContracts){
+  const owner=records.filter(item=>item.file==='src/ui/styles/13-setup-layout-and-motion.css'&&
+    item.selector==='.start-duel'&&item.property===contract.property&&item.conditions===''&&
+    item.layer==='app-overrides'&&item.important===false&&item.value===contract.value);
+  const legacy=records.filter(item=>item.file==='src/ui/styles/01-foundation-and-components.css'&&
+    item.selector==='.start-duel'&&item.property===contract.property&&item.conditions==='');
+  if(owner.length!==1||legacy.length!==0)throw new Error('CSS13 must be sole owner of start button '+contract.property+
+    ': owner='+owner.length+' legacy='+legacy.length);
+}
+
 const canonicalDuelGeometryContracts = [
   {selector:'#app #duel-screen .duel-shell',conditions:'',properties:['display','grid-template-areas','grid-template-columns','grid-template-rows','gap']},
   {selector:'#app #duel-screen .duel-top',conditions:'',properties:['display','grid-template-columns','gap']},
@@ -804,7 +818,7 @@ const canonicalDuelGeometryContracts = [
   {selector:'#app #duel-screen .own-hud .lp-readout',conditions:'',properties:['grid-row','grid-column','font-size']},
   {selector:'#app #duel-screen .board-stage',conditions:'',properties:['perspective','perspective-origin']},
   {selector:'#app #duel-screen .arena-mat',conditions:'',properties:['--g','--mid','--card-w','--card-h','grid-template-columns','grid-template-rows','transform']},
-  {selector:'#app #duel-screen .arena-mat .center-strip',conditions:'',properties:['display','align-items','justify-content','pointer-events']},
+  {selector:'#app #duel-screen .arena-mat .center-strip',conditions:'',properties:['display','align-items','justify-content','pointer-events','z-index']},
   {selector:'#app #duel-screen .arena-mat #context-orb',conditions:'',properties:['width','height','border-radius']},
   {selector:'#app #duel-screen .hand-row',conditions:'',properties:['--hw','height','min-height']},
   {selector:'#app #duel-screen .hand-row .hand-card',conditions:'',properties:['width','height']},
@@ -814,7 +828,7 @@ for(const contract of canonicalDuelGeometryContracts){
  for(const property of contract.properties){
   const owner=records.filter(item=>item.file==='src/ui/styles/17-cascade-ownership-and-component-fixes.css'&&item.selector===contract.selector&&item.property===property&&item.conditions===contract.conditions&&item.layer==='base'&&item.important===true);
   if(owner.length!==1)throw new Error('CSS17 sole-owner check failed: '+contract.selector+' '+property+' ownerCount='+owner.length);
-  const legacy=records.filter(item=>['src/ui/styles/15-final-theme-camera-board-fixes.css','src/ui/styles/16-duel-board-sizing.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file)&&item.selector===contract.selector&&item.property===property&&item.conditions===contract.conditions);
+  const legacy=records.filter(item=>['src/ui/styles/09-duel-presentation.css','src/ui/styles/15-final-theme-camera-board-fixes.css','src/ui/styles/16-duel-board-sizing.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file)&&item.selector===contract.selector&&item.property===property&&item.conditions===contract.conditions);
   if(legacy.length!==0)throw new Error('Old geometry declaration remains: '+contract.selector+' '+property+' count='+legacy.length);
  }
 }
@@ -1557,13 +1571,13 @@ for (const contract of css05SplitSharedRuleOwners) {
 /* Focused ownership contracts for the final CSS cascade audit. */
 const opponentAvatarSelector = '#app #duel-screen .duel-top .player-hud.opponent .player-avatar';
 for (const property of ['width','min-width','height','min-height']) {
-  const legacy=records.filter(item=>['src/ui/styles/15-final-theme-camera-board-fixes.css','src/ui/styles/16-duel-board-sizing.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file)&&item.selector===opponentAvatarSelector&&item.property===property&&item.conditions==='');
+  const legacy=records.filter(item=>['src/ui/styles/09-duel-presentation.css','src/ui/styles/15-final-theme-camera-board-fixes.css','src/ui/styles/16-duel-board-sizing.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file)&&item.selector===opponentAvatarSelector&&item.property===property&&item.conditions==='');
   const owner=records.filter(item=>item.file==='src/ui/styles/17-cascade-ownership-and-component-fixes.css'&&item.selector===opponentAvatarSelector&&item.property===property&&item.conditions===''&&item.layer==='base'&&item.important===true&&item.value==='40px');
   if(legacy.length!==0||owner.length!==1)throw new Error('Opponent avatar must have CSS17 as sole 40px owner: '+property);
 }
 const ownAvatarSelector = '#app #duel-screen .own-hud .player-avatar';
 for (const property of ['width','min-width','height','min-height']) {
-  const legacy=records.filter(item=>['src/ui/styles/15-final-theme-camera-board-fixes.css','src/ui/styles/16-duel-board-sizing.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file)&&item.selector===ownAvatarSelector&&item.property===property&&item.conditions==='');
+  const legacy=records.filter(item=>['src/ui/styles/09-duel-presentation.css','src/ui/styles/15-final-theme-camera-board-fixes.css','src/ui/styles/16-duel-board-sizing.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file)&&item.selector===ownAvatarSelector&&item.property===property&&item.conditions==='');
   const owner=records.filter(item=>item.file==='src/ui/styles/17-cascade-ownership-and-component-fixes.css'&&item.selector===ownAvatarSelector&&item.property===property&&item.conditions===''&&item.layer==='base'&&item.important===true&&item.value==='40px');
   if(legacy.length!==0||owner.length!==1)throw new Error('Own avatar must have CSS17 as sole 40px owner: '+property);
 }

@@ -4,6 +4,5 @@
  #app #duel-screen .board-stage>canvas{z-index:var(--z-canvas);}
  #app #duel-screen .arena-mat>canvas{border-radius:14px;}
  #app #duel-screen .arena-mat .zone,#app #duel-screen .arena-mat .pile-btn{z-index:var(--z-board-element);}
- #app #duel-screen .arena-mat .center-strip{z-index:var(--z-board-element);pointer-events:none;}
  #app #duel-screen .arena-mat .zone.has-card{box-shadow:0 6px 10px #000b;}
 }
