@@ -155,9 +155,9 @@ try {
   const ydkText=await readFile(ydkPath,'utf8');
   await touchTap(page.locator('#modal-actions button').last());
   await page.waitForFunction(() => !document.querySelector('#modal-backdrop')?.classList.contains('open'));
-  assert(ydkText.includes('#main\\n46986414'),'YDK export must contain the imported Main Deck card');
-  assert(ydkText.includes('#extra\\n23995346'),'YDK export must contain the imported Extra Deck card');
-  assert(ydkText.includes('!side\\n44095762'),'YDK export must contain the imported Side Deck card');
+  assert(ydkText.includes('#main\n46986414'),'YDK export must contain the imported Main Deck card');
+  assert(ydkText.includes('#extra\n23995346'),'YDK export must contain the imported Extra Deck card');
+  assert(ydkText.includes('!side\n44095762'),'YDK export must contain the imported Side Deck card');
 
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
