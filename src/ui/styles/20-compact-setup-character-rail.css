@@ -345,3 +345,84 @@
 #setup-screen .you-avatar .player-character-art .character-art-monogram
 { font-size:20px !important; }
 }
+
+
+/* Remaining opponent-rail controls migrated from CSS15 and CSS17. */
+@layer app-overrides {
+
+
+  /* The player can always read 4,000/8,000 before the smaller Start action. */
+
+  /* Keep the random-opponent action tappable but remove its old dark capsule and caption. */
+  #app #setup-screen .opponent-row .dice-btn
+{align-self:center!important;
+  }
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-btn
+{
+    appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;
+    flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
+    height:88px!important;min-height:88px!important;max-height:88px!important;
+    padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
+    background:transparent!important;background-image:none!important;color:var(--text-main)!important;
+    box-shadow:none!important;filter:none!important;transform:none!important;
+  }
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-btn>span:not(.dice-face)
+{display:none!important;}
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-face
+{
+    display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+    min-width:36px!important;min-height:36px!important;font-size:28px!important;background:transparent!important;
+  }
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-face .icon
+{display:block!important;width:30px!important;height:30px!important;stroke:currentColor!important;}
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-btn:hover,
+#app #setup-screen .opponent-row .dice-btn:active
+{background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;}
+}
+
+@layer base {
+@media (pointer:coarse) {
+#app #setup-screen .you-panel .circle-btn
+{
+      min-height:44px!important;height:44px!important;
+    }
+}
+}
+
+@layer base {
+@media (pointer:coarse) {
+#app #setup-screen .opponent-row
+{min-height:126px!important;}
+}
+}
+
+@layer base {
+@media (pointer:coarse) {
+#app #setup-screen .opponent-row .dice-btn
+{
+      height:88px!important;min-height:88px!important;max-height:88px!important;
+    }
+}
+}
+
+@layer base {
+@media (pointer:coarse) {
+#app #setup-screen .character-track
+{min-height:126px!important;height:126px!important;}
+}
+}

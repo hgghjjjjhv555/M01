@@ -30,12 +30,6 @@
   #app button[data-back].icon-btn:focus-visible,#app .deck-add-button:focus-visible,
   #app .delete-decks-icon:focus-visible {outline:2px solid currentColor!important;outline-offset:3px!important;}
 
-  /* The player can always read 4,000/8,000 before the smaller Start action. */
-
-  /* Keep the random-opponent action tappable but remove its old dark capsule and caption. */
-  #app #setup-screen .opponent-row .dice-btn {align-self:center!important;
-  }
-
 
 
 

@@ -107,7 +107,7 @@ for (const asset of assets) {
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
       if (selector.includes('#setup-screen') && /(?:\.opponent-panel|\.opponent-head|\.opponent-row|\.character-track|\.character(?:$|[.#:\s>])|\.character-portrait|\.selected-opponent-card)/.test(selector)) componentOwners.setupOpponentRail.add(asset.path);
-      if (selector.includes('#setup-screen') && /(?:\.you-panel|\.you-identity|\.you-avatar|\.player-character-art)/.test(selector)) componentOwners.setupPlayerIdentity.add(asset.path);
+      if (selector.includes('#setup-screen') && /(?:\.you-identity|\.you-avatar|\.player-character-art|\.you-panel\s*$)/.test(selector)) componentOwners.setupPlayerIdentity.add(asset.path);
       rule.walkDecls(decl => {
         if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
             ['#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',

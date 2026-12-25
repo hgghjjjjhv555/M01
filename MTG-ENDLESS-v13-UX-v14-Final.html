@@ -2192,12 +2192,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #app button[data-back].icon-btn:focus-visible,#app .deck-add-button:focus-visible,
   #app .delete-decks-icon:focus-visible {outline:2px solid currentColor!important;outline-offset:3px!important;}
 
-  /* The player can always read 4,000/8,000 before the smaller Start action. */
-
-  /* Keep the random-opponent action tappable but remove its old dark capsule and caption. */
-  #app #setup-screen .opponent-row .dice-btn {align-self:center!important;
-  }
-
 
 
 
@@ -2432,22 +2426,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #app[data-layout-orientation="portrait"] #duel-screen .board-stage{padding-top:74px!important;}
   @container app-frame (orientation:landscape) and (max-height:900px){#app #duel-screen .duel-shell{grid-template-areas:"top top" "stage stage" "me hand"!important;grid-template-columns:minmax(160px,24%) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;align-content:stretch!important;align-items:stretch!important;}#app #duel-screen .board-stage{padding-top:74px!important;}#app #duel-screen .duel-bottom{min-height:56px!important;}#app #duel-screen .hand-row{--hw:clamp(56px,7cqw,76px)!important;}#app #duel-screen .opponent-hand-row{height:clamp(64px,6.8cqw,82px)!important;}}
   @container app-frame (orientation:landscape) and (max-height:520px){#app[data-layout-orientation="landscape"] #duel-screen .board-stage{padding-top:0!important;}#app #duel-screen .arena-mat{--mid:40px!important;}#app #duel-screen .hand-row{--hw:clamp(50px,6.4cqw,64px)!important;}#app #duel-screen .opponent-hand-row{top:-58px!important;height:clamp(58px,6.2cqw,72px)!important;}#app #duel-screen .duel-bottom .own-hud{min-height:50px!important;}#app #duel-screen .own-hud .player-avatar{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}#app #setup-screen .setup-bottom{gap:8px!important;}#app #setup-screen .setup-bottom>.start-wrap{min-height:38px!important;height:38px!important;margin:0!important;padding:0!important;}#app #setup-screen #start-duel{min-height:38px!important;height:38px!important;margin:0!important;padding:6px 14px!important;}}
-  #app #setup-screen .opponent-row .dice-btn {
-    appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;
-    flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
-    height:88px!important;min-height:88px!important;max-height:88px!important;
-    padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
-    background:transparent!important;background-image:none!important;color:var(--text-main)!important;
-    box-shadow:none!important;filter:none!important;transform:none!important;
-  }
-  #app #setup-screen .opponent-row .dice-btn>span:not(.dice-face) {display:none!important;}
-  #app #setup-screen .opponent-row .dice-face {
-    display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
-    min-width:36px!important;min-height:36px!important;font-size:28px!important;background:transparent!important;
-  }
-  #app #setup-screen .opponent-row .dice-face .icon {display:block!important;width:30px!important;height:30px!important;stroke:currentColor!important;}
-  #app #setup-screen .opponent-row .dice-btn:hover,
-  #app #setup-screen .opponent-row .dice-btn:active {background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;}
 
   /* Circular phase control occupies a reserved square lane. */
   #app #duel-screen .arena-mat .center-strip{}
@@ -2573,17 +2551,11 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 
   /* Coarse-pointer setup controls: keep large invisible hit areas while the
      dice itself remains a naked icon with no visible capsule. */
-  @media (pointer:coarse) {
-    #app #setup-screen .screen-head > [data-go="decks"],
-#app #setup-screen .you-panel .circle-btn,
-#app #setup-screen .setup-bottom .lp-choice {
+  @media (pointer:coarse) {#app #setup-screen .screen-head > [data-go="decks"],
+#app #setup-screen .setup-bottom .lp-choice
+{
       min-height:44px!important;height:44px!important;
     }
-    #app #setup-screen .opponent-row {min-height:126px!important;}
-    #app #setup-screen .opponent-row .dice-btn {
-      height:88px!important;min-height:88px!important;max-height:88px!important;
-    }
-    #app #setup-screen .character-track {min-height:126px!important;height:126px!important;}
   }
 }
 
@@ -3536,6 +3508,87 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-audio-group {
 @layer app-overrides {
 #setup-screen .you-avatar .player-character-art .character-art-monogram
 { font-size:20px !important; }
+}
+
+
+/* Remaining opponent-rail controls migrated from CSS15 and CSS17. */
+@layer app-overrides {
+
+
+  /* The player can always read 4,000/8,000 before the smaller Start action. */
+
+  /* Keep the random-opponent action tappable but remove its old dark capsule and caption. */
+  #app #setup-screen .opponent-row .dice-btn
+{align-self:center!important;
+  }
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-btn
+{
+    appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;
+    flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
+    height:88px!important;min-height:88px!important;max-height:88px!important;
+    padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
+    background:transparent!important;background-image:none!important;color:var(--text-main)!important;
+    box-shadow:none!important;filter:none!important;transform:none!important;
+  }
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-btn>span:not(.dice-face)
+{display:none!important;}
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-face
+{
+    display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+    min-width:36px!important;min-height:36px!important;font-size:28px!important;background:transparent!important;
+  }
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-face .icon
+{display:block!important;width:30px!important;height:30px!important;stroke:currentColor!important;}
+}
+
+@layer base {
+#app #setup-screen .opponent-row .dice-btn:hover,
+#app #setup-screen .opponent-row .dice-btn:active
+{background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;}
+}
+
+@layer base {
+@media (pointer:coarse) {
+#app #setup-screen .you-panel .circle-btn
+{
+      min-height:44px!important;height:44px!important;
+    }
+}
+}
+
+@layer base {
+@media (pointer:coarse) {
+#app #setup-screen .opponent-row
+{min-height:126px!important;}
+}
+}
+
+@layer base {
+@media (pointer:coarse) {
+#app #setup-screen .opponent-row .dice-btn
+{
+      height:88px!important;min-height:88px!important;max-height:88px!important;
+    }
+}
+}
+
+@layer base {
+@media (pointer:coarse) {
+#app #setup-screen .character-track
+{min-height:126px!important;height:126px!important;}
+}
 }
 </style>
 <style data-file="21-custom-select-components.css">/* Single owner for custom select shells, triggers, portalled listboxes and options. */
