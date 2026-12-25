@@ -173,7 +173,9 @@ try {
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   await page.waitForTimeout(540);
   await touchTap('#add-deck-open');
-  await page.locator('#ydk-import-code').fill('#created by MTG ENDLESS - Chromium Code QA\n#main\n46986414\n#extra\n23995346\n!side\n44095762\n');
+  const shareYdkText='#created by MTG ENDLESS - Chromium Code QA\n#main\n46986414\n#extra\n23995346\n!side\n44095762\n';
+  const shareYdkCode=Buffer.from(shareYdkText,'utf8').toString('base64url');
+  await page.locator('#ydk-import-code').fill('https://share.example/#ydk='+shareYdkCode);
   await touchTap(page.locator('#modal-actions button').first());
   await page.waitForFunction(() => document.querySelector('#detail-deck-name')?.textContent === 'Chromium Code QA');
   await touchTap('#deck-detail-screen [data-back]');
@@ -471,7 +473,7 @@ try {
   assert.equal(portrait.opponentLife, '8,000');
   assert(portrait.stage.width > 300, 'portrait board stage should occupy the available width');
   assert(portrait.mat.width > 180 && portrait.mat.height > 200, 'portrait mat should not collapse');
-  assert(portrait.mat.x >= portrait.app.x - 1 && portrait.mat.right <= portrait.app.right + 1, 'portrait mat must remain inside viewport edges');
+  assert(portrait.mat.x >= portrait.app.x - 1 && portrait.mat.right <= portrait.app.right + 1, 'portrait mat must remain inside viewport edges: '+JSON.stringify({app:portrait.app,mat:portrait.mat,stage:portrait.stage,stagePaddingTop:portrait.stagePaddingTop,viewport:{width:390,height:844}}));
   assert(portrait.mat.bottom <= portrait.hand.y + 12, 'portrait mat must not overlap the player hand');
   await page.screenshot({ path: resolve(outputDir, 'duel-portrait.png'), fullPage: false });
 
