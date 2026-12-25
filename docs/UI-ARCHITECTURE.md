@@ -123,7 +123,7 @@ The #99 statement above is historical. The run #112 snapshot is superseded by Ru
 3. **Test hardening — commit 0a553fa, run #103:** the first #102 attempt passed standalone equality and CSS parsing but stopped at an old ownership guard that used hard-coded line numbers. The added pile-button rule had shifted the relevant CSS05 source lines. The guard now checks the unique selector/property/context/layer/value instead of a fixed line number. The CSS source change itself was not reverted.
 4. Pixel comparison found all nine matching screenshots identical between #101 and #103: card detail (portrait/landscape), deck-back before/after, duel (portrait/landscape), setup compact landscape, and setup landscape/portrait. This evidence covers captured states, not physical Android rendering.
 
-The #103 report contains 73 conflict groups and 70 exact-repeat groups across all stylesheets. This is the frozen historical snapshot used to assign the row IDs in the classification register. At that time, the one same-file conflict was .catalog-card>b display block / -webkit-box in CSS01, retained as a WebKit compatibility fallback. The 70 exact-repeat groups were cross-file. The current post-cleanup report is 65 conflicts and 31 exact repeats; see the section immediately before this historical register for the exact commits and validated deltas.
+The #103 report contains 73 conflict groups and 70 exact-repeat groups across all stylesheets. This is the frozen historical snapshot used to assign the row IDs in the classification register. At that time, the one same-file conflict was .catalog-card>b display block / -webkit-box in CSS01, retained as a WebKit compatibility fallback. The 70 exact-repeat groups were cross-file. The Run #112 post-cleanup report at that time was 65 conflicts and 31 exact repeats; it is a historical snapshot. Run #115 later reduced exact repeats to zero, as recorded in the current-state section at the start of this document.
 
 ### Validation records through run #104 — 25 December 2026 UTC (historical baseline)
 
@@ -301,7 +301,7 @@ Not established: full Yu-Gi-Oh or MTG rules/effects implementation, AI, multipla
 
 ### Scope of this documentation update
 
-This revision records the #104 classification snapshot; CSS15/CSS16 theme/avatar cleanup (#108), screen animation ownership and reduced-motion tests (#109), CSS05 board placement ownership (#110), CSS13 setup/control deduplication (#111), button active-feedback regression coverage (#112), current metrics, screenshot comparisons and remaining work. Runs #106/#107 are documented as intermediate non-final attempts. The r10–r30 and #104 classification registers remain historical evidence. \`UI-ARCHITECTURE.md\` remains the single maintained UI architecture, validation history and roadmap reference; \`UI-CONSOLIDATION-PLAN.md\` remains deleted.
+This revision records the validated state through Run #125: the Run #115 zero-exact-repeat CSS audit; functional storage-failure rollback; YDK and JSON import/export round trips; invalid-library preservation; reload persistence and route-history normalization; 89 internal self-tests; Runs #123–#125 passing full validation; and pixel-identical screenshots between Runs #124 and #125. Failed intermediate runs #116–#122 and their causes are documented in the current validation section. The r10–r30, Run #104 and Run #112 registers remain historical evidence. UI-ARCHITECTURE.md remains the single maintained UI architecture, validation history and roadmap reference; UI-CONSOLIDATION-PLAN.md remains deleted.
 
 ## Purpose
 
