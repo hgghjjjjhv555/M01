@@ -252,7 +252,7 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
 /* The 41-character library uses a responsive portrait grid, not six compressed horizontal columns. */
 #app #character-library-screen .library-list {
   display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:11px !important;
-  overflow:auto !important;align-content:start !important;min-height:0; padding:4px 2px 14px;
+  align-content:start !important; padding:4px 2px 14px;
 }
 #app #character-library-screen .library-item {
   min-width:0;min-height:0;aspect-ratio:.65/1;padding:9px !important;display:grid !important;

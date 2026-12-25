@@ -1,10 +1,9 @@
 
 @layer base {
 button{color:inherit;border:0}
-button:focus-visible,
 input:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 button:disabled{opacity:.38;cursor:not-allowed}
-.btn{padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:13px}
+.btn{padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
 .btn:hover{background:rgba(255,255,255,.13)}
 .btn.primary{box-shadow:0 8px 24px rgba(255,255,255,.12)}
 .btn.primary:hover{background:#fff;box-shadow:0 10px 28px rgba(255,255,255,.2)}
@@ -75,7 +74,7 @@ input{font:inherit}
 .setting-row .setting-select{font-size:9px}
 .toggle{justify-content:flex-start}
 .btn{min-height:40px}
-.icon-btn{width:38px;height:38px;min-width:38px;display:grid;place-items:center}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center}
 .btn.small{min-height:32px;padding:7px 14px;font-size:10px}
 .filter-tabs{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .filter-tab,
@@ -127,7 +126,7 @@ textarea{font-family:var(--ui-font)}
 .icon-btn:hover,
 .filter-tab:hover,
 .subfilter-tab:hover{border-color:#9bd9d188;box-shadow:0 6px 22px #0005,0 0 0 2px #9bd9d10d}
-.icon-btn{border-radius:50%;background:linear-gradient(145deg,#263945,#111a22);border:1px solid #d8eeee33}
+
 .filter-tab,
 .subfilter-tab{min-height:29px;padding:5px 14px;border-radius:999px}
 .filter-tab.active,

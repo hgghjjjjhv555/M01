@@ -1411,6 +1411,19 @@ for (const entries of byProperty.values()) {
   else exactRepeats.push({ ...item, value: values[0] });
 }
 
+
+const intentionalConflictKeys = [
+  ['.catalog-card>b','display',''],
+  ['.catalog-filter-drawer','max-height',''],
+  ['.catalog-advanced-filters','grid-template-columns',''],
+  ['.deck-card-thumb img','object-fit','']
+].map(parts=>parts.join('\u001f')).sort();
+const observedConflictKeys=conflicts.map(item=>[item.selector,item.property,item.conditions].join('\u001f')).sort();
+if(observedConflictKeys.length!==intentionalConflictKeys.length||
+   observedConflictKeys.some((key,index)=>key!==intentionalConflictKeys[index])) {
+  throw new Error('Unexpected CSS conflicts remain: '+JSON.stringify(observedConflictKeys));
+}
+
 const selectorCounts = new Map();
 for (const item of records) selectorCounts.set(item.selector, (selectorCounts.get(item.selector) || 0) + 1);
 const topSelectors = [...selectorCounts]
@@ -1713,9 +1726,48 @@ const filterOverride = records.filter(item => item.file === 'src/ui/styles/13-se
   item.selector === 'button:active' && item.property === 'filter' && item.value === 'none' && item.conditions === '');
 const pressTransform = records.filter(item => item.file === 'src/ui/styles/11-buttons-and-controls.css' &&
   item.selector === '.btn:active' && item.property === 'transform' && item.value === 'scale(.975)' && item.conditions === '');
-if (touchFilter.length !== 1 || filterOverride.length !== 1 || pressTransform.length !== 1) {
+if (touchFilter.length !== 0 || filterOverride.length !== 1 || pressTransform.length !== 1) {
   throw new Error('Button press feedback contract changed: touch filter='+touchFilter.length+' filter reset='+filterOverride.length+' transform feedback='+pressTransform.length);
 }
+
+
+/* Single owners for the remaining non-duel global UI components. */
+const assertSoleOwner = (selector, property, file, layer, value, important=false, conditions='') => {
+  const found=records.filter(item=>item.selector===selector&&item.property===property&&item.conditions===conditions);
+  if(found.length!==1||found[0].file!==file||found[0].layer!==layer||found[0].value!==value||found[0].important!==important) {
+    throw new Error('Canonical CSS owner mismatch: '+selector+' '+property+' found='+JSON.stringify(found));
+  }
+};
+for(const [property,value] of [
+  ['--bg','#070b14'],['--bg2','#0d1524'],['--panel','rgba(19,30,48,.88)'],
+  ['--panel2','rgba(28,43,66,.92)'],['--panel3','#24364f'],['--line','rgba(150,190,235,.15)'],
+  ['--line2','rgba(150,190,235,.28)'],['--gold','#e2b45a'],['--r-sm','8px'],
+  ['--r-md','11px'],['--r-lg','15px'],['--r-xl','20px'],
+  ['font-family',"Tajawal,Cairo,'Noto Sans Arabic',system-ui,sans-serif"]
+]) assertSoleOwner(':root',property,'src/ui/styles/03-visual-theme.css','theme',value);
+for(const [property,value] of [['width','20px'],['height','20px'],['stroke-width','1.8']])
+  assertSoleOwner('.icon',property,'src/ui/styles/06-icons.css','icons',value);
+assertSoleOwner('.icon','flex','src/ui/styles/01-foundation-and-components.css','base','0 0 auto');
+for(const [property,value] of [
+  ['border-radius','12px'],['border','1px solid var(--line2)'],
+  ['background','linear-gradient(#263a58,#142238)']
+]) assertSoleOwner('.icon-btn',property,'src/ui/styles/03-visual-theme.css','theme',value);
+assertSoleOwner('.icon-btn','min-width','src/ui/styles/08-touch-and-hit-testing.css','touch','44px');
+for(const [property,value] of [
+  ['font-size','11px'],['overflow','visible'],['text-overflow','clip'],['white-space','normal']
+]) assertSoleOwner('.deck-tile-copy b',property,'src/ui/styles/07-screen-adjustments.css','screens',value);
+assertSoleOwner('.filter-trigger','display','src/ui/styles/13-setup-layout-and-motion.css','app-overrides','inline-flex');
+assertSoleOwner('.btn','gap','src/ui/styles/13-setup-layout-and-motion.css','app-overrides','.55em');
+assertSoleOwner('button:focus-visible','outline','src/ui/styles/08-touch-and-hit-testing.css','touch','2px solid var(--gold)');
+assertSoleOwner('button:focus-visible','outline-offset','src/ui/styles/08-touch-and-hit-testing.css','touch','2px');
+assertSoleOwner('button:active','filter','src/ui/styles/13-setup-layout-and-motion.css','app-overrides','none');
+assertSoleOwner('html','min-height','src/ui/styles/10-orientation-and-app-frame.css','app-overrides','0');
+assertSoleOwner('body','min-height','src/ui/styles/10-orientation-and-app-frame.css','app-overrides','0');
+assertSoleOwner('body','background','src/ui/styles/04-backgrounds.css','background','radial-gradient(120% 70% at 50% 0,#1b2c4a,#070b14 70%) fixed #070b14');
+assertSoleOwner('#app','min-height','src/ui/styles/10-orientation-and-app-frame.css','app-overrides','0');
+assertSoleOwner('.screen-scroll','width','src/ui/styles/13-setup-layout-and-motion.css','app-overrides','min(100%, 1560px)');
+assertSoleOwner('#app #character-library-screen .library-list','overflow','src/ui/styles/22-deck-import-duel-polish.css','app-overrides','visible',true);
+assertSoleOwner('#app #character-library-screen .library-list','min-height','src/ui/styles/22-deck-import-duel-polish.css','app-overrides','0',true);
 
 /* One canonical source owner for every formerly repeated CSS record. */
 const canonicalOwners = [
