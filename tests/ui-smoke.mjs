@@ -464,7 +464,7 @@ try {
   assert.notEqual(cameraReport.at45.transform,cameraReport.at60.transform,'45° and 60° must create distinct board projections');
   assert.equal(cameraReport.restore.angle,'25deg','camera test restores angle');
   const boardGeometry=await page.evaluate(()=>{
-    const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    const box=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom,layoutWidth:e.offsetWidth,layoutHeight:e.offsetHeight};};
     const style=getComputedStyle(document.querySelector('#arena-mat'));
     const oppAvatar=box('#opponent-avatar'),oppLP=box('#top-opp-lp'),oppName=box('#opponent-label'),ownAvatar=box('#own-avatar'),ownLP=box('#bottom-own-lp'),ownName=box('#duel-screen .own-hud .player-info b');
     return {columns:style.gridTemplateColumns.split(' ').length,ownHandCard:box('#hand-row .hand-card'),opponentHandCard:box('#opponent-hand-row .opponent-hand-card'),
@@ -477,8 +477,11 @@ try {
   });
   assert.equal(boardGeometry.columns,9,'arena mat has nine columns');
   for(const pile of ['graveOwn','banOwn','graveOpponent','banOpponent','fieldOwn','fieldOpponent','deckOpponent']){
-    assert(Math.abs(boardGeometry[pile].width-boardGeometry.deckOwn.width)<=1&&Math.abs(boardGeometry[pile].height-boardGeometry.deckOwn.height)<=1,'all grave/banish/field/deck cells must be full card size: '+pile+' '+JSON.stringify(boardGeometry[pile]));
+    assert(Math.abs(boardGeometry[pile].layoutWidth-boardGeometry.deckOwn.layoutWidth)<=1&&Math.abs(boardGeometry[pile].layoutHeight-boardGeometry.deckOwn.layoutHeight)<=1,
+      'all grave/banish/field/deck cells must share the same pre-perspective card dimensions: '+pile+' '+JSON.stringify({pile:boardGeometry[pile],deck:boardGeometry.deckOwn}));
   }
+  assert(Math.abs(boardGeometry.deckOwn.layoutHeight/boardGeometry.deckOwn.layoutWidth-(86/59))<.04,
+    'board slots must preserve the card aspect ratio before perspective projection: '+JSON.stringify(boardGeometry.deckOwn));
   assert(boardGeometry.oppAvatar.x>boardGeometry.oppLP.x&&boardGeometry.oppLP.right<=boardGeometry.oppAvatar.x+1&&boardGeometry.oppName.bottom<=boardGeometry.oppLP.y+2,'opponent image to right and name/LP to left');
   assert(boardGeometry.ownAvatar.right<=boardGeometry.ownName.x+1&&boardGeometry.ownName.bottom<=boardGeometry.ownLP.y+2,'own avatar, name and LP without overlap');
   assert(boardGeometry.graveOpponent.x<boardGeometry.opponentMonsterRow.x&&boardGeometry.banOpponent.x<boardGeometry.opponentMonsterRow.x,'opponent graveyard and banish zones must sit left of the monster row');
