@@ -2457,6 +2457,24 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #app .default-profile-avatar{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border-radius:50%!important;overflow:hidden!important;background:#174b88!important;color:#ffdf4b!important;}
   #app .default-profile-avatar svg{display:block!important;width:82%!important;height:82%!important;fill:#ffdf4b!important;}
   #app .default-profile-avatar circle,#app .default-profile-avatar path{fill:#ffdf4b!important;stroke:none!important;}
+  /* Orientation controller owns the layout mode; do not rely on container-query
+     orientation alone because the duel screen may be hidden during transitions. */
+  #app[data-layout-orientation="landscape"] #duel-screen .duel-shell{
+    grid-template-areas:"top top" "stage stage" "me hand"!important;
+    grid-template-columns:minmax(160px,24%) minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+    align-content:stretch!important;align-items:stretch!important;
+  }
+  #app[data-layout-orientation="landscape"] #duel-screen .board-stage{padding-top:74px!important;}
+  #app[data-layout-orientation="landscape"] #duel-screen .duel-bottom{min-height:56px!important;}
+  #app[data-layout-orientation="landscape"] #duel-screen .hand-row{--hw:clamp(56px,7cqw,76px)!important;}
+  #app[data-layout-orientation="portrait"] #duel-screen .duel-shell{
+    grid-template-areas:"top" "stage" "hand" "me"!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr) auto auto!important;
+    align-content:stretch!important;align-items:stretch!important;
+  }
+  #app[data-layout-orientation="portrait"] #duel-screen .board-stage{padding-top:74px!important;}
   @container app-frame (orientation:landscape) and (max-height:900px){#app #duel-screen .duel-shell{grid-template-areas:"top top" "stage stage" "me hand"!important;grid-template-columns:minmax(160px,24%) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;align-content:stretch!important;align-items:stretch!important;}#app #duel-screen .board-stage{padding-top:74px!important;}#app #duel-screen .duel-bottom{min-height:56px!important;}#app #duel-screen .hand-row{--hw:clamp(56px,7cqw,76px)!important;}#app #duel-screen .opponent-hand-row{height:clamp(64px,6.8cqw,82px)!important;}}
   @container app-frame (orientation:landscape) and (max-height:520px){#app #duel-screen .board-stage{padding-top:40px!important;}#app #duel-screen .arena-mat{--mid:40px!important;}#app #duel-screen .hand-row{--hw:clamp(50px,6.4cqw,64px)!important;}#app #duel-screen .opponent-hand-row{height:clamp(58px,6.2cqw,72px)!important;}#app #duel-screen .duel-bottom .own-hud{min-height:50px!important;}#app #duel-screen .own-hud .player-avatar{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}}
   #app #setup-screen .opponent-row .dice-btn {
@@ -4009,9 +4027,21 @@ function deckAvatarCharacter(deck){const id=deck?.avatarCharacterId??deck?.chara
 function profilePhotoUrl(){try{const value=localStorage.getItem('mtg-avatar');return typeof value==='string'&&value.startsWith('data:image/')?value:'';}catch{return '';}}
 function setDefaultDuelAvatar(avatar){const badge=document.createElement('span');badge.className='default-profile-avatar';badge.setAttribute('aria-hidden','true');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 64 64');svg.setAttribute('role','presentation');const head=document.createElementNS('http://www.w3.org/2000/svg','circle');head.setAttribute('cx','32');head.setAttribute('cy','20');head.setAttribute('r','12');const shoulders=document.createElementNS('http://www.w3.org/2000/svg','path');shoulders.setAttribute('d','M7 60c1.8-14.2 11.2-23 25-23s23.2 8.8 25 23H7z');svg.append(head,shoulders);badge.appendChild(svg);avatar.replaceChildren(badge);avatar.style.backgroundImage='none';}
 function renderDuelAvatar(avatar,character,fallbackLabel,isPlayer=false){if(!avatar)return;avatar.replaceChildren();avatar.dataset.characterId=isPlayer?'':(character?String(character.id):'');avatar.setAttribute('aria-label',isPlayer?'صورة اللاعب':(character?'صورة: '+character.name:fallbackLabel));const imageUrl=isPlayer?profilePhotoUrl():(character?.imageUrl||character?.portraitUrl||character?.image||'');if(typeof imageUrl==='string'&&imageUrl.trim()){const slot=document.createElement('span');slot.className='character-art-slot player-character-art';const image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';image.decoding='async';image.onerror=()=>setDefaultDuelAvatar(avatar);slot.appendChild(image);avatar.appendChild(slot);avatar.style.backgroundImage='none';}else setDefaultDuelAvatar(avatar);}
-function renderPlayerIdentity(){const avatar=$('you-avatar');if(avatar)renderDuelAvatar(avatar,null,'صورة اللاعب',true);}
+function renderPlayerIdentity(){
+ const avatar=$('you-avatar');if(!avatar)return;
+ if(profilePhotoUrl()){renderDuelAvatar(avatar,null,'صورة اللاعب',true);return;}
+ const character=deckAvatarCharacter(activeDeck());
+ if(character)renderDuelAvatar(avatar,character,'صورة اللاعب');
+ else setDefaultDuelAvatar(avatar);
+}
 function renderOpponentIdentity(){const avatar=$('opponent-avatar');if(!avatar)return;renderDuelAvatar(avatar,opponents[selectedOpponent],'صورة الخصم');}
-function renderDuelPlayerIdentity(){const avatar=$('own-avatar');if(avatar)renderDuelAvatar(avatar,null,'صورة اللاعب',true);}
+function renderDuelPlayerIdentity(){
+ const avatar=$('own-avatar');if(!avatar)return;
+ if(profilePhotoUrl()){renderDuelAvatar(avatar,null,'صورة اللاعب',true);return;}
+ const character=deckAvatarCharacter(activeDeck());
+ if(character)renderDuelAvatar(avatar,character,'صورة اللاعب');
+ else setDefaultDuelAvatar(avatar);
+}
 window.addEventListener('mtg:player-avatar-change',()=>{renderPlayerIdentity();renderDuelPlayerIdentity();});
 function renderCharacters(){const root=$('character-track');root.textContent='';opponents.forEach((c,i)=>{const b=document.createElement('button');b.className='character'+(i===selectedOpponent?' selected':'');b.type='button';b.dataset.opponent=String(i);b.append(characterArtSlot(c,'character-portrait character-art-slot'));const name=document.createElement('span');name.className='character-name';name.textContent=c.name.trim();const theme=document.createElement('span');theme.className='character-deck';theme.textContent=c.theme;b.append(name,theme);b.addEventListener('click',()=>selectOpponent(i));root.appendChild(b);});updateOpponentText();}
 function renderDeckSelectors(){const options=decks.map(d=>`<option value="${escapeAttr(d.id)}">${escapeHtml(d.name)}</option>`).join('');if($('user-deck-select')){$('user-deck-select').innerHTML=options;$('user-deck-select').value=activeDeckId;}if($('you-deck-meta')&&activeDeck())$('you-deck-meta').textContent=activeDeck().name;renderPlayerIdentity();}
@@ -4879,7 +4909,7 @@ test('life-point choices update state, visual selection, accessibility, and duel
 
  test('exit flow exposes continue and finish actions',()=>{if(!$('continue-duel')||!$('finish-duel'))throw Error('exit actions');});
 
- test('camera angle choices and renderer use the same 25-degree angle',()=>{const values=[...$('setting-camera').options].map(o=>Number(o.value));if(values.join(',')!=='20,25,30,35')throw Error('camera options');if(![20,25,30,35,45,60].includes(Number(settings.camera)))throw Error('camera migration');if(Number(getComputedStyle(document.documentElement).getPropertyValue('--board-angle').replace('deg',''))!==Number(settings.camera))throw Error('camera variable mismatch');});
+ test('camera angle choices and renderer use the same 25-degree angle',()=>{const values=[...$('setting-camera').options].map(o=>Number(o.value));if(values.join(',')!=='20,25,30,35,45,60')throw Error('camera options');if(![20,25,30,35,45,60].includes(Number(settings.camera)))throw Error('camera migration');if(Number(getComputedStyle(document.documentElement).getPropertyValue('--board-angle').replace('deg',''))!==Number(settings.camera))throw Error('camera variable mismatch');});
  test('opponent hand renders five decorative face-down cards',()=>{renderOpponentHand();const root=$('opponent-hand-row');if(!root||root.children.length!==5)throw Error('opponent hand count');if([...root.children].some(x=>x.tagName==='BUTTON'))throw Error('opponent hand cards must not intercept taps');});
  test('phase switch stays in the mat centre and advances the phase',()=>{const button=$('context-orb'),strip=document.querySelector('#duel-screen .arena-mat .center-strip'),old=phase;if(!strip||button.parentElement!==strip)throw Error('phase button moved outside the mat centre');try{phase='DRAW';advancePhase();if(phase!=='STANDBY')throw Error('phase did not advance');}finally{phase=old;renderDuel();}});
  test('setup life-point panel precedes a short start button in a vertical layout',()=>{const root=$('setup-screen').querySelector('.setup-bottom'),life=root.querySelector('.lp-panel'),start=$('start-duel'),style=getComputedStyle(root);if(style.display!=='flex'||style.flexDirection!=='column')throw Error('setup layout is not a vertical stack');if(!(life.compareDocumentPosition(start)&Node.DOCUMENT_POSITION_FOLLOWING))throw Error('start action does not follow LP choices');if(parseFloat(getComputedStyle(start).height)>42)throw Error('start button is too tall');});

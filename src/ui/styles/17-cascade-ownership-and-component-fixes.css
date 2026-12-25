@@ -195,6 +195,24 @@
   #app .default-profile-avatar{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border-radius:50%!important;overflow:hidden!important;background:#174b88!important;color:#ffdf4b!important;}
   #app .default-profile-avatar svg{display:block!important;width:82%!important;height:82%!important;fill:#ffdf4b!important;}
   #app .default-profile-avatar circle,#app .default-profile-avatar path{fill:#ffdf4b!important;stroke:none!important;}
+  /* Orientation controller owns the layout mode; do not rely on container-query
+     orientation alone because the duel screen may be hidden during transitions. */
+  #app[data-layout-orientation="landscape"] #duel-screen .duel-shell{
+    grid-template-areas:"top top" "stage stage" "me hand"!important;
+    grid-template-columns:minmax(160px,24%) minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+    align-content:stretch!important;align-items:stretch!important;
+  }
+  #app[data-layout-orientation="landscape"] #duel-screen .board-stage{padding-top:74px!important;}
+  #app[data-layout-orientation="landscape"] #duel-screen .duel-bottom{min-height:56px!important;}
+  #app[data-layout-orientation="landscape"] #duel-screen .hand-row{--hw:clamp(56px,7cqw,76px)!important;}
+  #app[data-layout-orientation="portrait"] #duel-screen .duel-shell{
+    grid-template-areas:"top" "stage" "hand" "me"!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr) auto auto!important;
+    align-content:stretch!important;align-items:stretch!important;
+  }
+  #app[data-layout-orientation="portrait"] #duel-screen .board-stage{padding-top:74px!important;}
   @container app-frame (orientation:landscape) and (max-height:900px){#app #duel-screen .duel-shell{grid-template-areas:"top top" "stage stage" "me hand"!important;grid-template-columns:minmax(160px,24%) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;align-content:stretch!important;align-items:stretch!important;}#app #duel-screen .board-stage{padding-top:74px!important;}#app #duel-screen .duel-bottom{min-height:56px!important;}#app #duel-screen .hand-row{--hw:clamp(56px,7cqw,76px)!important;}#app #duel-screen .opponent-hand-row{height:clamp(64px,6.8cqw,82px)!important;}}
   @container app-frame (orientation:landscape) and (max-height:520px){#app #duel-screen .board-stage{padding-top:40px!important;}#app #duel-screen .arena-mat{--mid:40px!important;}#app #duel-screen .hand-row{--hw:clamp(50px,6.4cqw,64px)!important;}#app #duel-screen .opponent-hand-row{height:clamp(58px,6.2cqw,72px)!important;}#app #duel-screen .duel-bottom .own-hud{min-height:50px!important;}#app #duel-screen .own-hud .player-avatar{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}}
   #app #setup-screen .opponent-row .dice-btn {

@@ -15,9 +15,21 @@ function deckAvatarCharacter(deck){const id=deck?.avatarCharacterId??deck?.chara
 function profilePhotoUrl(){try{const value=localStorage.getItem('mtg-avatar');return typeof value==='string'&&value.startsWith('data:image/')?value:'';}catch{return '';}}
 function setDefaultDuelAvatar(avatar){const badge=document.createElement('span');badge.className='default-profile-avatar';badge.setAttribute('aria-hidden','true');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 64 64');svg.setAttribute('role','presentation');const head=document.createElementNS('http://www.w3.org/2000/svg','circle');head.setAttribute('cx','32');head.setAttribute('cy','20');head.setAttribute('r','12');const shoulders=document.createElementNS('http://www.w3.org/2000/svg','path');shoulders.setAttribute('d','M7 60c1.8-14.2 11.2-23 25-23s23.2 8.8 25 23H7z');svg.append(head,shoulders);badge.appendChild(svg);avatar.replaceChildren(badge);avatar.style.backgroundImage='none';}
 function renderDuelAvatar(avatar,character,fallbackLabel,isPlayer=false){if(!avatar)return;avatar.replaceChildren();avatar.dataset.characterId=isPlayer?'':(character?String(character.id):'');avatar.setAttribute('aria-label',isPlayer?'صورة اللاعب':(character?'صورة: '+character.name:fallbackLabel));const imageUrl=isPlayer?profilePhotoUrl():(character?.imageUrl||character?.portraitUrl||character?.image||'');if(typeof imageUrl==='string'&&imageUrl.trim()){const slot=document.createElement('span');slot.className='character-art-slot player-character-art';const image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';image.decoding='async';image.onerror=()=>setDefaultDuelAvatar(avatar);slot.appendChild(image);avatar.appendChild(slot);avatar.style.backgroundImage='none';}else setDefaultDuelAvatar(avatar);}
-function renderPlayerIdentity(){const avatar=$('you-avatar');if(avatar)renderDuelAvatar(avatar,null,'صورة اللاعب',true);}
+function renderPlayerIdentity(){
+ const avatar=$('you-avatar');if(!avatar)return;
+ if(profilePhotoUrl()){renderDuelAvatar(avatar,null,'صورة اللاعب',true);return;}
+ const character=deckAvatarCharacter(activeDeck());
+ if(character)renderDuelAvatar(avatar,character,'صورة اللاعب');
+ else setDefaultDuelAvatar(avatar);
+}
 function renderOpponentIdentity(){const avatar=$('opponent-avatar');if(!avatar)return;renderDuelAvatar(avatar,opponents[selectedOpponent],'صورة الخصم');}
-function renderDuelPlayerIdentity(){const avatar=$('own-avatar');if(avatar)renderDuelAvatar(avatar,null,'صورة اللاعب',true);}
+function renderDuelPlayerIdentity(){
+ const avatar=$('own-avatar');if(!avatar)return;
+ if(profilePhotoUrl()){renderDuelAvatar(avatar,null,'صورة اللاعب',true);return;}
+ const character=deckAvatarCharacter(activeDeck());
+ if(character)renderDuelAvatar(avatar,character,'صورة اللاعب');
+ else setDefaultDuelAvatar(avatar);
+}
 window.addEventListener('mtg:player-avatar-change',()=>{renderPlayerIdentity();renderDuelPlayerIdentity();});
 function renderCharacters(){const root=$('character-track');root.textContent='';opponents.forEach((c,i)=>{const b=document.createElement('button');b.className='character'+(i===selectedOpponent?' selected':'');b.type='button';b.dataset.opponent=String(i);b.append(characterArtSlot(c,'character-portrait character-art-slot'));const name=document.createElement('span');name.className='character-name';name.textContent=c.name.trim();const theme=document.createElement('span');theme.className='character-deck';theme.textContent=c.theme;b.append(name,theme);b.addEventListener('click',()=>selectOpponent(i));root.appendChild(b);});updateOpponentText();}
 function renderDeckSelectors(){const options=decks.map(d=>`<option value="${escapeAttr(d.id)}">${escapeHtml(d.name)}</option>`).join('');if($('user-deck-select')){$('user-deck-select').innerHTML=options;$('user-deck-select').value=activeDeckId;}if($('you-deck-meta')&&activeDeck())$('you-deck-meta').textContent=activeDeck().name;renderPlayerIdentity();}
