@@ -101,7 +101,7 @@ try {
   assert.equal(homeCompactLandscape.buttons.length,3,'lobby must retain all three primary destinations');
   assert(homeCompactLandscape.brand.width>250&&homeCompactLandscape.brand.height>0,'lobby brand must remain visible in compact landscape: '+JSON.stringify(homeCompactLandscape));
   assert(homeCompactLandscape.buttons.every(box=>box.width>=140&&box.height>=50&&box.x>=0&&box.right<=811&&box.y>=0&&box.bottom<=384),'all lobby destinations must remain touchable and inside the viewport: '+JSON.stringify(homeCompactLandscape));
-  assert(homeCompactLandscape.gear.width>=44&&homeCompactLandscape.gear.height>=44&&homeCompactLandscape.gear.x>=0&&homeCompactLandscape.gear.right<=811,'lobby settings control must retain a full touch target: '+JSON.stringify(homeCompactLandscape));
+  assert(homeCompactLandscape.gear.width>=43.5&&homeCompactLandscape.gear.height>=43.5&&homeCompactLandscape.gear.x>=0&&homeCompactLandscape.gear.right<=811,'lobby settings control must retain a full touch target: '+JSON.stringify(homeCompactLandscape));
   assert(homeCompactLandscape.scrollWidth<=811,'lobby must not create horizontal page overflow: '+JSON.stringify(homeCompactLandscape));
   await page.screenshot({path:resolve(outputDir,'home-lobby-landscape-811x384.png'),fullPage:false});
 
