@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
@@ -16,7 +16,11 @@ const page = await browser.newPage({
   hasTouch: true,
 });
 const pageErrors = [];
+const pageConsoleErrors = [];
+const failedRequests = [];
 page.on('pageerror', error => pageErrors.push(error.message));
+page.on('console', message => { if (message.type() === 'error') pageConsoleErrors.push(message.text()); });
+page.on('requestfailed', request => failedRequests.push({ url:request.url(), failure:request.failure()?.errorText || 'unknown' }));
 page.on('request', request => {
   // The standalone UI must remain usable when remote requests are unavailable.
 });
@@ -717,6 +721,25 @@ try {
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
   process.stdout.write(JSON.stringify({ selfTest: 'pass', setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
+} catch (error) {
+  let snapshot = null;
+  try {
+    snapshot = await page.evaluate(() => ({
+      url:location.href,
+      activeScreens:[...document.querySelectorAll('.screen.active')].map(el=>el.id),
+      openModal:document.querySelector('#modal-backdrop')?.classList.contains('open') || false,
+      modalText:document.querySelector('#modal-content')?.innerText || '',
+      toast:document.querySelector('#toast')?.innerText || '',
+      activeElement:document.activeElement?.outerHTML?.slice(0,600) || '',
+      scroll:[...document.querySelectorAll('.screen')].filter(el=>el.scrollHeight>el.clientHeight).map(el=>({id:el.id,top:el.scrollTop,height:el.scrollHeight,client:el.clientHeight}))
+    }));
+  } catch (snapshotError) {
+    snapshot = { captureError:String(snapshotError) };
+  }
+  await writeFile(resolve(outputDir,'browser-failure.json'),JSON.stringify({
+    message:String(error),stack:error?.stack || '',pageErrors,pageConsoleErrors,failedRequests,snapshot
+  },null,2));
+  throw error;
 } finally {
   await browser.close();
 }
