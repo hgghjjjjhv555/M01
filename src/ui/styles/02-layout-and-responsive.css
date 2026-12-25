@@ -107,8 +107,7 @@
 .catalog-advanced-filters .advanced-select{height:26px;}
 .card-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;}
 }
-@container app-frame (max-width:640px) {.catalog-advanced-filters{grid-template-columns:repeat(2,minmax(0,1fr));}
-.card-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;}
+@container app-frame (max-width:640px) {.card-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;}
 }
 @media(prefers-reduced-motion:reduce){#app:before,#home-screen:before{animation:none;}
 .catalog-card,.deck-tile{transition:none;}
@@ -116,5 +115,6 @@
 .deck-detail-shell{overflow-y:auto;overscroll-behavior:contain;}
 .deck-slot-grid{align-items:start;}
 .deck-card-thumb{width:100%;height:auto;max-height:none;aspect-ratio:59/86;min-height:0;align-self:start;}
-.deck-card-thumb img,.deck-card-thumb .deck-card-fallback{width:100%;height:100%;object-fit:cover;}
+.deck-card-thumb img{width:100%;height:100%;object-fit:contain;}
+.deck-card-thumb .deck-card-fallback{width:100%;height:100%;}
 }

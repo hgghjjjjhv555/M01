@@ -1412,12 +1412,7 @@ for (const entries of byProperty.values()) {
 }
 
 
-const intentionalConflictKeys = [
-  ['.catalog-card>b','display',''],
-  ['.catalog-filter-drawer','max-height',''],
-  ['.catalog-advanced-filters','grid-template-columns',''],
-  ['.deck-card-thumb img','object-fit','']
-].map(parts=>parts.join('\u001f')).sort();
+const intentionalConflictKeys = [];
 const observedConflictKeys=conflicts.map(item=>[item.selector,item.property,item.conditions].join('\u001f')).sort();
 if(observedConflictKeys.length!==intentionalConflictKeys.length||
    observedConflictKeys.some((key,index)=>key!==intentionalConflictKeys[index])) {
@@ -1768,6 +1763,12 @@ assertSoleOwner('#app','min-height','src/ui/styles/10-orientation-and-app-frame.
 assertSoleOwner('.screen-scroll','width','src/ui/styles/13-setup-layout-and-motion.css','app-overrides','min(100%, 1560px)');
 assertSoleOwner('#app #character-library-screen .library-list','overflow','src/ui/styles/22-deck-import-duel-polish.css','app-overrides','visible',true);
 assertSoleOwner('#app #character-library-screen .library-list','min-height','src/ui/styles/22-deck-import-duel-polish.css','app-overrides','0',true);
+assertSoleOwner('.catalog-card>b','display','src/ui/styles/01-foundation-and-components.css','base','block');
+assertSoleOwner('.catalog-filter-drawer','max-height','src/ui/styles/01-foundation-and-components.css','base','45cqh');
+assertSoleOwner('.catalog-advanced-filters','grid-template-columns','src/ui/styles/01-foundation-and-components.css','base','repeat(auto-fit,minmax(min(110px,100%),1fr))');
+assertSoleOwner('.deck-card-thumb img','object-fit','src/ui/styles/02-layout-and-responsive.css','base','contain');
+const cardTitleClamp=records.filter(item=>item.file==='src/ui/styles/01-foundation-and-components.css'&&item.selector==='.catalog-card>b'&&item.property==='display'&&item.conditions==='@supports (-webkit-line-clamp: 2)'&&item.layer==='base'&&item.value==='-webkit-box');
+if(cardTitleClamp.length!==1)throw new Error('Card-title clamp must be an optional supported enhancement');
 
 /* One canonical source owner for every formerly repeated CSS record. */
 const canonicalOwners = [

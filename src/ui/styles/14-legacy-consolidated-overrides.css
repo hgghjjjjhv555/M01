@@ -10,13 +10,10 @@
 #detail-art { flex:0 0 clamp(70px, 12vw, 100px); width:clamp(70px, 12vw, 100px); height:auto; aspect-ratio:59/86; align-self:flex-start; overflow:hidden; }
 #detail-art img { display:block; width:100%; height:100%; object-fit:contain !important; }
 .detail-top .detail-copy { min-width:0; overflow-wrap:anywhere; }
-.deck-card-thumb img { object-fit:contain !important; }
 /* Keep native select arrows clear of text in RTL. */
-.catalog-advanced-filters { grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr)) !important; }
 .catalog-advanced-filters .advanced-select { max-width:none; padding-inline:10px 26px; direction:rtl; }
 /* Filter trigger geometry is owned by CSS13; only this icon glyph size is specific to the legacy override. */
 .filter-trigger-icon .icon { width:18px; height:18px; }
-.catalog-filter-drawer { max-height:45cqh !important; overflow-y:auto; }
 /* Remove the rectangular action panels, retaining the icon and click target. */
 #home-screen .home-nav .home-action { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
 #home-screen .home-nav .home-action:hover, #home-screen .home-nav .home-action:focus-visible { background:#ffffff0c !important; }
