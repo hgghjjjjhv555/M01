@@ -431,13 +431,14 @@ try {
   await page.waitForTimeout(120);
   const duelPolish = await page.evaluate(() => {
     const rect = selector => { const r=document.querySelector(selector).getBoundingClientRect(); return {width:r.width,height:r.height}; };
-    const phase=document.querySelector('#context-orb'),phaseStyle=getComputedStyle(phase);return {own:rect('#duel-screen .own-hud'),opponent:rect('#duel-screen .player-hud.opponent'),ownAvatarRadius:getComputedStyle(document.querySelector('#own-avatar')).borderRadius,opponentAvatarRadius:getComputedStyle(document.querySelector('#opponent-avatar')).borderRadius,handCard:rect('#duel-screen .hand-card'),phaseRadius:parseFloat(phaseStyle.borderTopLeftRadius),phaseHeight:phase.getBoundingClientRect().height,backImage:getComputedStyle(document.querySelector('#arena-mat .corner-pile')).backgroundImage};
+    const phase=document.querySelector('#context-orb'),phaseStyle=getComputedStyle(phase);return {own:rect('#duel-screen .own-hud'),opponent:rect('#duel-screen .player-hud.opponent'),ownAvatarRadius:getComputedStyle(document.querySelector('#own-avatar')).borderRadius,opponentAvatarRadius:getComputedStyle(document.querySelector('#opponent-avatar')).borderRadius,handCard:rect('#duel-screen .hand-card'),phaseRadius:parseFloat(phaseStyle.borderTopLeftRadius),phaseHeight:phase.getBoundingClientRect().height,backImageSrc:document.querySelector('#arena-mat .corner-pile .card-back-image')?.getAttribute('src')||'',backGlyphDisplay:getComputedStyle(document.querySelector('#arena-mat .corner-pile .card-back-glyph')).display,backImageLoaded:document.querySelector('#arena-mat .corner-pile')?.classList.contains('card-back-loaded')||false};
   });
   assert(duelPolish.own.width < 250 && duelPolish.opponent.width < 250, 'both player HUDs should be compact');
   assert.equal(duelPolish.ownAvatarRadius,'50%');assert.equal(duelPolish.opponentAvatarRadius,'50%');
   assert(duelPolish.handCard.width >= 54, 'hand cards should be larger than before');
   assert(duelPolish.phaseRadius >= duelPolish.phaseHeight / 2 - 1, 'phase control should have fully rounded pill ends: '+JSON.stringify({radius:duelPolish.phaseRadius,height:duelPolish.phaseHeight}));
-  assert(duelPolish.backImage.includes('i.ebayimg.com'), 'face-down piles should use a Yu-Gi-Oh card back');
+  assert(duelPolish.backImageSrc.includes('i.ebayimg.com'), 'face-down piles should request the official Yu-Gi-Oh card-back artwork');
+  assert(duelPolish.backImageLoaded ? duelPolish.backGlyphDisplay==='none' : duelPolish.backGlyphDisplay!=='none', 'card-back fallback must remain visible until the official image loads');
   await touchTap('#hand-row .hand-card');
   await page.waitForFunction(() => document.querySelector('#action-overlay')?.classList.contains('open'));
   const actionSheetReport=await page.evaluate(()=>({height:document.querySelector('#action-overlay .sheet').getBoundingClientRect().height,viewport:innerHeight,labels:[...document.querySelectorAll('#sheet-actions .sheet-action')].map(el=>el.innerText),closeBackground:getComputedStyle(document.querySelector('#close-action-sheet')).backgroundColor}));
