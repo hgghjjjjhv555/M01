@@ -256,11 +256,11 @@ try {
   assert.equal(await page.locator('#catalog-filter-drawer').evaluate(el=>el.classList.contains('open')),true);
   assert(catalogCompactLandscape.head.bottom<=catalogCompactLandscape.search.y+2&&catalogCompactLandscape.search.bottom<=catalogCompactLandscape.tabs.y+2,'catalog header and search must keep separate rows: '+JSON.stringify(catalogCompactLandscape));
   assert(catalogCompactLandscape.drawer.width>300&&catalogCompactLandscape.drawer.x>=0&&catalogCompactLandscape.drawer.right<=811,'catalog filter drawer must remain within screen width: '+JSON.stringify(catalogCompactLandscape));
-  assert(catalogCompactLandscape.drawer.height>0&&catalogCompactLandscape.drawer.height<=112,'compact landscape filter drawer must fit its 20dvh budget: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.drawer.height>0&&catalogCompactLandscape.drawer.height<=112,'compact landscape filter drawer must fit its 28.5dvh budget: '+JSON.stringify(catalogCompactLandscape));
   assert.equal(catalogCompactLandscape.drawerOverflowY,'auto','advanced filters must remain internally scrollable');
   assert.equal(catalogCompactLandscape.selectCount,5,'all five visible custom filter controls must remain present');
   assert(catalogCompactLandscape.selectBoxes.every(box=>box.width>=100&&box.height>=38&&box.x>=0&&box.right<=811&&box.y>=catalogCompactLandscape.drawer.y-1&&box.bottom<=catalogCompactLandscape.drawer.bottom+1),'visible custom filter triggers must fit within the drawer: '+JSON.stringify(catalogCompactLandscape));
-  assert(catalogCompactLandscape.nativeSourceWidths.every(width<=1.1),'the original native selects should remain visually hidden behind custom triggers: '+JSON.stringify(catalogCompactLandscape));
+  assert(catalogCompactLandscape.nativeSourceWidths.every(width=>width<=1.1),'the original native selects should remain visually hidden behind custom triggers: '+JSON.stringify(catalogCompactLandscape));
   assert(catalogCompactLandscape.results.height>=50&&catalogCompactLandscape.results.y>=catalogCompactLandscape.drawer.bottom-1,'catalog result area must retain visible space below the filter drawer: '+JSON.stringify(catalogCompactLandscape));
   assert(catalogCompactLandscape.resultColumns>=4,'catalog cards must retain a multi-column grid in compact landscape: '+JSON.stringify(catalogCompactLandscape));
   assert(catalogCompactLandscape.footer.height>0&&catalogCompactLandscape.footer.bottom<=384+1,'catalog selection bar must remain visible at the bottom of the viewport');
