@@ -965,16 +965,21 @@ try {
   const duelCompactLandscape=await page.evaluate(()=>{
     const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
     const app=rect('#app'),stage=rect('#duel-screen .board-stage'),matElement=document.querySelector('#duel-screen .arena-mat');
-    const mat=rect('#duel-screen .arena-mat'),hand=rect('#duel-screen .hand-row');
+    const mat=rect('#duel-screen .arena-mat'),hand=rect('#duel-screen .hand-row'),opponentHand=rect('#opponent-hand-row');
     const own=rect('#duel-screen .own-hud'),opponent=rect('#duel-screen .duel-top .player-hud.opponent');
-    const phase=rect('#context-orb');
+    const ownAvatar=rect('#own-avatar'),ownName=rect('#duel-screen .own-hud .player-info b'),ownLifeLabel=rect('#duel-screen .own-hud .player-info small'),ownLP=rect('#bottom-own-lp');
+    const opponentAvatar=rect('#opponent-avatar'),opponentName=rect('#duel-screen .player-hud.opponent .player-info b'),opponentLifeLabel=rect('#duel-screen .player-hud.opponent .player-info small'),opponentLP=rect('#top-opp-lp');
+    const ownMonsterRow=rect('#own-monster-row'),opponentMonsterRow=rect('#opp-monster-row');
+    const piles=Object.fromEntries(['grave-own','banished-own','grave-opponent','banished-opponent','field-own','field-opponent','deck-own','deck-opponent'].map(name=>[name,rect('[data-pile="'+name+'"]')]));
     const matStyle=getComputedStyle(matElement),stageStyle=getComputedStyle(document.querySelector('#duel-screen .board-stage'));
+    const ownDefault= document.querySelector('#own-avatar .default-profile-avatar'),opponentDefault=document.querySelector('#opponent-avatar .default-profile-avatar');
     return {
       orientation:document.querySelector('#app').dataset.layoutOrientation,
       viewport:{width:innerWidth,height:innerHeight},
-      app,stage,mat,hand,own,opponent,phase,
+      app,stage,mat,hand,opponentHand,own,opponent,phase,ownAvatar,ownName,ownLifeLabel,ownLP,opponentAvatar,opponentName,opponentLifeLabel,opponentLP,ownMonsterRow,opponentMonsterRow,piles,
       matLayout:{width:matElement.offsetWidth,height:matElement.offsetHeight,cardWidth:matStyle.getPropertyValue('--card-w'),cardHeight:matStyle.getPropertyValue('--card-h'),mid:matStyle.getPropertyValue('--mid'),transform:matStyle.transform},
       stagePaddingTop:stageStyle.paddingTop,
+      avatarFallback:{own:!!ownDefault,opponent:!!opponentDefault,ownSvg:ownDefault?.querySelector('svg')?.outerHTML||'',opponentSvg:opponentDefault?.querySelector('svg')?.outerHTML||'',background:ownDefault?getComputedStyle(ownDefault).backgroundColor:'',ownFill:ownDefault?getComputedStyle(ownDefault.querySelector('circle')).fill:''},
       documentWidth:document.documentElement.scrollWidth,
       phaseRadius:getComputedStyle(document.querySelector('#context-orb')).borderRadius
     };
@@ -982,13 +987,21 @@ try {
   await page.screenshot({path:resolve(outputDir,'duel-landscape-811x384.png'),fullPage:false});
   assert.equal(duelCompactLandscape.orientation,'landscape');
   assert.deepEqual(duelCompactLandscape.viewport,{width:811,height:384});
-  // Compact landscape sizing is intentionally height-limited; ensure the board still renders without collapsing.
-  assert.equal(duelCompactLandscape.stagePaddingTop,'60px','compact landscape override must defeat the more specific 74px default');
-  assert(duelCompactLandscape.matLayout.width>=160,'duel mat must grow at the 811×384 viewport: '+JSON.stringify(duelCompactLandscape));
-  assert(duelCompactLandscape.mat.width>=160&&duelCompactLandscape.mat.height>=110,'duel mat must remain large and visible at 811×384: '+JSON.stringify(duelCompactLandscape));
+  // The opponent's hand uses the free center lane in the top HUD row, so the short-landscape mat can use the full stage height.
+  assert.equal(duelCompactLandscape.stagePaddingTop,'0px','short-landscape board stage must not waste vertical space below the relocated opponent hand');
+  assert(duelCompactLandscape.opponentHand.y>=0&&duelCompactLandscape.opponentHand.bottom<=duelCompactLandscape.stage.y+2,'opponent hand must sit in the free top-center lane without covering the field: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.matLayout.width>=220,'duel mat must use the recovered short-landscape height to grow beyond the previous 167px layout: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.mat.width>=210&&duelCompactLandscape.mat.height>=160,'duel mat must remain substantially larger and visible at 811×384: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.mat.x>=duelCompactLandscape.app.x-1&&duelCompactLandscape.mat.right<=duelCompactLandscape.app.right+1,'duel mat must remain inside the mobile landscape frame: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.mat.bottom<=duelCompactLandscape.hand.y+2,'duel mat must not cover the player hand at 811×384: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.own.width<=230&&duelCompactLandscape.opponent.width<=230,'both player HUDs must remain compact at 811×384: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.opponentAvatar.x>=duelCompactLandscape.opponentLP.right-1&&duelCompactLandscape.opponentName.bottom<=duelCompactLandscape.opponentLifeLabel.y+2&&duelCompactLandscape.opponentLifeLabel.bottom<=duelCompactLandscape.opponentLP.y+2,'opponent avatar/name/life-point label must stay in separate grid cells: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.ownAvatar.right<=duelCompactLandscape.ownName.x+1&&duelCompactLandscape.ownName.bottom<=duelCompactLandscape.ownLifeLabel.y+2&&duelCompactLandscape.ownLifeLabel.bottom<=duelCompactLandscape.ownLP.y+2,'player avatar/name/life-point label must stay in separate grid cells: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.avatarFallback.own&&duelCompactLandscape.avatarFallback.opponent&&duelCompactLandscape.avatarFallback.ownSvg.includes('<circle')&&duelCompactLandscape.avatarFallback.ownSvg.includes('<path')&&duelCompactLandscape.avatarFallback.opponentSvg.includes('<circle')&&duelCompactLandscape.avatarFallback.opponentSvg.includes('<path')&&duelCompactLandscape.avatarFallback.background==='rgb(23, 75, 136)'&&duelCompactLandscape.avatarFallback.ownFill==='rgb(255, 223, 75)','both players must display the yellow silhouette on blue when no personal photo is set: '+JSON.stringify(duelCompactLandscape.avatarFallback));
+  for(const pile of ['grave-own','banished-own'])assert(duelCompactLandscape.piles[pile].x>=duelCompactLandscape.ownMonsterRow.right-1,'own '+pile+' pile must remain to the right of own monster row: '+JSON.stringify(duelCompactLandscape.piles[pile]));
+  for(const pile of ['grave-opponent','banished-opponent'])assert(duelCompactLandscape.piles[pile].right<=duelCompactLandscape.opponentMonsterRow.x+1,'opponent '+pile+' pile must remain to the left of opponent monster row: '+JSON.stringify(duelCompactLandscape.piles[pile]));
+  assert(duelCompactLandscape.piles['field-own'].right<=duelCompactLandscape.ownMonsterRow.x+1&&Math.abs(duelCompactLandscape.piles['field-own'].y-duelCompactLandscape.ownMonsterRow.y)<=1,'own field spell zone must stay immediately left of own monster row: '+JSON.stringify(duelCompactLandscape.piles['field-own']));
+  assert(duelCompactLandscape.piles['field-opponent'].x>=duelCompactLandscape.opponentMonsterRow.right-1&&Math.abs(duelCompactLandscape.piles['field-opponent'].y-duelCompactLandscape.opponentMonsterRow.y)<=1,'opponent field spell zone must stay immediately right of opponent monster row: '+JSON.stringify(duelCompactLandscape.piles['field-opponent']));
   assert(duelCompactLandscape.phase.width>=40&&Math.abs(duelCompactLandscape.phase.width-duelCompactLandscape.phase.height)<=1&&duelCompactLandscape.phaseRadius==='50%','phase control must remain a visible circle: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.documentWidth<=811,'duel must not create horizontal page overflow: '+JSON.stringify(duelCompactLandscape));
   await page.screenshot({path:resolve(outputDir,'duel-landscape-811x384.png'),fullPage:false});
