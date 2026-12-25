@@ -754,25 +754,40 @@ try {
   });
   assert.deepEqual(libraryThemeStates.map(x=>x.selectedBackground),['rgb(36, 40, 44)','rgb(17, 17, 17)'],
     'selected character tile must use a distinct theme surface in Dark and AMOLED: '+JSON.stringify(libraryThemeStates));
-  const libraryOtherTab=page.locator('#character-library-screen .filter-tab:not(.active)');
-  const oldThemeState=await page.evaluate(()=>({app:document.querySelector('#app').getAttribute('data-theme'),root:document.documentElement.getAttribute('data-theme')}));
+  // Hover is validated in a separate desktop context; the main Chromium page emulates touch input.
+  const desktopHoverPage=await browser.newPage({viewport:{width:1024,height:768},deviceScaleFactor:1});
+  await desktopHoverPage.route('**/*',route=>{
+    const url=route.request().url();
+    if(url.startsWith('file:')||url.startsWith('data:')||url.startsWith('blob:'))return route.continue();
+    return route.abort();
+  });
+  await desktopHoverPage.goto(htmlUrl,{waitUntil:'load'});
+  await desktopHoverPage.waitForFunction(()=>document.querySelector('#home-screen')?.classList.contains('active'));
+  await desktopHoverPage.locator('#home-screen .home-action[data-go="setup"]').click();
+  await desktopHoverPage.waitForFunction(()=>document.querySelector('#setup-screen')?.classList.contains('active'));
+  await desktopHoverPage.locator('#open-character-library').click();
+  await desktopHoverPage.waitForFunction(()=>document.querySelector('#character-library-screen')?.classList.contains('active'));
+  const libraryOtherTab=desktopHoverPage.locator('#character-library-screen .filter-tab:not(.active)');
+  const oldThemeState=await desktopHoverPage.evaluate(()=>({app:document.querySelector('#app').getAttribute('data-theme'),root:document.documentElement.getAttribute('data-theme')}));
   const neutralHoverStates=[];
   for(const theme of ['dark','amoled']){
-    await page.evaluate(theme=>{
+    await desktopHoverPage.evaluate(theme=>{
       document.querySelector('#app').setAttribute('data-theme',theme);
       document.documentElement.setAttribute('data-theme',theme);
     },theme);
     await libraryOtherTab.hover();
+    await desktopHoverPage.waitForTimeout(220);
     neutralHoverStates.push(await libraryOtherTab.evaluate(el=>{
       const style=getComputedStyle(el);return {background:style.backgroundColor,border:style.borderColor,shadow:style.boxShadow};
     }));
   }
-  await page.mouse.move(0,0);
-  await page.evaluate(old=>{
+  await desktopHoverPage.mouse.move(0,0);
+  await desktopHoverPage.evaluate(old=>{
     const app=document.querySelector('#app'),root=document.documentElement;
     if(old.app===null)app.removeAttribute('data-theme');else app.setAttribute('data-theme',old.app);
     if(old.root===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',old.root);
   },oldThemeState);
+  await desktopHoverPage.close();
   assert.deepEqual(neutralHoverStates.map(x=>x.background),['rgb(40, 45, 49)','rgb(21, 21, 21)'],
     'button hover must use neutral Dark/AMOLED surfaces instead of the legacy teal treatment: '+JSON.stringify(neutralHoverStates));
   assert(neutralHoverStates.every(x=>x.border==='rgb(104, 112, 120)'||x.border==='rgb(85, 85, 85)'),
