@@ -136,11 +136,14 @@ try {
     document.querySelector('#detail-deck-name')?.textContent === 'Chromium Touch QA Renamed');
 
   // Import a real YDK payload, then inspect the downloaded export byte-for-byte.
+  await touchTap('#add-deck-open');
   await page.locator('#ydk-import-file').setInputFiles({
     name:'Chromium YDK QA.ydk',
     mimeType:'text/plain',
     buffer:Buffer.from('#main\n46986414\n#extra\n23995346\n!side\n44095762\n')
   });
+  await page.waitForFunction(() => document.querySelector('#ydk-import-file-name')?.textContent === 'Chromium YDK QA.ydk');
+  await touchTap(page.locator('#modal-actions button').first());
   await page.waitForFunction(() =>
     document.querySelector('#deck-detail-screen')?.classList.contains('active') &&
     document.querySelector('#detail-deck-name')?.textContent === 'Chromium YDK QA');
@@ -162,12 +165,22 @@ try {
   await touchTap('#deck-detail-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
   await page.waitForTimeout(540);
+  await touchTap('#add-deck-open');
+  await page.locator('#ydk-import-code').fill('#created by MTG ENDLESS - Chromium Code QA\n#main\n46986414\n#extra\n23995346\n!side\n44095762\n');
+  await touchTap(page.locator('#modal-actions button').first());
+  await page.waitForFunction(() => document.querySelector('#detail-deck-name')?.textContent === 'Chromium Code QA');
+  await touchTap('#deck-detail-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
+  await page.waitForTimeout(540);
   await touchTap('#decks-screen [data-back]');
   await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
   await touchTap('#home-screen .home-action[data-go="setup"]');
   await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
   await touchTap('#open-character-library');
   await page.waitForFunction(() => document.querySelector('#character-library-screen')?.classList.contains('active'));
+  const libraryScroll = await page.locator('#character-library-screen').evaluate(el => { el.scrollTop = el.scrollHeight; return {top:el.scrollTop,height:el.scrollHeight,client:el.clientHeight}; });
+  assert(libraryScroll.height > libraryScroll.client && libraryScroll.top > 0, 'character library must scroll to later groups');
+  await page.locator('#character-library-screen').evaluate(el => { el.scrollTop = 0; });
 
   // Export and re-import the actual JSON library; invalid input must leave all groups intact.
   const jsonDownloadPromise=page.waitForEvent('download');
@@ -409,6 +422,23 @@ try {
   await touchTap('#start-duel');
   await page.waitForFunction(() => document.querySelector('#duel-screen')?.classList.contains('active'));
   await page.waitForTimeout(120);
+  const duelPolish = await page.evaluate(() => {
+    const rect = selector => { const r=document.querySelector(selector).getBoundingClientRect(); return {width:r.width,height:r.height}; };
+    return {own:rect('#duel-screen .own-hud'),opponent:rect('#duel-screen .player-hud.opponent'),ownAvatarRadius:getComputedStyle(document.querySelector('#own-avatar')).borderRadius,opponentAvatarRadius:getComputedStyle(document.querySelector('#opponent-avatar')).borderRadius,handCard:rect('#duel-screen .hand-card'),phaseRadius:getComputedStyle(document.querySelector('#context-orb')).borderRadius,backImage:getComputedStyle(document.querySelector('#arena-mat .corner-pile')).backgroundImage};
+  });
+  assert(duelPolish.own.width < 250 && duelPolish.opponent.width < 250, 'both player HUDs should be compact');
+  assert.equal(duelPolish.ownAvatarRadius,'50%');assert.equal(duelPolish.opponentAvatarRadius,'50%');
+  assert(duelPolish.handCard.width >= 54, 'hand cards should be larger than before');
+  assert(duelPolish.phaseRadius.includes('999'), 'phase control should be a pill');
+  assert(duelPolish.backImage.includes('i.ebayimg.com'), 'face-down piles should use a Yu-Gi-Oh card back');
+  await touchTap('#hand-row .hand-card');
+  await page.waitForFunction(() => document.querySelector('#action-overlay')?.classList.contains('open'));
+  const actionSheetReport=await page.evaluate(()=>({height:document.querySelector('#action-overlay .sheet').getBoundingClientRect().height,viewport:innerHeight,labels:[...document.querySelectorAll('#sheet-actions .sheet-action')].map(el=>el.innerText),closeBackground:getComputedStyle(document.querySelector('#close-action-sheet')).backgroundColor}));
+  assert(actionSheetReport.height < actionSheetReport.viewport*.55, 'card action sheet should not cover most of the field');
+  assert(!actionSheetReport.labels.some(label=>label.includes('تفاصيل البطاقة')), 'details should stay on long-press only');
+  assert(!/rgb\(0, 1[0-9]{2},/.test(actionSheetReport.closeBackground), 'action-sheet close should not be blue');
+  await touchTap('#close-action-sheet');
+  await page.waitForFunction(() => !document.querySelector('#action-overlay')?.classList.contains('open'));
 
   const portrait = await page.evaluate(() => {
     const rect = selector => {

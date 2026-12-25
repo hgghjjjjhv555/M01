@@ -200,6 +200,12 @@
       "tag": "script",
       "attributes": "id=\"ux-global-localization-complete\"",
       "path": "src/ui/scripts/10-ux-final-controls.js"
+    },
+    {
+      "token": "<!-- MTG_ASSET:css:22 -->",
+      "tag": "style",
+      "attributes": "data-file=\"22-deck-import-duel-polish.css\"",
+      "path": "src/ui/styles/22-deck-import-duel-polish.css"
     }
   ]
 }
