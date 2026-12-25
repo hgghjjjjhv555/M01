@@ -2154,6 +2154,64 @@ for (const contract of css05SplitSharedRuleOwners) {
     ': expected '+contract.value+', found '+count);
 }
 
+
+/* Focused ownership contracts for the final CSS cascade audit. */
+const opponentAvatarSelector = '#app #duel-screen .duel-top .player-hud.opponent .player-avatar';
+for (const property of ['width','min-width','height','min-height']) {
+  const css15 = records.filter(item => item.file === 'src/ui/styles/15-final-theme-camera-board-fixes.css' &&
+    item.selector === opponentAvatarSelector && item.property === property && item.conditions === '');
+  const css16 = records.filter(item => item.file === 'src/ui/styles/16-duel-board-sizing.css' &&
+    item.selector === opponentAvatarSelector && item.property === property && item.conditions === '' &&
+    item.layer === 'app-overrides' && item.important === true && item.value === '34px');
+  if (css15.length !== 0 || css16.length !== 1) {
+    throw new Error('Opponent avatar size must be owned only by CSS16 at 34px: '+property+
+      ' CSS15='+css15.length+' CSS16='+css16.length);
+  }
+}
+const ownAvatarSelector = '#app #duel-screen #own-avatar';
+for (const property of ['width','min-width','height','min-height']) {
+  const own = records.filter(item => item.file === 'src/ui/styles/15-final-theme-camera-board-fixes.css' &&
+    item.selector === ownAvatarSelector && item.property === property && item.conditions === '' &&
+    item.layer === 'app-overrides' && item.important === true && item.value === '38px');
+  if (own.length !== 1) {
+    throw new Error('Own-player avatar must retain its explicit 38px owner: '+property+' count='+own.length);
+  }
+}
+for (const [theme] of [['dark'],['amoled']]) {
+  const selector = 'html[data-theme="'+theme+'"] #app button[data-back].icon-btn';
+  for (const property of ['color','background','background-image','box-shadow']) {
+    const duplicate = records.filter(item => item.file === 'src/ui/styles/15-final-theme-camera-board-fixes.css' &&
+      item.selector === selector && item.property === property && item.conditions === '');
+    const owner = records.filter(item => item.file === 'src/ui/styles/17-cascade-ownership-and-component-fixes.css' &&
+      item.selector === selector && item.property === property && item.conditions === '' &&
+      item.layer === 'base' && item.important === true);
+    if (duplicate.length !== 0 || owner.length !== 1) {
+      throw new Error('Back-button theme value must be owned by CSS17: '+theme+' '+property+
+        ' CSS15='+duplicate.length+' CSS17='+owner.length);
+    }
+  }
+  const retained = records.filter(item => item.file === 'src/ui/styles/15-final-theme-camera-board-fixes.css' &&
+    item.selector === selector && item.property === 'border' && item.value.startsWith('1px solid ') &&
+    item.important === true);
+  if (retained.length !== 1) throw new Error('Back-button border width/style fallback must remain for '+theme);
+}
+for (const [theme, expectedBackground, expectedBorder] of [
+  ['dark','#1b1e21','#3a4045'],
+  ['amoled','#050505','#292929']
+]) {
+  const selector = 'html[data-theme="'+theme+'"] #app #duel-screen .own-hud';
+  const stale = records.filter(item => item.file === 'src/ui/styles/15-final-theme-camera-board-fixes.css' &&
+    item.selector === selector && item.conditions === '');
+  const canonical = records.filter(item => item.file === 'src/ui/styles/17-cascade-ownership-and-component-fixes.css' &&
+    item.selector === selector && item.conditions === '' && item.layer === 'base' && item.important === true &&
+    ((item.property === 'background' && item.value === expectedBackground) ||
+     (item.property === 'border-color' && item.value === expectedBorder)));
+  if (stale.length !== 0 || canonical.length !== 2) {
+    throw new Error('Own HUD theme must have CSS17 as the sole contextual owner: '+theme+
+      ' CSS15='+stale.length+' CSS17='+canonical.length);
+  }
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),
