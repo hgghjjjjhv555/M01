@@ -388,7 +388,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 
   /* Circular export glyph housing and separation from the deck-library search field. */
   #open-export-menu.deck-export-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; }
-  #open-export-menu .deck-export-icon { display:inline-grid; place-items:center; width:28px; height:28px; flex:0 0 28px; margin-inline-start:2px; border:1px solid #dbe9e83d; border-radius:50%; background:rgba(255,255,255,.10); transform:translateY(-2px); }
+  #open-export-menu .deck-export-icon { display:inline-grid; place-items:center; width:28px; height:28px; flex:0 0 28px; margin-inline-start:2px; border:1px solid #dbe9e83d; border-radius:50%; background:rgba(255,255,255,.10); transform:none; }
   #open-export-menu .deck-export-icon .icon { width:16px; height:16px; }
   #decks-screen .deck-library-head .add-deck-icon { align-self:flex-start; margin-top:0; transform:translateY(-1px); border-radius:50% !important; box-shadow:0 4px 12px #0006; }
 
@@ -726,11 +726,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #app #decks-screen .user-deck-controls .btn{min-height:34px;padding-inline:9px;font-size:8px;}
  }
  @media(max-width:390px){#app #decks-screen .user-decks-section .deck-list-title{flex-direction:column;align-items:stretch;}#app #decks-screen .user-deck-controls{justify-content:flex-start;}}
- #app #deck-detail-screen .deck-detail-head{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto;align-items:center!important;gap:9px;padding:4px 0 8px;}
- #app #deck-detail-screen .deck-detail-head>[data-back]{align-self:center!important;justify-self:center;transform:none!important;margin:0!important;}
- #app #deck-detail-screen .deck-name-line{display:flex;align-items:center;gap:7px;min-height:44px;}
- #app #deck-detail-screen #rename-deck{width:34px;height:34px;min-width:34px;min-height:34px;flex:0 0 34px;display:grid;place-items:center;align-self:center;transform:none!important;margin:0!important;background:var(--surface-2)!important;color:var(--text-main)!important;border:1px solid var(--surface-border-strong)!important;box-shadow:none!important;}
- #app #deck-detail-screen #open-export-menu{align-self:center!important;justify-self:end;margin:0!important;transform:none!important;min-height:40px;border-radius:999px;padding-inline:15px;}
  #app #deck-detail-screen .deck-management-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0 11px;}
  #app #deck-detail-screen #empty-deck,#app #deck-detail-screen #open-full-catalog{min-height:43px;padding:9px 18px;border-radius:999px!important;}
  #app #deck-detail-screen #empty-deck{background:var(--surface-2)!important;color:var(--text-main)!important;border:1px solid var(--surface-border-strong)!important;}

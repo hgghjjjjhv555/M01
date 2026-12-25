@@ -609,6 +609,11 @@ try {
       orientation:document.querySelector('#app').dataset.layoutOrientation,
       viewport:{width:innerWidth,height:innerHeight},
       screen:rect(screen),shell:rect(shell),header:rect(header),
+      back:rect(header.querySelector(':scope>[data-back]')),
+      rename:rect(header.querySelector(':scope>#rename-deck')),
+      title:rect(header.querySelector(':scope>.head-copy')),
+      exportButton:rect(header.querySelector(':scope>#open-export-menu')),
+      headerChildren:[...header.children].map(el=>el.id||el.className),
       shellOverflowY:getComputedStyle(shell).overflowY,
       shellScrollWidth:shell.scrollWidth,shellClientWidth:shell.clientWidth,
       documentWidth:document.documentElement.scrollWidth
@@ -617,6 +622,11 @@ try {
   assert.equal(deckDetailCompactLandscape.orientation,'landscape');
   assert(deckDetailCompactLandscape.shell.width>300&&deckDetailCompactLandscape.shell.height>0,'deck detail must retain its content frame at 811×384: '+JSON.stringify(deckDetailCompactLandscape));
   assert(deckDetailCompactLandscape.header.x>=deckDetailCompactLandscape.screen.x-1&&deckDetailCompactLandscape.header.right<=deckDetailCompactLandscape.screen.right+1,'deck detail header must remain inside the screen: '+JSON.stringify(deckDetailCompactLandscape));
+  assert.deepEqual(deckDetailCompactLandscape.headerChildren,['icon-btn','mini-icon-btn','head-copy','btn small subtle deck-export-button']);
+  assert(deckDetailCompactLandscape.rename.x<deckDetailCompactLandscape.back.x&&deckDetailCompactLandscape.rename.right<=deckDetailCompactLandscape.back.x+2,'rename must sit immediately left of the back button: '+JSON.stringify(deckDetailCompactLandscape));
+  assert(deckDetailCompactLandscape.exportButton.x<deckDetailCompactLandscape.title.x,'export must stay at the far left of the RTL toolbar: '+JSON.stringify(deckDetailCompactLandscape));
+  const toolbarCenters=[deckDetailCompactLandscape.back,deckDetailCompactLandscape.rename,deckDetailCompactLandscape.exportButton].map(box=>box.y+box.height/2);
+  assert(Math.max(...toolbarCenters)-Math.min(...toolbarCenters)<=2,'back, rename and export must share a vertical centerline: '+JSON.stringify({toolbarCenters,...deckDetailCompactLandscape}));
   assert(deckDetailCompactLandscape.shellScrollWidth<=deckDetailCompactLandscape.shellClientWidth+1,'deck detail must not overflow horizontally inside its scroll frame: '+JSON.stringify(deckDetailCompactLandscape));
   assert(deckDetailCompactLandscape.documentWidth<=811,'deck detail must not create horizontal page overflow: '+JSON.stringify(deckDetailCompactLandscape));
   await page.screenshot({path:resolve(outputDir,'deck-detail-landscape-811x384.png'),fullPage:false});
@@ -849,10 +859,22 @@ try {
   await touchTap('#close-action-sheet');
   await page.waitForFunction(() => !document.querySelector('#action-overlay')?.classList.contains('open'));
   const phaseSequence=[];
+  const phaseIconByLabel={'استعداد':'#i-phase-standby','رئيسية 1':'#i-phase-main1','هجوم':'#i-phase-battle','رئيسية 2':'#i-phase-main2','إنهاء':'#i-phase-end'};
+  assert.equal(await page.locator('#context-orb .icon use').getAttribute('href'),'#i-phase-draw','draw phase must have its own card icon');
   for(const expected of ['استعداد','رئيسية 1','هجوم','رئيسية 2','إنهاء']){
-    await touchTap('#context-orb');await page.waitForTimeout(35);const actual=await page.locator('#context-orb-label').innerText();phaseSequence.push(actual);
-    assert.equal(actual,expected,'phase control must advance Main 1 → Battle → Main 2 → End');
+    await touchTap('#context-orb');await page.waitForTimeout(35);
+    const actual=(await page.locator('#context-orb-label').innerText()).trim();
+    const iconHref=await page.locator('#context-orb .icon use').getAttribute('href');
+    phaseSequence.push(actual);
+    assert.equal(actual,expected,'phase control advances through the real sequence');
+    assert.equal(iconHref,phaseIconByLabel[expected],'each phase must display its own icon: '+expected);
   }
+  const phaseIconGeometry=await page.evaluate(()=>{
+    const orb=document.querySelector('#context-orb'),icon=orb.querySelector('.icon'),label=orb.querySelector('.context-orb-label');
+    const center=el=>{const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};};
+    return {orb:center(orb),icon:center(icon),label:center(label)};
+  });
+  assert(Math.abs(phaseIconGeometry.icon.x-phaseIconGeometry.orb.x)<=3&&phaseIconGeometry.icon.y<phaseIconGeometry.label.y,'phase icon must be centered with its label underneath: '+JSON.stringify(phaseIconGeometry));
   const cameraReport=await page.evaluate(()=>{
     const select=document.querySelector('#setting-camera'),root=document.documentElement,mat=document.querySelector('#arena-mat');
     const measure=value=>{select.value=String(value);select.dispatchEvent(new Event('change',{bubbles:true}));return {angle:getComputedStyle(root).getPropertyValue('--board-angle').trim(),transform:getComputedStyle(mat).transform};};
@@ -939,6 +961,8 @@ try {
       matTransform: getComputedStyle(document.querySelector('#duel-screen .arena-mat')).transform,
       mat: rect('#duel-screen .arena-mat'),
       opponentHud: rect('#duel-screen .duel-top .player-hud.opponent'),
+      opponentHandHeader: rect('#opponent-hand-row-header'),
+      opponentHandHeaderDisplay: getComputedStyle(document.querySelector('#opponent-hand-row-header')).display,
       playerHud: rect('#duel-screen .own-hud'),
       hand: rect('#duel-screen .hand-row'),
     };
@@ -948,6 +972,9 @@ try {
   assert(landscape.gridAreas.includes('stage stage'), 'landscape board stage should span both columns');
   assert(landscape.stage.height >= 220, `landscape board stage too short: ${landscape.stage.height}`);
   assert(landscape.mat.width >= 280 && landscape.mat.height >= 220, `landscape mat is too small: ${JSON.stringify(landscape.mat)}`);
+  assert.equal(landscape.stagePaddingTop,'0px','desktop landscape must recover the 74px top reserve');
+  assert.equal(landscape.opponentHandHeaderDisplay,'flex','desktop landscape must use the opponent-hand lane in the top header');
+  assert(landscape.opponentHandHeader.y>=landscape.app.y&&landscape.opponentHandHeader.bottom<=landscape.stage.y+2,'the opponent hand must fit inside the header above the field: '+JSON.stringify(landscape.opponentHandHeader));
   await page.screenshot({ path: resolve(outputDir, 'duel-landscape.png'), fullPage: false });
   assert(landscape.mat.bottom <= landscape.hand.y + 1, `landscape mat overlaps hand by ${(landscape.mat.bottom-landscape.hand.y).toFixed(1)}px (mat bottom ${landscape.mat.bottom}, hand top ${landscape.hand.y}, stage padding ${landscape.stagePaddingTop})`);
   assert(landscape.playerHud.width <= 230, 'player HUD must stay compact in landscape: '+JSON.stringify(landscape.playerHud));
@@ -998,7 +1025,7 @@ try {
   assert(duelCompactLandscape.mat.x>=duelCompactLandscape.app.x-1&&duelCompactLandscape.mat.right<=duelCompactLandscape.app.right+1,'duel mat must remain inside the mobile landscape frame: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.mat.bottom<=duelCompactLandscape.hand.y+2,'duel mat must not cover the player hand at 811×384: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.own.width<=230&&duelCompactLandscape.opponent.width<=230,'both player HUDs must remain compact at 811×384: '+JSON.stringify(duelCompactLandscape));
-  assert(duelCompactLandscape.opponentAvatar.x>=duelCompactLandscape.opponentLP.right-1&&duelCompactLandscape.opponentName.bottom<=duelCompactLandscape.opponentLifeLabel.y+2&&duelCompactLandscape.opponentLifeLabel.bottom<=duelCompactLandscape.opponentLP.y+2,'opponent avatar/name/life-point label must stay in separate grid cells: '+JSON.stringify(duelCompactLandscape));
+  assert(duelCompactLandscape.opponentAvatar.x>=duelCompactLandscape.opponentLP.right-1&&duelCompactLandscape.opponentAvatar.x-duelCompactLandscape.opponentLP.right<=10&&duelCompactLandscape.opponentName.bottom<=duelCompactLandscape.opponentLifeLabel.y+2&&duelCompactLandscape.opponentLifeLabel.bottom<=duelCompactLandscape.opponentLP.y+2,'opponent avatar/name/life-point label/LP spacing must be compact and non-overlapping: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.ownAvatar.right<=duelCompactLandscape.ownName.x+1&&duelCompactLandscape.ownName.bottom<=duelCompactLandscape.ownLifeLabel.y+2&&duelCompactLandscape.ownLifeLabel.bottom<=duelCompactLandscape.ownLP.y+2,'player avatar/name/life-point label must stay in separate grid cells: '+JSON.stringify(duelCompactLandscape));
   assert(duelCompactLandscape.avatarFallback.own&&duelCompactLandscape.avatarFallback.opponent&&duelCompactLandscape.avatarFallback.ownSvg.includes('<circle')&&duelCompactLandscape.avatarFallback.ownSvg.includes('<path')&&duelCompactLandscape.avatarFallback.opponentSvg.includes('<circle')&&duelCompactLandscape.avatarFallback.opponentSvg.includes('<path')&&duelCompactLandscape.avatarFallback.background==='rgb(23, 75, 136)'&&duelCompactLandscape.avatarFallback.ownFill==='rgb(255, 223, 75)','both players must display the yellow silhouette on blue when no personal photo is set: '+JSON.stringify(duelCompactLandscape.avatarFallback));
   for(const pile of ['grave-own','banished-own'])assert(duelCompactLandscape.piles[pile].x>=duelCompactLandscape.ownMonsterRow.right-1,'own '+pile+' pile must remain to the right of own monster row: '+JSON.stringify(duelCompactLandscape.piles[pile]));
