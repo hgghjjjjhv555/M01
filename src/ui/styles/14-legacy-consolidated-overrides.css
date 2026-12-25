@@ -432,7 +432,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 @media (orientation:landscape) and (max-height:520px) {
   #app[data-layout-orientation="landscape"] #editor-screen .catalog-page-shell { gap:1px !important; }
   #app[data-layout-orientation="landscape"] #editor-screen #catalog-filter-drawer {
-    max-height:28dvh !important;
+    max-height:28.5dvh !important;
     overflow-y:auto !important;
   }
   #app[data-layout-orientation="landscape"] #editor-screen .catalog-results-scroll { min-height:50px !important; }
