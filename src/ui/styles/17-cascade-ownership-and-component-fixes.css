@@ -442,8 +442,7 @@
   #app .deck-tab:not(.active):hover,
   #app .setting-select:hover,
   #app .field-select:hover,
-  #app .advanced-select:hover,
-  #app .custom-select-trigger:hover {
+  #app .advanced-select:hover {
     color:var(--text-main) !important;
     background:var(--surface-hover) !important;
     background-image:none !important;

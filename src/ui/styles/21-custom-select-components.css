@@ -280,3 +280,14 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
     border-color:#292929!important;
   }
 }
+
+@layer app-overrides {
+  #app .custom-select-trigger:hover {
+    color:var(--text-main)!important;
+    background:var(--surface-hover)!important;
+    background-image:none!important;
+    border-color:var(--surface-border-strong)!important;
+    box-shadow:inset 0 0 0 1px var(--surface-border)!important;
+    text-shadow:none!important;
+  }
+}

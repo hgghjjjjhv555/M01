@@ -1766,7 +1766,7 @@ assertSoleOwner('#app #character-library-screen .library-list','min-height','src
 assertSoleOwner('#app #character-library-screen .library-item.selected','background','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-3)',true);
 assertSoleOwner('#app .btn:not(.primary):not(.danger):not(.danger-soft):hover','background','src/ui/styles/17-cascade-ownership-and-component-fixes.css','app-overrides','var(--surface-hover)',true);
 assertSoleOwner('#app .filter-tab:not(.active):hover','background','src/ui/styles/17-cascade-ownership-and-component-fixes.css','app-overrides','var(--surface-hover)',true);
-assertSoleOwner('#app .custom-select-trigger:hover','border-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','app-overrides','var(--surface-border-strong)',true);
+assertSoleOwner('#app .custom-select-trigger:hover','border-color','src/ui/styles/21-custom-select-components.css','app-overrides','var(--surface-border-strong)',true);
 assertSoleOwner('.catalog-card>b','display','src/ui/styles/01-foundation-and-components.css','base','block');
 assertSoleOwner('.catalog-filter-drawer','max-height','src/ui/styles/01-foundation-and-components.css','base','45cqh');
 assertSoleOwner('.catalog-advanced-filters','grid-template-columns','src/ui/styles/01-foundation-and-components.css','base','repeat(auto-fit,minmax(min(110px,100%),1fr))');
