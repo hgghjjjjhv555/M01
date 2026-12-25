@@ -3283,6 +3283,67 @@ html[data-theme="amoled"] #action-overlay .sheet-action
 { width:min(640px,calc(100vw - 24px)) !important; max-height:88dvh !important; }
 }
 }
+
+
+/* Compact-landscape action sheet refinements migrated from CSS22. */
+@layer app-overrides {
+#app #action-overlay
+{align-items:flex-end!important;justify-content:center!important;padding:0 8px calc(8px + var(--safe-bottom))!important;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.38))!important}
+}
+
+@layer app-overrides {
+#app #action-overlay .sheet
+{width:min(100%,560px)!important;max-height:min(42dvh,360px)!important;margin:0 auto!important;padding:10px 12px calc(10px + var(--safe-bottom))!important;overflow:auto!important;border:1px solid var(--surface-border)!important;border-radius:18px 18px 12px 12px!important;background:var(--surface-1)!important;box-shadow:0 -10px 30px #0008!important}
+}
+
+@layer app-overrides {
+#app #action-overlay .sheet-head
+{margin-bottom:6px!important}
+}
+
+@layer app-overrides {
+#app #action-overlay .sheet-head b
+{font-size:12px!important}
+}
+
+@layer app-overrides {
+#app #action-overlay .sheet-sub
+{font-size:9px!important}
+}
+
+@layer app-overrides {
+#app #action-overlay .sheet-actions
+{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(105px,1fr))!important;gap:7px!important;align-content:start!important}
+}
+
+@layer app-overrides {
+#app #action-overlay .sheet-action
+{display:flex!important;flex:initial!important;min-width:0!important;min-height:44px!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:7px 9px!important;border-radius:12px!important;font-size:9px!important;background:var(--surface-2)!important;border:1px solid var(--surface-border)!important;color:var(--text-main)!important}
+}
+
+@layer app-overrides {
+#app #action-overlay .sheet-action .icon
+{width:17px!important;height:17px!important;flex:none!important}
+}
+
+@layer app-overrides {
+#app #action-overlay .sheet-note
+{margin-top:7px!important;font-size:8px!important;line-height:1.4!important}
+}
+
+@layer app-overrides {
+@media (max-height:520px) and (orientation:landscape) {
+#app #action-overlay .sheet
+{max-height:58dvh!important;padding:8px 10px!important}
+}
+}
+
+@layer app-overrides {
+@media (max-height:520px) and (orientation:landscape) {
+#app #action-overlay .sheet-action
+{min-height:38px!important}
+}
+}
 </style>
 <style data-file="20-compact-setup-character-rail.css">/* Compact landscape setup rail.
    Sole owner of opponent character cards in short landscape viewports. */
@@ -4036,15 +4097,6 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 #app #duel-screen .duel-bottom .own-hud .player-info small{display:block!important;font-size:7px!important;line-height:1.1!important;color:var(--quiet)!important}
 
 #app #duel-screen .arena-mat .zone-label{display:grid!important;place-items:center!important;max-width:100%!important;color:var(--text-main)!important;opacity:.84!important;font-size:clamp(7px,.72cqw,9px)!important;line-height:1.1!important;font-weight:800!important;white-space:nowrap!important;direction:rtl!important;text-shadow:0 1px 3px #000!important}
-#app #action-overlay{align-items:flex-end!important;justify-content:center!important;padding:0 8px calc(8px + var(--safe-bottom))!important;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.38))!important}
-#app #action-overlay .sheet{width:min(100%,560px)!important;max-height:min(42dvh,360px)!important;margin:0 auto!important;padding:10px 12px calc(10px + var(--safe-bottom))!important;overflow:auto!important;border:1px solid var(--surface-border)!important;border-radius:18px 18px 12px 12px!important;background:var(--surface-1)!important;box-shadow:0 -10px 30px #0008!important}
-#app #action-overlay .sheet-head{margin-bottom:6px!important}
-#app #action-overlay .sheet-head b{font-size:12px!important}
-#app #action-overlay .sheet-sub{font-size:9px!important}
-#app #action-overlay .sheet-actions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(105px,1fr))!important;gap:7px!important;align-content:start!important}
-#app #action-overlay .sheet-action{display:flex!important;flex:initial!important;min-width:0!important;min-height:44px!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:7px 9px!important;border-radius:12px!important;font-size:9px!important;background:var(--surface-2)!important;border:1px solid var(--surface-border)!important;color:var(--text-main)!important}
-#app #action-overlay .sheet-action .icon{width:17px!important;height:17px!important;flex:none!important}
-#app #action-overlay .sheet-note{margin-top:7px!important;font-size:8px!important;line-height:1.4!important}
 }
 @layer app-overrides{
 #modal-backdrop .ydk-import-dialog{display:grid!important;gap:9px!important;min-width:0!important}
@@ -4058,7 +4110,7 @@ body:has(#app[data-theme="amoled"]) .custom-select-option[aria-selected="true"] 
 #modal-backdrop .ydk-import-file-name{display:block!important;color:var(--quiet)!important;font-size:9px!important;min-height:14px!important}
 #modal-backdrop .modal-actions{position:sticky!important;bottom:0!important;padding-top:8px!important;background:var(--surface-1)!important}
 }
-@layer app-overrides{@media (max-height:520px) and (orientation:landscape){#app #action-overlay .sheet{max-height:58dvh!important;padding:8px 10px!important}#app #action-overlay .sheet-action{min-height:38px!important}#modal-backdrop .ydk-import-code{min-height:66px!important}}}
+@layer app-overrides{@media (max-height:520px) and (orientation:landscape){#modal-backdrop .ydk-import-code{min-height:66px!important}}}
 </style>
 <meta name="m01-ui-revision" content="m01-ui-20261224-r13"/>
 </head>
