@@ -1228,6 +1228,10 @@ for (const contract of css14ExactSingleContracts) {
   }
 }
 
+const unreachableActionSheetRules=records.filter(item=>
+  ['src/ui/styles/19-card-detail-overlay.css','src/ui/styles/22-deck-import-duel-polish.css'].includes(item.file) &&
+  item.selector.includes('#app #action-overlay'));
+if(unreachableActionSheetRules.length!==0)throw new Error('Unreachable #app-scoped action-overlay rules must not be retained; the portal is a body sibling: '+JSON.stringify(unreachableActionSheetRules.slice(0,8)));
 const actionSheetLegacyRecords=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   item.selector.includes('#action-overlay') && !item.selector.includes('#duel-screen'));
 if(actionSheetLegacyRecords.length!==0)throw new Error('Action-sheet surface rules must not remain in CSS14: '+JSON.stringify(actionSheetLegacyRecords.slice(0,8)));
