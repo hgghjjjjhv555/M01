@@ -424,7 +424,44 @@ try {
   assert.deepEqual(customLibraryCompactLandscape.viewport,{width:811,height:384});
   assert(customLibraryCompactLandscape.list.width>300&&customLibraryCompactLandscape.list.x>=0&&customLibraryCompactLandscape.list.right<=811,'custom character library must remain within viewport width: '+JSON.stringify(customLibraryCompactLandscape));
   assert(customLibraryCompactLandscape.documentWidth<=811,'custom character library must not create horizontal page overflow');
-  await page.screenshot({path:resolve(outputDir,'character-library-custom-landscape-811x384.png'),fullPage:false});
+  assert.equal(customLibraryCompactLandscape.itemCount,0,'fresh QA storage should render the explicit empty state before creating a custom character deck');
+  assert(await page.locator('#library-list .deck-empty').isVisible(),'empty custom library must explain that no customized character decks exist yet');
+  await page.screenshot({path:resolve(outputDir,'character-library-custom-empty-landscape-811x384.png'),fullPage:false});
+
+  // Create a real custom character-deck copy through the visible interface, then measure its rendered library tile.
+  await touchTap('#new-character-deck');
+  await page.waitForFunction(() => document.querySelector('#modal-backdrop')?.classList.contains('open'));
+  await page.locator('#new-character-deck-name').fill('Chromium Character QA');
+  await touchTap(page.locator('#modal-actions button').first());
+  await page.waitForFunction(() =>
+    !document.querySelector('#modal-backdrop')?.classList.contains('open') &&
+    document.querySelector('#character-library-screen')?.classList.contains('active') &&
+    document.querySelector('#library-list .library-item[data-deck-id]'));
+  const customLibraryPopulatedLandscape=await page.evaluate(()=>{
+    const screen=document.querySelector('#character-library-screen');
+    const list=screen.querySelector('#library-list');
+    const tile=list.querySelector('.library-item[data-deck-id]');
+    const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+    const screenBox=rect(screen);
+    return {
+      viewport:{width:innerWidth,height:innerHeight},
+      screen:screenBox,list:rect(list),tile:rect(tile),
+      itemCount:list.querySelectorAll('.library-item[data-deck-id]').length,
+      tileText:tile.textContent,
+      emptyVisible:!!list.querySelector('.deck-empty'),
+      scrollHeight:screen.scrollHeight,clientHeight:screen.clientHeight,
+      documentWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert.deepEqual(customLibraryPopulatedLandscape.viewport,{width:811,height:384});
+  assert.equal(customLibraryPopulatedLandscape.itemCount,1,'creating a custom character deck must add one library tile');
+  assert(customLibraryPopulatedLandscape.tileText.includes('Chromium Character QA'),'custom library tile must display the saved name');
+  assert(customLibraryPopulatedLandscape.tile.width>=180&&customLibraryPopulatedLandscape.tile.height>=56,'custom library tile must remain readable at compact landscape size: '+JSON.stringify(customLibraryPopulatedLandscape));
+  assert(customLibraryPopulatedLandscape.tile.x>=0&&customLibraryPopulatedLandscape.tile.right<=811&&customLibraryPopulatedLandscape.tile.y>=0&&customLibraryPopulatedLandscape.tile.bottom<=384,'custom library tile must remain inside the viewport: '+JSON.stringify(customLibraryPopulatedLandscape));
+  assert(!customLibraryPopulatedLandscape.emptyVisible,'saved custom character deck must replace the empty state');
+  assert(customLibraryPopulatedLandscape.documentWidth<=811,'populated custom library must not create horizontal page overflow');
+  await page.screenshot({path:resolve(outputDir,'character-library-custom-populated-landscape-811x384.png'),fullPage:false});
+
   await touchTap('#character-library-screen [data-library-tab="characters"]');
   await page.waitForFunction(() => document.querySelector('#character-library-screen [data-library-tab="characters"]')?.classList.contains('active'));
   await page.locator('#character-library-screen').evaluate(el=>{el.scrollTop=0;});
@@ -1196,7 +1233,7 @@ try {
   assert.equal(detailThemeReport.amoled.close,'rgb(5, 5, 5)');
 
   if (pageErrors.length) throw new Error(`Browser page errors:\n${pageErrors.join('\n')}`);
-  process.stdout.write(JSON.stringify({ selfTest: 'pass', homeCompactLandscape, settingsCompactLandscape, aboutCompactLandscape, catalogCompactLandscape, catalogDetailCompactLandscape, customLibraryCompactLandscape, libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, compactSettings, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ selfTest: 'pass', homeCompactLandscape, settingsCompactLandscape, aboutCompactLandscape, catalogCompactLandscape, catalogDetailCompactLandscape, customLibraryCompactLandscape, customLibraryPopulatedLandscape, libraryCompactLandscape, decksCompactLandscape, deckDetailCompactLandscape, setupPortrait, setupLandscape, setupCompactLandscape, portrait, landscape, duelCompactLandscape, actionSheetCompactLandscape, compactSettings, controls, themeColors, detailReport, detailThemeReport }, null, 2) + '\n');
 } catch (error) {
   let snapshot = null;
   try {
