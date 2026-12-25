@@ -2096,6 +2096,25 @@ for (const contract of sameFileDuplicateCleanupContracts) {
     ': expected 1 surviving declaration, found '+count);
 }
 
+
+
+const css05SameFileCascadeOwners = [
+  {selector:'.arena-mat',property:'--cw',conditions:'',line:30,value:'calc(var(--ch) * 59 / 86)'},
+  {selector:'.arena-mat',property:'--ch',conditions:'',line:30,value:'min(calc((100cqh - 7 * var(--g) - var(--mid,42px)) / 4),calc((100cqw - 10 * var(--g)) / 7))'},
+  {selector:'.arena-mat',property:'grid-template-columns',conditions:'',line:30,value:'repeat(7,var(--ch))'},
+  {selector:'.zone-row',property:'grid-template-columns',conditions:'',line:31,value:'repeat(5,var(--ch))'},
+  {selector:'.duel-shell',property:'grid-template-columns',conditions:'@container app-frame (orientation:landscape) and (max-height:520px)',line:32,value:'150px minmax(0,1fr)'}
+];
+for (const contract of css05SameFileCascadeOwners) {
+  const found=records.filter(item=>item.file==='src/ui/styles/05-duel-board.css' &&
+    item.selector===contract.selector && item.property===contract.property &&
+    item.conditions===contract.conditions && item.layer==='board' && !item.important);
+  if(found.length!==1||found[0].line!==contract.line||found[0].value!==contract.value) {
+    throw new Error('CSS05 same-file cascade owner changed for '+contract.selector+' '+contract.property+
+      ': count='+found.length+' expected line='+contract.line+' value='+contract.value);
+  }
+}
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),
