@@ -319,8 +319,8 @@
   #app[data-layout-orientation="landscape"] #duel-screen .duel-top .duel-gear {grid-column:1!important;grid-row:1!important;}
   #app[data-layout-orientation="landscape"] #duel-screen .duel-turn-info {grid-column:2!important;grid-row:1!important;}
   #app[data-layout-orientation="landscape"] #duel-screen .duel-top .player-hud.opponent {
-    grid-column:3!important;grid-row:1!important;justify-self:end!important;width:min(100%,310px)!important;
-    max-width:310px!important;margin:0!important;
+    grid-column:3!important;grid-row:1!important;justify-self:end!important;width:min(224px,58vw)!important;
+    max-width:224px!important;min-width:0!important;margin:0!important;
   }
   #app[data-layout-orientation="landscape"] #duel-screen .board-stage {
     grid-area:stage!important;display:grid!important;place-items:center!important;min-width:0!important;min-height:0!important;
@@ -336,7 +336,7 @@
     width:100%!important;min-width:0!important;min-height:42px!important;margin:0!important;
   }
   #app[data-layout-orientation="landscape"] #duel-screen .own-hud {
-    width:100%!important;max-width:100%!important;min-width:0!important;min-height:40px!important;
+    flex:0 0 min(224px,58vw)!important;width:min(224px,58vw)!important;max-width:224px!important;min-width:0!important;min-height:40px!important;
     height:auto!important;padding:4px 6px!important;gap:5px!important;
   }
   #app[data-layout-orientation="landscape"] #duel-screen .own-hud .player-avatar {

@@ -2837,8 +2837,8 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #app[data-layout-orientation="landscape"] #duel-screen .duel-top .duel-gear {grid-column:1!important;grid-row:1!important;}
   #app[data-layout-orientation="landscape"] #duel-screen .duel-turn-info {grid-column:2!important;grid-row:1!important;}
   #app[data-layout-orientation="landscape"] #duel-screen .duel-top .player-hud.opponent {
-    grid-column:3!important;grid-row:1!important;justify-self:end!important;width:min(100%,310px)!important;
-    max-width:310px!important;margin:0!important;
+    grid-column:3!important;grid-row:1!important;justify-self:end!important;width:min(224px,58vw)!important;
+    max-width:224px!important;min-width:0!important;margin:0!important;
   }
   #app[data-layout-orientation="landscape"] #duel-screen .board-stage {
     grid-area:stage!important;display:grid!important;place-items:center!important;min-width:0!important;min-height:0!important;
@@ -2854,7 +2854,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
     width:100%!important;min-width:0!important;min-height:42px!important;margin:0!important;
   }
   #app[data-layout-orientation="landscape"] #duel-screen .own-hud {
-    width:100%!important;max-width:100%!important;min-width:0!important;min-height:40px!important;
+    flex:0 0 min(224px,58vw)!important;width:min(224px,58vw)!important;max-width:224px!important;min-width:0!important;min-height:40px!important;
     height:auto!important;padding:4px 6px!important;gap:5px!important;
   }
   #app[data-layout-orientation="landscape"] #duel-screen .own-hud .player-avatar {
@@ -3550,16 +3550,18 @@ body:has(#app[data-theme="amoled"]) #game-settings-overlay .game-audio-group {
   }
 
   /* Short-landscape notifications sit at bottom-left, clear of the centered Start action. */
+  body:has(#app[data-layout-orientation="portrait"]) #toast {
+    left:auto!important;right:12px!important;bottom:calc(12px + var(--safe-bottom))!important;
+    width:min(36vw,140px)!important;max-width:min(36vw,140px)!important;
+    transform:translateY(18px)!important;text-align:center!important;
+  }
+  body:has(#app[data-layout-orientation="portrait"]) #toast.show {transform:translateY(0)!important;}
   body:has(#app[data-layout-orientation="landscape"]) #toast {
-    left:12px!important;
-    right:auto!important;
-    bottom:calc(12px + var(--safe-bottom))!important;
-    max-width:min(34vw,280px)!important;
-    transform:translateY(18px)!important;
+    left:50%!important;right:auto!important;bottom:calc(12px + var(--safe-bottom))!important;
+    width:min(22vw,220px)!important;max-width:min(22vw,220px)!important;
+    transform:translate(-50%,18px)!important;text-align:center!important;
   }
-  body:has(#app[data-layout-orientation="landscape"]) #toast.show {
-    transform:translateY(0)!important;
-  }
+  body:has(#app[data-layout-orientation="landscape"]) #toast.show {transform:translate(-50%,0)!important;}
 }
 </style>
 <style data-file="21-custom-select-components.css">/* Single owner for custom select shells, triggers, portalled listboxes and options. */

@@ -52,14 +52,16 @@
   }
 
   /* Short-landscape notifications sit at bottom-left, clear of the centered Start action. */
+  body:has(#app[data-layout-orientation="portrait"]) #toast {
+    left:auto!important;right:12px!important;bottom:calc(12px + var(--safe-bottom))!important;
+    width:min(36vw,140px)!important;max-width:min(36vw,140px)!important;
+    transform:translateY(18px)!important;text-align:center!important;
+  }
+  body:has(#app[data-layout-orientation="portrait"]) #toast.show {transform:translateY(0)!important;}
   body:has(#app[data-layout-orientation="landscape"]) #toast {
-    left:12px!important;
-    right:auto!important;
-    bottom:calc(12px + var(--safe-bottom))!important;
-    max-width:min(34vw,280px)!important;
-    transform:translateY(18px)!important;
+    left:50%!important;right:auto!important;bottom:calc(12px + var(--safe-bottom))!important;
+    width:min(22vw,220px)!important;max-width:min(22vw,220px)!important;
+    transform:translate(-50%,18px)!important;text-align:center!important;
   }
-  body:has(#app[data-layout-orientation="landscape"]) #toast.show {
-    transform:translateY(0)!important;
-  }
+  body:has(#app[data-layout-orientation="landscape"]) #toast.show {transform:translate(-50%,0)!important;}
 }
