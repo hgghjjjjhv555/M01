@@ -2332,13 +2332,14 @@ for (const contract of canonicalOwners) {
 const legacyPseudoPointerOwners=records.filter(item=>item.file==='src/ui/styles/01-foundation-and-components.css' &&
   ['#app:before','#app:after','#home-screen:before'].includes(item.selector) && item.property==='pointer-events' && item.value==='none');
 if (legacyPseudoPointerOwners.length!==0) throw new Error('Legacy single-colon decorative pseudo pointer rules must be removed in favor of CSS10');
-if (exactRepeats.length!==1 || exactRepeats[0].selector!=='#app' || exactRepeats[0].property!=='visibility') {
-  throw new Error('Only the intentional CSS09/CSS10 app visibility safeguard may remain repeated; found '+exactRepeats.length);
+if (exactRepeats.length!==0) {
+  throw new Error('CSS exact repeated groups must remain zero; found '+exactRepeats.length);
 }
-const appVisibilityOwners=records.filter(item=>item.selector==='#app' && item.property==='visibility' && item.conditions==='' && item.value==='visible' && item.important);
-if (appVisibilityOwners.length!==2 || !appVisibilityOwners.some(item=>item.file==='src/ui/styles/09-duel-presentation.css') ||
-    !appVisibilityOwners.some(item=>item.file==='src/ui/styles/10-orientation-and-app-frame.css')) {
-  throw new Error('The retained app visibility safeguard must exist once in CSS09 and once in CSS10');
+const appVisibilityOwners=records.filter(item=>item.selector==='#app' && item.property==='visibility' && item.conditions==='' &&
+  item.value==='visible' && item.important);
+if (appVisibilityOwners.length!==1 || appVisibilityOwners[0].file!=='src/ui/styles/10-orientation-and-app-frame.css' ||
+    appVisibilityOwners[0].layer!=='app-overrides') {
+  throw new Error('CSS10 must be the sole important app visibility owner');
 }
 
 console.log(JSON.stringify({
