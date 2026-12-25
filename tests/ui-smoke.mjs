@@ -546,7 +546,9 @@ try {
   await page.waitForFunction(() => document.querySelector('#setup-screen')?.classList.contains('active'));
   assert.equal(await page.locator('#user-deck-select').inputValue(),customDeckId,'persisted custom-character tile must still activate the correct deck after reload');
   assert((await page.locator('#user-deck-select option:checked').innerText()).includes('Chromium Character QA'),'setup deck picker must display the persisted custom-character name after reload');
-  await touchTap('#setup-screen [data-go="decks"]');
+  await touchTap('#setup-screen [data-back]');
+  await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  await touchTap('#home-screen .home-action[data-go="decks"]');
   await page.waitForFunction(() => document.querySelector('#decks-screen')?.classList.contains('active'));
 
   // Verify the full deck-manager surface and its single scroll owner at 811×384.
