@@ -2212,6 +2212,24 @@ for (const [theme, expectedBackground, expectedBorder] of [
   }
 }
 
+/* Canonical screen animation ownership contract. */
+const legacyScreenMotion = records.filter(item =>
+  (item.file === 'src/ui/styles/01-foundation-and-components.css' && item.selector === '.screen' && item.property === 'animation') ||
+  (item.file === 'src/ui/styles/13-setup-layout-and-motion.css' && item.selector === '.screen.active' && item.property === 'animation') ||
+  ((item.selector === 'from' || item.selector === 'to') && item.conditions === '@keyframes screenIn')
+);
+if (legacyScreenMotion.length !== 0) throw new Error('Legacy screenIn animations must be removed; CSS14 owns screen entry');
+const canonicalScreenAnimation = records.filter(item =>
+  item.file === 'src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector === '.screen.active' && item.property === 'animation' &&
+  item.conditions === '' && item.layer === 'app-overrides' && item.value.startsWith('ux-screen-enter ')
+);
+if (canonicalScreenAnimation.length !== 1) throw new Error('CSS14 must be the sole active-screen animation owner; found '+canonicalScreenAnimation.length);
+const reducedMotionScreenRule = records.filter(item =>
+  item.file === 'src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector === '.screen.active' && item.property === 'animation' &&
+  item.conditions === '@media (prefers-reduced-motion:reduce)' && item.value === 'none' && item.important === true
+);
+if (reducedMotionScreenRule.length !== 1) throw new Error('Canonical screen animation must retain its reduced-motion override');
+
 console.log(JSON.stringify({
   ...report.summary,
   largestFiles: byFile.slice(0, 8),

@@ -204,14 +204,8 @@
     100% { transform: translate3d(0,0,0) rotate(360deg) scale(1); }
   }
 
-  /* Small, composited screen transitions; no layout-wide shake or animated filters. */
-  @keyframes screenIn {
-    from { opacity: 0; transform: translate3d(0, 6px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-
+  /* Retain backface handling for the canonical CSS14 screen-entry animation. */
   .screen.active {
-    animation: screenIn 220ms cubic-bezier(.2,.75,.25,1) both;
     backface-visibility: hidden;
   }
 

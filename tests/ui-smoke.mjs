@@ -66,6 +66,12 @@ try {
   // touchscreen journey starts with a clean browser history and route state.
   await page.goto(htmlUrl, { waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelector('#home-screen')?.classList.contains('active'));
+  const screenAnimationName = () => page.locator('#home-screen').evaluate(el => getComputedStyle(el).animationName);
+  assert.equal(await screenAnimationName(),'ux-screen-enter','active screens must use the canonical CSS14 entry animation');
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  assert.equal(await screenAnimationName(),'none','reduced-motion must disable the screen entry animation');
+  await page.emulateMedia({ reducedMotion:'no-preference' });
+  assert.equal(await screenAnimationName(),'ux-screen-enter','normal motion must restore the canonical screen entry animation');
 
   // Exercise real touchscreen input through group navigation, opening, creation and back.
   await touchTap('#home-screen .home-action[data-go="decks"]');
