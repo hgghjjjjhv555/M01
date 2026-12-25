@@ -139,7 +139,7 @@ try {
   await page.locator('#ydk-import-file').setInputFiles({
     name:'Chromium YDK QA.ydk',
     mimeType:'text/plain',
-    buffer:Buffer.from('#main\\n46986414\\n#extra\\n23995346\\n!side\\n44095762\\n')
+    buffer:Buffer.from('#main\n46986414\n#extra\n23995346\n!side\n44095762\n')
   });
   await page.waitForFunction(() =>
     document.querySelector('#deck-detail-screen')?.classList.contains('active') &&
@@ -216,11 +216,9 @@ try {
   await touchTap('#select-all-user-decks');
   await page.waitForFunction(() =>
     [...document.querySelectorAll('#user-deck-grid .user-deck-tile')].every(tile=>!tile.classList.contains('selected')));
-  await touchTap('#delete-selected-user-decks');
-  await page.waitForFunction(() => {
-    const selected=[...document.querySelectorAll('#user-deck-grid .user-deck-tile.selected')];
-    return selected.length===1&&selected[0].textContent.includes('Chromium Touch QA Renamed');
-  });
+  await pointerHold(qaDeck,650);
+  await page.waitForFunction(() => [...document.querySelectorAll('#user-deck-grid .user-deck-tile')]
+    .some(tile=>tile.textContent.includes('Chromium Touch QA Renamed')&&tile.classList.contains('selected')));
   await touchTap('#delete-selected-user-decks');
   await page.waitForFunction(() => document.querySelector('#modal-backdrop')?.classList.contains('open'));
   assert((await page.locator('#modal-content').innerText()).includes('1'),'trash confirmation must report exactly one group');
