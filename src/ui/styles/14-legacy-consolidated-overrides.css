@@ -291,7 +291,8 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
  #app #character-library-screen .library-list {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
 }
 @media (orientation:landscape) and (max-height:520px) {
- #app #character-library-screen .library-list {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+ /* Five columns keep the portrait artwork and both text lines inside a 384px viewport. */
+ #app #character-library-screen .library-list {grid-template-columns:repeat(5,minmax(0,1fr)) !important;}
 }
 @media (max-width:359px) {
  #setup-screen .character {flex-basis:94px;width:94px;min-width:94px;}
@@ -681,8 +682,10 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   #setup-screen .you-avatar .player-character-art img { width:100% !important; height:100% !important; object-fit:cover !important; }
   #setup-screen .you-avatar .player-character-art .character-art-monogram { font-size:20px !important; }
 
-  @media (min-width:700px) {
+  @media (min-width:700px) and (min-height:521px), (min-width:700px) and (orientation:portrait) {
     #app #character-library-screen .library-list { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  }
+  @media (min-width:700px) {
     #app #decks-screen .preset-section .deck-tile-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
   }
   @media (max-width:420px) and (orientation:portrait) {
@@ -796,12 +799,5 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
  #app #duel-screen .board-stage {;min-width:0!important;}
  #app #duel-screen .hand-row {;}
  #app #duel-screen .duel-bottom {;;}
-}
-}
-
-@layer app-overrides {
-/* Five columns preserve portrait cards in compact landscape without the cramped six-column variant. */
-@media (orientation:landscape) and (max-height:520px) {
-  #app #character-library-screen .library-list { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
 }
 }
