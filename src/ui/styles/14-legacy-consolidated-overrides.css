@@ -281,7 +281,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   html:has(#app[data-theme="dark"]) { background:#0b0c0e !important; }
   #app[data-theme="dark"] .screen:not(#duel-screen) { background:#0b0c0e !important; }
   #app[data-theme="dark"] .glass { background:#17191b !important; border-color:#ffffff20 !important; }
-  #app[data-theme="dark"] .setting-row, #app[data-theme="dark"] .settings-audio { background:transparent !important; }
+
 
   /* Mobile-first settings sizing: readable labels, generous selectors and switch targets. */
   

@@ -9,6 +9,8 @@
 
   #app #settings-screen .settings-grid { display:flex !important; flex-direction:column !important; gap:0 !important; width:100%; }
   #app #settings-screen .setting-row { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 5px; border:0; border-bottom:1px solid var(--surface-border); border-radius:0; background:transparent !important; box-shadow:none !important; }
+  /* Keep the audio panel surface owned by Settings in the Dark theme. */
+  #app[data-theme="dark"] #settings-screen .settings-audio { background:transparent !important; }
   #app #settings-screen .setting-row > div:first-child { flex:1 1 auto; min-width:0; }
   #app #settings-screen .setting-row b { color:var(--text-main) !important; font-size:15px; }
   #app #settings-screen .setting-row small { color:var(--text-muted) !important; font-size:11px; }

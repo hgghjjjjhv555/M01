@@ -866,6 +866,8 @@ const css14ExactSingleContracts = [
   {selector:'#app .settings-group-title',properties:['margin','padding','color','font-size','font-weight','line-height','border-bottom'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'body:has(#app[data-theme="amoled"]) #app .settings-group-title',properties:['border-color'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app #settings-screen .setting-row small',properties:['color'],file:'src/ui/styles/25-settings-screen-components.css'},
+  {selector:'#app #settings-screen .setting-row',properties:['background'],file:'src/ui/styles/25-settings-screen-components.css'},
+  {selector:'#app[data-theme="dark"] #settings-screen .settings-audio',properties:['background'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app .catalog-selection-bar',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
   {selector:'#app .catalog-filter-drawer',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
   {selector:'#app .catalog-target-pill',properties:['color','background','border-color'],file:'src/ui/styles/26-card-catalog-page-components.css'},
@@ -1494,7 +1496,7 @@ if(settingsScreenLeaks.length)throw new Error('CSS25 must contain only Settings 
 const legacySettingsScreenRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#settings-screen'));
 if(legacySettingsScreenRules.length)throw new Error('Settings Screen page presentation must not remain in CSS14: '+JSON.stringify(legacySettingsScreenRules.slice(0,10)));
 const settingsScreenStats=fileStats.find(item=>item.file==='src/ui/styles/25-settings-screen-components.css');
-if(!settingsScreenStats || settingsScreenStats.rules!==83)throw new Error('CSS25 must own the 83 Settings Screen layout and component rules; found '+(settingsScreenStats?.rules||0));
+if(!settingsScreenStats || settingsScreenStats.rules!==84)throw new Error('CSS25 must own the 84 Settings Screen layout and component rules; found '+(settingsScreenStats?.rules||0));
 const legacySettingsGroupSelectors = new Set([
   '#app .settings-group',
   '#app .settings-group + .settings-group',
@@ -1506,6 +1508,31 @@ const legacySettingsRowTextLeaks = records.filter(item =>
   item.selector==='#app .setting-row small'
 );
 if(legacySettingsRowTextLeaks.length)throw new Error('Settings row secondary text must be owned by CSS25, not CSS14: '+JSON.stringify(legacySettingsRowTextLeaks.slice(0,10)));
+
+const legacySettingsDarkSurfaceLeaks = records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  item.selector.includes('data-theme="dark"') &&
+  (item.selector.includes('.setting-row') || item.selector.includes('.settings-audio'))
+);
+if(legacySettingsDarkSurfaceLeaks.length)throw new Error('Dark Settings surfaces must be owned by CSS25, not CSS14: '+JSON.stringify(legacySettingsDarkSurfaceLeaks.slice(0,10)));
+
+const settingsRowSurfaceOwner = records.filter(item =>
+  item.file==='src/ui/styles/25-settings-screen-components.css' &&
+  item.selector==='#app #settings-screen .setting-row' && item.property==='background' &&
+  item.conditions==='' && item.layer==='app-overrides'
+);
+if(settingsRowSurfaceOwner.length!==1 || settingsRowSurfaceOwner[0].value!=='transparent' || !settingsRowSurfaceOwner[0].important) {
+  throw new Error('Settings row background must remain transparently owned by CSS25: '+JSON.stringify(settingsRowSurfaceOwner));
+}
+
+const darkSettingsAudioSurfaceOwner = records.filter(item =>
+  item.file==='src/ui/styles/25-settings-screen-components.css' &&
+  item.selector==='#app[data-theme="dark"] #settings-screen .settings-audio' &&
+  item.property==='background' && item.conditions==='' && item.layer==='app-overrides'
+);
+if(darkSettingsAudioSurfaceOwner.length!==1 || darkSettingsAudioSurfaceOwner[0].value!=='transparent' || !darkSettingsAudioSurfaceOwner[0].important) {
+  throw new Error('Dark Settings audio background must be owned exactly once by CSS25: '+JSON.stringify(darkSettingsAudioSurfaceOwner));
+}
 
 const settingsRowSmallColorOwner = records.filter(item =>
   item.file==='src/ui/styles/25-settings-screen-components.css' &&
