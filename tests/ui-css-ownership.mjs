@@ -2217,6 +2217,11 @@ assertSoleOwner('.toggle.on:after','background','src/ui/styles/11-buttons-and-co
 assertSoleOwner('.btn.primary','background-image','src/ui/styles/11-buttons-and-controls.css','base','none');
 assertSoleOwner('.btn.primary','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
 assertSoleOwner('.btn.primary','border-color','src/ui/styles/11-buttons-and-controls.css','base','#fff');
+const legacyCatalogAddedRules=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  (item.selector==='#app .catalog-card.added' || item.selector==='#app .catalog-card.added::after')
+);
+if(legacyCatalogAddedRules.length)throw new Error('Unused catalog-card.added styling must not return; active card selection is is-selected: '+JSON.stringify(legacyCatalogAddedRules.slice(0,10)));
 assertSoleOwner('.catalog-card.is-selected:after','background','src/ui/styles/11-buttons-and-controls.css','base','#f2f3f4');
 assertSoleOwner('.catalog-card.is-selected:after','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
 assertSoleOwner('.catalog-card.is-selected','outline','src/ui/styles/11-buttons-and-controls.css','base','2px solid #f2f3f4');
