@@ -264,7 +264,6 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 #app[data-theme="dark"]::before { opacity:.12 !important; ; }
 #app[data-theme="dark"] .glass { ;  box-shadow:0 12px 32px #0006,inset 0 1px #ffffff08; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 #app[data-theme="dark"] #duel-screen { background:linear-gradient(180deg,#111315,#08090a) !important; }
-#app[data-theme="dark"] .opponent-panel { background:#141618 !important; }
 #app[data-theme="amoled"] { color:#f6f6f6; }
 #app[data-theme="amoled"]::before { display:none !important; }
 html:has(#app[data-theme="amoled"]) { background:#000 !important; }
