@@ -2179,6 +2179,12 @@ const legacyFilterTabThemeRules = records.filter(item =>
   (item.selector==='#app .filter-tab' || item.selector==='#app .subfilter-tab')
 );
 if(legacyFilterTabThemeRules.length) throw new Error('Generic filter-tab theme surfaces must be owned by CSS17 state rules, not CSS14: '+JSON.stringify(legacyFilterTabThemeRules.slice(0,10)));
+const legacyAmoledFilterTabFallbacks=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  (item.selector==='#app[data-theme="amoled"] .filter-tab:not(.active)' ||
+   item.selector==='#app[data-theme="amoled"] .subfilter-tab:not(.active)')
+);
+if(legacyAmoledFilterTabFallbacks.length)throw new Error('AMOLED inactive filter surfaces must use the important CSS17 state owner; stale normal-priority CSS14 fallback found: '+JSON.stringify(legacyAmoledFilterTabFallbacks.slice(0,10)));
 assertSoleOwner('#app .dice-btn','color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--text-main)',true);
 assertSoleOwner('#app .dice-btn','background','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-2)',true);
 assertSoleOwner('#app .dice-btn','border-color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-border)',true);
