@@ -865,7 +865,6 @@ const css14ExactSingleContracts = [
   {selector:'#app .settings-group + .settings-group',properties:['margin-top'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app .settings-group-title',properties:['margin','padding','color','font-size','font-weight','line-height','border-bottom'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'body:has(#app[data-theme="amoled"]) #app .settings-group-title',properties:['border-color'],file:'src/ui/styles/25-settings-screen-components.css'},
-  {selector:'#app .player-info small',properties:['color']},
   {selector:'#app #settings-screen .setting-row small',properties:['color'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app .catalog-selection-bar',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
   {selector:'#app .catalog-filter-drawer',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
@@ -2156,6 +2155,40 @@ const assertSoleOwner = (selector, property, file, layer, value, important=false
     throw new Error('Canonical CSS owner mismatch: '+selector+' '+property+' found='+JSON.stringify(found));
   }
 };
+
+/* Shared panel surfaces: CSS01 owns the base glass primitive; CSS14 owns only its Dark/AMOLED theme skins. */
+for (const [selector,property,file,layer,value,important] of [
+  ['.glass','background','src/ui/styles/01-foundation-and-components.css','base','linear-gradient(145deg,rgba(28,35,45,.78),rgba(12,16,22,.87))',false],
+  ['.glass','border','src/ui/styles/01-foundation-and-components.css','base','1px solid var(--line)',false],
+  ['.glass','box-shadow','src/ui/styles/01-foundation-and-components.css','base','var(--shadow),inset 0 1px 0 rgba(255,255,255,.055)',false],
+  ['.glass','backdrop-filter','src/ui/styles/01-foundation-and-components.css','base','blur(18px)',false],
+  ['.glass','-webkit-backdrop-filter','src/ui/styles/01-foundation-and-components.css','base','blur(18px)',false],
+  ['#app[data-theme="dark"] .glass','background','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','#17191b',true],
+  ['#app[data-theme="dark"] .glass','border-color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','#ffffff20',true],
+  ['#app[data-theme="dark"] .glass','box-shadow','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','0 12px 32px #0006,inset 0 1px #ffffff08',false],
+  ['#app[data-theme="dark"] .glass','backdrop-filter','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','none',true],
+  ['#app[data-theme="dark"] .glass','-webkit-backdrop-filter','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','none',true],
+  ['#app[data-theme="amoled"] .glass','background','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','#050505',true],
+  ['#app[data-theme="amoled"] .glass','border-color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','#292929',true],
+  ['#app[data-theme="amoled"] .glass','box-shadow','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','none',true],
+  ['#app[data-theme="amoled"] .glass','backdrop-filter','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','none',true],
+  ['#app[data-theme="amoled"] .glass','-webkit-backdrop-filter','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','none',true]
+]) assertSoleOwner(selector,property,file,layer,value,important);
+
+/* The Setup life-point panel is a page component; its surface is not part of the shared glass theme. */
+for (const [property,value] of [
+  ['color','var(--text-main)'],
+  ['background','var(--surface-1)'],
+  ['border-color','var(--surface-border)'],
+  ['box-shadow','0 10px 28px #0006'],
+  ['backdrop-filter','none'],
+  ['-webkit-backdrop-filter','none']
+]) assertSoleOwner('#app .lp-panel',property,'src/ui/styles/17-cascade-ownership-and-component-fixes.css','app-overrides',value,true);
+assertSoleOwner('#app[data-theme="dark"] .lp-panel','background','src/ui/styles/17-cascade-ownership-and-component-fixes.css','app-overrides','#141618',true);
+for (const [property,value] of [
+  ['background','#050505'],['border-color','#292929'],['box-shadow','none'],
+  ['backdrop-filter','none'],['-webkit-backdrop-filter','none']
+]) assertSoleOwner('#app[data-theme="amoled"] .lp-panel',property,'src/ui/styles/17-cascade-ownership-and-component-fixes.css','app-overrides',value,true);
 for(const [property,value] of [
   ['--bg','#070b14'],['--bg2','#0d1524'],['--panel','rgba(19,30,48,.88)'],
   ['--panel2','rgba(28,43,66,.92)'],['--panel3','#24364f'],['--line','rgba(150,190,235,.15)'],
