@@ -99,9 +99,11 @@ for (const asset of assets) {
           ['#app .library-item','#app .character'].includes(normalizedSelector)) {
         sharedLibrarySurfaceRuleCounts.set(normalizedSelector,(sharedLibrarySurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
-      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' && characterGeometrySelectors.has(normalizedSelector)) {
-        const entry = characterGeometryRules.get(normalizedSelector) || { count:0, declarations:[] };
+      if (['src/ui/styles/14-legacy-consolidated-overrides.css','src/ui/styles/23-deck-manager-components.css'].includes(asset.path) &&
+          characterGeometrySelectors.has(normalizedSelector)) {
+        const entry = characterGeometryRules.get(normalizedSelector) || { count:0, declarations:[], files:[] };
         entry.count++;
+        entry.files.push(asset.path);
         const declarationSet = {};
         rule.walkDecls(decl => { declarationSet[decl.prop.toLowerCase()] = { value:normalized(decl.value), important:!!decl.important }; });
         entry.declarations.push(declarationSet);
@@ -866,7 +868,7 @@ const css14ExactSingleContracts = [
   {selector:'#settings-screen .setting-row > div:first-child',properties:['flex']},
   {selector:'#action-overlay.overlay',properties:['background','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/19-card-detail-overlay.css'},
   {selector:'#app #character-library-screen .library-list',properties:['grid-template-columns']},
-  {selector:'#app #decks-screen .preset-section .deck-tile-grid',properties:['grid-template-columns']},
+  {selector:'#app #decks-screen .preset-section .deck-tile-grid',properties:['grid-template-columns'],file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#setup-screen .opponent-row',properties:['grid-template-columns','gap'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
   {selector:'body:has(#detail-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
   {selector:'body:has(#action-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
@@ -1293,8 +1295,12 @@ const expectedCharacterGeometry = {
 };
 for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
   const entry = characterGeometryRules.get(selector);
-  if (!entry || entry.count !== 1) {
-    throw new Error('character tile geometry must have one CSS14 rule for '+selector+'; found '+(entry?.count||0));
+  const expectedFile=selector.includes('#decks-screen')
+    ? 'src/ui/styles/23-deck-manager-components.css'
+    : 'src/ui/styles/14-legacy-consolidated-overrides.css';
+  if (!entry || entry.count !== 1 || entry.files?.[0]!==expectedFile) {
+    throw new Error('character tile geometry must have one rule in '+expectedFile+' for '+selector+
+      '; found '+(entry?.count||0)+' in '+(entry?.files||[]).join(','));
   }
   const declarations = entry.declarations[0];
   for (const [property, value] of Object.entries(expected)) {
