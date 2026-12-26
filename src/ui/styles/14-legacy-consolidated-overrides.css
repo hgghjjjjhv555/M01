@@ -148,7 +148,7 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 #app .catalog-panel, #app .catalog-target-pill,
 #app .catalog-category-tabs button { background:var(--surface-1) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }
 #app .filter-trigger[aria-expanded="true"] { background:var(--surface-hover) !important; border-color:var(--surface-border-strong) !important; }
-#app .filter-count { background:#f1f3f4 !important; color:#111315 !important; }
+
 #app .catalog-meta, #app .catalog-advanced-filters label span { color:var(--text-muted) !important; }
 
 

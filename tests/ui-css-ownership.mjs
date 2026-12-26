@@ -863,6 +863,7 @@ const css14ExactSingleContracts = [
   {selector:'#app .deck-tile-art',properties:['color','background']},
   {selector:'#app .character-portrait',properties:['color','background']},
   {selector:'#app .library-item .character-portrait',properties:['color','background']},
+  {selector:'#app .filter-count',properties:['background','color'],file:'src/ui/styles/13-setup-layout-and-motion.css'},
   {selector:'#app .deck-tile-copy small',properties:['color'],file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#app .deck-list-tools>span',properties:['color'],file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#app .deck-list-title small',properties:['color'],file:'src/ui/styles/23-deck-manager-components.css'},
@@ -1460,6 +1461,19 @@ for (const selector of ['#app .catalog-category-tabs button']) {
 for (const selector of ['#app .player-hud','#app .own-hud']) {
   const count=hudSurfaceRuleCounts.get(selector)||0;
   if(count!==1)throw new Error('HUD surface rule must occur once in CSS17: '+selector+' count='+count);
+}
+
+
+const filterCountSurfaceProperties = ['background','color'];
+for (const property of filterCountSurfaceProperties) {
+  const matches=records.filter(item=>item.selector==='#app .filter-count' && item.property===property && item.conditions==='');
+  if(matches.length!==1 || matches[0].file!=='src/ui/styles/13-setup-layout-and-motion.css' ||
+     matches[0].layer!=='app-overrides' || matches[0].important!==true) {
+    throw new Error('Filter count '+property+' must be owned once by CSS13 app-overrides: '+JSON.stringify(matches));
+  }
+  if(records.some(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector==='#app .filter-count' && item.property===property)) {
+    throw new Error('Filter count '+property+' must not remain in CSS14');
+  }
 }
 
 const canonicalFilterGeometrySelectors = ['.filter-trigger','.filter-trigger-icon','.filter-count'];
