@@ -2197,6 +2197,11 @@ for (const [property,value] of [
   ['color','#111315'],['background','#f4f5f6'],['border','1px solid #fff'],['box-shadow','0 4px 12px #0006']
 ]) assertSoleOwner('#app #character-library-screen #new-character-deck',property,'src/ui/styles/24-character-library-components.css','app-overrides',value,true);
 assertSoleOwner('#app #character-library-screen #new-character-deck:hover','background','src/ui/styles/24-character-library-components.css','app-overrides','#fff',true);
+const legacyMatchActionBorderRules=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector==='#app .match-action'
+);
+if(legacyMatchActionBorderRules.length)throw new Error('Home match-action border is already owned by the more-specific CSS12 home navigation rule; stale CSS14 override found: '+JSON.stringify(legacyMatchActionBorderRules.slice(0,8)));
+assertSoleOwner('#home-screen .home-nav .home-action','border-color','src/ui/styles/12-navigation.css','app-overrides','transparent',true);
 const legacyFilterTabThemeRules = records.filter(item =>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   (item.selector==='#app .filter-tab' || item.selector==='#app .subfilter-tab')
