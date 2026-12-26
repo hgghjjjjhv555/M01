@@ -510,3 +510,8 @@
   
    #app #decks-screen .delete-decks-icon .icon {width:19px;height:19px;stroke:currentColor!important;}
 }
+
+@layer app-overrides {
+  /* Secondary text color shared by preset and saved Deck Manager tiles. */
+  #app .deck-tile-copy small { color:var(--text-muted) !important; }
+}

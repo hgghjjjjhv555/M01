@@ -1617,9 +1617,6 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 #app .deck-tile-art,
 #app .character-portrait,
 #app .library-item .character-portrait { background:var(--surface-art) !important; border-color:var(--surface-border-strong) !important; color:var(--text-main) !important; }
-
-
-#app .deck-tile-copy small { color:var(--text-muted) !important; }
 #app .catalog-filter-drawer, #app .catalog-selection-bar, #app .filter-popover,
 #app .catalog-panel, #app .catalog-target-pill,
 #app .catalog-category-tabs button { background:var(--surface-1) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }
@@ -2853,6 +2850,11 @@ html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:
 @layer app-overrides {
   
    #app #decks-screen .delete-decks-icon .icon {width:19px;height:19px;stroke:currentColor!important;}
+}
+
+@layer app-overrides {
+  /* Secondary text color shared by preset and saved Deck Manager tiles. */
+  #app .deck-tile-copy small { color:var(--text-muted) !important; }
 }
 </style>
 
