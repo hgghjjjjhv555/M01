@@ -167,7 +167,7 @@ for (const asset of assets) {
         }
         const supplementalCascadeOwners = {
           '.catalog-advanced-filters label': {owner:'src/ui/styles/01-foundation-and-components.css',conditions:'',properties:['min-width']},
-          '.catalog-advanced-filters .advanced-select': {owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width']},
+          '.catalog-advanced-filters .advanced-select': {owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width','max-width','padding-inline','direction']},
           '.screen.active': {owner:'src/ui/styles/13-setup-layout-and-motion.css',conditions:'',properties:['backface-visibility']},
           'html[data-theme="dark"] #app #decks-screen .delete-decks-icon': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
           'html[data-theme="amoled"] #app #decks-screen .delete-decks-icon': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
