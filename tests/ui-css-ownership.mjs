@@ -351,7 +351,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "#f1f3f4"
@@ -362,7 +362,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "#f1f3f4"
@@ -450,7 +450,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "#f1f3f4"
@@ -461,7 +461,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "#f1f3f4"
@@ -1896,10 +1896,10 @@ for (const property of obsoleteBackButtonIconDeclarations) {
   const selector='#app button[data-back].icon-btn .icon';
   const css15Count=records.filter(item=>item.file==='src/ui/styles/15-final-theme-camera-board-fixes.css' &&
     item.selector===selector && item.property===property && item.conditions==='').length;
-  const css14OwnerCount=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  const css14OwnerCount=records.filter(item=>item.file==='src/ui/styles/12-navigation.css' &&
     item.selector===selector && item.property===property && item.conditions==='' &&
     item.layer==='base' && item.important===true && item.value==='#f1f3f4').length;
-  if(css15Count!==0 || css14OwnerCount!==1)throw new Error('Back-button icon cascade owner mismatch for '+property+': CSS15='+css15Count+' CSS14 base owner='+css14OwnerCount);
+  if(css15Count!==0 || css14OwnerCount!==1)throw new Error('Back-button icon cascade owner mismatch for '+property+': CSS15='+css15Count+' CSS12 base owner='+css12OwnerCount);
 }
 
 
@@ -2213,6 +2213,28 @@ for (const selector of ['#app .search-wrap','#app input:not([type=range]):not([t
   for (const [property,value] of [['color','var(--text-main)'],['background','var(--surface-2)'],['border-color','var(--surface-border)']])
     assertSoleOwner(selector,property,'src/ui/styles/11-buttons-and-controls.css','app-overrides',value,true);
 }
+const legacyBackButtonRules=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  ['#app .screen-head > button[data-back].icon-btn','#app button[data-back].icon-btn',
+   '#app .screen-head > button[data-back].icon-btn .icon','#app button[data-back].icon-btn .icon',
+   '#app .screen-head > button[data-back]:focus-visible'].includes(item.selector)
+);
+if(legacyBackButtonRules.length)throw new Error('Shared back-button base, icon and focus rules must be owned by CSS12, not CSS14: '+JSON.stringify(legacyBackButtonRules.slice(0,10)));
+for(const selector of ['#app .screen-head > button[data-back].icon-btn','#app button[data-back].icon-btn']){
+  for(const [property,value] of [
+    ['display','inline-grid'],['place-items','center'],['width','46px'],['min-width','46px'],
+    ['height','46px'],['min-height','46px'],['padding','0'],['border-radius','50%'],
+    ['color','#f1f3f4'],['background','linear-gradient(145deg,#24282c,#111315)'],
+    ['border','1px solid #555d63'],['box-shadow','inset 0 1px #ffffff18,0 3px 8px #0007']
+  ]) assertSoleOwner(selector,property,'src/ui/styles/12-navigation.css','base',value,true);
+}
+for(const selector of ['#app .screen-head > button[data-back].icon-btn .icon','#app button[data-back].icon-btn .icon']){
+  assertSoleOwner(selector,'color','src/ui/styles/12-navigation.css','base','#f1f3f4',true);
+  assertSoleOwner(selector,'stroke','src/ui/styles/12-navigation.css','base','#f1f3f4',true);
+}
+assertSoleOwner('#app .screen-head > button[data-back]:focus-visible','outline','src/ui/styles/12-navigation.css','base','2px solid #f1f3f4',true);
+assertSoleOwner('#app .screen-head > button[data-back]:focus-visible','outline-offset','src/ui/styles/12-navigation.css','base','3px',true);
+assertSoleOwner('#app .screen-head > button[data-back].icon-btn','transition','src/ui/styles/12-navigation.css','base','none',true,'@media (prefers-reduced-motion:reduce)');
 const legacyPrimaryButtonRules=records.filter(item=>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   (item.selector==='#app .btn.primary' || item.selector==='#app .btn.primary:hover')
