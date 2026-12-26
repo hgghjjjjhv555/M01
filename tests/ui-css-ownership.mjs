@@ -2174,6 +2174,28 @@ assertSoleOwner('#app #character-library-screen .library-list','display','src/ui
 assertSoleOwner('#app #character-library-screen .library-list','grid-template-columns','src/ui/styles/24-character-library-components.css','app-overrides','repeat(2,minmax(0,1fr))',true);
 assertSoleOwner('#app #character-library-screen .library-item.selected','background','src/ui/styles/24-character-library-components.css','app-overrides','var(--surface-3)',true);
 assertSoleOwner('.btn.primary','background','src/ui/styles/11-buttons-and-controls.css','base','#fff');
+const legacyFilterTabThemeRules = records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  (item.selector==='#app .filter-tab' || item.selector==='#app .subfilter-tab')
+);
+if(legacyFilterTabThemeRules.length) throw new Error('Generic filter-tab theme surfaces must be owned by CSS17 state rules, not CSS14: '+JSON.stringify(legacyFilterTabThemeRules.slice(0,10)));
+assertSoleOwner('#app .dice-btn','color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--text-main)',true);
+assertSoleOwner('#app .dice-btn','background','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-2)',true);
+assertSoleOwner('#app .dice-btn','border-color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-border)',true);
+for (const [selector,property,value] of [
+  ['#app .filter-tab:not(.active)','color','var(--text-main)'],
+  ['#app .filter-tab:not(.active)','background','var(--surface-2)'],
+  ['#app .filter-tab:not(.active)','border-color','var(--surface-border)'],
+  ['#app .subfilter-tab:not(.active)','color','var(--text-main)'],
+  ['#app .subfilter-tab:not(.active)','background','var(--surface-2)'],
+  ['#app .subfilter-tab:not(.active)','border-color','var(--surface-border)'],
+  ['#app .filter-tab.active','color','#111315'],
+  ['#app .filter-tab.active','background','#f2f3f4'],
+  ['#app .filter-tab.active','border-color','#fff'],
+  ['#app .subfilter-tab.active','color','#111315'],
+  ['#app .subfilter-tab.active','background','#f2f3f4'],
+  ['#app .subfilter-tab.active','border-color','#fff']
+]) assertSoleOwner(selector,property,'src/ui/styles/17-cascade-ownership-and-component-fixes.css','base',value,true);
 assertSoleOwner('.filter-tab.active','background','src/ui/styles/11-buttons-and-controls.css','base','#f2f3f4');
 assertSoleOwner('.filter-tab.active','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
 assertSoleOwner('.subfilter-tab.active','background','src/ui/styles/11-buttons-and-controls.css','base','#f2f3f4');
