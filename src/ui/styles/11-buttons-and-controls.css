@@ -122,6 +122,12 @@ textarea{font-family:var(--ui-font)}
 .btn{border:1px solid rgba(218,238,239,.20);background:linear-gradient(140deg,#ffffff16,#ffffff08);box-shadow:0 5px 18px #0003}
 /* Primary actions use the same neutral white surface in Dark and AMOLED themes. */
 .btn.primary{background:#fff;background-image:none;color:#111315;border-color:#fff}
+/* In-app primary actions keep their legacy near-white surface here, with button ownership. */
+#app .btn.primary {
+  background:#f4f5f6 !important; background-image:none !important;
+  color:#111315 !important; border-color:#fff !important; box-shadow:0 4px 12px #0006 !important;
+}
+#app .btn.primary:hover { background:#fff !important; }
 .btn:hover,
 .icon-btn:hover,
 .filter-tab:hover,

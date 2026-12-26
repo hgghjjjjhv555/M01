@@ -65,13 +65,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .search-wrap, #app input:not([type=range]):not([type=file]), #app textarea {
   color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
 }
-#app .btn.primary {
-  color:#111315 !important; background:#f4f5f6 !important; border:1px solid #fff !important;
-  box-shadow:0 4px 12px #0006 !important;
-}
-
-#app .btn.primary:hover { background:#fff !important; }
-
 #app #context-orb {
   color:var(--text-main) !important; border:2px solid var(--surface-border-strong) !important;
   background:radial-gradient(circle at 50% 30%,var(--orb-top),var(--orb-bottom) 75%) padding-box,conic-gradient(var(--orb-progress) var(--p,50%),var(--surface-border) 0) border-box !important;

@@ -2173,6 +2173,19 @@ assertSoleOwner('#app #character-library-screen .library-list','min-height','src
 assertSoleOwner('#app #character-library-screen .library-list','display','src/ui/styles/24-character-library-components.css','app-overrides','grid',true);
 assertSoleOwner('#app #character-library-screen .library-list','grid-template-columns','src/ui/styles/24-character-library-components.css','app-overrides','repeat(2,minmax(0,1fr))',true);
 assertSoleOwner('#app #character-library-screen .library-item.selected','background','src/ui/styles/24-character-library-components.css','app-overrides','var(--surface-3)',true);
+const legacyPrimaryButtonRules=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  (item.selector==='#app .btn.primary' || item.selector==='#app .btn.primary:hover')
+);
+if(legacyPrimaryButtonRules.length)throw new Error('In-app primary-button surfaces must be owned by CSS11, not CSS14: '+JSON.stringify(legacyPrimaryButtonRules.slice(0,8)));
+for (const [selector,property,value] of [
+  ['#app .btn.primary','background','#f4f5f6'],
+  ['#app .btn.primary','background-image','none'],
+  ['#app .btn.primary','color','#111315'],
+  ['#app .btn.primary','border-color','#fff'],
+  ['#app .btn.primary','box-shadow','0 4px 12px #0006'],
+  ['#app .btn.primary:hover','background','#fff']
+]) assertSoleOwner(selector,property,'src/ui/styles/11-buttons-and-controls.css','base',value,true);
 assertSoleOwner('.btn.primary','background','src/ui/styles/11-buttons-and-controls.css','base','#fff');
 const legacyPortalShellThemeRules=records.filter(item =>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
