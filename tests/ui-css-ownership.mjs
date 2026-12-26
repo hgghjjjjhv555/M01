@@ -8,7 +8,7 @@ const records = [];
 const fileStats = [];
 const rootThemeVariableCounts = new Map();
 const deckSurfaceRuleCounts = new Map();
-const sharedLibrarySurfaceRuleCounts = new Map();
+const characterComponentSurfaceRuleCounts = new Map();
 const filterGeometryOwners = new Map();
 const hudSurfaceRuleCounts = new Map();
 const themeSurfaceRuleCounts = new Map();
@@ -96,9 +96,12 @@ for (const asset of assets) {
           ['#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected'].includes(normalizedSelector)) {
         deckSurfaceRuleCounts.set(normalizedSelector,(deckSurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
-      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
-          ['#app .library-item','#app .character'].includes(normalizedSelector)) {
-        sharedLibrarySurfaceRuleCounts.set(normalizedSelector,(sharedLibrarySurfaceRuleCounts.get(normalizedSelector)||0)+1);
+      if ((asset.path === 'src/ui/styles/20-compact-setup-character-rail.css' &&
+           normalizedSelector === '#app #setup-screen .character:not(.selected)') ||
+          (asset.path === 'src/ui/styles/24-character-library-components.css' &&
+           normalizedSelector === '#app #character-library-screen .library-item')) {
+        const key=[asset.path,normalizedSelector].join('\u001f');
+        characterComponentSurfaceRuleCounts.set(key,(characterComponentSurfaceRuleCounts.get(key)||0)+1);
       }
       if (asset.path === 'src/ui/styles/24-character-library-components.css' &&
           normalizedSelector === '#app #character-library-screen .library-list') {
@@ -1536,9 +1539,14 @@ for (const selector of canonicalDeckSurfaceSelectors) {
   const count=deckSurfaceRuleCounts.get(selector)||0;
   if(count!==1)throw new Error('deck surface selector must have one CSS23 owner rule: '+selector+' count='+count);
 }
-for (const selector of ['#app .library-item','#app .character']) {
-  const count=sharedLibrarySurfaceRuleCounts.get(selector)||0;
-  if(count!==1)throw new Error('shared character-library surface must retain one CSS14 owner: '+selector+' count='+count);
+const expectedCharacterComponentSurfaceOwners = [
+  {label:'Setup opponent-card surface',file:'src/ui/styles/20-compact-setup-character-rail.css',selector:'#app #setup-screen .character:not(.selected)'},
+  {label:'Character Library card surface',file:'src/ui/styles/24-character-library-components.css',selector:'#app #character-library-screen .library-item'}
+];
+for (const owner of expectedCharacterComponentSurfaceOwners) {
+  const key=[owner.file,owner.selector].join('\u001f');
+  const count=characterComponentSurfaceRuleCounts.get(key)||0;
+  if(count!==1)throw new Error(owner.label+' must have one rule in '+owner.file+': count='+count);
 }
 
 for (const property of ['color','border-color']) {
