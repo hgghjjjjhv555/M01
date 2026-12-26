@@ -70,12 +70,9 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .phase-step { color:var(--text-main) !important; border-color:var(--surface-border) !important; background:var(--surface-2) !important; }
 #app .arena-mat { border-color:var(--surface-border) !important; }
 #app .arena-mat .zone.has-card { box-shadow:0 5px 10px #000b !important; }
-#app .screen-head > button[data-back].icon-btn, #app button[data-back].icon-btn,
 #app .icon-btn:not(.add-deck-icon) {
-   
-  border-color:var(--surface-border-strong) !important; 
+  border-color:var(--surface-border-strong) !important;
 }
-#app .screen-head > button[data-back].icon-btn .icon, #app button[data-back].icon-btn .icon {   }
 
 
 
