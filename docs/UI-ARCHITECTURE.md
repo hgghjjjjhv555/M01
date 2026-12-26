@@ -1,4 +1,18 @@
-## Latest verified follow-up — CSS14 Setup themes and navigation ownership cleanup (26 December 2026, Runs #297–#306)
+## Latest verified follow-up — CSS14 shared panel ownership audit and test correction (26 December 2026, Run #309)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Test commit: `9df0893bc106ab36afb2c6280e9e2abecd6950b1`.
+- Validation: [Run #309](https://github.com/hgghjjjjhv555/M01/actions/runs/51938109136) passed the complete workflow: standalone HTML equality (39 inline assets), all 28 CSS parses, CSS ownership/repeated-declaration audit, Chromium portrait/landscape smoke tests, and screenshot/report upload. Artifact: [mtg-endless-ui-validation](https://github.com/hgghjjjjhv555/M01/actions/runs/51938109136/artifacts/17907808361).
+- Run #308 had passed the standalone build and all 28 CSS parses, then failed on one obsolete assertion in `css14ExactSingleContracts`: it still required `#app .player-info small { color }` to remain in CSS14. The rule had intentionally been removed; the opponent and own HUD secondary-text colors already have explicit CSS17 owners. The obsolete requirement was removed while keeping those explicit CSS17 ownership checks. No CSS, selector, markup, runtime behavior, or duel geometry was changed.
+- **Shared glass panel ownership:** CSS01 owns the reusable `.glass` base surface (background, border, shadow and blur). CSS14 owns only its Dark and AMOLED theme skins and the corresponding global theme tokens. New exact-owner assertions protect the CSS01 base and CSS14 theme declarations, including their layer and `!important` status.
+- **Setup life-point panel ownership:** the `.lp-panel` surface remains owned by CSS17, including neutral, Dark and AMOLED variants. New assertions prevent the panel surface from drifting into CSS14 or a page stylesheet.
+- **Other panel/form boundaries:** shared search/input/textarea surfaces remain in CSS11; Setup opponent/player panels in CSS20; Deck Manager in CSS23; Character Library in CSS24; Settings page components in CSS25; Catalog surfaces in CSS26; the card/action overlay in CSS19; and the modal-backdrop shell in CSS27. Shared character-art primitives remain in CSS01.
+- CSS14 itself was not edited. Its global theme contract and shared glass-panel theme skins remain in place. HUD, player identity, LP layout, phase control, arena geometry, card zones and board sizing were not changed in this pass.
+- Run #309 reports 28 stylesheets, 235,847 total CSS characters, 1,630 rules, 7,070 declarations, 3,255 important declarations, zero unlayered rules, zero conflicting selector/property groups and zero exact repeated groups.
+- Chromium portrait/landscape checks passed. Physical Android-device QA remains outstanding; these results are browser touch-emulation only.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No pull request or merge was created.
+
+## Previous verified follow-up — CSS14 Setup themes and navigation ownership cleanup (26 December 2026, Runs #297–#306)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Source commits covered: `85e59edf869bcde628533b9e0bbf2223f25ec058` moves in-app primary-button surface into CSS11; `29243344170d36713e3e4392f266170ef429c336` moves shared search/text-entry surfaces into CSS11 and shared character-art primitives into CSS01; `eb63f8cc74c4d87dc6e3650ea81112f310377ad2` moves Dark/AMOLED Setup and Catalog theme surfaces into CSS20/CSS26; `83e799c79fe9b006dd5a155c8a067e26c1b2be15` moves the base screen-header back-button rules into CSS12; `045ab951354ebeb426848524ac70cac385af6eb0` corrects the remaining back-button owner references in the tests; `c0e03cd76bb5588894e2b2a2c04fa7f20811f5a6` removes the last back-button selector branch from the grouped CSS14 icon rule; `4633298022129b1f3d722fb34df4f1e182814426` removes the duplicate Dark Setup opponent-panel background from CSS14.
