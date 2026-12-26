@@ -1,4 +1,16 @@
-## Latest verified follow-up — Dark Settings audio surface ownership moved into CSS25 (26 December 2026, Run #311)
+## Latest verified follow-up — Generic icon-button ownership removed from CSS14 (26 December 2026, Run #314)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Source cleanup commit: `29f7ea339a80444d7d47d935bfe6fef0815926b4`; ownership-test correction: `72ab146b97343c3357b5d6ac54cdba45b95dc46a`.
+- Validation: [Run #314](https://github.com/hgghjjjjhv555/M01/actions/runs/51940697148) passed the complete workflow: generated standalone HTML equality (39 inline assets), all 28 stylesheet parses, CSS ownership/repeated-declaration audit, Chromium portrait/landscape touchscreen tests and artifact upload. Artifact: [mtg-endless-ui-validation](https://github.com/hgghjjjjhv555/M01/actions/runs/51940697148/artifacts/17908709106).
+- The source/template and all 11 application scripts were checked for live `.icon-btn` use. The generic CSS14 border-color override and generic graphite base surface (color, background, border and shadow), plus its redundant child-icon color/stroke rule, had no remaining live owner role: screen-header back controls are owned by CSS12; shared in-app chrome controls are owned by CSS17; the Deck Manager add button is owned by CSS23; the duel settings gear retains its dedicated CSS14 base styling. Overlay close buttons are portals outside `#app` and were never matched by these selectors.
+- The generic hover rule was narrowed to `#app .duel-gear .icon-btn:hover`, preserving the existing graphite hover background, border and shadow for the duel settings gear only. CSS17 continues to own the normal neutral hover state for shared interface icon buttons. No button dimensions, touch targets, click handlers or navigation behavior changed.
+- Ownership tests now reject the old generic CSS14 icon-button and icon-child selectors and assert the duel-gear hover values exactly once. Run #313 first failed at the ownership stage because three historical `css14DominatedCascadeContracts` snapshots still declared CSS14 as owner of the removed generic color/background/box-shadow. The standalone build and all 28 CSS parses had passed; Chromium was skipped because the ownership gate failed. Test-only commit `72ab146b97343c3357b5d6ac54cdba45b95dc46a` removed those obsolete snapshot entries while retaining the new no-regression guard. No CSS rollback was made; Run #314 then passed all steps.
+- Run #314 reports 28 stylesheets, 235,490 total CSS characters, 1,627 rules, 7,062 declarations, 3,247 important declarations, zero unlayered rules, zero conflicting selector/property groups and zero exact repeated groups. CSS14 is now 15,615 characters, 68 rules, 313 declarations and 149 important declarations.
+- No markup, JavaScript, stored data, deck import/export flow, HUD geometry, phase controls, arena geometry, card zones or board sizing changed. Chromium results remain Playwright touch-emulation, not physical Android QA.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No PR or merge was created.
+
+## Previous verified follow-up — Dark Settings audio surface ownership moved into CSS25 (26 December 2026, Run #311)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Source commit: `09045768b952d7f75def36167ed255a6f2557672`.
