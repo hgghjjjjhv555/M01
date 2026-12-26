@@ -143,7 +143,7 @@ textarea{font-family:var(--ui-font)}
 .sheet-action:first-child{border-color:#c8e9e1a0}
 .exit-actions button{min-height:41px;border-radius:999px}
 .deck-edit-button{min-width:150px;min-height:36px}
-.icon-btn.add-deck-icon{border-radius:50%;background:linear-gradient(145deg,#e7f4f0,#91b8b2);color:#102322;font-size:24px;border:0}
+.icon-btn.add-deck-icon{border-radius:50%;font-size:24px}
 .target-select-label select{height:33px}
 .btn.danger-soft{background:#823b451e;border-color:#c75a644a;color:#f4b9be}
 .catalog-category-tabs .filter-tab{border-radius:999px;min-height:32px;font-size:10px}

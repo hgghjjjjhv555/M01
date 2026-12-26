@@ -1979,6 +1979,11 @@ assertSoleOwner('.catalog-card.is-selected','outline','src/ui/styles/11-buttons-
 assertSoleOwner('.catalog-card.is-selected','outline-offset','src/ui/styles/11-buttons-and-controls.css','base','2px');
 assertSoleOwner('#app .btn.pill:not(.primary)','background','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-2)',true);
 assertSoleOwner('#app .btn.pill:not(.primary)','background-image','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','none',true);
+assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)','background','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-2)',true);
+assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)','background-image','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','none',true);
+assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)','color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--text-main)',true);
+assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)','border-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-border)',true);
+assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)','box-shadow','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','none',true);
 assertSoleOwner('#app .btn:not(.primary):not(.danger):not(.danger-soft):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
 assertSoleOwner('#app .filter-tab:not(.active):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
 assertSoleOwner('#app .custom-select-trigger:hover','border-color','src/ui/styles/21-custom-select-components.css','app-overrides','var(--surface-border-strong)',true);

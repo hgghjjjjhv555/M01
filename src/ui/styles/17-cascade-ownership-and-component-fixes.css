@@ -247,7 +247,7 @@
   }
 
   /* Neutralize the old teal gradients on interface chrome, not card artwork. */
-  #app .icon-btn:not(.add-deck-icon):not(.deck-add-button):not(#open-game-settings),
+  #app .icon-btn:not(.deck-add-button):not(#open-game-settings),
 #app .btn:not(.primary):not(.danger):not(.danger-soft),
 #app .btn.pill:not(.primary),
 #app .sheet-action,
