@@ -100,6 +100,12 @@
       "path": "src/ui/styles/24-character-library-components.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:25 -->",
+      "tag": "style",
+      "attributes": "data-file=\"25-settings-screen-components.css\"",
+      "path": "src/ui/styles/25-settings-screen-components.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:css:23 -->",
       "tag": "style",
       "attributes": "data-file=\"23-deck-manager-components.css\"",

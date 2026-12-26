@@ -1,0 +1,142 @@
+/* Settings screen page layout and presentation. Shared settings-group surfaces remain in CSS14;
+   custom select controls stay in CSS21, toggle/music controls in CSS17, and orientation sizing in CSS10. */
+@layer app-overrides {
+  #app #settings-screen .settings-grid { display:flex !important; flex-direction:column !important; gap:0 !important; width:100%; }
+  #app #settings-screen .setting-row { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 5px; border:0; border-bottom:1px solid var(--surface-border); border-radius:0; background:transparent !important; box-shadow:none !important; }
+  #app #settings-screen .setting-row > div:first-child { flex:1 1 auto; min-width:0; }
+  #app #settings-screen .setting-row b { color:var(--text-main) !important; font-size:15px; }
+  #app #settings-screen .setting-row small { color:var(--text-muted) !important; font-size:11px; }
+}
+
+@layer app-overrides {
+  @media (orientation:landscape) and (max-height:520px) {
+    #app #settings-screen .screen-scroll { padding-block:5px 10px; gap:6px; }
+    #app #settings-screen .setting-row { min-height:56px; }
+    #app #settings-screen .settings-group-title { margin-top:4px; }
+  }
+}
+
+@layer app-overrides {
+  #settings-screen .screen-scroll { ; ; padding-block:8px 18px; }
+  #settings-screen .settings-grid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:0 !important; width:100%; align-content:start; }
+  #settings-screen .setting-row { display:flex; align-items:center; justify-content:space-between; ; width:100%; min-width:0; ; ; border:0; border-bottom:1px solid rgba(224,239,241,.13); border-radius:0; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  #settings-screen .setting-row > div:first-child { display:flex; flex:1 1 auto; flex-direction:column; justify-content:center; ; min-width:0; }
+  #settings-screen .setting-row b, #settings-screen .music-control b { color:#f2f5f6; ; font-weight:800; ; }
+  #settings-screen .setting-row small, #settings-screen .music-control small { display:block; padding:0; margin:0; border:0; background:none; color:#95a5ad; ; font-weight:500; ; }
+  #settings-screen .setting-select { width:min(48%,170px); min-width:120px; max-width:52%; height:40px; min-height:40px; padding:0 13px; border:1px solid rgba(229,242,244,.24); border-radius:11px; background:rgba(255,255,255,.055); color:#f5f7f8; font-size:11px; box-shadow:none; }
+  #settings-screen .settings-audio, #settings-screen .settings-audio * { box-sizing:border-box; }
+  #settings-screen .settings-audio { width:100%; ; ; border-top:1px solid rgba(224,239,241,.18); background:transparent; }
+  #settings-screen .settings-audio h2 { margin:0 0 4px; color:#f5f7f8; ; font-weight:900; }
+  #settings-screen .audio-sound-row { ; }
+  #settings-screen .music-control { width:100%; ; border-bottom:1px solid rgba(224,239,241,.13); }
+  #settings-screen .music-control-head { display:flex; align-items:center; justify-content:space-between; ; min-width:0; }
+  #settings-screen .music-control-head > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  #settings-screen .music-volume-row { display:grid; ; align-items:center; ; ; ; color:#d9e1e4; ; font-weight:700; }
+  #settings-screen input[type="range"] { width:100%; min-width:0; min-height:44px; margin:0; accent-color:#fff; cursor:pointer; direction:ltr; touch-action:pan-y; }
+  #settings-screen .music-volume-row output { min-width:40px; text-align:end; color:#f3f5f6; ; font-variant-numeric:tabular-nums; }
+  #settings-screen .setting-note { display:none; }
+  #settings-screen .setting-select:focus-visible, #settings-screen input[type="range"]:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+}
+
+@layer app-overrides {
+  @media (max-width:380px) {
+    #settings-screen .setting-row { gap:8px; }
+    #settings-screen .setting-select { min-width:108px; width:46%; font-size:10px; }
+    #settings-screen .music-volume-row { grid-template-columns:1fr 40px; gap:4px 10px; }
+    #settings-screen .music-volume-row span { grid-column:1/-1; }
+  }
+}
+
+@layer app-overrides {
+  #settings-screen .screen-scroll { min-height:100%; height:max-content; }
+}
+
+@layer app-overrides {
+  #settings-screen .music-volume-row { transition:opacity .18s ease; }
+  #settings-screen .music-volume-row.is-muted { opacity:.48; color:#8e989e; }
+  #settings-screen .music-volume-row input[type=range] {
+      appearance:none; -webkit-appearance:none; width:100%; min-width:0; height:38px; ;
+      margin:0; padding:0; border:0; outline:0; direction:ltr; background:transparent;
+      cursor:pointer; touch-action:pan-y; --range-progress:35%;
+    }
+  #settings-screen .music-volume-row input[type=range]::-webkit-slider-runnable-track {
+      ; border-radius:999px;
+      background:linear-gradient(90deg,#f2f5f6 0 var(--range-progress),#3d4951 var(--range-progress) 100%);
+      border:1px solid #ffffff22;
+    }
+  #settings-screen .music-volume-row input[type=range]::-moz-range-track {
+      height:6px; border-radius:999px; background:#3d4951; border:1px solid #ffffff22;
+    }
+  #settings-screen .music-volume-row input[type=range]::-moz-range-progress { height:6px; border-radius:999px; background:#f2f5f6; }
+  #settings-screen .music-volume-row input[type=range]::-webkit-slider-thumb {
+      appearance:none; -webkit-appearance:none; ; ; ;
+      border:2px solid #121a20; border-radius:50%; background:#fff; box-shadow:0 1px 5px #0009;
+    }
+  #settings-screen .music-volume-row input[type=range]::-moz-range-thumb {
+      width:15px; height:15px; border:2px solid #121a20; border-radius:50%; background:#fff; box-shadow:0 1px 5px #0009;
+    }
+  #settings-screen .music-volume-row.is-muted input[type=range] {
+      pointer-events:none; cursor:not-allowed; accent-color:#7d878d;
+    }
+  #settings-screen .music-volume-row.is-muted input[type=range]::-webkit-slider-runnable-track, #settings-screen .music-volume-row.is-muted input[type=range]::-moz-range-track { background:#566168; }
+  #settings-screen .music-volume-row.is-muted input[type=range]::-webkit-slider-thumb { background:#aeb7bc; border-color:#515d64; }
+  #settings-screen .music-volume-row.is-muted input[type=range]::-moz-range-thumb { background:#aeb7bc; border-color:#515d64; }
+}
+
+@layer app-overrides {
+  @media (orientation:landscape) and (max-height:520px) {
+    #settings-screen .screen-scroll { padding-top:3px; padding-bottom:10px; ; }
+    #settings-screen .setting-row { ; }
+    #settings-screen .settings-audio { ; }
+  }
+}
+
+@layer app-overrides {
+  @media (max-width:380px) {
+    #settings-screen .music-control-head { gap:7px; }
+  }
+}
+
+@layer app-overrides {
+  #settings-screen .screen-scroll { width:min(100%,900px); gap:16px; padding:14px 8px 30px; }
+  #settings-screen .screen-head .section-title { font-size:clamp(21px,3.2vw,26px); line-height:1.25; }
+  #settings-screen .screen-head .section-sub { font-size:13px; line-height:1.45; }
+  #settings-screen .setting-row { min-height:84px; padding:11px 6px; gap:16px; }
+  #settings-screen .setting-row > div:first-child { gap:5px; }
+  #settings-screen .setting-row b, #settings-screen .music-control b { font-size:17px; line-height:1.4; }
+  #settings-screen .setting-row small, #settings-screen .music-control small { font-size:12px; line-height:1.45; }
+  #settings-screen .settings-audio { margin-top:8px; padding:18px 0 8px; }
+  #settings-screen .settings-audio h2 { font-size:21px; margin-bottom:8px; }
+  #settings-screen .audio-sound-row { min-height:80px; }
+  #settings-screen .music-control { padding:14px 6px 10px; }
+  #settings-screen .music-control-head { gap:14px; }
+  #settings-screen .music-volume-row { min-height:68px; margin-top:9px; grid-template-columns:auto minmax(90px,1fr) 50px; gap:14px; font-size:15px; }
+  #settings-screen .music-volume-row output { font-size:15px; }
+  #settings-screen .music-volume-row input[type=range] { min-height:48px; }
+  #settings-screen .music-volume-row input[type=range]::-webkit-slider-runnable-track { height:7px; }
+  #settings-screen .music-volume-row input[type=range]::-webkit-slider-thumb { width:22px; height:22px; margin-top:-8px; }
+}
+
+@layer app-overrides {
+  @media (orientation:landscape) and (max-height:520px) {
+    #settings-screen.screen { overflow-y:auto !important; }
+    #settings-screen .screen-scroll { padding-block:10px 18px; gap:10px; }
+    #settings-screen .setting-row { min-height:68px; }
+    #settings-screen .setting-row b { font-size:15px; }
+    #settings-screen .setting-row small { font-size:10px; }
+    #settings-screen .settings-audio { padding-top:12px; }
+    #settings-screen .settings-audio h2 { font-size:18px; }
+    #settings-screen .audio-sound-row { min-height:64px; }
+    #settings-screen .music-volume-row { min-height:54px; font-size:13px; }
+  }
+}
+
+@layer app-overrides {
+  @media (max-width:420px) {
+    #settings-screen .screen-scroll { padding-inline:3px; }
+    #settings-screen .setting-row { gap:10px; }
+    #settings-screen .setting-row b { font-size:15px; }
+    #settings-screen .setting-row small { font-size:11px; }
+    #settings-screen .music-volume-row { grid-template-columns:auto minmax(70px,1fr) 42px; gap:8px; font-size:13px; }
+  }
+}

@@ -18,7 +18,7 @@ const supplementalCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
-const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set() };
+const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set(), settingsScreen:new Set() };
 const characterGeometryRules = new Map();
 const characterLibraryListContexts = [];
 const characterGeometrySelectors = new Set([
@@ -115,6 +115,7 @@ for (const asset of assets) {
         characterGeometryRules.set(normalizedSelector, entry);
       }
       if (/\.custom-select-(?:shell|trigger|menu|option|value|chevron|check)\b|\.native-select-source\b/.test(selector)) componentOwners.customSelect.add(asset.path);
+      if (selector.includes('#settings-screen')) componentOwners.settingsScreen.add(asset.path);
       if (/\.game-menu-card\b/.test(selector)) componentOwners.gameMenuCard.add(asset.path);
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
@@ -869,8 +870,8 @@ const css14ExactSingleContracts = [
   {selector:'#app .arena-mat .corner-pile',properties:['background','border','box-shadow']},
   {selector:'#app .arena-mat .facedown',properties:['background','border','box-shadow']},
   {selector:'#setup-screen .setup-bottom > .selected-opponent-card',properties:['display'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
-  {selector:'#settings-screen .settings-grid',properties:['gap']},
-  {selector:'#settings-screen .setting-row > div:first-child',properties:['flex']},
+  {selector:'#settings-screen .settings-grid',properties:['gap'],file:'src/ui/styles/25-settings-screen-components.css'},
+  {selector:'#settings-screen .setting-row > div:first-child',properties:['flex'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#action-overlay.overlay',properties:['background','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/19-card-detail-overlay.css'},
   {selector:'#app #character-library-screen .library-list',properties:['display','grid-template-columns'],file:'src/ui/styles/24-character-library-components.css'},
   {selector:'#app #decks-screen .preset-section .deck-tile-grid',properties:['grid-template-columns'],file:'src/ui/styles/23-deck-manager-components.css'},
@@ -1271,6 +1272,22 @@ for (const [component, expected] of Object.entries(expectedOwners)) {
     throw new Error(component + ' ownership mismatch: ' + actual.join(', ') + '; expected only ' + expected);
   }
 }
+const settingsScreenOwnersExpected = [
+  'src/ui/styles/10-orientation-and-app-frame.css',
+  'src/ui/styles/17-cascade-ownership-and-component-fixes.css',
+  'src/ui/styles/21-custom-select-components.css',
+  'src/ui/styles/25-settings-screen-components.css'
+].sort();
+const settingsScreenOwnersActual = [...componentOwners.settingsScreen].sort();
+if (JSON.stringify(settingsScreenOwnersActual) !== JSON.stringify(settingsScreenOwnersExpected)) {
+  throw new Error('Settings Screen component ownership changed: '+JSON.stringify(settingsScreenOwnersActual));
+}
+const settingsScreenLeaks = records.filter(item=>item.file==='src/ui/styles/25-settings-screen-components.css' && !item.selector.includes('#settings-screen'));
+if(settingsScreenLeaks.length)throw new Error('CSS25 must contain only Settings Screen page rules: '+JSON.stringify(settingsScreenLeaks.slice(0,10)));
+const legacySettingsScreenRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#settings-screen'));
+if(legacySettingsScreenRules.length)throw new Error('Settings Screen page presentation must not remain in CSS14: '+JSON.stringify(legacySettingsScreenRules.slice(0,10)));
+const settingsScreenStats=fileStats.find(item=>item.file==='src/ui/styles/25-settings-screen-components.css');
+if(!settingsScreenStats || settingsScreenStats.rules!==79)throw new Error('CSS25 must own the 79 extracted Settings Screen rules; found '+(settingsScreenStats?.rules||0));
 const deckManagerLeaks = records.filter(item=>item.file==='src/ui/styles/23-deck-manager-components.css' &&
   (!/#decks-screen|#deck-detail-screen|\.decks-shell|\.deck-library-head|\.deck-list-section|\.deck-list-title|\.deck-tile-grid|\.deck-tile(?:$|[.#:\s>])|\.deck-list-tools|\.deck-detail-head|\.deck-name-line|\.deck-export-button|\.deck-export-icon|\.deck-management-actions|\.deck-slot-(?:section|head|grid)|\.deck-add-button|\.delete-decks-icon|\.user-deck-|\.deck-empty-slot|\.deck-card-thumb|\.deck-card-fallback|\.deck-add-icon|#new-deck\b|#add-deck-open|#open-export-menu|#rename-deck|#empty-deck|#open-full-catalog/.test(item.selector) ||
    /#character-library-screen|#setup-screen|#editor-screen|#duel-screen|#action-overlay|#game-settings-overlay|#modal-backdrop/.test(item.selector)));
