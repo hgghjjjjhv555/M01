@@ -1,6 +1,7 @@
 ## Latest verified follow-up — CSS14 theme ownership and obsolete-state cleanup (26 December 2026, Runs #283–#289)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
+- Documentation commit: `d5b25266201cf782c4d9a2fe743ac03f9d9998ad`; [Run #290](https://github.com/hgghjjjjhv555/M01/actions/runs/51898685499) passed the complete workflow on this documentation update, including standalone HTML equality, all 28 CSS parses, ownership audit, Chromium portrait/landscape and report upload.
 - Source changes covered by this record:
   - `c89cc86f0dc54d9a642cd4e0eb50a44a35c5c76f` removes the Settings-only `#app .setting-row small` branch from CSS14. CSS25 already owns the more-specific Settings text color, and the ownership audit now prevents the shared CSS14 selector from returning.
   - `e1f2db173943897862b86c41702863b3c1a2b30d` moves the shared focus-ring `outline-color` from CSS14 to CSS17 under `app-overrides`. CSS08 remains the owner of the actual focus outline and offset; selector, theme token and `!important` behavior are unchanged.
@@ -35,7 +36,7 @@
 - The standalone HTML was synchronized with CSS14/CSS25/CSS26 and passed byte-for-byte builder verification. No JavaScript, DOM markup, stored data, deck import/export behavior or duel-board rules changed.
 - `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No pull request or merge was created.
 
-## Latest verified follow-up — Setup page shell and back-control ownership moved into CSS13 (26 December 2026, Run #274)
+## Previous verified follow-up — Setup page shell and back-control ownership moved into CSS13 (26 December 2026, Run #274)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Source commit: `0f0e60c399100def5852d34ad82a94755a139d98`.
@@ -47,7 +48,7 @@
 - The standalone HTML was synchronized with CSS13/CSS14 and passed byte-for-byte builder verification. No JavaScript, DOM markup, stored data, deck import/export behavior or duel-board geometry changed.
 - `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No pull request or merge was created.
 
-## Latest verified follow-up — Shared character-art and card surfaces moved to component owners (26 December 2026, Runs #271–#272)
+## Previous verified follow-up — Shared character-art and card surfaces moved to component owners (26 December 2026, Runs #271–#272)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Source migration commit: `0c48ee012dc054b78e7c13a0491f3059295e3c11`. Ownership-test follow-up: `92d9ab866ad6d17be73446bd434a4e674896597d`.
@@ -62,7 +63,7 @@
 
 # UI source layout and build contract
 
-## Latest verified follow-up — Neutral fallback states for active filters and toggles (26 December 2026, Run #269)
+## Previous verified follow-up — Neutral fallback states for active filters and toggles (26 December 2026, Run #269)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Source commit: `d58a531924e7f3faa359c4f4c828f212597c074a`.
