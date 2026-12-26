@@ -861,10 +861,13 @@ for(const contract of canonicalDuelGeometryContracts){
  }
 }
 const css14ExactSingleContracts = [
-  {selector:'#app .catalog-panel',properties:['color','background','border-color']},
-  {selector:'#app .catalog-selection-bar',properties:['color','background','border-color']},
-  {selector:'#app .catalog-filter-drawer',properties:['color','background','border-color']},
-  {selector:'#app .filter-popover',properties:['color','background','border-color']},
+  {selector:'#app .catalog-selection-bar',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
+  {selector:'#app .catalog-filter-drawer',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
+  {selector:'#app .catalog-target-pill',properties:['color','background','border-color'],file:'src/ui/styles/26-card-catalog-page-components.css'},
+  {selector:'#app .catalog-category-tabs button',properties:['color','background','border-color'],file:'src/ui/styles/26-card-catalog-page-components.css'},
+  {selector:'#app .catalog-meta',properties:['color'],file:'src/ui/styles/26-card-catalog-page-components.css'},
+  {selector:'#app .catalog-advanced-filters label span',properties:['color'],file:'src/ui/styles/26-card-catalog-page-components.css'},
+
   {selector:'#app #decks-screen .character-template-tile .deck-tile-art',properties:['background','border','border-color','color','box-shadow'],file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#app #decks-screen .user-deck-tile .deck-tile-art',properties:['background','border','border-color','color','box-shadow'],file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#app #setup-screen .character:not(.selected)',properties:['background','border-color','color','box-shadow'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
@@ -1395,13 +1398,66 @@ const catalogPageOwnersActual = [...componentOwners.catalogPage].sort();
 if(JSON.stringify(catalogPageOwnersActual)!==JSON.stringify(catalogPageOwnersExpected)) {
   throw new Error('Card Catalog page component ownership changed: '+JSON.stringify(catalogPageOwnersActual));
 }
-const catalogPageLeaks = records.filter(item=>item.file==='src/ui/styles/26-card-catalog-page-components.css' && !item.selector.includes('#editor-screen'));
-if(catalogPageLeaks.length)throw new Error('CSS26 must contain only Editor/Catalog page rules: '+JSON.stringify(catalogPageLeaks.slice(0,10)));
+const catalogPageOnlySurfaceSelectors = new Set([
+  '#app .catalog-selection-bar',
+  '#app .catalog-filter-drawer',
+  '#app .catalog-target-pill',
+  '#app .catalog-category-tabs button',
+  '#app .catalog-meta',
+  '#app .catalog-advanced-filters label span'
+]);
+const catalogPageLeaks = records.filter(item =>
+  item.file==='src/ui/styles/26-card-catalog-page-components.css' &&
+  !item.selector.includes('#editor-screen') &&
+  !catalogPageOnlySurfaceSelectors.has(item.selector)
+);
+if(catalogPageLeaks.length)throw new Error('CSS26 must contain only Editor/Catalog page rules or its verified page-only surface classes: '+JSON.stringify(catalogPageLeaks.slice(0,10)));
 const legacyCatalogPageRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#editor-screen'));
 if(legacyCatalogPageRules.length)throw new Error('Editor/Catalog page presentation must not remain in CSS14: '+JSON.stringify(legacyCatalogPageRules.slice(0,10)));
 const catalogPageStats=fileStats.find(item=>item.file==='src/ui/styles/26-card-catalog-page-components.css');
-if(!catalogPageStats || catalogPageStats.rules!==12)throw new Error('CSS26 must own the 12 extracted Editor/Catalog page rules; found '+(catalogPageStats?.rules||0));
-const settingsScreenLeaks = records.filter(item=>item.file==='src/ui/styles/25-settings-screen-components.css' && !item.selector.includes('#settings-screen'));
+if(!catalogPageStats || catalogPageStats.rules!==15)throw new Error('CSS26 must own the 15 extracted Editor/Catalog page and page-surface rules; found '+(catalogPageStats?.rules||0));
+const legacyCatalogSurfaceSelectors = new Set([
+  '#app .catalog-selection-bar','#app .catalog-filter-drawer','#app .catalog-target-pill',
+  '#app .catalog-category-tabs button','#app .catalog-meta','#app .catalog-advanced-filters label span',
+  '#app .catalog-panel','#app .filter-popover'
+]);
+const legacyCatalogSurfaceLeaks = records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  legacyCatalogSurfaceSelectors.has(item.selector)
+);
+if(legacyCatalogSurfaceLeaks.length)throw new Error('Catalog page surfaces must be owned by CSS26, not CSS14: '+JSON.stringify(legacyCatalogSurfaceLeaks.slice(0,10)));
+
+const expectedCatalogSurfaceValues = [
+  {selector:'#app .catalog-selection-bar',property:'box-shadow',value:'0 10px 28px #0006'},
+  {selector:'#app .catalog-selection-bar',property:'backdrop-filter',value:'none'},
+  {selector:'#app .catalog-selection-bar',property:'-webkit-backdrop-filter',value:'none'},
+  {selector:'#app .catalog-filter-drawer',property:'box-shadow',value:'0 10px 28px #0006'},
+  {selector:'#app .catalog-filter-drawer',property:'backdrop-filter',value:'none'},
+  {selector:'#app .catalog-filter-drawer',property:'-webkit-backdrop-filter',value:'none'},
+  {selector:'#app .catalog-selection-bar',property:'background',value:'var(--surface-1)'},
+  {selector:'#app .catalog-selection-bar',property:'color',value:'var(--text-main)'},
+  {selector:'#app .catalog-selection-bar',property:'border-color',value:'var(--surface-border)'},
+  {selector:'#app .catalog-filter-drawer',property:'background',value:'var(--surface-1)'},
+  {selector:'#app .catalog-filter-drawer',property:'color',value:'var(--text-main)'},
+  {selector:'#app .catalog-filter-drawer',property:'border-color',value:'var(--surface-border)'},
+  {selector:'#app .catalog-target-pill',property:'background',value:'var(--surface-1)'},
+  {selector:'#app .catalog-target-pill',property:'color',value:'var(--text-main)'},
+  {selector:'#app .catalog-target-pill',property:'border-color',value:'var(--surface-border)'},
+  {selector:'#app .catalog-category-tabs button',property:'background',value:'var(--surface-1)'},
+  {selector:'#app .catalog-category-tabs button',property:'color',value:'var(--text-main)'},
+  {selector:'#app .catalog-category-tabs button',property:'border-color',value:'var(--surface-border)'},
+  {selector:'#app .catalog-meta',property:'color',value:'var(--text-muted)'},
+  {selector:'#app .catalog-advanced-filters label span',property:'color',value:'var(--text-muted)'}
+];
+for(const expected of expectedCatalogSurfaceValues){
+  const found=records.filter(item=>item.file==='src/ui/styles/26-card-catalog-page-components.css' &&
+    item.selector===expected.selector && item.property===expected.property && item.conditions==='');
+  if(found.length!==1 || found[0].value!==expected.value || found[0].important!==true || found[0].layer!=='app-overrides'){
+    throw new Error('Catalog surface owner/value mismatch: '+JSON.stringify(expected)+' found='+JSON.stringify(found));
+  }
+}
+
+const settingsScreenLeaks = records.filter(item=>(item=>item.file==='src/ui/styles/25-settings-screen-components.css' && !item.selector.includes('#settings-screen'));
 if(settingsScreenLeaks.length)throw new Error('CSS25 must contain only Settings Screen page rules: '+JSON.stringify(settingsScreenLeaks.slice(0,10)));
 const legacySettingsScreenRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#settings-screen'));
 if(legacySettingsScreenRules.length)throw new Error('Settings Screen page presentation must not remain in CSS14: '+JSON.stringify(legacySettingsScreenRules.slice(0,10)));

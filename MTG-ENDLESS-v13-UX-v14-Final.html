@@ -1569,12 +1569,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   border-color:var(--surface-border) !important;
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
 }
-#app .catalog-panel,
-#app .catalog-selection-bar,
-#app .catalog-filter-drawer,
-#app .filter-popover {
-  box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
-}
 #app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
 #app .filter-tab,
 #app .subfilter-tab,
@@ -1628,12 +1622,8 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 
 
-#app .catalog-filter-drawer, #app .catalog-selection-bar, #app .filter-popover,
-#app .catalog-panel, #app .catalog-target-pill,
-#app .catalog-category-tabs button { background:var(--surface-1) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }
 
 
-#app .catalog-meta, #app .catalog-advanced-filters label span { color:var(--text-muted) !important; }
 
 
 /* Menus are portalled to body; use the root theme attribute instead of #app ancestry. */
@@ -2250,8 +2240,8 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 }
 </style>
 
-<style data-file="26-card-catalog-page-components.css">/* Card Catalog / Editor page layout. The outer screen frame remains in CSS02;
-   shared catalog filters, theme surfaces and generic controls remain in their existing owners. */
+<style data-file="26-card-catalog-page-components.css">/* Card Catalog / Editor page layout and page-specific surfaces. The outer screen frame remains in CSS02;
+   shared filter geometry and generic controls remain in CSS11/CSS13. */
 @layer app-overrides {
   #editor-screen .catalog-page-shell { ; }
 }
@@ -2288,6 +2278,29 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
         overflow-y:auto !important;
       }
     #app[data-layout-orientation="landscape"] #editor-screen .catalog-results-scroll { min-height:50px !important; }
+  }
+}
+
+@layer app-overrides {
+  /* Page-specific Catalog surfaces moved from the legacy shared override sheet.
+     Keep the selectors at their original specificity so CSS17 theme corrections retain priority. */
+  #app .catalog-selection-bar,
+  #app .catalog-filter-drawer {
+    box-shadow:0 10px 28px #0006 !important;
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+  #app .catalog-filter-drawer,
+  #app .catalog-selection-bar,
+  #app .catalog-target-pill,
+  #app .catalog-category-tabs button {
+    background:var(--surface-1) !important;
+    color:var(--text-main) !important;
+    border-color:var(--surface-border) !important;
+  }
+  #app .catalog-meta,
+  #app .catalog-advanced-filters label span {
+    color:var(--text-muted) !important;
   }
 }
 </style>

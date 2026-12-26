@@ -73,12 +73,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   border-color:var(--surface-border) !important;
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
 }
-#app .catalog-panel,
-#app .catalog-selection-bar,
-#app .catalog-filter-drawer,
-#app .filter-popover {
-  box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
-}
 #app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
 #app .filter-tab,
 #app .subfilter-tab,
@@ -132,12 +126,8 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 
 
-#app .catalog-filter-drawer, #app .catalog-selection-bar, #app .filter-popover,
-#app .catalog-panel, #app .catalog-target-pill,
-#app .catalog-category-tabs button { background:var(--surface-1) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }
 
 
-#app .catalog-meta, #app .catalog-advanced-filters label span { color:var(--text-muted) !important; }
 
 
 /* Menus are portalled to body; use the root theme attribute instead of #app ancestry. */
