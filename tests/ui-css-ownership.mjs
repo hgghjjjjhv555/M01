@@ -861,6 +861,10 @@ for(const contract of canonicalDuelGeometryContracts){
  }
 }
 const css14ExactSingleContracts = [
+  {selector:'#app .settings-group',properties:['display','flex-direction','min-width','gap'],file:'src/ui/styles/25-settings-screen-components.css'},
+  {selector:'#app .settings-group + .settings-group',properties:['margin-top'],file:'src/ui/styles/25-settings-screen-components.css'},
+  {selector:'#app .settings-group-title',properties:['margin','padding','color','font-size','font-weight','line-height','border-bottom'],file:'src/ui/styles/25-settings-screen-components.css'},
+  {selector:'body:has(#app[data-theme="amoled"]) #app .settings-group-title',properties:['border-color'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app .catalog-selection-bar',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
   {selector:'#app .catalog-filter-drawer',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
   {selector:'#app .catalog-target-pill',properties:['color','background','border-color'],file:'src/ui/styles/26-card-catalog-page-components.css'},
@@ -1457,13 +1461,59 @@ for(const expected of expectedCatalogSurfaceValues){
   }
 }
 
-const settingsScreenLeaks = records.filter(item=>item.file==='src/ui/styles/25-settings-screen-components.css' && !item.selector.includes('#settings-screen'));
-if(settingsScreenLeaks.length)throw new Error('CSS25 must contain only Settings Screen page rules: '+JSON.stringify(settingsScreenLeaks.slice(0,10)));
+const settingsScreenOnlySurfaceSelectors = new Set([
+  '#app .settings-group',
+  '#app .settings-group + .settings-group',
+  '#app .settings-group-title',
+  'body:has(#app[data-theme="amoled"]) #app .settings-group-title'
+]);
+const settingsScreenLeaks = records.filter(item =>
+  item.file==='src/ui/styles/25-settings-screen-components.css' &&
+  !item.selector.includes('#settings-screen') &&
+  !settingsScreenOnlySurfaceSelectors.has(item.selector)
+);
+if(settingsScreenLeaks.length)throw new Error('CSS25 must contain only Settings Screen rules or its verified settings-group surface classes: '+JSON.stringify(settingsScreenLeaks.slice(0,10)));
 const legacySettingsScreenRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#settings-screen'));
 if(legacySettingsScreenRules.length)throw new Error('Settings Screen page presentation must not remain in CSS14: '+JSON.stringify(legacySettingsScreenRules.slice(0,10)));
 const settingsScreenStats=fileStats.find(item=>item.file==='src/ui/styles/25-settings-screen-components.css');
-if(!settingsScreenStats || settingsScreenStats.rules!==79)throw new Error('CSS25 must own the 79 extracted Settings Screen rules; found '+(settingsScreenStats?.rules||0));
-const deckManagerLeaks = records.filter(item=>item.file==='src/ui/styles/23-deck-manager-components.css' &&
+if(!settingsScreenStats || settingsScreenStats.rules!==83)throw new Error('CSS25 must own the 83 Settings Screen layout and component rules; found '+(settingsScreenStats?.rules||0));
+const legacySettingsGroupSelectors = new Set([
+  '#app .settings-group',
+  '#app .settings-group + .settings-group',
+  '#app .settings-group-title',
+  'body:has(#app[data-theme="amoled"]) #app .settings-group-title'
+]);
+const legacySettingsGroupLeaks = records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  legacySettingsGroupSelectors.has(item.selector)
+);
+if(legacySettingsGroupLeaks.length)throw new Error('Settings group surfaces must be owned by CSS25, not CSS14: '+JSON.stringify(legacySettingsGroupLeaks.slice(0,10)));
+
+const expectedSettingsGroupValues = [
+  {selector:'#app .settings-group',property:'display',value:'flex'},
+  {selector:'#app .settings-group',property:'flex-direction',value:'column'},
+  {selector:'#app .settings-group',property:'min-width',value:'0'},
+  {selector:'#app .settings-group',property:'gap',value:'0'},
+  {selector:'#app .settings-group + .settings-group',property:'margin-top',value:'10px'},
+  {selector:'#app .settings-group-title',property:'margin',value:'8px 0 4px'},
+  {selector:'#app .settings-group-title',property:'padding',value:'9px 4px 7px'},
+  {selector:'#app .settings-group-title',property:'color',value:'var(--text-main)'},
+  {selector:'#app .settings-group-title',property:'font-size',value:'16px'},
+  {selector:'#app .settings-group-title',property:'font-weight',value:'900'},
+  {selector:'#app .settings-group-title',property:'line-height',value:'1.4'},
+  {selector:'#app .settings-group-title',property:'border-bottom',value:'1px solid var(--surface-border)'},
+  {selector:'body:has(#app[data-theme="amoled"]) #app .settings-group-title',property:'border-color',value:'#242424'}
+];
+for(const expected of expectedSettingsGroupValues){
+  const found=records.filter(item=>item.file==='src/ui/styles/25-settings-screen-components.css' &&
+    item.selector===expected.selector && item.property===expected.property && item.conditions==='');
+  const expectedImportant=expected.property==='border-color' && expected.selector.startsWith('body:has');
+  if(found.length!==1 || found[0].value!==expected.value || found[0].important!==expectedImportant || found[0].layer!=='app-overrides'){
+    throw new Error('Settings group surface owner/value mismatch: '+JSON.stringify(expected)+' found='+JSON.stringify(found));
+  }
+}
+
+const deckManagerLeaks = records.filter(item=>(item=>item.file==='src/ui/styles/23-deck-manager-components.css' &&
   (!/#decks-screen|#deck-detail-screen|\.decks-shell|\.deck-library-head|\.deck-list-section|\.deck-list-title|\.deck-tile-grid|\.deck-tile(?:$|[.#:\s>])|\.deck-tile-copy\b|\.deck-list-tools|\.deck-detail-head|\.deck-name-line|\.deck-export-button|\.deck-export-icon|\.deck-management-actions|\.deck-slot-(?:section|head|grid)|\.deck-add-button|\.delete-decks-icon|\.user-deck-|\.deck-empty-slot|\.deck-card-thumb|\.deck-card-fallback|\.deck-add-icon|#new-deck\b|#add-deck-open|#open-export-menu|#rename-deck|#empty-deck|#open-full-catalog/.test(item.selector) ||
    /#character-library-screen|#setup-screen|#editor-screen|#duel-screen|#action-overlay|#game-settings-overlay|#modal-backdrop/.test(item.selector)));
 if(deckManagerLeaks.length)throw new Error('CSS23 must contain only Deck Manager/Deck Detail component rules: '+JSON.stringify(deckManagerLeaks.slice(0,10)));

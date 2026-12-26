@@ -1603,15 +1603,11 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   border-color:var(--surface-border-strong) !important; 
 }
 #app .screen-head > button[data-back].icon-btn .icon, #app button[data-back].icon-btn .icon {   }
-#app .settings-group { display:flex; flex-direction:column; min-width:0; gap:0; }
-#app .settings-group + .settings-group { margin-top:10px; }
-#app .settings-group-title { margin:8px 0 4px; padding:9px 4px 7px; color:var(--text-main); font-size:16px; font-weight:900; line-height:1.4; border-bottom:1px solid var(--surface-border); }
 
 
 
 
 
-body:has(#app[data-theme="amoled"]) #app .settings-group-title { border-color:#242424 !important; }
 
 /* Surface tokens are defined once in the root theme contract above. */
 
@@ -2096,9 +2092,15 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 }
 </style>
 
-<style data-file="25-settings-screen-components.css">/* Settings screen page layout and presentation. Shared settings-group surfaces remain in CSS14;
-   custom select controls stay in CSS21, toggle/music controls in CSS17, and orientation sizing in CSS10. */
+<style data-file="25-settings-screen-components.css">/* Settings screen page layout, group surfaces and presentation.
+   Custom select controls stay in CSS21, toggle/music controls in CSS17, and orientation sizing in CSS10. */
 @layer app-overrides {
+  /* Settings group classes are used only inside #settings-screen in the page template. */
+  #app .settings-group { display:flex; flex-direction:column; min-width:0; gap:0; }
+  #app .settings-group + .settings-group { margin-top:10px; }
+  #app .settings-group-title { margin:8px 0 4px; padding:9px 4px 7px; color:var(--text-main); font-size:16px; font-weight:900; line-height:1.4; border-bottom:1px solid var(--surface-border); }
+  body:has(#app[data-theme="amoled"]) #app .settings-group-title { border-color:#242424 !important; }
+
   #app #settings-screen .settings-grid { display:flex !important; flex-direction:column !important; gap:0 !important; width:100%; }
   #app #settings-screen .setting-row { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 5px; border:0; border-bottom:1px solid var(--surface-border); border-radius:0; background:transparent !important; box-shadow:none !important; }
   #app #settings-screen .setting-row > div:first-child { flex:1 1 auto; min-width:0; }
