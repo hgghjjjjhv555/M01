@@ -1,11 +1,10 @@
 
 @layer app-overrides {
-/* Separate library sections; scroll the page rather than crushing the second grid. */
-#decks-screen .decks-shell { overflow-y:auto !important; overflow-x:hidden; }
-.decks-shell .deck-list-section { flex:0 0 auto !important; min-height:0; gap:10px; padding:8px 0 12px; }
-.decks-shell .deck-list-section + .deck-list-section { border-top:1px solid var(--surface-border,#3a4045); margin-top:8px; padding-top:16px; }
-.decks-shell .deck-list-title { flex-wrap:wrap; gap:4px 12px; }
-.decks-shell .deck-tile-grid { max-height:none !important; flex:0 0 auto; overflow:visible; align-content:start; }
+
+
+
+
+
 /* Full artwork in the card details, with no cropping or stretching. */
 #detail-art { flex:0 0 clamp(70px, 12vw, 100px); width:clamp(70px, 12vw, 100px); height:auto; aspect-ratio:59/86; align-self:flex-start; overflow:hidden; }
 #detail-art img { display:block; width:100%; height:100%; object-fit:contain !important; }
@@ -109,14 +108,9 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   color:#111315 !important; background:#f4f5f6 !important; border:1px solid #fff !important;
   box-shadow:0 4px 12px #0006 !important;
 }
-#app #decks-screen #new-deck { box-shadow:0 4px 12px #0006 !important; }
+
 #app .btn.primary:hover, #app #new-character-deck:hover { background:#fff !important; }
-#app #decks-screen .deck-library-head .add-deck-icon {
-  color:var(--text-main) !important; background:var(--surface-2) !important; border:1px solid var(--surface-border-strong) !important;
-  border-radius:50% !important; width:46px !important; min-width:46px !important; height:46px !important;
-  align-self:flex-start !important; margin-top:-8px !important; transform:translateY(-4px) !important;
-  box-shadow:0 4px 12px #0006 !important;
-}
+
 #app #context-orb {
   color:var(--text-main) !important; border:2px solid var(--surface-border-strong) !important;
   background:radial-gradient(circle at 50% 30%,var(--orb-top),var(--orb-bottom) 75%) padding-box,conic-gradient(var(--orb-progress) var(--p,50%),var(--surface-border) 0) border-box !important;
@@ -148,30 +142,23 @@ html[data-theme="dark"] #app .screen, html[data-theme="dark"] #duel-screen { bac
 html[data-theme="amoled"] body, html[data-theme="amoled"] #app,
 html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen { background-color:#000 !important; }
 
-/* Canonical deck-tile/library/character surfaces: avoid earlier generic panel rules overriding these states. */
-#app .decks-shell .deck-list-section,
-#app .decks-shell .preset-section,
-#app .decks-shell .deck-tile-grid,
-#app .decks-shell .deck-list-title,
-#app .decks-shell .deck-list-tools,
-#app .decks-shell .deck-library-head { border-color:var(--surface-border) !important; scrollbar-color:var(--surface-border-strong) transparent !important; }
-#app .decks-shell .deck-list-section + .deck-list-section { border-top-color:var(--surface-border) !important; }
-#app .deck-tile, #app .deck-tile:hover, #app .deck-tile.selected,
-#app .library-item, #app .character { background:var(--surface-card) !important; border-color:var(--surface-border) !important; color:var(--text-main) !important; box-shadow:none !important; }
-#app .deck-tile-art, #app .character-portrait, #app .library-item .character-portrait,
-#app .deck-card-thumb, #app .deck-card-fallback { background:var(--surface-art) !important; border-color:var(--surface-border-strong) !important; color:var(--text-main) !important; }
-#app .deck-list-title h2, #app .deck-slot-head h2, #app .deck-slot-head strong,
-#app .deck-detail-head, #app .deck-management-actions, #app .deck-slot-section { color:var(--text-main) !important; border-color:var(--surface-border) !important; }
-#app .deck-empty-slot { border-color:var(--surface-border) !important; }
-#app .deck-list-title small, #app .deck-tile-copy small, #app .deck-slot-head small,
-#app .deck-empty-slot, #app .deck-list-tools>span { color:var(--text-muted) !important; }
+
+
+#app .library-item,
+#app .character { background:var(--surface-card) !important; border-color:var(--surface-border) !important; color:var(--text-main) !important; box-shadow:none !important; }
+#app .deck-tile-art,
+#app .character-portrait,
+#app .library-item .character-portrait { background:var(--surface-art) !important; border-color:var(--surface-border-strong) !important; color:var(--text-main) !important; }
+
+
+#app .deck-tile-copy small { color:var(--text-muted) !important; }
 #app .catalog-filter-drawer, #app .catalog-selection-bar, #app .filter-popover,
 #app .catalog-panel, #app .catalog-target-pill,
 #app .catalog-category-tabs button { background:var(--surface-1) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }
 #app .filter-trigger[aria-expanded="true"] { background:var(--surface-hover) !important; border-color:var(--surface-border-strong) !important; }
 #app .filter-count { background:#f1f3f4 !important; color:#111315 !important; }
 #app .catalog-meta, #app .catalog-advanced-filters label span { color:var(--text-muted) !important; }
-#app .deck-detail-head { background:linear-gradient(180deg,var(--surface-0) 75%,transparent) !important; }
+
 
 /* Menus are portalled to body; use the root theme attribute instead of #app ancestry. */
 
@@ -186,9 +173,8 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 /* A true physical-right, screen-centred phase control; independent of RTL and board-stage height. */
 #app #context-orb { position:absolute !important; top:50% !important; left:auto !important; right:max(8px,env(safe-area-inset-right)) !important; transform:translateY(-50%) !important; }
 
-/* Deck manager header actions stay fully in-bounds; the import/download affordance is circular. */
-#app #decks-screen #add-deck-open { width:46px !important; min-width:46px !important; height:46px !important; min-height:46px !important; border-radius:50% !important; margin:0 !important; transform:translateY(-1px) !important; align-self:flex-start !important; }
-#app #decks-screen .deck-library-head > [data-back] { transform:translateY(-2px) !important; }
+
+
 /* New-deck background, text and border are owned by CSS17. */
 
 @media (orientation:landscape) and (max-height:520px) {
@@ -196,7 +182,7 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
   #app #settings-screen .setting-row { min-height:56px; }
   #app #settings-screen .settings-group-title { margin-top:4px; }
   #app #context-orb { width:48px !important; height:48px !important; }
-  #app .deck-library-head .add-deck-icon { transform:translateY(-1px) !important; margin-top:0 !important; }
+  
 }
 }
 
@@ -226,29 +212,16 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
 /* Card details are a centred, wide sheet, never a tall narrow strip. Player LP is not card metadata. */
 @keyframes mtgDialogIn {from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-/* Character templates are image-first: a large square reserved for future local portraits, name below. */
-#app #decks-screen .preset-section {flex:0 0 auto !important;min-height:auto !important;overflow:visible !important;}
-#app #decks-screen .preset-section .deck-tile-grid {
-  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;
-  max-height:none !important;height:auto !important;overflow:visible !important;flex:none !important;align-content:start !important;
-  padding:4px 2px 12px !important;
-}
-#app #decks-screen .deck-tile.character-template-tile {
-  min-width:0;min-height:0;aspect-ratio:.65/1;display:grid !important;grid-template-rows:65% minmax(0,1fr) !important;
-  align-items:stretch;gap:8px;padding:9px !important;border-radius:18px !important;text-align:center;
-  background:var(--surface-card) !important;border:1px solid var(--surface-border) !important;box-shadow:none !important;
-}
-#app #decks-screen .character-template-tile .deck-tile-art {
-  width:100% !important;height:auto !important;min-width:0 !important;min-height:0 !important;max-height:100% !important;flex:none !important;
-  aspect-ratio:1 / 1 !important;justify-self:center !important;align-self:center !important;border-radius:13px !important;display:grid;place-items:center;overflow:hidden;
-  background:var(--surface-art) !important;border:1px solid var(--surface-border-strong) !important;
-}
+
+
+
+
 #app .character-art-slot {position:relative;display:grid;place-items:center;overflow:hidden;color:var(--text-main);background:var(--surface-art);border:1px solid var(--surface-border-strong);}
 #app .character-art-slot img {width:100%;height:100%;display:block;object-fit:cover;}
 #app .character-art-monogram {display:grid;place-items:center;width:100%;height:100%;font-size:clamp(24px,5vw,42px);font-weight:900;color:var(--text-muted);background:radial-gradient(circle at 50% 25%,var(--surface-3),var(--surface-art) 72%);}
-#app #decks-screen .character-template-tile .deck-tile-copy {min-width:0;width:100%;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;}
-#app #decks-screen .character-template-tile .deck-tile-copy b {font-size:clamp(11px,2.6vw,14px);line-height:1.35;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-#app #decks-screen .character-template-tile .deck-tile-copy small {font-size:9px;white-space:nowrap;}
+
+
+
 
 /* The 41-character library uses a responsive portrait grid, not six compressed horizontal columns. */
 #app #character-library-screen .library-list {
@@ -271,7 +244,7 @@ html[data-theme="dark"] #app #home-settings-gear {background:#1b1e21 !important;
 html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !important;background-image:none !important;border:1px solid #292929 !important;color:#f5f5f5 !important;box-shadow:none !important;}
 
 @media (min-width:720px) {
- #app #decks-screen .preset-section .deck-tile-grid {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+ 
  #app #character-library-screen .library-list {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
 }
 @media (orientation:landscape) and (max-height:520px) {
@@ -319,14 +292,13 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
     width:min(1700px,100%); min-height:100%; height:max-content; flex:0 0 auto;
     margin-block:0; margin-inline:auto; align-self:stretch;
   }
-  #decks-screen .decks-shell, #deck-detail-screen .deck-detail-shell,
   #character-library-screen .library-shell {
     height:max-content !important; min-height:100%; overflow:visible !important;
     padding-bottom:max(16px,var(--safe-bottom));
   }
-  #decks-screen .deck-tile-grid { max-height:none !important; overflow:visible !important; }
-  #decks-screen .deck-list-section { flex:0 0 auto; min-width:0; }
-  #deck-detail-screen .deck-slot-section { min-width:0; }
+  
+  
+  
   #settings-screen .screen-scroll { min-height:100%; height:max-content; }
   #about-screen .screen-scroll { min-height:100%; height:max-content; }
   #editor-screen .catalog-page-shell { ; }
@@ -366,16 +338,15 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   #settings-screen .music-volume-row.is-muted input[type=range]::-webkit-slider-thumb { background:#aeb7bc; border-color:#515d64; }
   #settings-screen .music-volume-row.is-muted input[type=range]::-moz-range-thumb { background:#aeb7bc; border-color:#515d64; }
 
-  /* Circular export glyph housing and separation from the deck-library search field. */
-  #open-export-menu.deck-export-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; }
-  #open-export-menu .deck-export-icon { display:inline-grid; place-items:center; width:28px; height:28px; flex:0 0 28px; margin-inline-start:2px; border:1px solid #dbe9e83d; border-radius:50%; background:rgba(255,255,255,.10); transform:none; }
-  #open-export-menu .deck-export-icon .icon { width:16px; height:16px; }
-  #decks-screen .deck-library-head .add-deck-icon { align-self:flex-start; margin-top:0; transform:translateY(-1px); border-radius:50% !important; box-shadow:0 4px 12px #0006; }
+  
+  
+  
+  
 
   @media (orientation:landscape) and (max-height:520px) {
     .screen:not(#home-screen):not(#duel-screen) { overflow-y:auto !important; overflow-x:hidden !important; }
     .screen:not(#home-screen):not(#duel-screen) > .screen-scroll { margin-top:0; margin-bottom:0; padding-top:2px; padding-bottom:max(12px,var(--safe-bottom)); }
-    #decks-screen .decks-shell, #deck-detail-screen .deck-detail-shell, #character-library-screen .library-shell { overflow:visible !important; }
+    #character-library-screen .library-shell { overflow:visible !important; }
     #settings-screen .screen-scroll { padding-top:3px; padding-bottom:10px; ; }
     #settings-screen .setting-row { ; }
     #settings-screen .settings-audio { ; }
@@ -443,7 +414,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 #app[data-theme="amoled"] .opponent-panel,
 #app[data-theme="amoled"] .selected-opponent-card,
 #app[data-theme="amoled"] .you-panel,
-#app[data-theme="amoled"] .deck-tile,
 #app[data-theme="amoled"] .modal-card { background:#050505 !important; border-color:#292929 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 #app[data-theme="amoled"] .filter-tab:not(.active),
 #app[data-theme="amoled"] .subfilter-tab:not(.active) { background:#060606; }
@@ -581,7 +551,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
     #app #character-library-screen .library-list { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
   }
   @media (min-width:700px) {
-    #app #decks-screen .preset-section .deck-tile-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+    
   }
   @media (max-width:420px) and (orientation:portrait) {
   }
@@ -589,41 +559,41 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   }
 }
 @layer app-overrides {
- #app #decks-screen .user-decks-section{flex:0 0 auto!important;min-width:0;overflow:visible!important;}
- #app #decks-screen .user-decks-section .deck-list-title{align-items:center;gap:12px;}
- #app #decks-screen .user-decks-section .deck-list-title-copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
- #app #decks-screen .user-decks-section .user-decks-count{font-size:8px;color:var(--text-muted)!important;}
- #app #decks-screen .user-deck-controls{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto;flex-wrap:wrap;}
- #app #decks-screen .user-deck-controls .btn{min-height:36px;border-radius:999px;padding:6px 12px;font-size:9px;}
- #app #decks-screen .user-deck-controls .btn:disabled{opacity:.4;cursor:default;}
- #app #decks-screen .deck-add-button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;background:#fff!important;background-image:none!important;color:#111!important;border:1px solid #fff!important;box-shadow:0 4px 12px #0006!important;transform:none!important;margin:0!important;align-self:center!important;}
- #app #decks-screen .deck-add-button .icon{width:22px;height:22px;stroke-width:2.2;}
- #app #decks-screen .user-decks-section .deck-tile-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;max-height:none!important;height:auto!important;overflow:visible!important;align-content:start!important;padding:4px 2px 12px!important;}
- #app #decks-screen .deck-tile.user-deck-tile{min-width:0;min-height:0;aspect-ratio:.88/1;display:grid!important;grid-template-rows:65% minmax(0,1fr)!important;align-items:stretch;gap:8px;padding:9px!important;border-radius:18px!important;text-align:center;background:var(--surface-card)!important;border:1px solid var(--surface-border)!important;box-shadow:none!important;}
- #app #decks-screen .user-deck-tile .deck-tile-art{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;flex:none!important;aspect-ratio:auto!important;border-radius:13px!important;display:grid;place-items:center;overflow:hidden;background:var(--surface-art)!important;border:1px solid var(--surface-border-strong)!important;color:var(--text-main)!important;}
- #app #decks-screen .user-deck-tile .deck-tile-art .icon{width:clamp(26px,6vw,42px);height:clamp(26px,6vw,42px);}
- #app #decks-screen .user-deck-tile .deck-tile-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;}
- #app #decks-screen .user-deck-tile .deck-tile-copy b{font-size:clamp(11px,2.6vw,14px);line-height:1.35;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
- #app #decks-screen .user-deck-tile .deck-tile-copy small{font-size:9px;white-space:nowrap;}
- #app #decks-screen .user-deck-tile.selected{border-color:var(--surface-border-strong)!important;box-shadow:inset 0 0 0 2px var(--surface-border-strong)!important;background:var(--surface-hover)!important;}
- @media(min-width:720px){#app #decks-screen .user-decks-section .deck-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ @media(min-width:720px){}
  @media(max-width:640px){
-  #app #decks-screen .deck-library-head{display:grid!important;grid-template-columns:44px minmax(0,1fr) 46px!important;grid-template-rows:auto auto;align-items:center!important;gap:8px!important;padding:0 0 4px!important;}
-  #app #decks-screen .deck-library-head>[data-back]{grid-column:1;grid-row:1;align-self:center!important;transform:none!important;margin:0!important;}
-  #app #decks-screen .deck-library-head>.head-copy{grid-column:2;grid-row:1;min-width:0;}
-  #app #decks-screen .deck-library-head #add-deck-open{grid-column:3;grid-row:1;align-self:center!important;margin:0!important;transform:none!important;}
-  #app #decks-screen .deck-library-head .deck-list-search{position:static!important;grid-column:1/-1;grid-row:2;width:100%!important;max-width:none!important;height:40px;margin:0;}
-  #app #decks-screen .user-decks-section .deck-list-title{align-items:flex-start;}
-  #app #decks-screen .user-deck-controls{gap:4px;}
-  #app #decks-screen .user-deck-controls .btn{min-height:34px;padding-inline:9px;font-size:8px;}
+  
+  
+  
+  
+  
+  
+  
+  
  }
- @media(max-width:390px){#app #decks-screen .user-decks-section .deck-list-title{flex-direction:column;align-items:stretch;}#app #decks-screen .user-deck-controls{justify-content:flex-start;}}
- #app #deck-detail-screen .deck-management-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0 11px;}
- #app #deck-detail-screen #empty-deck,#app #deck-detail-screen #open-full-catalog{min-height:43px;padding:9px 18px;border-radius:999px!important;}
- #app #deck-detail-screen #empty-deck{background:var(--surface-2)!important;color:var(--text-main)!important;border:1px solid var(--surface-border-strong)!important;}
- #app #deck-detail-screen .deck-slot-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))!important;gap:10px!important;align-content:start;justify-items:stretch;}
- #app #deck-detail-screen .deck-card-thumb{width:100%;height:auto;max-height:none!important;aspect-ratio:59/86;align-self:start;}
- @media(max-width:420px){#app #deck-detail-screen .deck-slot-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))!important;gap:7px!important;}}
+ @media(max-width:390px){}
+ 
+ 
+ 
+ 
+ 
+ @media(max-width:420px){}
  #app .duel-gear{padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}
  #app .duel-gear .icon-btn{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;background:transparent!important;background-image:none!important;color:var(--text-main)!important;border:1px solid transparent!important;box-shadow:none!important;}
  #app .duel-gear .icon-btn .icon{stroke:currentColor!important;}
@@ -635,25 +605,22 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
  #app .duel-top .player-hud .hud-meter{grid-column:1/-1;grid-row:2;position:relative;inset:auto;height:3px;width:100%;}
 }
 @layer app-overrides {
- #app #deck-detail-screen button[data-back]{background:var(--surface-2)!important;color:var(--text-main)!important;border-color:var(--surface-border-strong)!important;box-shadow:none!important;}
- #app #deck-detail-screen button[data-back] .icon{color:var(--text-main)!important;stroke:var(--text-main)!important;}
+ 
+ 
 }
  
 @layer app-overrides {
  /* Group editor and setup back controls inherit the selected monochrome theme. */
- html[data-theme="dark"] #app #decks-screen .deck-library-head>[data-back],
- html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:#1b1e21!important;background-image:none!important;color:#f2f3f4!important;border:1px solid #454b50!important;box-shadow:none!important;}
- html[data-theme="amoled"] #app #decks-screen .deck-library-head>[data-back],
+html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:#1b1e21!important;background-image:none!important;color:#f2f3f4!important;border:1px solid #454b50!important;box-shadow:none!important;}
  html[data-theme="amoled"] #app #setup-screen .screen-head>[data-back] {background:#050505!important;background-image:none!important;color:#f5f5f5!important;border:1px solid #292929!important;box-shadow:none!important;}
- #app #decks-screen .deck-library-head>[data-back] .icon,
  #app #setup-screen .screen-head>[data-back] .icon {color:inherit!important;stroke:currentColor!important;}
- html[data-theme="dark"] #app #decks-screen .deck-add-button {background:#1b1e21!important;background-image:none!important;color:#f2f3f4!important;border:1px solid #454b50!important;box-shadow:none!important;}
- html[data-theme="dark"] #app #decks-screen .delete-decks-icon {border:1px solid #454b50!important;}
- html[data-theme="amoled"] #app #decks-screen .deck-add-button {background:#050505!important;background-image:none!important;color:#f5f5f5!important;border:1px solid #292929!important;box-shadow:none!important;}
- html[data-theme="amoled"] #app #decks-screen .delete-decks-icon {border:1px solid #292929!important;}
- #app #decks-screen .delete-decks-icon {width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;}
- #app #decks-screen .delete-decks-icon:disabled {opacity:.35!important;cursor:default!important;}
- #app #decks-screen .delete-decks-icon .icon {width:19px;height:19px;stroke:currentColor!important;}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
   /* Keep the 4,000 / 8,000 choices on their own row and the start action beneath them in portrait and landscape. */
  /* The detail-sheet close button uses the same dark/AMOLED surfaces as other overlay controls. */
  /* Duel header: gear at the far left, turn count immediately to its right, opponent HUD after it. */

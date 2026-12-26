@@ -8,6 +8,7 @@ const records = [];
 const fileStats = [];
 const rootThemeVariableCounts = new Map();
 const deckSurfaceRuleCounts = new Map();
+const sharedLibrarySurfaceRuleCounts = new Map();
 const filterGeometryOwners = new Map();
 const hudSurfaceRuleCounts = new Map();
 const themeSurfaceRuleCounts = new Map();
@@ -17,7 +18,7 @@ const supplementalCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
-const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set() };
+const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set() };
 const characterGeometryRules = new Map();
 const characterGeometrySelectors = new Set([
   '#app #decks-screen .deck-tile.character-template-tile',
@@ -90,9 +91,13 @@ for (const asset of assets) {
         owners.add(asset.path);
         filterGeometryOwners.set(normalizedSelector,owners);
       }
-      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
-          ['#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected','#app .library-item','#app .character'].includes(normalizedSelector)) {
+      if (asset.path === 'src/ui/styles/23-deck-manager-components.css' &&
+          ['#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected'].includes(normalizedSelector)) {
         deckSurfaceRuleCounts.set(normalizedSelector,(deckSurfaceRuleCounts.get(normalizedSelector)||0)+1);
+      }
+      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+          ['#app .library-item','#app .character'].includes(normalizedSelector)) {
+        sharedLibrarySurfaceRuleCounts.set(normalizedSelector,(sharedLibrarySurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
       if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' && characterGeometrySelectors.has(normalizedSelector)) {
         const entry = characterGeometryRules.get(normalizedSelector) || { count:0, declarations:[] };
@@ -109,6 +114,9 @@ for (const asset of assets) {
       if (selector.includes('#setup-screen') && /(?:\.opponent-panel|\.opponent-head|\.opponent-row|\.character-track|\.character(?:$|[.#:\s>])|\.character-portrait|\.selected-opponent-card)/.test(selector)) componentOwners.setupOpponentRail.add(asset.path);
       if (selector.includes('#setup-screen') && /(?:\.you-identity|\.you-avatar|\.player-character-art|\.you-panel\s*$)/.test(selector)) componentOwners.setupPlayerIdentity.add(asset.path);
       if (selector.includes('#action-overlay') && !selector.includes('#duel-screen') && !selector.includes('#close-action-sheet')) componentOwners.actionSheet.add(asset.path);
+      if (['src/ui/styles/14-legacy-consolidated-overrides.css','src/ui/styles/23-deck-manager-components.css'].includes(asset.path) &&
+          /#decks-screen|#deck-detail-screen|\.decks-shell|\.deck-library-head|\.deck-list-section|\.deck-list-title|\.deck-tile-grid|\.deck-tile(?:$|[.#:\s>])|\.deck-list-tools|\.deck-detail-head|\.deck-name-line|\.deck-export-button|\.deck-export-icon|\.deck-management-actions|\.deck-slot-(?:section|head|grid)|\.deck-add-button|\.delete-decks-icon|\.user-deck-|\.deck-empty-slot|\.deck-card-thumb|\.deck-card-fallback|\.deck-add-icon|#new-deck\b|#add-deck-open|#open-export-menu|#rename-deck|#empty-deck|#open-full-catalog/.test(selector) &&
+          !/#character-library-screen|#setup-screen|#editor-screen|#duel-screen/.test(selector)) componentOwners.deckManager.add(asset.path);
       rule.walkDecls(decl => {
         if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
             ['#app[data-theme="dark"]','body:has(#app[data-theme="dark"])','html:has(#app[data-theme="dark"])',
@@ -122,14 +130,14 @@ for (const asset of assets) {
           const key = [normalized(selector), decl.prop.toLowerCase()].join('\u001f');
           rootThemeVariableCounts.set(key, (rootThemeVariableCounts.get(key) || 0) + 1);
         }
-        if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+        if (asset.path === 'src/ui/styles/23-deck-manager-components.css' &&
             normalized(selector) === '#app .deck-empty-slot' &&
             ['color','border-color'].includes(decl.prop.toLowerCase())) {
           const key=decl.prop.toLowerCase();
           deckEmptySlotPropertyCounts.set(key,(deckEmptySlotPropertyCounts.get(key)||0)+1);
         }
         if (['#app #decks-screen #new-deck','#app #decks-screen #new-deck:hover'].includes(normalized(selector)) &&
-            ['src/ui/styles/14-legacy-consolidated-overrides.css','src/ui/styles/17-cascade-ownership-and-component-fixes.css'].includes(asset.path) &&
+            ['src/ui/styles/14-legacy-consolidated-overrides.css','src/ui/styles/17-cascade-ownership-and-component-fixes.css','src/ui/styles/23-deck-manager-components.css'].includes(asset.path) &&
             ['background','color','border-color','box-shadow'].includes(decl.prop.toLowerCase())) {
           const key=[asset.path,normalized(selector),decl.prop.toLowerCase()].join('\u001f');
           newDeckSurfaceCounts.set(key,(newDeckSurfaceCounts.get(key)||0)+1);
@@ -1247,7 +1255,8 @@ const expectedOwners = {
   gameMenuAction:'src/ui/styles/18-game-settings-dialog.css',
   setupOpponentRail:'src/ui/styles/20-compact-setup-character-rail.css',
   setupPlayerIdentity:'src/ui/styles/20-compact-setup-character-rail.css',
-  actionSheet:'src/ui/styles/19-card-detail-overlay.css'
+  actionSheet:'src/ui/styles/19-card-detail-overlay.css',
+  deckManager:'src/ui/styles/23-deck-manager-components.css'
 };
 for (const [component, expected] of Object.entries(expectedOwners)) {
   const actual = [...componentOwners[component]];
@@ -1255,6 +1264,10 @@ for (const [component, expected] of Object.entries(expectedOwners)) {
     throw new Error(component + ' ownership mismatch: ' + actual.join(', ') + '; expected only ' + expected);
   }
 }
+const deckManagerLeaks = records.filter(item=>item.file==='src/ui/styles/23-deck-manager-components.css' &&
+  (!/#decks-screen|#deck-detail-screen|\.decks-shell|\.deck-library-head|\.deck-list-section|\.deck-list-title|\.deck-tile-grid|\.deck-tile(?:$|[.#:\s>])|\.deck-list-tools|\.deck-detail-head|\.deck-name-line|\.deck-export-button|\.deck-export-icon|\.deck-management-actions|\.deck-slot-(?:section|head|grid)|\.deck-add-button|\.delete-decks-icon|\.user-deck-|\.deck-empty-slot|\.deck-card-thumb|\.deck-card-fallback|\.deck-add-icon|#new-deck\b|#add-deck-open|#open-export-menu|#rename-deck|#empty-deck|#open-full-catalog/.test(item.selector) ||
+   /#character-library-screen|#setup-screen|#editor-screen|#duel-screen|#action-overlay|#game-settings-overlay|#modal-backdrop/.test(item.selector)));
+if(deckManagerLeaks.length)throw new Error('CSS23 must contain only Deck Manager/Deck Detail component rules: '+JSON.stringify(deckManagerLeaks.slice(0,10)));
 
 const expectedCharacterGeometry = {
   '#app #decks-screen .deck-tile.character-template-tile': {
@@ -1311,12 +1324,15 @@ for (const selector of canonicalFilterGeometrySelectors) {
 }
 
 const canonicalDeckSurfaceSelectors = [
-  '#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected',
-  '#app .library-item','#app .character'
+  '#app .deck-tile','#app .deck-tile:hover','#app .deck-tile.selected'
 ];
 for (const selector of canonicalDeckSurfaceSelectors) {
   const count=deckSurfaceRuleCounts.get(selector)||0;
-  if(count!==1)throw new Error('deck surface selector must have one CSS14 owner rule: '+selector+' count='+count);
+  if(count!==1)throw new Error('deck surface selector must have one CSS23 owner rule: '+selector+' count='+count);
+}
+for (const selector of ['#app .library-item','#app .character']) {
+  const count=sharedLibrarySurfaceRuleCounts.get(selector)||0;
+  if(count!==1)throw new Error('shared character-library surface must retain one CSS14 owner: '+selector+' count='+count);
 }
 
 for (const property of ['color','border-color']) {
@@ -1328,11 +1344,13 @@ for (const selector of ['#app #decks-screen #new-deck','#app #decks-screen #new-
   for (const property of ['background','color','border-color']) {
     const css14=newDeckSurfaceCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css',selector,property].join('\u001f'))||0;
     const css17=newDeckSurfaceCounts.get(['src/ui/styles/17-cascade-ownership-and-component-fixes.css',selector,property].join('\u001f'))||0;
-    if(css14!==0||css17!==1)throw new Error('new-deck '+property+' must be owned only by CSS17 for '+selector+'; CSS14='+css14+' CSS17='+css17);
+    const css23=newDeckSurfaceCounts.get(['src/ui/styles/23-deck-manager-components.css',selector,property].join('\u001f'))||0;
+    if(css14!==0||css17!==1||css23!==0)throw new Error('new-deck '+property+' must be owned only by CSS17 for '+selector+'; CSS14='+css14+' CSS17='+css17+' CSS23='+css23);
   }
 }
-const newDeckShadowCount=newDeckSurfaceCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css','#app #decks-screen #new-deck','box-shadow'].join('\u001f'))||0;
-if(newDeckShadowCount!==1)throw new Error('new-deck shadow must remain one CSS14 declaration; found '+newDeckShadowCount);
+const newDeckShadowCount=newDeckSurfaceCounts.get(['src/ui/styles/23-deck-manager-components.css','#app #decks-screen #new-deck','box-shadow'].join('\u001f'))||0;
+const newDeckShadowLegacyCount=newDeckSurfaceCounts.get(['src/ui/styles/14-legacy-consolidated-overrides.css','#app #decks-screen #new-deck','box-shadow'].join('\u001f'))||0;
+if(newDeckShadowCount!==1||newDeckShadowLegacyCount!==0)throw new Error('new-deck shadow must move from CSS14 to CSS23 exactly once; CSS14='+newDeckShadowLegacyCount+' CSS23='+newDeckShadowCount);
 
 const canonicalSurfaceSelectors = [
   '#app .filter-tab.active','#app .subfilter-tab.active','#app .phase-step.active',

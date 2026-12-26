@@ -94,6 +94,12 @@
       "path": "src/ui/styles/14-legacy-consolidated-overrides.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:23 -->",
+      "tag": "style",
+      "attributes": "data-file=\"23-deck-manager-components.css\"",
+      "path": "src/ui/styles/23-deck-manager-components.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:css:15 -->",
       "tag": "style",
       "attributes": "data-file=\"15-final-theme-camera-board-fixes.css\"",
