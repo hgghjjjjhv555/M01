@@ -1199,7 +1199,7 @@ const css14SupersededContracts = [
   }
 ];
 for (const contract of css14SupersededContracts) {
-  const ownerFile=contract.file||(contract.selector.includes('#settings-screen')?'src/ui/styles/25-settings-screen-components.css':contract.selector.includes('#editor-screen')?'src/ui/styles/26-card-catalog-page-components.css':contract.selector.includes('#modal-backdrop')?'src/ui/styles/27-modal-backdrop-components.css':'src/ui/styles/14-legacy-consolidated-overrides.css');
+  const ownerFile=contract.file||(contract.selector.includes('#settings-screen')?'src/ui/styles/25-settings-screen-components.css':contract.selector.includes('#editor-screen')?'src/ui/styles/26-card-catalog-page-components.css':contract.selector.includes('#modal-backdrop')?'src/ui/styles/27-modal-backdrop-components.css':contract.selector==='.catalog-advanced-filters .advanced-select'?'src/ui/styles/11-buttons-and-controls.css':contract.selector==='.filter-trigger-icon .icon'?'src/ui/styles/13-setup-layout-and-motion.css':contract.selector.startsWith('#home-screen')||contract.selector.includes('#home-settings-gear')?'src/ui/styles/12-navigation.css':contract.selector.includes('.screen:not(#home-screen)')||contract.selector==='#about-screen .screen-scroll'?'src/ui/styles/02-layout-and-responsive.css':contract.selector==='.screen.active'?'src/ui/styles/13-setup-layout-and-motion.css':'src/ui/styles/14-legacy-consolidated-overrides.css');
   const count=records.filter(item=>item.file===ownerFile &&
     item.selector===contract.selector && item.property===contract.property &&
     item.conditions===contract.conditions && item.layer===contract.layer &&
@@ -1306,6 +1306,53 @@ for(const [selector,properties] of Object.entries(requiredCardDetailRules)) {
 }
 const legacyCardDetailRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && ['#detail-art','#detail-art img','.detail-top .detail-copy'].includes(item.selector));
 if(legacyCardDetailRules.length)throw new Error('Card Detail artwork rules must not remain in CSS14: '+JSON.stringify(legacyCardDetailRules.slice(0,10)));
+
+const migratedOwnerContracts = [
+  ['#home-screen .home-nav .home-action','src/ui/styles/12-navigation.css'],
+  ['#home-screen .home-nav .home-action:hover','src/ui/styles/12-navigation.css'],
+  ['#home-screen .home-nav .home-action:focus-visible','src/ui/styles/12-navigation.css'],
+  ['html[data-theme="dark"] #app #home-settings-gear','src/ui/styles/12-navigation.css'],
+  ['html[data-theme="amoled"] #app #home-settings-gear','src/ui/styles/12-navigation.css'],
+  ['html[data-theme="dark"] #home-settings-gear','src/ui/styles/12-navigation.css'],
+  ['html[data-theme="amoled"] #home-settings-gear','src/ui/styles/12-navigation.css'],
+  ['.catalog-advanced-filters .advanced-select','src/ui/styles/11-buttons-and-controls.css'],
+  ['.filter-trigger-icon .icon','src/ui/styles/13-setup-layout-and-motion.css'],
+  ['.screen:not(#home-screen):not(#duel-screen)','src/ui/styles/02-layout-and-responsive.css'],
+  ['.screen:not(#home-screen):not(#duel-screen) > .screen-scroll','src/ui/styles/02-layout-and-responsive.css'],
+  ['#about-screen .screen-scroll','src/ui/styles/02-layout-and-responsive.css'],
+  ['.screen.active','src/ui/styles/13-setup-layout-and-motion.css']
+];
+for (const [selector,expectedFile] of migratedOwnerContracts) {
+  const matches=records.filter(item=>item.selector===selector);
+  const owners=[...new Set(matches.map(item=>item.file))];
+  if(!matches.length || owners.length!==1 || owners[0]!==expectedFile) {
+    throw new Error('Migrated selector owner mismatch for '+selector+': '+JSON.stringify(owners));
+  }
+  if(matches.some(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css')) {
+    throw new Error('Migrated selector remains in CSS14: '+selector);
+  }
+}
+for (const property of ['max-width','padding-inline','direction']) {
+  const matches=records.filter(item=>item.selector==='.catalog-advanced-filters .advanced-select' && item.property===property);
+  if(matches.length!==1 || matches[0].file!=='src/ui/styles/11-buttons-and-controls.css') {
+    throw new Error('Advanced select '+property+' must have one CSS11 owner: '+JSON.stringify(matches));
+  }
+}
+for (const property of ['width','height']) {
+  const matches=records.filter(item=>item.selector==='.filter-trigger-icon .icon' && item.property===property);
+  if(matches.length!==1 || matches[0].file!=='src/ui/styles/13-setup-layout-and-motion.css') {
+    throw new Error('Filter icon '+property+' must have one CSS13 owner: '+JSON.stringify(matches));
+  }
+}
+const screenMotionFrames=records.filter(item=>(item.selector==='from'||item.selector==='to') && item.conditions==='@keyframes ux-screen-enter');
+if(screenMotionFrames.length!==4 || screenMotionFrames.some(item=>item.file!=='src/ui/styles/13-setup-layout-and-motion.css' || item.layer!=='app-overrides')) {
+  throw new Error('Screen entrance keyframes must belong to CSS13 app-overrides: '+JSON.stringify(screenMotionFrames));
+}
+const modalMotionFrames=records.filter(item=>(item.selector==='from'||item.selector==='to') && item.conditions==='@keyframes mtgDialogIn');
+if(modalMotionFrames.length!==4 || modalMotionFrames.some(item=>item.file!=='src/ui/styles/27-modal-backdrop-components.css' || item.layer!=='app-overrides')) {
+  throw new Error('Modal entrance keyframes must belong to CSS27 app-overrides: '+JSON.stringify(modalMotionFrames));
+}
+
 const modalBackdropOwnersExpected = [
   'src/ui/styles/22-deck-import-duel-polish.css',
   'src/ui/styles/27-modal-backdrop-components.css'
@@ -1319,7 +1366,7 @@ if(modalBackdropLeaks.length)throw new Error('CSS27 must contain only shared mod
 const legacyModalBackdropRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#modal-backdrop'));
 if(legacyModalBackdropRules.length)throw new Error('Modal backdrop page presentation must not remain in CSS14: '+JSON.stringify(legacyModalBackdropRules.slice(0,10)));
 const modalBackdropStats=fileStats.find(item=>item.file==='src/ui/styles/27-modal-backdrop-components.css');
-if(!modalBackdropStats || modalBackdropStats.rules!==20)throw new Error('CSS27 must own the 20 extracted modal-backdrop rules; found '+(modalBackdropStats?.rules||0));
+if(!modalBackdropStats || modalBackdropStats.rules!==22)throw new Error('CSS27 must own the 20 extracted modal-backdrop rules; found '+(modalBackdropStats?.rules||0));
 const catalogPageOwnersExpected = [
   'src/ui/styles/02-layout-and-responsive.css',
   'src/ui/styles/26-card-catalog-page-components.css'
@@ -1473,7 +1520,7 @@ for (const contract of duelCascadeOwnership) {
 
 const supplementalCascadeOwnership = [
   {selector:'.catalog-advanced-filters label',owner:'src/ui/styles/01-foundation-and-components.css',conditions:'',properties:['min-width']},
-  {selector:'.catalog-advanced-filters .advanced-select',owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width']},
+  {selector:'.catalog-advanced-filters .advanced-select',owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width','max-width','padding-inline','direction']},
   {selector:'.screen.active',owner:'src/ui/styles/13-setup-layout-and-motion.css',conditions:'',properties:['backface-visibility']},
   {selector:'html[data-theme="dark"] #app #decks-screen .delete-decks-icon',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
   {selector:'html[data-theme="amoled"] #app #decks-screen .delete-decks-icon',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
@@ -1784,20 +1831,19 @@ for (const [theme, expectedBackground, expectedBorder] of [
 /* Canonical screen animation ownership contract. */
 const legacyScreenMotion = records.filter(item =>
   (item.file === 'src/ui/styles/01-foundation-and-components.css' && item.selector === '.screen' && item.property === 'animation') ||
-  (item.file === 'src/ui/styles/13-setup-layout-and-motion.css' && item.selector === '.screen.active' && item.property === 'animation') ||
   ((item.selector === 'from' || item.selector === 'to') && item.conditions === '@keyframes screenIn')
 );
-if (legacyScreenMotion.length !== 0) throw new Error('Legacy screenIn animations must be removed; CSS14 owns screen entry');
+if (legacyScreenMotion.length !== 0) throw new Error('Legacy screenIn animations must be removed; CSS13 owns screen entry');
 const canonicalScreenAnimation = records.filter(item =>
-  item.file === 'src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector === '.screen.active' && item.property === 'animation' &&
+  item.file === 'src/ui/styles/13-setup-layout-and-motion.css' && item.selector === '.screen.active' && item.property === 'animation' &&
   item.conditions === '' && item.layer === 'app-overrides' && item.value.startsWith('ux-screen-enter ')
 );
-if (canonicalScreenAnimation.length !== 1) throw new Error('CSS14 must be the sole active-screen animation owner; found '+canonicalScreenAnimation.length);
+if (canonicalScreenAnimation.length !== 1) throw new Error('CSS13 must be the sole active-screen animation owner; found '+canonicalScreenAnimation.length);
 const reducedMotionScreenRule = records.filter(item =>
-  item.file === 'src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector === '.screen.active' && item.property === 'animation' &&
+  item.file === 'src/ui/styles/13-setup-layout-and-motion.css' && item.selector === '.screen.active' && item.property === 'animation' &&
   item.conditions === '@media (prefers-reduced-motion:reduce)' && item.value === 'none' && item.important === true
 );
-if (reducedMotionScreenRule.length !== 1) throw new Error('Canonical screen animation must retain its reduced-motion override');
+if (reducedMotionScreenRule.length !== 1) throw new Error('CSS13 canonical screen animation must retain its reduced-motion override');
 
 /* CSS05 is the sole owner of duel board grid placements. */
 const boardGridPlacements = [

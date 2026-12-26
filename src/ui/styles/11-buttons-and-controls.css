@@ -154,3 +154,7 @@ textarea{font-family:var(--ui-font)}
 .sheet-action:first-child{background:linear-gradient(145deg,#d4f2e71f,#8eb9ad0f)}
 .setting-select{min-width:112px}
 }
+
+@layer app-overrides {
+.catalog-advanced-filters .advanced-select { max-width:none; padding-inline:10px 26px; direction:rtl; }
+}

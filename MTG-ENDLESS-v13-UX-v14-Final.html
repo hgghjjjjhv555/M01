@@ -600,6 +600,25 @@ body{color:var(--text);overscroll-behavior:none}
 .deck-card-thumb img{width:100%;height:100%;object-fit:contain;}
 .deck-card-thumb .deck-card-fallback{width:100%;height:100%;}
 }
+
+@layer app-overrides {
+.screen:not(#home-screen):not(#duel-screen) { align-items:flex-start; overflow-x:hidden; }
+
+.screen:not(#home-screen):not(#duel-screen) > .screen-scroll {
+    width:min(1700px,100%); min-height:100%; height:max-content; flex:0 0 auto;
+    margin-block:0; margin-inline:auto; align-self:stretch;
+  }
+
+#about-screen .screen-scroll { min-height:100%; height:max-content; }
+
+@media (orientation:landscape) and (max-height:520px) {
+.screen:not(#home-screen):not(#duel-screen) { overflow-y:auto !important; overflow-x:hidden !important; }
+}
+
+@media (orientation:landscape) and (max-height:520px) {
+.screen:not(#home-screen):not(#duel-screen) > .screen-scroll { margin-top:0; margin-bottom:0; padding-top:2px; padding-bottom:max(12px,var(--safe-bottom)); }
+}
+}
 </style>
 <style data-file="11-buttons-and-controls.css">
 @layer base {
@@ -756,6 +775,10 @@ textarea{font-family:var(--ui-font)}
 .sheet-action{background:linear-gradient(145deg,#d5ece71a,#8aaea90c);border-color:#cce9e52d;border-radius:13px}
 .sheet-action:first-child{background:linear-gradient(145deg,#d4f2e71f,#8eb9ad0f)}
 .setting-select{min-width:112px}
+}
+
+@layer app-overrides {
+.catalog-advanced-filters .advanced-select { max-width:none; padding-inline:10px 26px; direction:rtl; }
 }
 </style>
 <style data-file="03-visual-theme.css">
@@ -986,6 +1009,20 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
 #home-screen .home-action { min-height: 50px; padding: 7px 10px; }
 }
 
+}
+
+@layer app-overrides {
+#home-screen .home-nav .home-action { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
+
+#home-screen .home-nav .home-action:hover, #home-screen .home-nav .home-action:focus-visible { background:#ffffff0c !important; }
+
+html[data-theme="dark"] #app #home-settings-gear {background:#1b1e21 !important;border:1px solid #454b50 !important;color:#f2f3f4 !important;box-shadow:0 8px 24px #0008 !important;}
+
+html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !important;background-image:none !important;border:1px solid #292929 !important;color:#f5f5f5 !important;box-shadow:none !important;}
+
+html[data-theme="dark"] #home-settings-gear { background:#1b1e21 !important; background-image:none !important; border-color:#3a4045 !important; color:#f2f3f4 !important; box-shadow:none !important; }
+
+html[data-theme="amoled"] #home-settings-gear { background:#050505 !important; background-image:none !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:none !important; }
 }
 </style>
 <style data-file="13-setup-layout-and-motion.css">
@@ -1417,6 +1454,16 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
     }
   }
 }
+
+@layer app-overrides {
+.filter-trigger-icon .icon { width:18px; height:18px; }
+
+.screen.active { animation:ux-screen-enter .28s cubic-bezier(.2,.72,.22,1) both; transform-origin:50% 50%; }
+
+@keyframes ux-screen-enter { from { opacity:0; transform:translate3d(0,10px,0) scale(.996); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
+
+@media (prefers-reduced-motion:reduce) { .screen.active { animation:none !important; } }
+}
 </style>
 
 
@@ -1436,12 +1483,12 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
 
 
 /* Keep native select arrows clear of text in RTL. */
-.catalog-advanced-filters .advanced-select { max-width:none; padding-inline:10px 26px; direction:rtl; }
+
 /* Filter trigger geometry is owned by CSS13; only this icon glyph size is specific to the legacy override. */
-.filter-trigger-icon .icon { width:18px; height:18px; }
+
 /* Remove the rectangular action panels, retaining the icon and click target. */
-#home-screen .home-nav .home-action { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
-#home-screen .home-nav .home-action:hover, #home-screen .home-nav .home-action:focus-visible { background:#ffffff0c !important; }
+
+
 }
 
 @layer app-overrides {
@@ -1623,7 +1670,7 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 
 /* Card details are a centred, wide sheet, never a tall narrow strip. Player LP is not card metadata. */
-@keyframes mtgDialogIn {from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 
 
 
@@ -1640,8 +1687,8 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 /* Keep only life-point selection and the start action below the opponent carousel. */
  /* Remove the legacy blue gear disc in AMOLED while keeping a neutral, visible control in Dark. */
-html[data-theme="dark"] #app #home-settings-gear {background:#1b1e21 !important;border:1px solid #454b50 !important;color:#f2f3f4 !important;box-shadow:0 8px 24px #0008 !important;}
-html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !important;background-image:none !important;border:1px solid #292929 !important;color:#f5f5f5 !important;box-shadow:none !important;}
+
+
 
 @media (min-width:720px) {
  
@@ -1677,24 +1724,21 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   
   
   
-  .screen.active { animation:ux-screen-enter .28s cubic-bezier(.2,.72,.22,1) both; transform-origin:50% 50%; }
-  @keyframes ux-screen-enter { from { opacity:0; transform:translate3d(0,10px,0) scale(.996); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
+  
+  
   @media (max-width:380px) {     }
-  @media (prefers-reduced-motion:reduce) { .screen.active { animation:none !important; } }
+  
 }
 
 @layer app-overrides {
   /* Content screens must grow to their content in landscape instead of being vertically clipped. */
-  .screen:not(#home-screen):not(#duel-screen) { align-items:flex-start; overflow-x:hidden; }
-  .screen:not(#home-screen):not(#duel-screen) > .screen-scroll {
-    width:min(1700px,100%); min-height:100%; height:max-content; flex:0 0 auto;
-    margin-block:0; margin-inline:auto; align-self:stretch;
-  }
   
   
   
   
-  #about-screen .screen-scroll { min-height:100%; height:max-content; }
+  
+  
+  
   
 
   /* Clear, high-contrast play/pause mark. */
@@ -1721,8 +1765,8 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   
 
   @media (orientation:landscape) and (max-height:520px) {
-    .screen:not(#home-screen):not(#duel-screen) { overflow-y:auto !important; overflow-x:hidden !important; }
-    .screen:not(#home-screen):not(#duel-screen) > .screen-scroll { margin-top:0; margin-bottom:0; padding-top:2px; padding-bottom:max(12px,var(--safe-bottom)); }
+    
+    
     
     
     
@@ -1886,8 +1930,8 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   
   
   
-  html[data-theme="dark"] #home-settings-gear { background:#1b1e21 !important; background-image:none !important; border-color:#3a4045 !important; color:#f2f3f4 !important; box-shadow:none !important; }
-  html[data-theme="amoled"] #home-settings-gear { background:#050505 !important; background-image:none !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:none !important; }
+  
+  
   @media (orientation:landscape) and (max-height:520px) {
   }
 
@@ -2291,6 +2335,10 @@ html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:
   { background:#1b1e21 !important; color:#f2f3f4 !important; border-color:#3a4045 !important; }
   html[data-theme="amoled"] #modal-backdrop .modal-actions .btn
   { background:#090909 !important; color:#f5f5f5 !important; border-color:#292929 !important; }
+}
+
+@layer app-overrides {
+@keyframes mtgDialogIn {from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 }
 </style>
 
