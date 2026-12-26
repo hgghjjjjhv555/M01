@@ -1,4 +1,16 @@
-## Latest verified follow-up — Generic icon-button ownership removed from CSS14 (26 December 2026, Run #314)
+## Latest verified follow-up — Empty CSS14 responsive placeholders removed (26 December 2026, Run #316)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Source commit: `3196df8c633a103e7134235c8db9d51e5ce3277b`.
+- Validation: [Run #316](https://github.com/hgghjjjjhv555/M01/actions/runs/51941075149) passed the complete workflow: standalone HTML equality (39 inline assets), parsing all 28 stylesheets, CSS ownership/repeated-declaration audit, Chromium portrait/landscape tests and artifact upload. Artifact: [mtg-endless-ui-validation](https://github.com/hgghjjjjhv555/M01/actions/runs/51941075149/artifacts/17909283486).
+- Removed 24 truly empty `@media` / `@layer` placeholders from CSS14. They contained no declarations or nested rules and were remnants of earlier page-component moves; the layer/cascade declarations, breakpoints with actual content, and every active style rule were left unchanged. A new ownership-test guard rejects empty CSS14 at-rule placeholders from returning.
+- Nine empty style-rule shells naming duel HUD / arena selectors were deliberately left untouched in this pass. They contain no declarations and have no computed effect; this cleanup did not edit or relocate any HUD, phase-control, board-stage, arena, card-zone or board-sizing declarations.
+- The standalone HTML's embedded CSS14 was synchronized and passed byte-for-byte build verification.
+- Run #316 reports 28 stylesheets, 234,352 total CSS characters, 1,627 rules, 7,062 declarations, 3,247 important declarations, zero unlayered rules, zero conflicting selector/property groups and zero exact repeated groups. CSS14 is now 14,477 characters, 68 rules, 313 declarations and 149 important declarations. Compared with Run #314, the change removes 1,138 CSS characters with no change to declaration, rule, or conflict counts.
+- No markup, JavaScript, saved data, deck import/export behavior, shared theme tokens, shared glass surfaces, duel HUD geometry, arena geometry or card zones changed. Chromium remains browser/touch emulation; physical Android-device QA is still outstanding.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No PR or merge was created.
+
+## Previous verified follow-up — Generic icon-button ownership removed from CSS14 (26 December 2026, Run #314)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Source cleanup commit: `29f7ea339a80444d7d47d935bfe6fef0815926b4`; ownership-test correction: `72ab146b97343c3357b5d6ac54cdba45b95dc46a`.
