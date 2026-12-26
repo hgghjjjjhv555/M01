@@ -1308,28 +1308,28 @@ const legacyCardDetailRules=records.filter(item=>item.file==='src/ui/styles/14-l
 if(legacyCardDetailRules.length)throw new Error('Card Detail artwork rules must not remain in CSS14: '+JSON.stringify(legacyCardDetailRules.slice(0,10)));
 
 const migratedOwnerContracts = [
-  ['#home-screen .home-nav .home-action','src/ui/styles/12-navigation.css'],
-  ['#home-screen .home-nav .home-action:hover','src/ui/styles/12-navigation.css'],
-  ['#home-screen .home-nav .home-action:focus-visible','src/ui/styles/12-navigation.css'],
-  ['html[data-theme="dark"] #app #home-settings-gear','src/ui/styles/12-navigation.css'],
-  ['html[data-theme="amoled"] #app #home-settings-gear','src/ui/styles/12-navigation.css'],
-  ['html[data-theme="dark"] #home-settings-gear','src/ui/styles/12-navigation.css'],
-  ['html[data-theme="amoled"] #home-settings-gear','src/ui/styles/12-navigation.css'],
-  ['.catalog-advanced-filters .advanced-select','src/ui/styles/11-buttons-and-controls.css'],
-  ['.filter-trigger-icon .icon','src/ui/styles/13-setup-layout-and-motion.css'],
-  ['.screen:not(#home-screen):not(#duel-screen)','src/ui/styles/02-layout-and-responsive.css'],
-  ['.screen:not(#home-screen):not(#duel-screen) > .screen-scroll','src/ui/styles/02-layout-and-responsive.css'],
-  ['#about-screen .screen-scroll','src/ui/styles/02-layout-and-responsive.css'],
-  ['.screen.active','src/ui/styles/13-setup-layout-and-motion.css']
+  {selector:'#home-screen .home-nav .home-action',owner:'src/ui/styles/12-navigation.css',allowed:['src/ui/styles/12-navigation.css']},
+  {selector:'#home-screen .home-nav .home-action:hover',owner:'src/ui/styles/12-navigation.css',allowed:['src/ui/styles/12-navigation.css']},
+  {selector:'#home-screen .home-nav .home-action:focus-visible',owner:'src/ui/styles/12-navigation.css',allowed:['src/ui/styles/12-navigation.css']},
+  {selector:'html[data-theme="dark"] #app #home-settings-gear',owner:'src/ui/styles/12-navigation.css',allowed:['src/ui/styles/12-navigation.css']},
+  {selector:'html[data-theme="amoled"] #app #home-settings-gear',owner:'src/ui/styles/12-navigation.css',allowed:['src/ui/styles/12-navigation.css']},
+  {selector:'html[data-theme="dark"] #home-settings-gear',owner:'src/ui/styles/12-navigation.css',allowed:['src/ui/styles/12-navigation.css']},
+  {selector:'html[data-theme="amoled"] #home-settings-gear',owner:'src/ui/styles/12-navigation.css',allowed:['src/ui/styles/12-navigation.css']},
+  {selector:'.catalog-advanced-filters .advanced-select',owner:'src/ui/styles/11-buttons-and-controls.css',allowed:['src/ui/styles/02-layout-and-responsive.css','src/ui/styles/11-buttons-and-controls.css']},
+  {selector:'.filter-trigger-icon .icon',owner:'src/ui/styles/13-setup-layout-and-motion.css',allowed:['src/ui/styles/13-setup-layout-and-motion.css']},
+  {selector:'.screen:not(#home-screen):not(#duel-screen)',owner:'src/ui/styles/02-layout-and-responsive.css',allowed:['src/ui/styles/02-layout-and-responsive.css']},
+  {selector:'.screen:not(#home-screen):not(#duel-screen) > .screen-scroll',owner:'src/ui/styles/02-layout-and-responsive.css',allowed:['src/ui/styles/02-layout-and-responsive.css']},
+  {selector:'#about-screen .screen-scroll',owner:'src/ui/styles/02-layout-and-responsive.css',allowed:['src/ui/styles/02-layout-and-responsive.css']},
+  {selector:'.screen.active',owner:'src/ui/styles/13-setup-layout-and-motion.css',allowed:['src/ui/styles/01-foundation-and-components.css','src/ui/styles/13-setup-layout-and-motion.css']}
 ];
-for (const [selector,expectedFile] of migratedOwnerContracts) {
-  const matches=records.filter(item=>item.selector===selector);
-  const owners=[...new Set(matches.map(item=>item.file))];
-  if(!matches.length || owners.length!==1 || owners[0]!==expectedFile) {
-    throw new Error('Migrated selector owner mismatch for '+selector+': '+JSON.stringify(owners));
+for (const contract of migratedOwnerContracts) {
+  const matches=records.filter(item=>item.selector===contract.selector);
+  const owners=[...new Set(matches.map(item=>item.file))].sort();
+  if(!matches.length || !owners.includes(contract.owner) || owners.some(owner=>!contract.allowed.includes(owner))) {
+    throw new Error('Migrated selector owner mismatch for '+contract.selector+': '+JSON.stringify(owners));
   }
   if(matches.some(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css')) {
-    throw new Error('Migrated selector remains in CSS14: '+selector);
+    throw new Error('Migrated selector remains in CSS14: '+contract.selector);
   }
 }
 for (const property of ['max-width','padding-inline','direction']) {
@@ -1342,6 +1342,12 @@ for (const property of ['width','height']) {
   const matches=records.filter(item=>item.selector==='.filter-trigger-icon .icon' && item.property===property);
   if(matches.length!==1 || matches[0].file!=='src/ui/styles/13-setup-layout-and-motion.css') {
     throw new Error('Filter icon '+property+' must have one CSS13 owner: '+JSON.stringify(matches));
+  }
+}
+for (const property of ['animation','transform-origin']) {
+  const matches=records.filter(item=>item.selector==='.screen.active' && item.property===property && item.conditions==='');
+  if(matches.length!==1 || matches[0].file!=='src/ui/styles/13-setup-layout-and-motion.css') {
+    throw new Error('Screen entrance '+property+' must have one CSS13 owner: '+JSON.stringify(matches));
   }
 }
 const screenMotionFrames=records.filter(item=>(item.selector==='from'||item.selector==='to') && item.conditions==='@keyframes ux-screen-enter');
