@@ -1556,14 +1556,7 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .filter-popover {
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
 }
-#app .library-item:hover, #app .character:hover, #app .character.selected {
-  background:var(--surface-hover) !important; border-color:var(--surface-border-strong) !important;
-  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
-}
-#app .deck-tile-art, #app .character-portrait, #app .library-item .character-portrait {
-  border:1px solid var(--surface-border-strong) !important; box-shadow:none !important;
-}
-#app .library-item small, #app .character-deck, #app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
+#app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
 #app .filter-tab,
 #app .subfilter-tab,
 #app .dice-btn {
@@ -1616,11 +1609,6 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 
 
-#app .library-item,
-#app .character { background:var(--surface-card) !important; border-color:var(--surface-border) !important; color:var(--text-main) !important; box-shadow:none !important; }
-#app .deck-tile-art,
-#app .character-portrait,
-#app .library-item .character-portrait { background:var(--surface-art) !important; border-color:var(--surface-border-strong) !important; color:var(--text-main) !important; }
 #app .catalog-filter-drawer, #app .catalog-selection-bar, #app .filter-popover,
 #app .catalog-panel, #app .catalog-target-pill,
 #app .catalog-category-tabs button { background:var(--surface-1) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }
@@ -2060,6 +2048,11 @@ html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:
   border-color:var(--surface-border-strong) !important;
   box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
 }
+#app #character-library-screen .library-item:not(.selected):hover {
+  background:var(--surface-hover) !important;
+  border-color:var(--surface-border-strong) !important;
+  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
+}
 
 /* The 41-character library uses responsive portrait cards. */
 #app #character-library-screen .library-list {
@@ -2344,8 +2337,8 @@ html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:
 </style>
 
 <style data-file="23-deck-manager-components.css">/* Deck Manager component overrides extracted from CSS14.
-   Keep this stylesheet immediately after CSS14 in the manifest so subsequent
-   component stylesheets retain their established cascade precedence.
+   Keep this stylesheet after CSS14 and before the later cascade/board correction layers.
+   This placement preserves the established component and board override precedence.
    This file owns deck-list management and deck-detail presentation only. */
 
 @layer app-overrides {
@@ -2498,6 +2491,7 @@ html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:
     width:100% !important;height:auto !important;min-width:0 !important;min-height:0 !important;max-height:100% !important;flex:none !important;
     aspect-ratio:1 / 1 !important;justify-self:center !important;align-self:center !important;border-radius:13px !important;display:grid;place-items:center;overflow:hidden;
     background:var(--surface-art) !important;border:1px solid var(--surface-border-strong) !important;
+    border-color:var(--surface-border-strong) !important;color:var(--text-main) !important;box-shadow:none !important;
   }
 }
 
@@ -2649,7 +2643,8 @@ html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:
 
 @layer app-overrides {
   
-   #app #decks-screen .user-deck-tile .deck-tile-art {width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;flex:none!important;aspect-ratio:auto!important;border-radius:13px!important;display:grid;place-items:center;overflow:hidden;background:var(--surface-art)!important;border:1px solid var(--surface-border-strong)!important;color:var(--text-main)!important;}
+   #app #decks-screen .user-deck-tile .deck-tile-art {width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;flex:none!important;aspect-ratio:auto!important;border-radius:13px!important;display:grid;place-items:center;overflow:hidden;background:var(--surface-art)!important;border:1px solid var(--surface-border-strong)!important;
+    border-color:var(--surface-border-strong)!important;color:var(--text-main)!important;box-shadow:none!important;}
 }
 
 @layer app-overrides {
@@ -4484,6 +4479,31 @@ html[data-theme="amoled"] #action-overlay .sheet-action
 #app #setup-screen .you-avatar-monogram,
 #app #setup-screen .you-avatar .character-art-monogram
 {display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;color:var(--text-main)!important;background:var(--surface-2)!important;font-size:15px!important;font-weight:900!important}
+}
+
+/* Setup opponent cards and portrait surfaces now live with the Setup character rail. */
+@layer app-overrides {
+#app #setup-screen .character:not(.selected) {
+  background:var(--surface-card) !important;
+  border-color:var(--surface-border) !important;
+  color:var(--text-main) !important;
+  box-shadow:none !important;
+}
+#app #setup-screen .character:not(.selected):hover {
+  background:var(--surface-hover) !important;
+  border-color:var(--surface-border-strong) !important;
+  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
+}
+#app #setup-screen .character .character-portrait {
+  background:var(--surface-art) !important;
+  border:1px solid var(--surface-border-strong) !important;
+  border-color:var(--surface-border-strong) !important;
+  color:var(--text-main) !important;
+  box-shadow:none !important;
+}
+#app #setup-screen .character .character-deck {
+  color:var(--text-muted) !important;
+}
 }
 </style>
 <style data-file="21-custom-select-components.css">/* Single owner for custom select shells, triggers, portalled listboxes and options. */

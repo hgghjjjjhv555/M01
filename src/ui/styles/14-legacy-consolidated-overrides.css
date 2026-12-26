@@ -79,14 +79,7 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .filter-popover {
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
 }
-#app .library-item:hover, #app .character:hover, #app .character.selected {
-  background:var(--surface-hover) !important; border-color:var(--surface-border-strong) !important;
-  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
-}
-#app .deck-tile-art, #app .character-portrait, #app .library-item .character-portrait {
-  border:1px solid var(--surface-border-strong) !important; box-shadow:none !important;
-}
-#app .library-item small, #app .character-deck, #app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
+#app .player-info small, #app .setting-row small { color:var(--text-muted) !important; }
 #app .filter-tab,
 #app .subfilter-tab,
 #app .dice-btn {
@@ -139,11 +132,6 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 
 
-#app .library-item,
-#app .character { background:var(--surface-card) !important; border-color:var(--surface-border) !important; color:var(--text-main) !important; box-shadow:none !important; }
-#app .deck-tile-art,
-#app .character-portrait,
-#app .library-item .character-portrait { background:var(--surface-art) !important; border-color:var(--surface-border-strong) !important; color:var(--text-main) !important; }
 #app .catalog-filter-drawer, #app .catalog-selection-bar, #app .filter-popover,
 #app .catalog-panel, #app .catalog-target-pill,
 #app .catalog-category-tabs button { background:var(--surface-1) !important; color:var(--text-main) !important; border-color:var(--surface-border) !important; }

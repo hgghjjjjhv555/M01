@@ -446,3 +446,28 @@
 #app #setup-screen .you-avatar .character-art-monogram
 {display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:50%!important;color:var(--text-main)!important;background:var(--surface-2)!important;font-size:15px!important;font-weight:900!important}
 }
+
+/* Setup opponent cards and portrait surfaces now live with the Setup character rail. */
+@layer app-overrides {
+#app #setup-screen .character:not(.selected) {
+  background:var(--surface-card) !important;
+  border-color:var(--surface-border) !important;
+  color:var(--text-main) !important;
+  box-shadow:none !important;
+}
+#app #setup-screen .character:not(.selected):hover {
+  background:var(--surface-hover) !important;
+  border-color:var(--surface-border-strong) !important;
+  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
+}
+#app #setup-screen .character .character-portrait {
+  background:var(--surface-art) !important;
+  border:1px solid var(--surface-border-strong) !important;
+  border-color:var(--surface-border-strong) !important;
+  color:var(--text-main) !important;
+  box-shadow:none !important;
+}
+#app #setup-screen .character .character-deck {
+  color:var(--text-muted) !important;
+}
+}

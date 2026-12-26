@@ -860,9 +860,16 @@ const css14ExactSingleContracts = [
   {selector:'#app .catalog-selection-bar',properties:['color','background','border-color']},
   {selector:'#app .catalog-filter-drawer',properties:['color','background','border-color']},
   {selector:'#app .filter-popover',properties:['color','background','border-color']},
-  {selector:'#app .deck-tile-art',properties:['color','background']},
-  {selector:'#app .character-portrait',properties:['color','background']},
-  {selector:'#app .library-item .character-portrait',properties:['color','background']},
+  {selector:'#app #decks-screen .character-template-tile .deck-tile-art',properties:['background','border','border-color','color','box-shadow'],file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #decks-screen .user-deck-tile .deck-tile-art',properties:['background','border','border-color','color','box-shadow'],file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #setup-screen .character:not(.selected)',properties:['background','border-color','color','box-shadow'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #setup-screen .character:not(.selected):hover',properties:['background','border-color','box-shadow'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #setup-screen .character .character-portrait',properties:['background','border','border-color','color','box-shadow'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #setup-screen .character .character-deck',properties:['color'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #character-library-screen .library-item',properties:['background','border','color','box-shadow'],file:'src/ui/styles/24-character-library-components.css'},
+  {selector:'#app #character-library-screen .library-item:not(.selected):hover',properties:['background','border-color','box-shadow'],file:'src/ui/styles/24-character-library-components.css'},
+  {selector:'#app #character-library-screen .library-item small',properties:['color'],file:'src/ui/styles/24-character-library-components.css'},
+
   {selector:'#app .filter-count',properties:['background','color'],file:'src/ui/styles/13-setup-layout-and-motion.css'},
   {selector:'#app .filter-trigger[aria-expanded="true"]',properties:['background','border-color'],file:'src/ui/styles/13-setup-layout-and-motion.css'},
   {selector:'#app .deck-tile-copy small',properties:['color'],file:'src/ui/styles/23-deck-manager-components.css'},
@@ -1403,6 +1410,42 @@ const characterLibraryLeaks=records.filter(item=>item.file==='src/ui/styles/24-c
 if(characterLibraryLeaks.length)throw new Error('CSS24 must contain only Character Library page component rules: '+JSON.stringify(characterLibraryLeaks.slice(0,10)));
 const legacyCharacterLibraryRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#character-library-screen'));
 if(legacyCharacterLibraryRules.length)throw new Error('Character Library page presentation must not remain in CSS14: '+JSON.stringify(legacyCharacterLibraryRules.slice(0,10)));
+
+const legacyCharacterSurfaceSelectors = new Set([
+  '#app .deck-tile-art','#app .character-portrait','#app .library-item .character-portrait',
+  '#app .library-item:hover','#app .character:hover','#app .character.selected',
+  '#app .library-item','#app .character','#app .library-item small','#app .character-deck'
+]);
+const legacyCharacterSurfaceLeaks = records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  item.selector.split(',').some(selector=>legacyCharacterSurfaceSelectors.has(selector.trim()))
+);
+if(legacyCharacterSurfaceLeaks.length) throw new Error('Shared character/art surfaces must be owned by CSS20/CSS23/CSS24, not CSS14: '+JSON.stringify(legacyCharacterSurfaceLeaks.slice(0,10)));
+
+const expectedCharacterSurfaceValues = [
+  {selector:'#app #decks-screen .character-template-tile .deck-tile-art',property:'background',value:'var(--surface-art)',file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #decks-screen .character-template-tile .deck-tile-art',property:'border-color',value:'var(--surface-border-strong)',file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #decks-screen .character-template-tile .deck-tile-art',property:'color',value:'var(--text-main)',file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #decks-screen .character-template-tile .deck-tile-art',property:'box-shadow',value:'none',file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #decks-screen .user-deck-tile .deck-tile-art',property:'background',value:'var(--surface-art)',file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #decks-screen .user-deck-tile .deck-tile-art',property:'border-color',value:'var(--surface-border-strong)',file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #decks-screen .user-deck-tile .deck-tile-art',property:'box-shadow',value:'none',file:'src/ui/styles/23-deck-manager-components.css'},
+  {selector:'#app #setup-screen .character:not(.selected)',property:'background',value:'var(--surface-card)',file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #setup-screen .character:not(.selected)',property:'border-color',value:'var(--surface-border)',file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #setup-screen .character:not(.selected):hover',property:'background',value:'var(--surface-hover)',file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #setup-screen .character .character-portrait',property:'background',value:'var(--surface-art)',file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #setup-screen .character .character-portrait',property:'border-color',value:'var(--surface-border-strong)',file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #setup-screen .character .character-deck',property:'color',value:'var(--text-muted)',file:'src/ui/styles/20-compact-setup-character-rail.css'},
+  {selector:'#app #character-library-screen .library-item',property:'background',value:'var(--surface-card)',file:'src/ui/styles/24-character-library-components.css'},
+  {selector:'#app #character-library-screen .library-item:not(.selected):hover',property:'background',value:'var(--surface-hover)',file:'src/ui/styles/24-character-library-components.css'},
+  {selector:'#app #character-library-screen .library-item small',property:'color',value:'var(--text-muted)',file:'src/ui/styles/24-character-library-components.css'}
+];
+for(const expected of expectedCharacterSurfaceValues){
+  const found=records.filter(item=>item.file===expected.file&&item.selector===expected.selector&&item.property===expected.property&&item.conditions==='');
+  if(found.length!==1||found[0].value!==expected.value||found[0].important!==true){
+    throw new Error('Character surface ownership/value mismatch: '+JSON.stringify(expected)+' found='+JSON.stringify(found));
+  }
+}
 
 const expectedCharacterGeometry = {
   '#app #decks-screen .deck-tile.character-template-tile': {

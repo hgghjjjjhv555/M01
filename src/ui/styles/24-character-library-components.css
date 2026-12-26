@@ -7,6 +7,11 @@
   border-color:var(--surface-border-strong) !important;
   box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
 }
+#app #character-library-screen .library-item:not(.selected):hover {
+  background:var(--surface-hover) !important;
+  border-color:var(--surface-border-strong) !important;
+  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
+}
 
 /* The 41-character library uses responsive portrait cards. */
 #app #character-library-screen .library-list {
