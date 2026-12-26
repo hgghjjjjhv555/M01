@@ -164,3 +164,11 @@ textarea{font-family:var(--ui-font)}
 @layer app-overrides {
 .catalog-advanced-filters .advanced-select { max-width:none; padding-inline:10px 26px; direction:rtl; }
 }
+
+
+@layer app-overrides {
+  /* Shared in-app search and text-entry surfaces; page owners may add local sizing. */
+  #app .search-wrap, #app input:not([type=range]):not([type=file]), #app textarea {
+    color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
+  }
+}

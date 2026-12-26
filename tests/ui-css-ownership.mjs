@@ -2173,6 +2173,29 @@ assertSoleOwner('#app #character-library-screen .library-list','min-height','src
 assertSoleOwner('#app #character-library-screen .library-list','display','src/ui/styles/24-character-library-components.css','app-overrides','grid',true);
 assertSoleOwner('#app #character-library-screen .library-list','grid-template-columns','src/ui/styles/24-character-library-components.css','app-overrides','repeat(2,minmax(0,1fr))',true);
 assertSoleOwner('#app #character-library-screen .library-item.selected','background','src/ui/styles/24-character-library-components.css','app-overrides','var(--surface-3)',true);
+const legacySharedArtRules=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  ['#app .character-art-slot','#app .character-art-slot img','#app .character-art-monogram'].includes(item.selector)
+);
+if(legacySharedArtRules.length)throw new Error('Shared character art primitives must be owned by CSS01, not CSS14: '+JSON.stringify(legacySharedArtRules.slice(0,10)));
+for (const [selector,property,value] of [
+  ['#app .character-art-slot','position','relative'],
+  ['#app .character-art-slot','display','grid'],
+  ['#app .character-art-slot','background','var(--surface-art)'],
+  ['#app .character-art-slot','border','1px solid var(--surface-border-strong)'],
+  ['#app .character-art-slot img','object-fit','cover'],
+  ['#app .character-art-monogram','font-size','clamp(24px,5vw,42px)'],
+  ['#app .character-art-monogram','background','radial-gradient(circle at 50% 25%,var(--surface-3),var(--surface-art) 72%)']
+]) assertSoleOwner(selector,property,'src/ui/styles/01-foundation-and-components.css','app-overrides',value);
+const legacySharedFormRules=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  ['#app .search-wrap','#app input:not([type=range]):not([type=file])','#app textarea'].includes(item.selector)
+);
+if(legacySharedFormRules.length)throw new Error('Shared form theme must be owned by CSS11, not CSS14: '+JSON.stringify(legacySharedFormRules.slice(0,10)));
+for (const selector of ['#app .search-wrap','#app input:not([type=range]):not([type=file])','#app textarea']) {
+  for (const [property,value] of [['color','var(--text-main)'],['background','var(--surface-2)'],['border-color','var(--surface-border)']])
+    assertSoleOwner(selector,property,'src/ui/styles/11-buttons-and-controls.css','app-overrides',value,true);
+}
 const legacyPrimaryButtonRules=records.filter(item=>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   (item.selector==='#app .btn.primary' || item.selector==='#app .btn.primary:hover')
