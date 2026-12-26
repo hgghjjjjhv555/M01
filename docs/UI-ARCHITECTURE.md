@@ -1,6 +1,20 @@
 # UI source layout and build contract
 
-## Latest verified follow-up — card action sheet ownership (26 December 2026, Run 51859016276)
+## Latest verified follow-up — Deck Manager stylesheet extraction (26 December 2026, Run #236)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Application/source extraction commit: `136f284e3a823a74b6e6706d45e3cc7ade543e3d`. The final ownership-test-only follow-up is `bbf65955fe11d408964f08fee78decbfe2f48251`.
+- Validation: [GitHub Actions Run #236](https://github.com/hgghjjjjhv555/M01/actions/runs/51869603156) passed the complete workflow on commit `bbf65955fe11d408964f08fee78decbfe2f48251`: standalone build equality (35 inline assets), parsing all 24 stylesheets, CSS ownership/repeat audit, Chromium portrait/landscape smoke coverage, and screenshot/report artifact upload. Artifact: [mtg-endless-ui-validation](https://github.com/hgghjjjjhv555/M01/actions/runs/51869603156/artifacts/17881665046).
+- Extraction: 83 CSS rules (102 selector branches) were moved from CSS14 into the new `src/ui/styles/23-deck-manager-components.css`. CSS23 owns the Deck Manager and Deck Detail presentation. Mixed rules were split by selector: character-library page rules, setup controls and other unrelated selectors remain in their previous owners rather than being moved as a group.
+- CSS14 decreased from 53,500 to 40,579 characters, from 329 to 255 rules, from 1,449 to 1,062 selector-expanded declarations, and from 761 to 527 important declarations. CSS23 measures 17,826 characters, 83 rules, 387 declarations and 234 important declarations.
+- The ownership report for Run #236 reports 24 stylesheets, 232,122 total CSS characters, 1,634 rules, 7,176 selector-expanded declarations, 3,354 important declarations, zero unlayered rules, zero conflict groups and zero exact-repeat groups.
+- A source-level declaration-set comparison between the pre-extraction CSS14 and the combined post-extraction CSS14+CSS23 found 1,449 expanded declarations on each side, with no missing or added selector/property/value/importance/layer/media-context records. The ownership tests now require the two manager and detail screens to be owned by CSS23; the 41-character library geometry remains checked in CSS14.
+- Manifest and template register CSS23 immediately after CSS14, before CSS15, preserving the established precedence of later component files. The generated standalone HTML contains one CSS23 block, and the successful build check confirms it is byte-for-byte synchronized with the modular sources.
+- Boundaries preserved: no JavaScript, import/export handlers, persisted data logic, duel-board selectors, CSS17 duel geometry, or CSS22 YDK-import dialog rules were changed. CSS17 retains canonical new/delete button theme surfaces; CSS23 owns the extracted manager layout and detail presentation. Existing YDK and JSON import/export smoke flows remain in the Chromium suite and passed Run #236.
+- The first validation attempts exposed stale CSS14-only ownership expectations for declarations intentionally moved to CSS23. These were corrected in the tests; no application style was changed to make a failing assertion pass. The passing Run #236 is the complete validation after those contract corrections.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No merge or pull request was created.
+
+## Previous verified follow-up — card action sheet ownership (26 December 2026, Run 51859016276)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Verified source commit: `5a639e36ee3be1216d1db5aad6952efe432a6f7b`.
@@ -74,11 +88,11 @@ Validation trail:
 
 ### What the branch contains
 
-The project still has one modular source system and one generated standalone delivery file. The manifest registers 23 ordered CSS assets and 11 ordered JavaScript assets (34 inline assets in the standalone output). The template, manifest, source files and builder are the source of truth; do not edit the standalone HTML by hand.
+The project still has one modular source system and one generated standalone delivery file. The manifest registers 24 ordered CSS assets and 11 ordered JavaScript assets (35 inline assets in the standalone output). The template, manifest, source files and builder are the source of truth; do not edit the standalone HTML by hand.
 
 - Template: src/ui/index.template.html.
 - Asset order: src/ui/manifest.json. Do not alphabetize it; CSS cascade order and JavaScript initialization order are behaviorally significant.
-- CSS sources: src/ui/styles/00 through 22.
+- CSS sources: src/ui/styles/00 through 23. The manifest order is authoritative; CSS23 is inserted immediately after CSS14, while CSS22 remains at its established final position.
 - JavaScript sources: src/ui/scripts/00 through 10.
 - Builder/checker: tools/build-ui.mjs. Use node tools/build-ui.mjs to rebuild and node tools/build-ui.mjs --check to verify byte-for-byte output.
 - Standalone deliverable: MTG-ENDLESS-v13-UX-v14-Final.html.
@@ -86,7 +100,7 @@ The project still has one modular source system and one generated standalone del
 
 ### Functional reliability and persisted group data
 
-The latest functional hardening and compact-landscape CSS correction are implemented directly on this branch; the generated HTML is synchronized with the modular sources and is verified by Run #177.
+The functional hardening and compact-landscape CSS correction remain in place. The latest Deck Manager CSS extraction is also implemented directly on this branch; no JavaScript or import/export behavior was changed, and the generated HTML is synchronized with the modular sources by Run #236.
 
 - saveState now reports a local-storage write failure instead of failing silently. Critical group operations do not report success after a rejected write.
 - Group creation and rename roll back their in-memory changes when persistence fails. Bulk group deletion also restores the previous groups, custom-character links, active group and selection state when storage rejects the write.
@@ -99,13 +113,13 @@ The latest functional hardening and compact-landscape CSS correction are impleme
 
 ### CSS ownership map and verified metrics — refreshed 26 December 2026
 
-CSS source and ownership metrics are verified by Run 51859016276. Its artifact reports:
+CSS source and ownership metrics are verified by Run #236 (51869603156). Its artifact reports:
 
 | Measure | Current value |
 |---|---:|
-| Stylesheets | 23 |
-| Total CSS characters | 227,217 |
-| CSS rules | 1,625 |
+| Stylesheets | 24 |
+| Total CSS characters | 232,122 |
+| CSS rules | 1,634 |
 | Selector-expanded declarations | 7,176 |
 | Important declarations | 3,354 |
 | Unlayered rules | 0 |
@@ -114,7 +128,7 @@ CSS source and ownership metrics are verified by Run 51859016276. Its artifact r
 | Exact repeated groups | 0 |
 
 - CSS00 declares cascade layers. CSS01–CSS13 provide foundation, responsive layout, controls, navigation, setup, touch and presentation rules.
-- CSS14 (14-legacy-consolidated-overrides.css) remains the largest legacy override file; it is not retired. The latest run reports 53,500 characters, 329 rules, 1,449 declarations and 761 important declarations. Four contextual differences remain documented and explicitly whitelisted by the ownership test:
+- CSS14 (14-legacy-consolidated-overrides.css) remains a legacy override file; it is not retired. After the Deck Manager extraction it reports 40,579 characters, 255 rules, 1,062 declarations and 527 important declarations. Four contextual differences remain documented and explicitly whitelisted by the ownership test:
   1. .catalog-card>b display: block versus -webkit-box, retaining the WebKit line-clamp fallback.
   2. .catalog-filter-drawer max-height: base 27cqh versus CSS14 45cqh !important.
   3. .catalog-advanced-filters grid-template-columns: fixed five-column base versus CSS14 responsive auto-fit columns.
@@ -122,9 +136,9 @@ CSS source and ownership metrics are verified by Run 51859016276. Its artifact r
   Preserve these differences unless the actual design intent changes; do not remove them merely to force a zero-conflict report.
 - CSS15 reports 1,929 characters after the setup dice alignment rule moved to CSS20. CSS16 reports 3,255 characters. CSS17 reports 39,805 characters after the setup dice controls and short-landscape opponent-rail sizing moved to CSS20; it remains the owner for shared switch/music, theme, setup LP/Start controls and the short-landscape duel-board correction.
 - CSS18 owns the game-settings/exit-dialog surfaces, rows, actions, selects and volume presentation; Run #124 reports 12,001 characters, 58 rules and 277 selector-expanded declarations. CSS17 retains switch/music-control geometry.
-- CSS19 (11,954 characters, 48 rules, 248 declarations) owns both card-detail and card-action-sheet portals, panels, theme surfaces, content layout and responsive variants. CSS17 retains the action-sheet close-target hit area. CSS20 (15,511 characters) is the sole audited owner of the setup opponent rail, dice action, character cards/portraits, responsive compact rail, player identity stack and setup avatar image styling; it also owns setup toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers; Run #124 reports 9,833 characters, 57 rules and 220 selector-expanded declarations.
+- CSS19 (11,954 characters, 48 rules, 248 declarations) owns both card-detail and card-action-sheet portals, panels, theme surfaces, content layout and responsive variants. CSS17 retains the action-sheet close-target hit area. CSS20 (15,511 characters) is the sole audited owner of the setup opponent rail, dice action, character cards/portraits, responsive compact rail, player identity stack and setup avatar image styling; it also owns setup toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers. CSS23 (17,826 characters, 83 rules, 387 declarations) is the audited owner of Deck Manager and Deck Detail presentation extracted from CSS14. CSS17 retains the canonical new/delete button theme surfaces, and CSS22 retains YDK import-dialog styling.
 - The CSS ownership audit now requires zero exact-repeat groups and explicitly whitelists the four contextual differences above. Run #171 reduced the conflict count from 41 to 4. Run #177's scoped CSS17 correction changes only the short-landscape board-stage top padding; CSS05 and the standard portrait/landscape duel layouts remain unchanged in pixel comparison.
-- CSS03 owns root theme tokens and icon-button theme geometry; CSS06 owns global icon dimensions; CSS08 owns button focus and touch hit-area defaults; CSS13 owns button spacing, active-filter neutrality and filter-trigger layout; CSS22 owns the character-library scroll handoff and deck-import polish, not the setup player avatar or action sheet. CSS19 is the sole owner of action-sheet surfaces; tests reject any action-sheet surface rule in CSS14/CSS22 and any unreachable `#app #action-overlay` selector. The setup character/player component owner assertions require CSS20 and reject setup rail/avatar rules left behind in CSS14, CSS15, CSS17 or CSS22.
+- CSS03 owns root theme tokens and icon-button theme geometry; CSS06 owns global icon dimensions; CSS08 owns button focus and touch hit-area defaults; CSS13 owns button spacing, active-filter neutrality and filter-trigger layout; CSS22 owns the character-library scroll handoff and deck-import polish, not the setup player avatar or action sheet. CSS19 is the sole owner of action-sheet surfaces; CSS23 is the sole audited owner of Deck Manager/Deck Detail extraction. Tests reject action-sheet surface rules in CSS14/CSS22, unreachable `#app #action-overlay` selectors, and Deck Manager selectors left in CSS14. The character-library page and its artwork remain outside CSS23; CSS20 continues to own the setup player/character rail.
 - Historical Run #104/Run #112/Run #115/Run #124 measurements and registers remain below as dated snapshots. Do not quote their older conflict totals as current.
 
 ### Validation history after Run #115 — functional and navigation hardening
@@ -350,7 +364,7 @@ This classification is a source/layer/context review, not a claim that every ent
 
 ### Completed, remaining and not-yet-proven
 
-Completed with current-source and passing-run evidence: 23 CSS/11 JS modular source layout; ordered standalone builder; CSS ownership migrations through CSS21; read-only serialized CI; immutable action pins; zero exact-repeat CSS groups; four intentional contextual differences retained; global theme/icon/button/filter-trigger/character-library ownership consolidated outside the duel board; CSS18 settings-dialog ownership; CSS21 custom-select ownership; CSS15/CSS16 avatar/theme ownership; CSS14 screen animation as the sole active-screen owner with reduced-motion coverage; neutral button press-filter behavior and transform feedback; safe group create/rename/delete behavior; YDK and JSON import/export round trips; invalid JSON import preservation; browser reload persistence; route-history normalization after reload; rollback of selected deck/catalogue/library changes when local persistence fails; 89 internal self-tests; Run #171 full build/parse/ownership/Chromium pass; four remaining contextual CSS differences; duel portrait/landscape and card-detail portrait/landscape screenshots pixel-identical between Runs #170 and #171.
+Completed with current-source and passing-run evidence: 24 CSS/11 JS modular source layout; ordered standalone builder; CSS ownership migrations through CSS23 (including Deck Manager and Deck Detail extraction); read-only serialized CI; immutable action pins; zero exact-repeat CSS groups; four intentional contextual differences retained; global theme/icon/button/filter-trigger/character-library ownership consolidated outside the duel board; CSS18 settings-dialog ownership; CSS21 custom-select ownership; CSS15/CSS16 avatar/theme ownership; CSS14 screen animation as the sole active-screen owner with reduced-motion coverage; neutral button press-filter behavior and transform feedback; safe group create/rename/delete behavior; YDK and JSON import/export round trips; invalid JSON import preservation; browser reload persistence; route-history normalization after reload; rollback of selected deck/catalogue/library changes when local persistence fails; 89 internal self-tests; Run #171 full build/parse/ownership/Chromium pass; four remaining contextual CSS differences; duel portrait/landscape and card-detail portrait/landscape screenshots pixel-identical between Runs #170 and #171.
 
 Still remaining: physical Android QA; process-kill/restart and interrupted-write verification on the actual target device; broader import compatibility/fuzz testing; decide on package manifest/lockfile; verify locally packaged character/card artwork; resolve product/game identity and the active card-data provider; preserve the four documented CSS contextual differences unless a concrete regression justifies changing them.
 
