@@ -20,10 +20,10 @@ const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
 const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set() };
 const characterGeometryRules = new Map();
+const characterLibraryListContexts = [];
 const characterGeometrySelectors = new Set([
   '#app #decks-screen .deck-tile.character-template-tile',
   '#app #decks-screen .character-template-tile .deck-tile-art',
-  '#app #character-library-screen .library-list',
   '#app #character-library-screen .library-item',
   '#app #character-library-screen .library-character-art'
 ]);
@@ -99,6 +99,10 @@ for (const asset of assets) {
       if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
           ['#app .library-item','#app .character'].includes(normalizedSelector)) {
         sharedLibrarySurfaceRuleCounts.set(normalizedSelector,(sharedLibrarySurfaceRuleCounts.get(normalizedSelector)||0)+1);
+      }
+      if (asset.path === 'src/ui/styles/24-character-library-components.css' &&
+          normalizedSelector === '#app #character-library-screen .library-list') {
+        characterLibraryListContexts.push(conditions.join(' / '));
       }
       if (['src/ui/styles/14-legacy-consolidated-overrides.css','src/ui/styles/23-deck-manager-components.css','src/ui/styles/24-character-library-components.css'].includes(asset.path) &&
           characterGeometrySelectors.has(normalizedSelector)) {
@@ -868,7 +872,7 @@ const css14ExactSingleContracts = [
   {selector:'#settings-screen .settings-grid',properties:['gap']},
   {selector:'#settings-screen .setting-row > div:first-child',properties:['flex']},
   {selector:'#action-overlay.overlay',properties:['background','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/19-card-detail-overlay.css'},
-  {selector:'#app #character-library-screen .library-list',properties:['grid-template-columns'],file:'src/ui/styles/24-character-library-components.css'},
+  {selector:'#app #character-library-screen .library-list',properties:['display','grid-template-columns'],file:'src/ui/styles/24-character-library-components.css'},
   {selector:'#app #decks-screen .preset-section .deck-tile-grid',properties:['grid-template-columns'],file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#setup-screen .opponent-row',properties:['grid-template-columns','gap'],file:'src/ui/styles/20-compact-setup-character-rail.css'},
   {selector:'body:has(#detail-overlay.open) #duel-screen .own-hud',properties:['visibility','opacity','pointer-events']},
@@ -1287,10 +1291,6 @@ const expectedCharacterGeometry = {
     'aspect-ratio':'1 / 1',
     'max-height':'100%'
   },
-  '#app #character-library-screen .library-list': {
-    'display':'grid',
-    'grid-template-columns':'repeat(2,minmax(0,1fr))'
-  },
   '#app #character-library-screen .library-item': {
     'aspect-ratio':'.65/1',
     'grid-template-rows':'65% auto auto'
@@ -1317,6 +1317,17 @@ for (const [selector, expected] of Object.entries(expectedCharacterGeometry)) {
       throw new Error('character tile geometry mismatch for '+selector+' '+property+': '+(declarations[property]?.value||'(missing)')+'; expected '+value);
     }
   }
+}
+
+const expectedCharacterLibraryListContexts = [
+  '',
+  '@media (min-width:720px)',
+  '@media (orientation:landscape) and (max-height:520px)',
+  '@media (min-width:700px) and (min-height:521px), (min-width:700px) and (orientation:portrait)'
+].sort();
+const actualCharacterLibraryListContexts = [...characterLibraryListContexts].sort();
+if (JSON.stringify(actualCharacterLibraryListContexts) !== JSON.stringify(expectedCharacterLibraryListContexts)) {
+  throw new Error('Character Library grid rules must retain one base rule and its three responsive contexts in CSS24: '+JSON.stringify(actualCharacterLibraryListContexts));
 }
 
 for (const selector of ['#app .catalog-category-tabs button']) {
@@ -1819,6 +1830,8 @@ assertSoleOwner('#app','min-height','src/ui/styles/10-orientation-and-app-frame.
 assertSoleOwner('.screen-scroll','width','src/ui/styles/13-setup-layout-and-motion.css','app-overrides','min(100%, 1560px)');
 assertSoleOwner('#app #character-library-screen .library-list','overflow','src/ui/styles/22-deck-import-duel-polish.css','app-overrides','visible',true);
 assertSoleOwner('#app #character-library-screen .library-list','min-height','src/ui/styles/22-deck-import-duel-polish.css','app-overrides','0',true);
+assertSoleOwner('#app #character-library-screen .library-list','display','src/ui/styles/24-character-library-components.css','app-overrides','grid',true);
+assertSoleOwner('#app #character-library-screen .library-list','grid-template-columns','src/ui/styles/24-character-library-components.css','app-overrides','repeat(2,minmax(0,1fr))',true);
 assertSoleOwner('#app #character-library-screen .library-item.selected','background','src/ui/styles/24-character-library-components.css','app-overrides','var(--surface-3)',true);
 assertSoleOwner('#app .btn:not(.primary):not(.danger):not(.danger-soft):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
 assertSoleOwner('#app .filter-tab:not(.active):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
