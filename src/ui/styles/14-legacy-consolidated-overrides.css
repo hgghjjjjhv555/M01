@@ -65,10 +65,7 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .opponent-panel,
 #app .deck-summary,
 #app .deck-overview-card,
-#app .active-deck-panel,
-#app .modal-card,
-#app .sheet,
-#app .detail-panel {
+#app .active-deck-panel {
   color:var(--text-main) !important; background:var(--surface-1) !important;
   border-color:var(--surface-border) !important;
   box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
@@ -307,8 +304,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 #app[data-theme="amoled"] .catalog-filter-drawer,
 #app[data-theme="amoled"] .opponent-panel,
 #app[data-theme="amoled"] .selected-opponent-card,
-#app[data-theme="amoled"] .you-panel,
-#app[data-theme="amoled"] .modal-card { background:#050505 !important; border-color:#292929 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+#app[data-theme="amoled"] .you-panel { background:#050505 !important; border-color:#292929 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
  
 @media (pointer:coarse) { }
 }
