@@ -1503,7 +1503,7 @@ if(settingsRowSmallColorOwner.length!==1 ||
   throw new Error('Settings row secondary text color must be owned once by CSS25: '+JSON.stringify(settingsRowSmallColorOwner));
 }
 
-const legacySettingsGroupLeaks = records.filter(item=>(item =>
+const legacySettingsGroupLeaks = records.filter(item=>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   legacySettingsGroupSelectors.has(item.selector)
 );
