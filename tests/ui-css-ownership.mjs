@@ -2235,6 +2235,13 @@ for(const selector of ['#app .screen-head > button[data-back].icon-btn .icon','#
 assertSoleOwner('#app .screen-head > button[data-back]:focus-visible','outline','src/ui/styles/12-navigation.css','base','2px solid #f1f3f4',true);
 assertSoleOwner('#app .screen-head > button[data-back]:focus-visible','outline-offset','src/ui/styles/12-navigation.css','base','3px',true);
 assertSoleOwner('#app .screen-head > button[data-back].icon-btn','transition','src/ui/styles/12-navigation.css','base','none',true,'@media (prefers-reduced-motion:reduce)');
+const legacyPlayerInfoSecondaryText=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  item.selector==='#app .player-info small'
+);
+if(legacyPlayerInfoSecondaryText.length)throw new Error('Player HUD secondary text must use the explicit CSS17 HUD component owners, not generic CSS14: '+JSON.stringify(legacyPlayerInfoSecondaryText.slice(0,8)));
+assertSoleOwner('#app #duel-screen .duel-top .player-hud.opponent .player-info small','color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--text-muted)',true);
+assertSoleOwner('#app #duel-screen .own-hud .player-info small','color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--text-muted)',true);
 const legacyPrimaryButtonRules=records.filter(item=>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   (item.selector==='#app .btn.primary' || item.selector==='#app .btn.primary:hover')
