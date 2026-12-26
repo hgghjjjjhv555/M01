@@ -1367,7 +1367,7 @@ const modalBackdropOwnersActual = [...componentOwners.modalBackdrop].sort();
 if(JSON.stringify(modalBackdropOwnersActual)!==JSON.stringify(modalBackdropOwnersExpected)) {
   throw new Error('Modal backdrop component ownership changed: '+JSON.stringify(modalBackdropOwnersActual));
 }
-const modalBackdropLeaks = records.filter(item=>item.file==='src/ui/styles/27-modal-backdrop-components.css' && !item.selector.includes('#modal-backdrop'));
+const modalBackdropLeaks = records.filter(item=>item.file==='src/ui/styles/27-modal-backdrop-components.css' && !item.selector.includes('#modal-backdrop') && !((item.selector==='from'||item.selector==='to') && item.conditions==='@keyframes mtgDialogIn'));
 if(modalBackdropLeaks.length)throw new Error('CSS27 must contain only shared modal-backdrop rules: '+JSON.stringify(modalBackdropLeaks.slice(0,10)));
 const legacyModalBackdropRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#modal-backdrop'));
 if(legacyModalBackdropRules.length)throw new Error('Modal backdrop page presentation must not remain in CSS14: '+JSON.stringify(legacyModalBackdropRules.slice(0,10)));
