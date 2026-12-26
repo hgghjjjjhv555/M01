@@ -1457,7 +1457,7 @@ for(const expected of expectedCatalogSurfaceValues){
   }
 }
 
-const settingsScreenLeaks = records.filter(item=>(item=>item.file==='src/ui/styles/25-settings-screen-components.css' && !item.selector.includes('#settings-screen'));
+const settingsScreenLeaks = records.filter(item=>item.file==='src/ui/styles/25-settings-screen-components.css' && !item.selector.includes('#settings-screen'));
 if(settingsScreenLeaks.length)throw new Error('CSS25 must contain only Settings Screen page rules: '+JSON.stringify(settingsScreenLeaks.slice(0,10)));
 const legacySettingsScreenRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#settings-screen'));
 if(legacySettingsScreenRules.length)throw new Error('Settings Screen page presentation must not remain in CSS14: '+JSON.stringify(legacySettingsScreenRules.slice(0,10)));
