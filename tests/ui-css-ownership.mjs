@@ -1973,6 +1973,10 @@ assertSoleOwner('.btn.primary','background','src/ui/styles/11-buttons-and-contro
 assertSoleOwner('.btn.primary','background-image','src/ui/styles/11-buttons-and-controls.css','base','none');
 assertSoleOwner('.btn.primary','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
 assertSoleOwner('.btn.primary','border-color','src/ui/styles/11-buttons-and-controls.css','base','#fff');
+assertSoleOwner('.catalog-card.is-selected:after','background','src/ui/styles/11-buttons-and-controls.css','base','#f2f3f4');
+assertSoleOwner('.catalog-card.is-selected:after','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
+assertSoleOwner('.catalog-card.is-selected','outline','src/ui/styles/11-buttons-and-controls.css','base','2px solid #f2f3f4');
+assertSoleOwner('.catalog-card.is-selected','outline-offset','src/ui/styles/11-buttons-and-controls.css','base','2px');
 assertSoleOwner('#app .btn.pill:not(.primary)','background','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-2)',true);
 assertSoleOwner('#app .btn.pill:not(.primary)','background-image','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','none',true);
 assertSoleOwner('#app .btn:not(.primary):not(.danger):not(.danger-soft):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
