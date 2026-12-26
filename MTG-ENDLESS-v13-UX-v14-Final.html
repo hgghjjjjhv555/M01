@@ -1703,7 +1703,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   
   
   #about-screen .screen-scroll { min-height:100%; height:max-content; }
-  #editor-screen .catalog-page-shell { ; }
+  
 
   /* Clear, high-contrast play/pause mark. */
 
@@ -1742,36 +1742,20 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 
 @layer app-overrides {
 /* The catalogue has exactly one vertical scroll owner; the card grid is only a layout surface. */
-#editor-screen.screen { overflow:hidden !important; overscroll-behavior:contain; }
-#editor-screen .catalog-page-shell {
-  width:100%; height:100%; min-height:0; max-height:100%; flex:1 1 auto;
-  margin:0 auto; overflow:hidden; display:flex; flex-direction:column; gap:7px;
-}
-#editor-screen .catalog-page-head,
-#editor-screen .catalog-search-row,
-#editor-screen #type-filters,
-#editor-screen #catalog-filter-drawer,
-#editor-screen .catalog-meta,
-#editor-screen .catalog-selection-bar { flex:0 0 auto; min-width:0; }
-#editor-screen #catalog-filter-drawer { max-height:min(34dvh,220px) !important; overflow-y:auto; overscroll-behavior:contain; }
-#editor-screen .catalog-results-scroll {
-  flex:1 1 0%; height:0; min-height:72px; max-height:none; width:100%;
-  overflow-x:hidden !important; overflow-y:auto !important; display:block;
-  touch-action:pan-y; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
-  scrollbar-gutter:stable; contain:layout paint;
-}
-#editor-screen #catalog-grid { display:grid; overflow:visible !important; min-height:0; align-content:start; }
-#editor-screen .catalog-end-note { pointer-events:none; }
-#editor-screen .catalog-card { touch-action:manipulation; }
+
+
+
+
+
+
+
+
 
 /* Compact landscape catalogue: keep the advanced filters scrollable without pushing results and the save bar off-screen. */
 @media (orientation:landscape) and (max-height:520px) {
-  #app[data-layout-orientation="landscape"] #editor-screen .catalog-page-shell { gap:1px !important; }
-  #app[data-layout-orientation="landscape"] #editor-screen #catalog-filter-drawer {
-    max-height:28.5dvh !important;
-    overflow-y:auto !important;
-  }
-  #app[data-layout-orientation="landscape"] #editor-screen .catalog-results-scroll { min-height:50px !important; }
+  
+  
+  
 }
 @media (orientation:landscape) and (max-height:520px) {
 }
@@ -2230,6 +2214,48 @@ html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:
     #settings-screen .setting-row b { font-size:15px; }
     #settings-screen .setting-row small { font-size:11px; }
     #settings-screen .music-volume-row { grid-template-columns:auto minmax(70px,1fr) 42px; gap:8px; font-size:13px; }
+  }
+}
+</style>
+
+<style data-file="26-card-catalog-page-components.css">/* Card Catalog / Editor page layout. The outer screen frame remains in CSS02;
+   shared catalog filters, theme surfaces and generic controls remain in their existing owners. */
+@layer app-overrides {
+  #editor-screen .catalog-page-shell { ; }
+}
+
+@layer app-overrides {
+  #editor-screen.screen { overflow:hidden !important; overscroll-behavior:contain; }
+  #editor-screen .catalog-page-shell {
+    width:100%; height:100%; min-height:0; max-height:100%; flex:1 1 auto;
+    margin:0 auto; overflow:hidden; display:flex; flex-direction:column; gap:7px;
+  }
+  #editor-screen .catalog-page-head,
+  #editor-screen .catalog-search-row,
+  #editor-screen #type-filters,
+  #editor-screen #catalog-filter-drawer,
+  #editor-screen .catalog-meta,
+  #editor-screen .catalog-selection-bar { flex:0 0 auto; min-width:0; }
+  #editor-screen #catalog-filter-drawer { max-height:min(34dvh,220px) !important; overflow-y:auto; overscroll-behavior:contain; }
+  #editor-screen .catalog-results-scroll {
+    flex:1 1 0%; height:0; min-height:72px; max-height:none; width:100%;
+    overflow-x:hidden !important; overflow-y:auto !important; display:block;
+    touch-action:pan-y; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
+    scrollbar-gutter:stable; contain:layout paint;
+  }
+  #editor-screen #catalog-grid { display:grid; overflow:visible !important; min-height:0; align-content:start; }
+  #editor-screen .catalog-end-note { pointer-events:none; }
+  #editor-screen .catalog-card { touch-action:manipulation; }
+}
+
+@layer app-overrides {
+  @media (orientation:landscape) and (max-height:520px) {
+    #app[data-layout-orientation="landscape"] #editor-screen .catalog-page-shell { gap:1px !important; }
+    #app[data-layout-orientation="landscape"] #editor-screen #catalog-filter-drawer {
+        max-height:28.5dvh !important;
+        overflow-y:auto !important;
+      }
+    #app[data-layout-orientation="landscape"] #editor-screen .catalog-results-scroll { min-height:50px !important; }
   }
 }
 </style>

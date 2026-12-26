@@ -18,7 +18,7 @@ const supplementalCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
-const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set(), settingsScreen:new Set() };
+const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set(), settingsScreen:new Set(), catalogPage:new Set() };
 const characterGeometryRules = new Map();
 const characterLibraryListContexts = [];
 const characterGeometrySelectors = new Set([
@@ -116,6 +116,7 @@ for (const asset of assets) {
       }
       if (/\.custom-select-(?:shell|trigger|menu|option|value|chevron|check)\b|\.native-select-source\b/.test(selector)) componentOwners.customSelect.add(asset.path);
       if (selector.includes('#settings-screen')) componentOwners.settingsScreen.add(asset.path);
+      if (selector.includes('#editor-screen')) componentOwners.catalogPage.add(asset.path);
       if (/\.game-menu-card\b/.test(selector)) componentOwners.gameMenuCard.add(asset.path);
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
@@ -1195,7 +1196,7 @@ const css14SupersededContracts = [
   }
 ];
 for (const contract of css14SupersededContracts) {
-  const ownerFile=contract.file||(contract.selector.includes('#settings-screen')?'src/ui/styles/25-settings-screen-components.css':'src/ui/styles/14-legacy-consolidated-overrides.css');
+  const ownerFile=contract.file||(contract.selector.includes('#settings-screen')?'src/ui/styles/25-settings-screen-components.css':contract.selector.includes('#editor-screen')?'src/ui/styles/26-card-catalog-page-components.css':'src/ui/styles/14-legacy-consolidated-overrides.css');
   const count=records.filter(item=>item.file===ownerFile &&
     item.selector===contract.selector && item.property===contract.property &&
     item.conditions===contract.conditions && item.layer===contract.layer &&
@@ -1282,6 +1283,20 @@ const settingsScreenOwnersActual = [...componentOwners.settingsScreen].sort();
 if (JSON.stringify(settingsScreenOwnersActual) !== JSON.stringify(settingsScreenOwnersExpected)) {
   throw new Error('Settings Screen component ownership changed: '+JSON.stringify(settingsScreenOwnersActual));
 }
+const catalogPageOwnersExpected = [
+  'src/ui/styles/02-layout-and-responsive.css',
+  'src/ui/styles/26-card-catalog-page-components.css'
+].sort();
+const catalogPageOwnersActual = [...componentOwners.catalogPage].sort();
+if(JSON.stringify(catalogPageOwnersActual)!==JSON.stringify(catalogPageOwnersExpected)) {
+  throw new Error('Card Catalog page component ownership changed: '+JSON.stringify(catalogPageOwnersActual));
+}
+const catalogPageLeaks = records.filter(item=>item.file==='src/ui/styles/26-card-catalog-page-components.css' && !item.selector.includes('#editor-screen'));
+if(catalogPageLeaks.length)throw new Error('CSS26 must contain only Editor/Catalog page rules: '+JSON.stringify(catalogPageLeaks.slice(0,10)));
+const legacyCatalogPageRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#editor-screen'));
+if(legacyCatalogPageRules.length)throw new Error('Editor/Catalog page presentation must not remain in CSS14: '+JSON.stringify(legacyCatalogPageRules.slice(0,10)));
+const catalogPageStats=fileStats.find(item=>item.file==='src/ui/styles/26-card-catalog-page-components.css');
+if(!catalogPageStats || catalogPageStats.rules!==12)throw new Error('CSS26 must own the 12 extracted Editor/Catalog page rules; found '+(catalogPageStats?.rules||0));
 const settingsScreenLeaks = records.filter(item=>item.file==='src/ui/styles/25-settings-screen-components.css' && !item.selector.includes('#settings-screen'));
 if(settingsScreenLeaks.length)throw new Error('CSS25 must contain only Settings Screen page rules: '+JSON.stringify(settingsScreenLeaks.slice(0,10)));
 const legacySettingsScreenRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#settings-screen'));

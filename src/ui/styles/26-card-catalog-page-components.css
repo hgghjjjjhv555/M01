@@ -1,0 +1,40 @@
+/* Card Catalog / Editor page layout. The outer screen frame remains in CSS02;
+   shared catalog filters, theme surfaces and generic controls remain in their existing owners. */
+@layer app-overrides {
+  #editor-screen .catalog-page-shell { ; }
+}
+
+@layer app-overrides {
+  #editor-screen.screen { overflow:hidden !important; overscroll-behavior:contain; }
+  #editor-screen .catalog-page-shell {
+    width:100%; height:100%; min-height:0; max-height:100%; flex:1 1 auto;
+    margin:0 auto; overflow:hidden; display:flex; flex-direction:column; gap:7px;
+  }
+  #editor-screen .catalog-page-head,
+  #editor-screen .catalog-search-row,
+  #editor-screen #type-filters,
+  #editor-screen #catalog-filter-drawer,
+  #editor-screen .catalog-meta,
+  #editor-screen .catalog-selection-bar { flex:0 0 auto; min-width:0; }
+  #editor-screen #catalog-filter-drawer { max-height:min(34dvh,220px) !important; overflow-y:auto; overscroll-behavior:contain; }
+  #editor-screen .catalog-results-scroll {
+    flex:1 1 0%; height:0; min-height:72px; max-height:none; width:100%;
+    overflow-x:hidden !important; overflow-y:auto !important; display:block;
+    touch-action:pan-y; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
+    scrollbar-gutter:stable; contain:layout paint;
+  }
+  #editor-screen #catalog-grid { display:grid; overflow:visible !important; min-height:0; align-content:start; }
+  #editor-screen .catalog-end-note { pointer-events:none; }
+  #editor-screen .catalog-card { touch-action:manipulation; }
+}
+
+@layer app-overrides {
+  @media (orientation:landscape) and (max-height:520px) {
+    #app[data-layout-orientation="landscape"] #editor-screen .catalog-page-shell { gap:1px !important; }
+    #app[data-layout-orientation="landscape"] #editor-screen #catalog-filter-drawer {
+        max-height:28.5dvh !important;
+        overflow-y:auto !important;
+      }
+    #app[data-layout-orientation="landscape"] #editor-screen .catalog-results-scroll { min-height:50px !important; }
+  }
+}

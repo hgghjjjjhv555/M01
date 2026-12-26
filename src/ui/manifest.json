@@ -106,6 +106,12 @@
       "path": "src/ui/styles/25-settings-screen-components.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:26 -->",
+      "tag": "style",
+      "attributes": "data-file=\"26-card-catalog-page-components.css\"",
+      "path": "src/ui/styles/26-card-catalog-page-components.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:css:23 -->",
       "tag": "style",
       "attributes": "data-file=\"23-deck-manager-components.css\"",
