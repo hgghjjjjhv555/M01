@@ -1899,7 +1899,7 @@ for (const property of obsoleteBackButtonIconDeclarations) {
   const css14OwnerCount=records.filter(item=>item.file==='src/ui/styles/12-navigation.css' &&
     item.selector===selector && item.property===property && item.conditions==='' &&
     item.layer==='base' && item.important===true && item.value==='#f1f3f4').length;
-  if(css15Count!==0 || css14OwnerCount!==1)throw new Error('Back-button icon cascade owner mismatch for '+property+': CSS15='+css15Count+' CSS12 base owner='+css12OwnerCount);
+  if(css15Count!==0 || css14OwnerCount!==1)throw new Error('Back-button icon cascade owner mismatch for '+property+': CSS15='+css15Count+' CSS12 base owner='+css14OwnerCount);
 }
 
 
