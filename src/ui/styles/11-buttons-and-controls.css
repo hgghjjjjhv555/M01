@@ -130,13 +130,13 @@ textarea{font-family:var(--ui-font)}
 .filter-tab,
 .subfilter-tab{min-height:29px;padding:5px 14px;border-radius:999px}
 .filter-tab.active,
-.subfilter-tab.active{background:#e8f4f2;color:#0e1a20;border-color:#fff;box-shadow:0 4px 15px #bde6df22}
+.subfilter-tab.active{background:#f2f3f4;color:#111315;border-color:#fff;box-shadow:none}
 .advanced-select{height:30px;min-width:100px;padding:4px 11px;background:#111d26;border-color:#d5eeee2b;color:#dcebea;font-size:9px}
 .setting-row .setting-select{width:118px;height:34px;border-radius:999px;background:#09151c;color:#e2efec;border:1px solid #d1eae833;padding:4px 10px}
 .toggle{width:43px;height:25px;border-radius:999px;background:#35414a;opacity:1;border:1px solid #ffffff28}
 .toggle:after{width:17px;height:17px;border-radius:50%;background:#8f9aa1}
-.toggle.on{background:#a5d5ce;border-color:#d8f4ee}
-.toggle.on:after{background:#15323a;transform:none}
+.toggle.on{background:#30373d;border-color:#596168}
+.toggle.on:after{background:#46515a;transform:none}
 .toggle[aria-pressed="false"]{background:#303a42;opacity:1}
 .sheet-actions{display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:3px 1px 7px}
 .sheet-action{flex:1 0 120px;min-height:43px;border:1px solid #d3ebe82f;font-size:10px}

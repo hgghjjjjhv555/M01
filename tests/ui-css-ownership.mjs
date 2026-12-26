@@ -1970,6 +1970,13 @@ assertSoleOwner('#app #character-library-screen .library-list','display','src/ui
 assertSoleOwner('#app #character-library-screen .library-list','grid-template-columns','src/ui/styles/24-character-library-components.css','app-overrides','repeat(2,minmax(0,1fr))',true);
 assertSoleOwner('#app #character-library-screen .library-item.selected','background','src/ui/styles/24-character-library-components.css','app-overrides','var(--surface-3)',true);
 assertSoleOwner('.btn.primary','background','src/ui/styles/11-buttons-and-controls.css','base','#fff');
+assertSoleOwner('.filter-tab.active','background','src/ui/styles/11-buttons-and-controls.css','base','#f2f3f4');
+assertSoleOwner('.filter-tab.active','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
+assertSoleOwner('.subfilter-tab.active','background','src/ui/styles/11-buttons-and-controls.css','base','#f2f3f4');
+assertSoleOwner('.subfilter-tab.active','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
+assertSoleOwner('.toggle.on','background','src/ui/styles/11-buttons-and-controls.css','base','#30373d');
+assertSoleOwner('.toggle.on','border-color','src/ui/styles/11-buttons-and-controls.css','base','#596168');
+assertSoleOwner('.toggle.on:after','background','src/ui/styles/11-buttons-and-controls.css','base','#46515a');
 assertSoleOwner('.btn.primary','background-image','src/ui/styles/11-buttons-and-controls.css','base','none');
 assertSoleOwner('.btn.primary','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
 assertSoleOwner('.btn.primary','border-color','src/ui/styles/11-buttons-and-controls.css','base','#fff');
