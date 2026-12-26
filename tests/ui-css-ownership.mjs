@@ -1195,12 +1195,12 @@ const css14SupersededContracts = [
   }
 ];
 for (const contract of css14SupersededContracts) {
-  const ownerFile=contract.file||'src/ui/styles/14-legacy-consolidated-overrides.css';
+  const ownerFile=contract.file||(contract.selector.includes('#settings-screen')?'src/ui/styles/25-settings-screen-components.css':'src/ui/styles/14-legacy-consolidated-overrides.css');
   const count=records.filter(item=>item.file===ownerFile &&
     item.selector===contract.selector && item.property===contract.property &&
     item.conditions===contract.conditions && item.layer===contract.layer &&
     item.important===contract.important).length;
-  if(count!==1)throw new Error('CSS14 superseded cascade entry must have one surviving declaration: '+contract.selector+' '+contract.property+' conditions='+contract.conditions+' count='+count);
+  if(count!==1)throw new Error('Superseded cascade entry must have one surviving declaration in its current owner: '+contract.selector+' '+contract.property+' conditions='+contract.conditions+' count='+count);
 }
 
 
