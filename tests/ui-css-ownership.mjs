@@ -384,7 +384,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "linear-gradient(145deg,#24282c,#111315)"
@@ -395,7 +395,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "linear-gradient(145deg,#24282c,#111315)"
@@ -417,7 +417,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "inset 0 1px #ffffff18,0 3px 8px #0007"
@@ -428,7 +428,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "inset 0 1px #ffffff18,0 3px 8px #0007"
@@ -472,7 +472,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "#f1f3f4"
@@ -483,7 +483,7 @@ const css14DominatedCascadeContracts = [
     "conditions": "",
     "loserLayer": "app-overrides",
     "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
+    "ownerFile": "src/ui/styles/12-navigation.css",
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "#f1f3f4"
