@@ -441,3 +441,22 @@
 #app .filter-trigger[aria-expanded="true"] { background:var(--surface-hover) !important; border-color:var(--surface-border-strong) !important; }
 
 }
+
+@layer app-overrides {
+  /* Setup scroll and shell sizing belong to the Setup page, not the shared override sheet. */
+  #setup-screen.screen {
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+  }
+  #setup-screen .setup-shell {
+    width:min(100%,1100px) !important;
+    min-height:100% !important;
+    height:max-content !important;
+    flex:0 0 auto !important;
+    overflow:visible !important;
+  }
+  #app #setup-screen .screen-head>[data-back] .icon {
+    color:inherit !important;
+    stroke:currentColor !important;
+  }
+}

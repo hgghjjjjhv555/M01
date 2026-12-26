@@ -173,6 +173,8 @@ for (const asset of assets) {
           '.catalog-advanced-filters .advanced-select': {owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width','max-width','padding-inline','direction']},
           '.screen.active': {owner:'src/ui/styles/13-setup-layout-and-motion.css',conditions:'',properties:['backface-visibility']},
           'html[data-theme="dark"] #app #decks-screen .delete-decks-icon': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
+          'html[data-theme="dark"] #app #setup-screen .screen-head>button[data-back].icon-btn': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','border-color','color','box-shadow']},
+          'html[data-theme="amoled"] #app #setup-screen .screen-head>button[data-back].icon-btn': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','border-color','color','box-shadow']},
           'html[data-theme="amoled"] #app #decks-screen .delete-decks-icon': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
           '#app #duel-screen .duel-top .player-hud.opponent': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['grid-column','grid-row','min-width','margin','direction']},
           '#app #duel-screen .duel-top .player-hud.opponent .player-avatar': {owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['width','height','overflow']},
@@ -1426,6 +1428,15 @@ const legacyCharacterSurfaceLeaks = records.filter(item =>
 if(legacyCharacterSurfaceLeaks.length) throw new Error('Shared character/art surfaces must be owned by CSS20/CSS23/CSS24, not CSS14: '+JSON.stringify(legacyCharacterSurfaceLeaks.slice(0,10)));
 
 const expectedCharacterSurfaceValues = [
+  {selector:'#setup-screen.screen',property:'overflow-x',value:'hidden',file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#setup-screen.screen',property:'overflow-y',value:'auto',file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#setup-screen .setup-shell',property:'width',value:'min(100%,1100px)',file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#setup-screen .setup-shell',property:'min-height',value:'100%',file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#setup-screen .setup-shell',property:'height',value:'max-content',file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#setup-screen .setup-shell',property:'flex',value:'0 0 auto',file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#setup-screen .setup-shell',property:'overflow',value:'visible',file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#app #setup-screen .screen-head>[data-back] .icon',property:'color',value:'inherit',file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#app #setup-screen .screen-head>[data-back] .icon',property:'stroke',value:'currentColor',file:'src/ui/styles/13-setup-layout-and-motion.css'},
   {selector:'#app #decks-screen .character-template-tile .deck-tile-art',property:'background',value:'var(--surface-art)',file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#app #decks-screen .character-template-tile .deck-tile-art',property:'border-color',value:'var(--surface-border-strong)',file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#app #decks-screen .character-template-tile .deck-tile-art',property:'color',value:'var(--text-main)',file:'src/ui/styles/23-deck-manager-components.css'},
@@ -1449,6 +1460,19 @@ for(const expected of expectedCharacterSurfaceValues){
     throw new Error('Character surface ownership/value mismatch: '+JSON.stringify(expected)+' found='+JSON.stringify(found));
   }
 }
+
+const legacySetupPresentationSelectors = new Set([
+  '#setup-screen.screen',
+  '#setup-screen .setup-shell',
+  'html[data-theme="dark"] #app #setup-screen .screen-head>[data-back]',
+  'html[data-theme="amoled"] #app #setup-screen .screen-head>[data-back]',
+  '#app #setup-screen .screen-head>[data-back] .icon'
+]);
+const legacySetupPresentationLeaks = records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  legacySetupPresentationSelectors.has(item.selector)
+);
+if(legacySetupPresentationLeaks.length) throw new Error('Setup page shell/back-control rules must not remain in CSS14: '+JSON.stringify(legacySetupPresentationLeaks.slice(0,10)));
 
 const expectedCharacterGeometry = {
   '#app #decks-screen .deck-tile.character-template-tile': {
@@ -1595,6 +1619,8 @@ const supplementalCascadeOwnership = [
   {selector:'.catalog-advanced-filters .advanced-select',owner:'src/ui/styles/11-buttons-and-controls.css',conditions:'',properties:['width','min-width','max-width','padding-inline','direction']},
   {selector:'.screen.active',owner:'src/ui/styles/13-setup-layout-and-motion.css',conditions:'',properties:['backface-visibility']},
   {selector:'html[data-theme="dark"] #app #decks-screen .delete-decks-icon',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
+  {selector:'html[data-theme="dark"] #app #setup-screen .screen-head>button[data-back].icon-btn',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','border-color','color','box-shadow']},
+  {selector:'html[data-theme="amoled"] #app #setup-screen .screen-head>button[data-back].icon-btn',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','border-color','color','box-shadow']},
   {selector:'html[data-theme="amoled"] #app #decks-screen .delete-decks-icon',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['background','background-image','color','box-shadow','border-color']},
   {selector:'#app #duel-screen .duel-top .player-hud.opponent',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['grid-column','grid-row','min-width','margin','direction']},
   {selector:'#app #duel-screen .duel-top .player-hud.opponent .player-avatar',owner:'src/ui/styles/17-cascade-ownership-and-component-fixes.css',conditions:'',properties:['width','height','overflow']},
