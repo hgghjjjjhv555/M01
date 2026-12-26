@@ -1,6 +1,19 @@
 # UI source layout and build contract
 
-## Latest verified follow-up — Modal backdrop component stylesheet extraction (26 December 2026, Run #249)
+## Latest verified follow-up — Card Detail overlay stylesheet consolidation (26 December 2026, Run #251)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Source consolidation commit: `22090db82c71824a3582313f4a820984eb8dc84b`.
+- Validation: [GitHub Actions Run #251](https://github.com/hgghjjjjhv555/M01/actions/runs/51874726736) passed the complete workflow on `22090db82c71824a3582313f4a820984eb8dc84b`: standalone build equality (39 inline assets), parsing all 28 stylesheets, CSS ownership/repeat audit, Chromium portrait/landscape and compact 811×384 smoke coverage, and screenshot/report artifact upload. Artifact: [mtg-endless-ui-validation](https://github.com/hgghjjjjhv555/M01/actions/runs/51874726736/artifacts/17883167815).
+- Consolidation: three legacy Card Detail rules (`#detail-art`, `#detail-art img`, and `.detail-top .detail-copy`) were moved from CSS14 into the existing Card Detail portal owner, `src/ui/styles/19-card-detail-overlay.css`. The rules retain their exact original declarations and `@layer app-overrides` context; no style values, priorities or media conditions were changed.
+- CSS14 decreased from 25,711 to 25,401 characters, from 133 to 130 rules, from 666 to 654 selector-expanded declarations, and from 428 to 427 important declarations. CSS19 increased from 11,954 to 12,383 characters, from 48 to 51 rules, from 248 to 260 declarations, and from 239 to 240 important declarations.
+- The Run #251 ownership report records 28 stylesheets, 234,634 total CSS characters, 1,634 rules, 7,176 selector-expanded declarations, 3,354 important declarations, zero unlayered rules, zero conflicting selector/property groups and zero exact repeated groups.
+- The ownership test now requires the three exact legacy artwork/copy selectors and their 12 properties to exist only in CSS19 under `app-overrides`; it also requires the Card Detail component to have one owner, CSS19, and rejects any of those selectors remaining in CSS14. The markup confirms `#detail-art` and `.detail-top .detail-copy` are inside the single `#detail-overlay` portal. Existing CSS19 detail-panel rules remain the higher-priority presentation for the portal.
+- The generated standalone `MTG-ENDLESS-v13-UX-v14-Final.html` was synchronized with the CSS14/CSS19 source files and passed the build's exact inline equality check. No JavaScript, card data, detail-modal behavior, import/export logic, saved decks, persisted data, or duel-board styling was changed.
+- Chromium artifact `card-detail-landscape-811x384.png` was inspected: the portrait art, card title/text and close control fit within the detail panel in the tested landscape viewport. This is a Playwright Chromium emulation check, not a physical Android-device test or a before/after pixel-diff.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No pull request or merge was created.
+
+## Previous verified follow-up — Modal backdrop component stylesheet extraction (26 December 2026, Run #249)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Source extraction commit: `2df03de62606e5d29f4f65d19626855f0db98b97`.
@@ -136,9 +149,9 @@ Validation trail:
 ### Repository and branch baseline
 
 - Repository: hgghjjjjhv555/M01. Active work branch: ui/group-editor-and-duel-polish.
-- Latest application/source commit validated: 2df03de62606e5d29f4f65d19626855f0db98b97 (Run #249). The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d.
+- Latest application/source commit validated: 22090db82c71824a3582313f4a820984eb8dc84b (Run #251). The merge base and unchanged main HEAD are 62401e3fc66746d013bb882c9df48ef0c519634d.
 - No merge, branch deletion, or change to main has been performed. No pull request is open. Keep this branch as the working source until a separate integration proposal is requested and explicitly approved.
-- Latest application validation: GitHub Actions Run #249, commit 2df03de62606, success. Run URL: https://github.com/hgghjjjjhv555/M01/actions/runs/51874090035. Build equality, all 28 CSS parses, CSS ownership audit, Chromium portrait/landscape plus compact viewport checks, and artifact upload passed.
+- Latest application validation: GitHub Actions Run #251, commit 22090db82c71, success. Run URL: https://github.com/hgghjjjjhv555/M01/actions/runs/51874726736. Build equality, all 28 CSS parses, CSS ownership audit, Chromium portrait/landscape plus compact 811×384 checks, and artifact upload passed.
 - Run #177 also passed the full 811×384 interaction/layout suite. Its standard portrait/landscape duel and card-detail screenshots are pixel-identical to Run #176; only the targeted short-landscape board sizing changed.
 
 ### What the branch contains
@@ -168,12 +181,12 @@ The functional hardening and compact-landscape CSS correction remain in place. T
 
 ### CSS ownership map and verified metrics — refreshed 26 December 2026
 
-CSS source and ownership metrics are verified by Run #249 (51874090035). Its artifact reports:
+CSS source and ownership metrics are verified by Run #251 (51874726736). Its artifact reports:
 
 | Measure | Current value |
 |---|---:|
 | Stylesheets | 28 |
-| Total CSS characters | 234,515 |
+| Total CSS characters | 234,634 |
 | CSS rules | 1,634 |
 | Selector-expanded declarations | 7,176 |
 | Important declarations | 3,354 |
@@ -183,7 +196,7 @@ CSS source and ownership metrics are verified by Run #249 (51874090035). Its art
 | Exact repeated groups | 0 |
 
 - CSS00 declares cascade layers. CSS01–CSS13 provide foundation, responsive layout, controls, navigation, setup, touch and presentation rules.
-- CSS14 (14-legacy-consolidated-overrides.css) remains a legacy override file; it is not retired. After the Deck Manager, Character Library, Settings Screen, Card Catalog and Modal backdrop extractions it reports 25,711 characters, 133 rules, 666 declarations and 428 important declarations. Four contextual differences remain documented and explicitly whitelisted by the ownership test:
+- CSS14 (14-legacy-consolidated-overrides.css) remains a legacy override file; it is not retired. After the Deck Manager, Character Library, Settings Screen, Card Catalog, Modal backdrop and Card Detail consolidations it reports 25,401 characters, 130 rules, 654 declarations and 427 important declarations. Four contextual differences remain documented and explicitly whitelisted by the ownership test:
   1. .catalog-card>b display: block versus -webkit-box, retaining the WebKit line-clamp fallback.
   2. .catalog-filter-drawer max-height: base 27cqh versus CSS14 45cqh !important.
   3. .catalog-advanced-filters grid-template-columns: fixed five-column base versus CSS14 responsive auto-fit columns.
@@ -191,9 +204,9 @@ CSS source and ownership metrics are verified by Run #249 (51874090035). Its art
   Preserve these differences unless the actual design intent changes; do not remove them merely to force a zero-conflict report.
 - CSS15 reports 1,929 characters after the setup dice alignment rule moved to CSS20. CSS16 reports 3,255 characters. CSS17 reports 39,805 characters after the setup dice controls and short-landscape opponent-rail sizing moved to CSS20; it remains the owner for shared switch/music, theme, setup LP/Start controls and the short-landscape duel-board correction.
 - CSS18 owns the game-settings/exit-dialog surfaces, rows, actions, selects and volume presentation; Run #124 reports 12,001 characters, 58 rules and 277 selector-expanded declarations. CSS17 retains switch/music-control geometry.
-- CSS19 (11,954 characters, 48 rules, 248 declarations) owns both card-detail and card-action-sheet portals, panels, theme surfaces, content layout and responsive variants. CSS17 retains the action-sheet close-target hit area. CSS20 (15,511 characters) is the sole audited owner of the setup opponent rail, dice action, character cards/portraits, responsive compact rail, player identity stack and setup avatar image styling; it also owns setup toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers. CSS23 (17,826 characters, 83 rules, 387 declarations) is the audited owner of Deck Manager and Deck Detail presentation; CSS24 (2,622 characters, 11 rules, 51 declarations) owns Character Library page presentation; CSS25 (9,287 characters, 79 rules, 232 declarations) owns Settings Screen page layout/presentation; CSS26 (1,990 characters, 12 rules, 50 declarations) owns the Card Catalog page content/scroll layout; CSS27 (3,362 characters, 20 rules, 63 declarations) owns the shared modal backdrop/card/form/action presentation, while CSS22 retains specialized YDK import dialog content. CSS17 retains settings toggles/music controls and canonical new/delete button theme surfaces; CSS21 retains settings custom-select controls; CSS10 retains the orientation-specific settings-row height; CSS22 retains Character Library scrolling and YDK import-dialog styling.
+- CSS19 (11,954 characters, 48 rules, 248 declarations) owns both card-detail and card-action-sheet portals, panels, theme surfaces, content layout and responsive variants. CSS17 retains the action-sheet close-target hit area. CSS20 (15,511 characters) is the sole audited owner of the setup opponent rail, dice action, character cards/portraits, responsive compact rail, player identity stack and setup avatar image styling; it also owns setup toast placement. CSS21 owns the custom-select shell, trigger, portalled listbox, options and selected markers. CSS23 (17,826 characters, 83 rules, 387 declarations) is the audited owner of Deck Manager and Deck Detail presentation; CSS24 (2,622 characters, 11 rules, 51 declarations) owns Character Library page presentation; CSS25 (9,287 characters, 79 rules, 232 declarations) owns Settings Screen page layout/presentation; CSS26 (1,990 characters, 12 rules, 50 declarations) owns the Card Catalog page content/scroll layout; CSS27 (3,362 characters, 20 rules, 63 declarations) owns the shared modal backdrop/card/form/action presentation, while CSS22 retains specialized YDK import dialog content. CSS19 (12,383 characters, 51 rules, 260 declarations) owns Card Detail and Card Action Sheet portal presentation, including the three transferred artwork/copy rules. CSS17 retains settings toggles/music controls and canonical new/delete button theme surfaces; CSS21 retains settings custom-select controls; CSS10 retains the orientation-specific settings-row height; CSS22 retains Character Library scrolling and YDK import-dialog styling.
 - The CSS ownership audit now requires zero exact-repeat groups and explicitly whitelists the four contextual differences above. Run #171 reduced the conflict count from 41 to 4. Run #177's scoped CSS17 correction changes only the short-landscape board-stage top padding; CSS05 and the standard portrait/landscape duel layouts remain unchanged in pixel comparison.
-- CSS03 owns root theme tokens and icon-button theme geometry; CSS06 owns global icon dimensions; CSS08 owns button focus and touch hit-area defaults; CSS13 owns button spacing, active-filter neutrality and filter-trigger layout; CSS22 owns the character-library scroll handoff and deck-import polish, not the setup player avatar or action sheet. CSS19 is the sole owner of action-sheet surfaces; CSS23 is the sole audited owner of Deck Manager/Deck Detail extraction. Tests reject action-sheet surface rules in CSS14/CSS22, unreachable `#app #action-overlay` selectors, Deck Manager selectors left in CSS14, Settings Screen presentation selectors left in CSS14, and `#editor-screen` / `#modal-backdrop` page selectors left in CSS14. The character-library page and its artwork belong to CSS24; CSS20 continues to own the setup player/character rail.
+- CSS03 owns root theme tokens and icon-button theme geometry; CSS06 owns global icon dimensions; CSS08 owns button focus and touch hit-area defaults; CSS13 owns button spacing, active-filter neutrality and filter-trigger layout; CSS22 owns the character-library scroll handoff and deck-import polish, not the setup player avatar or action sheet. CSS19 is the sole owner of action-sheet surfaces; CSS23 is the sole audited owner of Deck Manager/Deck Detail extraction. Tests reject action-sheet surface rules in CSS14/CSS22, unreachable `#app #action-overlay` selectors, Deck Manager selectors left in CSS14, Settings Screen presentation selectors left in CSS14, and `#editor-screen` / `#modal-backdrop` page selectors left in CSS14. The Card Detail owner check keeps its artwork/copy selectors in CSS19 only. The character-library page and its artwork belong to CSS24; CSS20 continues to own the setup player/character rail.
 - Historical Run #104/Run #112/Run #115/Run #124 measurements and registers remain below as dated snapshots. Do not quote their older conflict totals as current.
 
 ### Validation history after Run #115 — functional and navigation hardening
