@@ -368,17 +368,6 @@ const css14DominatedCascadeContracts = [
     "ownerValue": "#f1f3f4"
   },
   {
-    "selector": "#app .icon-btn:not(.add-deck-icon)",
-    "property": "color",
-    "conditions": "",
-    "loserLayer": "app-overrides",
-    "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
-    "ownerLayer": "base",
-    "ownerImportant": true,
-    "ownerValue": "#e8ebed"
-  },
-  {
     "selector": "#app .screen-head > button[data-back].icon-btn",
     "property": "background",
     "conditions": "",
@@ -401,17 +390,6 @@ const css14DominatedCascadeContracts = [
     "ownerValue": "linear-gradient(145deg,#24282c,#111315)"
   },
   {
-    "selector": "#app .icon-btn:not(.add-deck-icon)",
-    "property": "background",
-    "conditions": "",
-    "loserLayer": "app-overrides",
-    "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
-    "ownerLayer": "base",
-    "ownerImportant": true,
-    "ownerValue": "linear-gradient(145deg,#23272b,#121416)"
-  },
-  {
     "selector": "#app .screen-head > button[data-back].icon-btn",
     "property": "box-shadow",
     "conditions": "",
@@ -432,17 +410,6 @@ const css14DominatedCascadeContracts = [
     "ownerLayer": "base",
     "ownerImportant": true,
     "ownerValue": "inset 0 1px #ffffff18,0 3px 8px #0007"
-  },
-  {
-    "selector": "#app .icon-btn:not(.add-deck-icon)",
-    "property": "box-shadow",
-    "conditions": "",
-    "loserLayer": "app-overrides",
-    "loserImportant": true,
-    "ownerFile": "src/ui/styles/14-legacy-consolidated-overrides.css",
-    "ownerLayer": "base",
-    "ownerImportant": true,
-    "ownerValue": "inset 0 1px #ffffff12,0 3px 8px #0006"
   },
   {
     "selector": "#app .screen-head > button[data-back].icon-btn .icon",
