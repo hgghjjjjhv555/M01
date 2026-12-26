@@ -85,7 +85,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
 }
 #app .match-action { border-color:var(--surface-border-strong) !important; }
-#app button:focus-visible { outline-color:var(--text-main) !important; }
 #app .btn.primary, #app #new-character-deck {
   color:#111315 !important; background:#f4f5f6 !important; border:1px solid #fff !important;
   box-shadow:0 4px 12px #0006 !important;

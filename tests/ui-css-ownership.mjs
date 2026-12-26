@@ -2161,6 +2161,7 @@ assertSoleOwner('.filter-trigger','display','src/ui/styles/13-setup-layout-and-m
 assertSoleOwner('.btn','gap','src/ui/styles/13-setup-layout-and-motion.css','app-overrides','.55em');
 assertSoleOwner('button:focus-visible','outline','src/ui/styles/08-touch-and-hit-testing.css','touch','2px solid var(--gold)');
 assertSoleOwner('button:focus-visible','outline-offset','src/ui/styles/08-touch-and-hit-testing.css','touch','2px');
+assertSoleOwner('#app button:focus-visible','outline-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','app-overrides','var(--text-main)',true);
 assertSoleOwner('button:active','filter','src/ui/styles/13-setup-layout-and-motion.css','app-overrides','none');
 assertSoleOwner('html','min-height','src/ui/styles/10-orientation-and-app-frame.css','app-overrides','0');
 assertSoleOwner('body','min-height','src/ui/styles/10-orientation-and-app-frame.css','app-overrides','0');
