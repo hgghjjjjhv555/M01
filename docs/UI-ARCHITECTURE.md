@@ -1,3 +1,16 @@
+## Latest verified follow-up — Card action-sheet motion ownership moved to CSS19 (26 December 2026, Run #318)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Source commit: `1ba131f263d0ab46cab0b5332e74b8068b5668fa`.
+- Validation: [Run #318](https://github.com/hgghjjjjhv555/M01/actions/runs/51942680923) passed the complete workflow: standalone HTML equality (39 inline assets), all 28 stylesheet parses, CSS ownership/repeated-declaration audit, Chromium portrait/landscape touch-emulation tests and artifact upload. Artifact: [mtg-endless-ui-validation](https://github.com/hgghjjjjhv555/M01/actions/runs/51942680923/artifacts/17910202334).
+- The card action sheet in CSS19 already invokes `mtgActionSheetIn`; its sole keyframe definition had remained in CSS14. The definition was moved into CSS19's `app-overrides` layer. The animation declaration, duration, easing, fill mode, and all four `from/to` opacity/transform endpoint values remain unchanged. This is an ownership move only; no interaction behavior or visual timing was changed.
+- CSS14 also contained an empty `#app[data-theme="dark"]` style-rule shell with no declarations. That no-op was removed. The nine empty style-rule shells naming duel HUD/arena selectors were intentionally preserved, as in the previous pass. The ownership audit now allows exactly those nine protected empty shells and rejects any other empty CSS14 style rule; the existing empty-at-rule guard remains active.
+- The ownership test asserts the CSS19 action-sheet animation declaration and verifies the four keyframe endpoint declarations exist exactly once in CSS19's `app-overrides` layer. The generated standalone HTML was synchronized for both CSS14 and CSS19 and passed byte-for-byte build verification.
+- Run #318 reports 28 stylesheets, 234,345 total CSS characters, 1,626 rules, 7,062 declarations, 3,247 important declarations, zero unlayered rules, zero conflicting selector/property groups and zero exact repeated groups. CSS14 is now 14,294 characters, 65 rules, 309 declarations and 149 important declarations. CSS19 is 12,559 characters. The total stylesheet size decreases by 7 characters because the keyframe block was moved with equivalent content and one empty rule was removed.
+- The remaining active CSS14 rules were reviewed. The root Dark/AMOLED theme tokens and portal-facing theme contract, shared `.glass` Dark/AMOLED skins, and duel HUD/arena presentation remain intentionally in CSS14: they span global theme inheritance or board presentation and are not safe page-component extraction candidates in this pass. No duel HUD or arena rule was moved, edited, or deleted.
+- No JavaScript, template markup, control wiring, saved data, deck import/export behavior, duel HUD geometry, phase controls, arena geometry, card zones or board sizing changed. Chromium remains Playwright touch-emulation; physical Android-device QA is still outstanding.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No PR or merge was created.
+
 ## Latest verified follow-up — Empty CSS14 responsive placeholders removed (26 December 2026, Run #316)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
