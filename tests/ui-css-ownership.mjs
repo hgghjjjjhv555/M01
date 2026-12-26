@@ -2185,7 +2185,14 @@ const legacyAmoledFilterTabFallbacks=records.filter(item=>
    item.selector==='#app[data-theme="amoled"] .subfilter-tab:not(.active)')
 );
 if(legacyAmoledFilterTabFallbacks.length)throw new Error('AMOLED inactive filter surfaces must use the important CSS17 state owner; stale normal-priority CSS14 fallback found: '+JSON.stringify(legacyAmoledFilterTabFallbacks.slice(0,10)));
-assertSoleOwner('#app .dice-btn','color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--text-main)',true);
+const legacyDiceSurfaceRules=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector==='#app .dice-btn'
+);
+if(legacyDiceSurfaceRules.length)throw new Error('The Setup random-opponent dice surface must not be overridden by CSS14: '+JSON.stringify(legacyDiceSurfaceRules.slice(0,10)));
+assertSoleOwner('#app #setup-screen .opponent-row .dice-btn','color','src/ui/styles/20-compact-setup-character-rail.css','base','var(--text-main)',true);
+assertSoleOwner('#app #setup-screen .opponent-row .dice-btn','background','src/ui/styles/20-compact-setup-character-rail.css','base','transparent',true);
+assertSoleOwner('#app #setup-screen .opponent-row .dice-btn','border','src/ui/styles/20-compact-setup-character-rail.css','base','0',true);
+
 assertSoleOwner('#app .dice-btn','background','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-2)',true);
 assertSoleOwner('#app .dice-btn','border-color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-border)',true);
 for (const [selector,property,value] of [
