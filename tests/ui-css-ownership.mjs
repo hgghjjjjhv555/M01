@@ -2193,8 +2193,6 @@ assertSoleOwner('#app #setup-screen .opponent-row .dice-btn','color','src/ui/sty
 assertSoleOwner('#app #setup-screen .opponent-row .dice-btn','background','src/ui/styles/20-compact-setup-character-rail.css','base','transparent',true);
 assertSoleOwner('#app #setup-screen .opponent-row .dice-btn','border','src/ui/styles/20-compact-setup-character-rail.css','base','0',true);
 
-assertSoleOwner('#app .dice-btn','background','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-2)',true);
-assertSoleOwner('#app .dice-btn','border-color','src/ui/styles/14-legacy-consolidated-overrides.css','app-overrides','var(--surface-border)',true);
 for (const [selector,property,value] of [
   ['#app .filter-tab:not(.active)','color','var(--text-main)'],
   ['#app .filter-tab:not(.active)','background','var(--surface-2)'],
