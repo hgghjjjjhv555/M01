@@ -61,3 +61,19 @@
     color:var(--text-muted) !important;
   }
 }
+
+@layer app-overrides {
+  /* Dark and AMOLED Catalog panel surfaces live with the Catalog component owner. */
+  #app[data-theme="dark"] .catalog-selection-bar,
+  #app[data-theme="dark"] .catalog-filter-drawer {
+    background:#141618 !important;
+  }
+  #app[data-theme="amoled"] .catalog-selection-bar,
+  #app[data-theme="amoled"] .catalog-filter-drawer {
+    background:#050505 !important;
+    border-color:#292929 !important;
+    box-shadow:none !important;
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+}

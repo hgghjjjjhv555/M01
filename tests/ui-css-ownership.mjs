@@ -1410,7 +1410,11 @@ const catalogPageOnlySurfaceSelectors = new Set([
   '#app .catalog-target-pill',
   '#app .catalog-category-tabs button',
   '#app .catalog-meta',
-  '#app .catalog-advanced-filters label span'
+  '#app .catalog-advanced-filters label span',
+  '#app[data-theme="dark"] .catalog-selection-bar',
+  '#app[data-theme="dark"] .catalog-filter-drawer',
+  '#app[data-theme="amoled"] .catalog-selection-bar',
+  '#app[data-theme="amoled"] .catalog-filter-drawer'
 ]);
 const catalogPageLeaks = records.filter(item =>
   item.file==='src/ui/styles/26-card-catalog-page-components.css' &&
@@ -1421,10 +1425,14 @@ if(catalogPageLeaks.length)throw new Error('CSS26 must contain only Editor/Catal
 const legacyCatalogPageRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#editor-screen'));
 if(legacyCatalogPageRules.length)throw new Error('Editor/Catalog page presentation must not remain in CSS14: '+JSON.stringify(legacyCatalogPageRules.slice(0,10)));
 const catalogPageStats=fileStats.find(item=>item.file==='src/ui/styles/26-card-catalog-page-components.css');
-if(!catalogPageStats || catalogPageStats.rules!==15)throw new Error('CSS26 must own the 15 extracted Editor/Catalog page and page-surface rules; found '+(catalogPageStats?.rules||0));
+if(!catalogPageStats || catalogPageStats.rules!==17)throw new Error('CSS26 must own the 17 Editor/Catalog page and page-surface rules; found '+(catalogPageStats?.rules||0));
 const legacyCatalogSurfaceSelectors = new Set([
   '#app .catalog-selection-bar','#app .catalog-filter-drawer','#app .catalog-target-pill',
   '#app .catalog-category-tabs button','#app .catalog-meta','#app .catalog-advanced-filters label span',
+  '#app[data-theme="dark"] .catalog-selection-bar',
+  '#app[data-theme="dark"] .catalog-filter-drawer',
+  '#app[data-theme="amoled"] .catalog-selection-bar',
+  '#app[data-theme="amoled"] .catalog-filter-drawer',
   '#app .catalog-panel','#app .filter-popover'
 ]);
 const legacyCatalogSurfaceLeaks = records.filter(item =>
@@ -1453,6 +1461,15 @@ const expectedCatalogSurfaceValues = [
   {selector:'#app .catalog-category-tabs button',property:'color',value:'var(--text-main)'},
   {selector:'#app .catalog-category-tabs button',property:'border-color',value:'var(--surface-border)'},
   {selector:'#app .catalog-meta',property:'color',value:'var(--text-muted)'},
+  {selector:'#app[data-theme="dark"] .catalog-selection-bar',property:'background',value:'#141618'},
+  {selector:'#app[data-theme="dark"] .catalog-filter-drawer',property:'background',value:'#141618'},
+  ...['#app[data-theme="amoled"] .catalog-selection-bar','#app[data-theme="amoled"] .catalog-filter-drawer'].flatMap(selector=>[
+    {selector,property:'background',value:'#050505'},
+    {selector,property:'border-color',value:'#292929'},
+    {selector,property:'box-shadow',value:'none'},
+    {selector,property:'backdrop-filter',value:'none'},
+    {selector,property:'-webkit-backdrop-filter',value:'none'}
+  ]),
   {selector:'#app .catalog-advanced-filters label span',property:'color',value:'var(--text-muted)'}
 ];
 for(const expected of expectedCatalogSurfaceValues){
@@ -2249,6 +2266,28 @@ const legacyAmoledFilterTabFallbacks=records.filter(item=>
    item.selector==='#app[data-theme="amoled"] .subfilter-tab:not(.active)')
 );
 if(legacyAmoledFilterTabFallbacks.length)throw new Error('AMOLED inactive filter surfaces must use the important CSS17 state owner; stale normal-priority CSS14 fallback found: '+JSON.stringify(legacyAmoledFilterTabFallbacks.slice(0,10)));
+const legacySetupThemeSurfaceRules=records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  [
+    '#app[data-theme="dark"] .opponent-panel',
+    '#app[data-theme="amoled"] .opponent-panel',
+    '#app[data-theme="amoled"] .selected-opponent-card',
+    '#app[data-theme="amoled"] .you-panel'
+  ].includes(item.selector)
+);
+if(legacySetupThemeSurfaceRules.length)throw new Error('Dark/AMOLED Setup panel surfaces must be owned by CSS20, not CSS14: '+JSON.stringify(legacySetupThemeSurfaceRules.slice(0,10)));
+assertSoleOwner('#app[data-theme="dark"] .opponent-panel','background','src/ui/styles/20-compact-setup-character-rail.css','app-overrides','#141618',true);
+for(const selector of [
+  '#app[data-theme="amoled"] .opponent-panel',
+  '#app[data-theme="amoled"] .selected-opponent-card',
+  '#app[data-theme="amoled"] .you-panel'
+]) {
+  for(const [property,value] of [
+    ['background','#050505'],['border-color','#292929'],['box-shadow','none'],
+    ['backdrop-filter','none'],['-webkit-backdrop-filter','none']
+  ]) assertSoleOwner(selector,property,'src/ui/styles/20-compact-setup-character-rail.css','app-overrides',value,true);
+}
+
 const legacySharedPanelSurfaceRules=records.filter(item=>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   ['#app .you-panel','#app .opponent-panel','#app .deck-summary','#app .deck-overview-card',
