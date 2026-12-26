@@ -2179,14 +2179,14 @@ const legacyPortalShellThemeRules=records.filter(item =>
   ['#app .modal-card','#app .sheet','#app .detail-panel','#app[data-theme="amoled"] .modal-card'].includes(item.selector)
 );
 if(legacyPortalShellThemeRules.length) throw new Error('Portal overlays are outside #app and must keep their surfaces in CSS19/CSS27, not CSS14: '+JSON.stringify(legacyPortalShellThemeRules.slice(0,10)));
-for(const [selector,value,file] of [
-  ['html[data-theme="dark"] #modal-backdrop .modal-card','#141618','src/ui/styles/27-modal-backdrop-components.css'],
-  ['html[data-theme="amoled"] #modal-backdrop .modal-card','#000','src/ui/styles/27-modal-backdrop-components.css'],
-  ['html[data-theme="dark"] #action-overlay .sheet','#141618','src/ui/styles/19-card-detail-overlay.css'],
-  ['html[data-theme="amoled"] #action-overlay .sheet','#000','src/ui/styles/19-card-detail-overlay.css'],
-  ['html[data-theme="dark"] #detail-overlay .detail-panel','#141618','src/ui/styles/19-card-detail-overlay.css'],
-  ['html[data-theme="amoled"] #detail-overlay .detail-panel','#000','src/ui/styles/19-card-detail-overlay.css']
-]) assertSoleOwner(selector,'background',file,'app-overrides',value,true);
+for(const [selector,value,file,layer] of [
+  ['html[data-theme="dark"] #modal-backdrop .modal-card','#141618','src/ui/styles/27-modal-backdrop-components.css','app-overrides'],
+  ['html[data-theme="amoled"] #modal-backdrop .modal-card','#000','src/ui/styles/27-modal-backdrop-components.css','app-overrides'],
+  ['html[data-theme="dark"] #action-overlay .sheet','#141618','src/ui/styles/19-card-detail-overlay.css','app-overrides'],
+  ['html[data-theme="amoled"] #action-overlay .sheet','#000','src/ui/styles/19-card-detail-overlay.css','app-overrides'],
+  ['html[data-theme="dark"] #detail-overlay .detail-panel','#141618','src/ui/styles/19-card-detail-overlay.css','base'],
+  ['html[data-theme="amoled"] #detail-overlay .detail-panel','#000','src/ui/styles/19-card-detail-overlay.css','base']
+]) assertSoleOwner(selector,'background',file,layer,value,true);
 
 const legacyFilterTabThemeRules = records.filter(item =>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
