@@ -1606,9 +1606,7 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app .phase-step { color:var(--text-main) !important; border-color:var(--surface-border) !important; background:var(--surface-2) !important; }
 #app .arena-mat { border-color:var(--surface-border) !important; }
 #app .arena-mat .zone.has-card { box-shadow:0 5px 10px #000b !important; }
-#app .icon-btn:not(.add-deck-icon) {
-  border-color:var(--surface-border-strong) !important;
-}
+
 
 
 
@@ -1867,15 +1865,12 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 
 @layer base {
 
-/* Neutral graphite navigation and icons; remove the legacy blue header treatment. */
+/* Shared icon-button surfaces are owned by CSS12, CSS17 and page components; retain only the duel gear hover. */
 
 
-#app .icon-btn:not(.add-deck-icon) {
-  color:#e8ebed !important; background:linear-gradient(145deg,#23272b,#121416) !important;
-  border:1px solid #454c52 !important; box-shadow:inset 0 1px #ffffff12,0 3px 8px #0006 !important;
-}
-#app .icon-btn:not(.add-deck-icon):hover { background:#303438 !important; border-color:#7b8389 !important; box-shadow:0 4px 12px #0007 !important; }
-#app .icon-btn:not(.add-deck-icon) .icon { color:currentColor !important; stroke:currentColor !important; }
+
+#app .duel-gear .icon-btn:hover { background:#303438 !important; border-color:#7b8389 !important; box-shadow:0 4px 12px #0007 !important; }
+
 
 
 /* Duel settings: neutral black/graphite panel and no blue ambient glow. */

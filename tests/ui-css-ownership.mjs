@@ -866,6 +866,7 @@ const css14ExactSingleContracts = [
   {selector:'#app .settings-group-title',properties:['margin','padding','color','font-size','font-weight','line-height','border-bottom'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'body:has(#app[data-theme="amoled"]) #app .settings-group-title',properties:['border-color'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app #settings-screen .setting-row small',properties:['color'],file:'src/ui/styles/25-settings-screen-components.css'},
+  {selector:'#app .duel-gear .icon-btn:hover',properties:['background','border-color','box-shadow']},
   {selector:'#app #settings-screen .setting-row',properties:['background'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app[data-theme="dark"] #settings-screen .settings-audio',properties:['background'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app .catalog-selection-bar',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
@@ -2445,6 +2446,17 @@ assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)',
 assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)','color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--text-main)',true);
 assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)','border-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-border)',true);
 assertSoleOwner('#app .icon-btn:not(.deck-add-button):not(#open-game-settings)','box-shadow','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','none',true);
+
+const legacyGenericIconButtonRules = records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  ['#app .icon-btn:not(.add-deck-icon)',
+   '#app .icon-btn:not(.add-deck-icon) .icon',
+   '#app .icon-btn:not(.add-deck-icon):hover'].includes(item.selector)
+);
+if(legacyGenericIconButtonRules.length)throw new Error('Generic icon-button surfaces and glyph rules must not return to CSS14: '+JSON.stringify(legacyGenericIconButtonRules.slice(0,10)));
+assertSoleOwner('#app .duel-gear .icon-btn:hover','background','src/ui/styles/14-legacy-consolidated-overrides.css','base','#303438',true);
+assertSoleOwner('#app .duel-gear .icon-btn:hover','border-color','src/ui/styles/14-legacy-consolidated-overrides.css','base','#7b8389',true);
+assertSoleOwner('#app .duel-gear .icon-btn:hover','box-shadow','src/ui/styles/14-legacy-consolidated-overrides.css','base','0 4px 12px #0007',true);
 assertSoleOwner('#app .btn:not(.primary):not(.danger):not(.danger-soft):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
 assertSoleOwner('#app .filter-tab:not(.active):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
 assertSoleOwner('#app .custom-select-trigger:hover','border-color','src/ui/styles/21-custom-select-components.css','app-overrides','var(--surface-border-strong)',true);
