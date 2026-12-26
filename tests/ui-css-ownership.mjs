@@ -18,7 +18,7 @@ const supplementalCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
-const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set(), settingsScreen:new Set(), catalogPage:new Set() };
+const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set(), settingsScreen:new Set(), catalogPage:new Set(), modalBackdrop:new Set() };
 const characterGeometryRules = new Map();
 const characterLibraryListContexts = [];
 const characterGeometrySelectors = new Set([
@@ -117,6 +117,7 @@ for (const asset of assets) {
       if (/\.custom-select-(?:shell|trigger|menu|option|value|chevron|check)\b|\.native-select-source\b/.test(selector)) componentOwners.customSelect.add(asset.path);
       if (selector.includes('#settings-screen')) componentOwners.settingsScreen.add(asset.path);
       if (selector.includes('#editor-screen')) componentOwners.catalogPage.add(asset.path);
+      if (selector.includes('#modal-backdrop')) componentOwners.modalBackdrop.add(asset.path);
       if (/\.game-menu-card\b/.test(selector)) componentOwners.gameMenuCard.add(asset.path);
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
@@ -884,8 +885,8 @@ const css14ExactSingleContracts = [
   {selector:'html[data-theme="amoled"] #action-overlay .sheet',properties:['background','color','border-color'],file:'src/ui/styles/19-card-detail-overlay.css'},
   {selector:'html[data-theme="dark"] #action-overlay .sheet-action',properties:['background','border-color','color'],file:'src/ui/styles/19-card-detail-overlay.css'},
   {selector:'html[data-theme="amoled"] #action-overlay .sheet-action',properties:['background','border-color','color'],file:'src/ui/styles/19-card-detail-overlay.css'},
-  {selector:'html[data-theme="dark"] #modal-backdrop .modal-card',properties:['background','color']},
-  {selector:'html[data-theme="amoled"] #modal-backdrop .modal-card',properties:['background','color']}
+  {selector:'html[data-theme="dark"] #modal-backdrop .modal-card',properties:['background','color'],file:'src/ui/styles/27-modal-backdrop-components.css'},
+  {selector:'html[data-theme="amoled"] #modal-backdrop .modal-card',properties:['background','color'],file:'src/ui/styles/27-modal-backdrop-components.css'}
 ];
 
 
@@ -1196,7 +1197,7 @@ const css14SupersededContracts = [
   }
 ];
 for (const contract of css14SupersededContracts) {
-  const ownerFile=contract.file||(contract.selector.includes('#settings-screen')?'src/ui/styles/25-settings-screen-components.css':contract.selector.includes('#editor-screen')?'src/ui/styles/26-card-catalog-page-components.css':'src/ui/styles/14-legacy-consolidated-overrides.css');
+  const ownerFile=contract.file||(contract.selector.includes('#settings-screen')?'src/ui/styles/25-settings-screen-components.css':contract.selector.includes('#editor-screen')?'src/ui/styles/26-card-catalog-page-components.css':contract.selector.includes('#modal-backdrop')?'src/ui/styles/27-modal-backdrop-components.css':'src/ui/styles/14-legacy-consolidated-overrides.css');
   const count=records.filter(item=>item.file===ownerFile &&
     item.selector===contract.selector && item.property===contract.property &&
     item.conditions===contract.conditions && item.layer===contract.layer &&
@@ -1283,6 +1284,20 @@ const settingsScreenOwnersActual = [...componentOwners.settingsScreen].sort();
 if (JSON.stringify(settingsScreenOwnersActual) !== JSON.stringify(settingsScreenOwnersExpected)) {
   throw new Error('Settings Screen component ownership changed: '+JSON.stringify(settingsScreenOwnersActual));
 }
+const modalBackdropOwnersExpected = [
+  'src/ui/styles/22-deck-import-duel-polish.css',
+  'src/ui/styles/27-modal-backdrop-components.css'
+].sort();
+const modalBackdropOwnersActual = [...componentOwners.modalBackdrop].sort();
+if(JSON.stringify(modalBackdropOwnersActual)!==JSON.stringify(modalBackdropOwnersExpected)) {
+  throw new Error('Modal backdrop component ownership changed: '+JSON.stringify(modalBackdropOwnersActual));
+}
+const modalBackdropLeaks = records.filter(item=>item.file==='src/ui/styles/27-modal-backdrop-components.css' && !item.selector.includes('#modal-backdrop'));
+if(modalBackdropLeaks.length)throw new Error('CSS27 must contain only shared modal-backdrop rules: '+JSON.stringify(modalBackdropLeaks.slice(0,10)));
+const legacyModalBackdropRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector.includes('#modal-backdrop'));
+if(legacyModalBackdropRules.length)throw new Error('Modal backdrop page presentation must not remain in CSS14: '+JSON.stringify(legacyModalBackdropRules.slice(0,10)));
+const modalBackdropStats=fileStats.find(item=>item.file==='src/ui/styles/27-modal-backdrop-components.css');
+if(!modalBackdropStats || modalBackdropStats.rules!==20)throw new Error('CSS27 must own the 20 extracted modal-backdrop rules; found '+(modalBackdropStats?.rules||0));
 const catalogPageOwnersExpected = [
   'src/ui/styles/02-layout-and-responsive.css',
   'src/ui/styles/26-card-catalog-page-components.css'

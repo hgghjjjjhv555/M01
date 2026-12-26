@@ -183,26 +183,18 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 @layer app-overrides {
 /* Theme-aware create/edit dialogs live outside #app; select their palette from the root theme. */
-html[data-theme="dark"] #modal-backdrop .modal-card {
-  border:1px solid #3a4045 !important;
-  ;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
-}
-html[data-theme="amoled"] #modal-backdrop .modal-card {
-  border:1px solid #292929 !important;
-  ;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
-}
-html[data-theme="dark"] #modal-backdrop .modal-card h3,
-html[data-theme="dark"] #modal-backdrop .modal-field-label {color:#f2f3f4 !important;}
-html[data-theme="amoled"] #modal-backdrop .modal-card h3,
-html[data-theme="amoled"] #modal-backdrop .modal-field-label {color:#f5f5f5 !important;}
-#modal-backdrop .modal-card {width:min(440px,calc(100vw - 28px));max-height:min(82dvh,620px);border-radius:24px;padding:clamp(18px,4vw,24px);animation:mtgDialogIn .2s cubic-bezier(.2,.8,.2,1) both;}
-#modal-backdrop .modal-field-label {display:flex;flex-direction:column;gap:9px;font-size:14px;font-weight:700;}
-html[data-theme="dark"] #modal-backdrop .modal-field-label input {background:#1b1e21 !important;color:#f2f3f4 !important;border:1px solid #454b50 !important;}
-html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#080808 !important;color:#f5f5f5 !important;border:1px solid #333 !important;}
-#modal-backdrop .modal-field-label input {width:100%;min-height:48px;border-radius:14px;padding-inline:14px;outline:none;}
-#modal-backdrop .modal-field-label input:focus-visible {border-color:#f2f3f4 !important;box-shadow:0 0 0 2px #ffffff24;}
-#modal-backdrop .modal-actions .btn {min-height:44px;padding-inline:18px;}
-#modal-backdrop .modal-actions .btn:not(.primary) {background:var(--surface-2,#1b1e21) !important;color:var(--text-main,#f2f3f4) !important;border:1px solid var(--surface-border,#3a4045) !important;}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Card details are a centred, wide sheet, never a tall narrow strip. Player LP is not card metadata. */
 @keyframes mtgDialogIn {from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -234,7 +226,7 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 @media (max-width:359px) {
 }
 @media (prefers-reduced-motion:reduce) {
- #modal-backdrop .modal-card {animation:none !important;}
+ 
 }
 }
 
@@ -465,19 +457,9 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 
 @layer app-overrides {
   /* Canonical theme contract for every portal, including dialogs outside #app. */
-  html[data-theme="dark"] #modal-backdrop { background:rgba(0,0,0,.68) !important; backdrop-filter:blur(4px) !important; }
-  html[data-theme="amoled"] #modal-backdrop { background:rgba(0,0,0,.82) !important; backdrop-filter:none !important; }html[data-theme="dark"] #modal-backdrop .modal-card
-{
-    background:#141618 !important; background-image:none !important; color:#f2f3f4 !important;
-    border-color:#3a4045 !important; box-shadow:0 18px 56px #000a !important;
-  }html[data-theme="amoled"] #modal-backdrop .modal-card
-{
-    background:#000 !important; background-image:none !important; color:#f5f5f5 !important;
-    border-color:#292929 !important; box-shadow:0 18px 56px #000 !important;
-  }
-  #modal-backdrop .modal-actions .btn.primary { background:#f5f6f7 !important; color:#101214 !important; border:1px solid #fff !important; box-shadow:0 4px 14px #0005 !important; }html[data-theme="dark"] #modal-backdrop .modal-actions .btn
-{ background:#1b1e21 !important; color:#f2f3f4 !important; border-color:#3a4045 !important; }html[data-theme="amoled"] #modal-backdrop .modal-actions .btn
-{ background:#090909 !important; color:#f5f5f5 !important; border-color:#292929 !important; }
+  
+  
+  
   html[data-theme="dark"] #home-settings-gear { background:#1b1e21 !important; background-image:none !important; border-color:#3a4045 !important; color:#f2f3f4 !important; box-shadow:none !important; }
   html[data-theme="amoled"] #home-settings-gear { background:#050505 !important; background-image:none !important; border-color:#292929 !important; color:#f5f5f5 !important; box-shadow:none !important; }
   @media (orientation:landscape) and (max-height:520px) {

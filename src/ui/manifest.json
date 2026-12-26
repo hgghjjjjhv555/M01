@@ -112,6 +112,12 @@
       "path": "src/ui/styles/26-card-catalog-page-components.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:27 -->",
+      "tag": "style",
+      "attributes": "data-file=\"27-modal-backdrop-components.css\"",
+      "path": "src/ui/styles/27-modal-backdrop-components.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:css:23 -->",
       "tag": "style",
       "attributes": "data-file=\"23-deck-manager-components.css\"",
