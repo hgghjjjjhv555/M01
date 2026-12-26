@@ -1685,17 +1685,12 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 
 
-@media (min-width:720px) {
- 
-}
+
 @media (orientation:landscape) and (max-height:520px) {
  /* Five columns keep the portrait artwork and both text lines inside a 384px viewport. */
 }
-@media (max-width:359px) {
-}
-@media (prefers-reduced-motion:reduce) {
- 
-}
+
+
 }
 
 @layer app-overrides {
@@ -1721,7 +1716,7 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
   
   
   
-  @media (max-width:380px) {     }
+  
   
 }
 
@@ -1759,16 +1754,8 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
   
   
 
-  @media (orientation:landscape) and (max-height:520px) {
-    
-    
-    
-    
-    
-  }
-  @media (max-width:380px) {
-    
-  }
+  
+  
 }
 
 @layer app-overrides {
@@ -1783,13 +1770,8 @@ html[data-theme="amoled"] #app .screen, html[data-theme="amoled"] #duel-screen {
 
 
 /* Compact landscape catalogue: keep the advanced filters scrollable without pushing results and the save bar off-screen. */
-@media (orientation:landscape) and (max-height:520px) {
-  
-  
-  
-}
-@media (orientation:landscape) and (max-height:520px) {
-}
+
+
 
 /* Native Android select popups are replaced by in-page themed listboxes. */
 
@@ -1806,7 +1788,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 #app[data-theme="amoled"] .screen-scroll { background:#000 !important; }
 #app[data-theme="amoled"] .glass { background:#050505 !important; border-color:#292929 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
  
-@media (pointer:coarse) { }
+
 }
 
 @layer app-overrides {
@@ -1839,24 +1821,8 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   
 
   /* Keep the compact layout scrollable, not clipped, in landscape phones. */
-  @media (orientation:landscape) and (max-height:520px) {
-    
-    
-    
-    
-    
-    
-    
-    
-    
-  }
-  @media (max-width:420px) {
-    
-    
-    
-    
-    
-  }
+  
+  
 }
 
 @layer app-overrides {
@@ -1882,11 +1848,9 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 @layer app-overrides {
   
   /* Card details remain independent from the player HUD behind them. */
-   @media (orientation:portrait) {
-  }
-  @media (orientation:landscape) {
-  }
-  @media (prefers-reduced-motion:reduce) { }
+   
+  
+  
   @keyframes mtgActionSheetIn { from { opacity:0; transform:translateY(12px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 
 }
@@ -1899,8 +1863,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   
   
   
-  @media (orientation:landscape) and (max-height:520px) {
-  }
+  
 
   /* Card inspection overlays must never leave the player's portrait or LP visible beneath them. */
   body:has(#detail-overlay.open) #duel-screen .duel-bottom,
@@ -1908,15 +1871,10 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   body:has(#detail-overlay.open) #duel-screen .own-hud,
   body:has(#action-overlay.open) #duel-screen .own-hud { visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
 
-  @media (min-width:700px) and (min-height:521px), (min-width:700px) and (orientation:portrait) {
-  }
-  @media (min-width:700px) {
-    
-  }
-  @media (max-width:420px) and (orientation:portrait) {
-  }
-  @media (orientation:landscape) and (max-height:520px) {
-  }
+  
+  
+  
+  
 }
 @layer app-overrides {
  
@@ -1936,24 +1894,15 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
  
  
  
- @media(min-width:720px){}
- @media(max-width:640px){
-  
-  
-  
-  
-  
-  
-  
-  
- }
- @media(max-width:390px){}
  
  
  
  
  
- @media(max-width:420px){}
+ 
+ 
+ 
+ 
  #app .duel-gear{padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}
  #app .duel-gear .icon-btn{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;background:transparent!important;background-image:none!important;color:var(--text-main)!important;border:1px solid transparent!important;box-shadow:none!important;}
  #app .duel-gear .icon-btn .icon{stroke:currentColor!important;}
@@ -1964,10 +1913,7 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
  #app .duel-top .player-hud .lp-readout{grid-column:3;grid-row:1;margin:0!important;justify-self:end;align-self:center;white-space:nowrap;direction:ltr;font-size:clamp(15px,2.2vw,21px);}
  #app .duel-top .player-hud .hud-meter{grid-column:1/-1;grid-row:2;position:relative;inset:auto;height:3px;width:100%;}
 }
-@layer app-overrides {
- 
- 
-}
+
  
 @layer app-overrides {
 

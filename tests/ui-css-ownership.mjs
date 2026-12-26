@@ -54,6 +54,13 @@ const normalized = value => String(value).replace(/\s+/g, ' ').trim();
 for (const asset of assets) {
   const source = await readFile(asset.path, 'utf8');
   const root = postcss.parse(source, { from: asset.path });
+  if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css') {
+    const emptyAtRules = [];
+    root.walkAtRules(rule => {
+      if (!rule.nodes?.length) emptyAtRules.push('@' + rule.name + ' ' + rule.params);
+    });
+    if (emptyAtRules.length) throw new Error('CSS14 must not retain empty at-rule placeholders: ' + JSON.stringify(emptyAtRules));
+  }
   let rules = 0, declarations = 0, important = 0, unlayeredRules = 0;
   root.walkRules(rule => {
     rules++;
