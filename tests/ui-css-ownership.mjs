@@ -865,6 +865,8 @@ const css14ExactSingleContracts = [
   {selector:'#app .settings-group + .settings-group',properties:['margin-top'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app .settings-group-title',properties:['margin','padding','color','font-size','font-weight','line-height','border-bottom'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'body:has(#app[data-theme="amoled"]) #app .settings-group-title',properties:['border-color'],file:'src/ui/styles/25-settings-screen-components.css'},
+  {selector:'#app .player-info small',properties:['color']},
+  {selector:'#app #settings-screen .setting-row small',properties:['color'],file:'src/ui/styles/25-settings-screen-components.css'},
   {selector:'#app .catalog-selection-bar',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
   {selector:'#app .catalog-filter-drawer',properties:['color','background','border-color','box-shadow','backdrop-filter','-webkit-backdrop-filter'],file:'src/ui/styles/26-card-catalog-page-components.css'},
   {selector:'#app .catalog-target-pill',properties:['color','background','border-color'],file:'src/ui/styles/26-card-catalog-page-components.css'},
@@ -1483,7 +1485,25 @@ const legacySettingsGroupSelectors = new Set([
   '#app .settings-group-title',
   'body:has(#app[data-theme="amoled"]) #app .settings-group-title'
 ]);
-const legacySettingsGroupLeaks = records.filter(item =>
+const legacySettingsRowTextLeaks = records.filter(item =>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  item.selector==='#app .setting-row small'
+);
+if(legacySettingsRowTextLeaks.length)throw new Error('Settings row secondary text must be owned by CSS25, not CSS14: '+JSON.stringify(legacySettingsRowTextLeaks.slice(0,10)));
+
+const settingsRowSmallColorOwner = records.filter(item =>
+  item.file==='src/ui/styles/25-settings-screen-components.css' &&
+  item.selector==='#app #settings-screen .setting-row small' &&
+  item.property==='color' && item.conditions===''
+);
+if(settingsRowSmallColorOwner.length!==1 ||
+   settingsRowSmallColorOwner[0].value!=='var(--text-muted)' ||
+   !settingsRowSmallColorOwner[0].important ||
+   settingsRowSmallColorOwner[0].layer!=='app-overrides') {
+  throw new Error('Settings row secondary text color must be owned once by CSS25: '+JSON.stringify(settingsRowSmallColorOwner));
+}
+
+const legacySettingsGroupLeaks = records.filter(item=>(item =>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   legacySettingsGroupSelectors.has(item.selector)
 );
