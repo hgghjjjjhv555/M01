@@ -1969,6 +1969,12 @@ assertSoleOwner('#app #character-library-screen .library-list','min-height','src
 assertSoleOwner('#app #character-library-screen .library-list','display','src/ui/styles/24-character-library-components.css','app-overrides','grid',true);
 assertSoleOwner('#app #character-library-screen .library-list','grid-template-columns','src/ui/styles/24-character-library-components.css','app-overrides','repeat(2,minmax(0,1fr))',true);
 assertSoleOwner('#app #character-library-screen .library-item.selected','background','src/ui/styles/24-character-library-components.css','app-overrides','var(--surface-3)',true);
+assertSoleOwner('.btn.primary','background','src/ui/styles/11-buttons-and-controls.css','base','#fff');
+assertSoleOwner('.btn.primary','background-image','src/ui/styles/11-buttons-and-controls.css','base','none');
+assertSoleOwner('.btn.primary','color','src/ui/styles/11-buttons-and-controls.css','base','#111315');
+assertSoleOwner('.btn.primary','border-color','src/ui/styles/11-buttons-and-controls.css','base','#fff');
+assertSoleOwner('#app .btn.pill:not(.primary)','background','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-2)',true);
+assertSoleOwner('#app .btn.pill:not(.primary)','background-image','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','none',true);
 assertSoleOwner('#app .btn:not(.primary):not(.danger):not(.danger-soft):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
 assertSoleOwner('#app .filter-tab:not(.active):hover','background-color','src/ui/styles/17-cascade-ownership-and-component-fixes.css','base','var(--surface-hover)',true);
 assertSoleOwner('#app .custom-select-trigger:hover','border-color','src/ui/styles/21-custom-select-components.css','app-overrides','var(--surface-border-strong)',true);

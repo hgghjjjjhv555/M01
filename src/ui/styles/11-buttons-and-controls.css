@@ -120,8 +120,8 @@ textarea{font-family:var(--ui-font)}
 .field-select,
 .card-pager button{border-radius:999px;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
 .btn{border:1px solid rgba(218,238,239,.20);background:linear-gradient(140deg,#ffffff16,#ffffff08);box-shadow:0 5px 18px #0003}
-.btn.primary,
-.btn.pill{background:linear-gradient(135deg,#f6fbfb,#d5e7e5);color:#101a20;border-color:#ffffff}
+/* Primary actions use the same neutral white surface in Dark and AMOLED themes. */
+.btn.primary{background:#fff;background-image:none;color:#111315;border-color:#fff}
 .btn:hover,
 .icon-btn:hover,
 .filter-tab:hover,
