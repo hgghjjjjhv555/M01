@@ -1513,7 +1513,7 @@ for(const expected of expectedSettingsGroupValues){
   }
 }
 
-const deckManagerLeaks = records.filter(item=>(item=>item.file==='src/ui/styles/23-deck-manager-components.css' &&
+const deckManagerLeaks = records.filter(item=>item.file==='src/ui/styles/23-deck-manager-components.css' &&
   (!/#decks-screen|#deck-detail-screen|\.decks-shell|\.deck-library-head|\.deck-list-section|\.deck-list-title|\.deck-tile-grid|\.deck-tile(?:$|[.#:\s>])|\.deck-tile-copy\b|\.deck-list-tools|\.deck-detail-head|\.deck-name-line|\.deck-export-button|\.deck-export-icon|\.deck-management-actions|\.deck-slot-(?:section|head|grid)|\.deck-add-button|\.delete-decks-icon|\.user-deck-|\.deck-empty-slot|\.deck-card-thumb|\.deck-card-fallback|\.deck-add-icon|#new-deck\b|#add-deck-open|#open-export-menu|#rename-deck|#empty-deck|#open-full-catalog/.test(item.selector) ||
    /#character-library-screen|#setup-screen|#editor-screen|#duel-screen|#action-overlay|#game-settings-overlay|#modal-backdrop/.test(item.selector)));
 if(deckManagerLeaks.length)throw new Error('CSS23 must contain only Deck Manager/Deck Detail component rules: '+JSON.stringify(deckManagerLeaks.slice(0,10)));
