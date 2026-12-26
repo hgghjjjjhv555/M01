@@ -87,7 +87,7 @@ for (const asset of assets) {
           ['#app .player-hud','#app .own-hud'].includes(normalizedSelector)) {
         hudSurfaceRuleCounts.set(normalizedSelector,(hudSurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
-      if (['.filter-trigger','.filter-trigger-icon','.filter-count'].includes(normalizedSelector)) {
+      if (['.filter-trigger','.filter-trigger-icon','.filter-count','#app .filter-trigger[aria-expanded="true"]'].includes(normalizedSelector)) {
         const owners=filterGeometryOwners.get(normalizedSelector)||new Set();
         owners.add(asset.path);
         filterGeometryOwners.set(normalizedSelector,owners);
@@ -864,6 +864,7 @@ const css14ExactSingleContracts = [
   {selector:'#app .character-portrait',properties:['color','background']},
   {selector:'#app .library-item .character-portrait',properties:['color','background']},
   {selector:'#app .filter-count',properties:['background','color'],file:'src/ui/styles/13-setup-layout-and-motion.css'},
+  {selector:'#app .filter-trigger[aria-expanded="true"]',properties:['background','border-color'],file:'src/ui/styles/13-setup-layout-and-motion.css'},
   {selector:'#app .deck-tile-copy small',properties:['color'],file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#app .deck-list-tools>span',properties:['color'],file:'src/ui/styles/23-deck-manager-components.css'},
   {selector:'#app .deck-list-title small',properties:['color'],file:'src/ui/styles/23-deck-manager-components.css'},
@@ -1476,7 +1477,7 @@ for (const property of filterCountSurfaceProperties) {
   }
 }
 
-const canonicalFilterGeometrySelectors = ['.filter-trigger','.filter-trigger-icon','.filter-count'];
+const canonicalFilterGeometrySelectors = ['.filter-trigger','.filter-trigger-icon','.filter-count','#app .filter-trigger[aria-expanded="true"]'];
 for (const selector of canonicalFilterGeometrySelectors) {
   const owners=filterGeometryOwners.get(selector)||new Set();
   if (!owners.has('src/ui/styles/13-setup-layout-and-motion.css') ||

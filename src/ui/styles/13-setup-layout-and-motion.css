@@ -438,4 +438,6 @@
 @media (prefers-reduced-motion:reduce) { .screen.active { animation:none !important; } }
 
 #app .filter-count { background:#f1f3f4 !important; color:#111315 !important; }
+#app .filter-trigger[aria-expanded="true"] { background:var(--surface-hover) !important; border-color:var(--surface-border-strong) !important; }
+
 }
