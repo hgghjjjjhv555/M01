@@ -1509,11 +1509,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   background:var(--surface-hover) !important; border-color:var(--surface-border-strong) !important;
   box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
 }
-#app #character-library-screen .library-item.selected {
-  background:var(--surface-3) !important;
-  border-color:var(--surface-border-strong) !important;
-  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
-}
 #app .deck-tile-art, #app .character-portrait, #app .library-item .character-portrait {
   border:1px solid var(--surface-border-strong) !important; box-shadow:none !important;
 }
@@ -1650,19 +1645,6 @@ html[data-theme="amoled"] #modal-backdrop .modal-field-label input {background:#
 
 
 /* The 41-character library uses a responsive portrait grid, not six compressed horizontal columns. */
-#app #character-library-screen .library-list {
-  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:11px !important;
-  align-content:start !important; padding:4px 2px 14px;
-}
-#app #character-library-screen .library-item {
-  min-width:0;min-height:0;aspect-ratio:.65/1;padding:9px !important;display:grid !important;
-  grid-template-rows:65% auto auto !important;gap:7px !important;align-content:stretch;
-  border-radius:17px !important;background:var(--surface-card) !important;border:1px solid var(--surface-border) !important;
-  color:var(--text-main) !important;text-align:center;box-shadow:none !important;
-}
-#app #character-library-screen .library-character-art {width:100% !important;height:auto !important;min-height:0;max-height:100% !important;aspect-ratio:1 / 1 !important;justify-self:center !important;align-self:center !important;border-radius:12px !important;}
-#app #character-library-screen .library-item b {min-width:0;width:100%;text-align:center;font-size:clamp(11px,2.7vw,14px);line-height:1.3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-#app #character-library-screen .library-item small {font-size:9px;color:var(--text-muted) !important;align-self:start;}
 
 /* Keep only life-point selection and the start action below the opponent carousel. */
  /* Remove the legacy blue gear disc in AMOLED while keeping a neutral, visible control in Dark. */
@@ -1671,11 +1653,9 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
 
 @media (min-width:720px) {
  
- #app #character-library-screen .library-list {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
 }
 @media (orientation:landscape) and (max-height:520px) {
  /* Five columns keep the portrait artwork and both text lines inside a 384px viewport. */
- #app #character-library-screen .library-list {grid-template-columns:repeat(5,minmax(0,1fr)) !important;}
 }
 @media (max-width:359px) {
 }
@@ -1717,10 +1697,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   .screen:not(#home-screen):not(#duel-screen) > .screen-scroll {
     width:min(1700px,100%); min-height:100%; height:max-content; flex:0 0 auto;
     margin-block:0; margin-inline:auto; align-self:stretch;
-  }
-  #character-library-screen .library-shell {
-    height:max-content !important; min-height:100%; overflow:visible !important;
-    padding-bottom:max(16px,var(--safe-bottom));
   }
   
   
@@ -1772,7 +1748,6 @@ html[data-theme="amoled"] #app #home-settings-gear {background:#050505 !importan
   @media (orientation:landscape) and (max-height:520px) {
     .screen:not(#home-screen):not(#duel-screen) { overflow-y:auto !important; overflow-x:hidden !important; }
     .screen:not(#home-screen):not(#duel-screen) > .screen-scroll { margin-top:0; margin-bottom:0; padding-top:2px; padding-bottom:max(12px,var(--safe-bottom)); }
-    #character-library-screen .library-shell { overflow:visible !important; }
     #settings-screen .screen-scroll { padding-top:3px; padding-bottom:10px; ; }
     #settings-screen .setting-row { ; }
     #settings-screen .settings-audio { ; }
@@ -1974,7 +1949,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
   body:has(#action-overlay.open) #duel-screen .own-hud { visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
 
   @media (min-width:700px) and (min-height:521px), (min-width:700px) and (orientation:portrait) {
-    #app #character-library-screen .library-list { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
   }
   @media (min-width:700px) {
     
@@ -2083,7 +2057,55 @@ html[data-theme="dark"] #app #setup-screen .screen-head>[data-back] {background:
 }
 </style>
 
-<style data-file="23-deck-manager-components.css">/* Deck Manager component overrides extracted from CSS14.
+<style data-file="24-character-library-components.css">/* Character Library page presentation. Scroll ownership remains in CSS22;
+   generic character/library surfaces and Deck Manager templates stay in their owners. */
+
+@layer app-overrides {
+#app #character-library-screen .library-item.selected {
+  background:var(--surface-3) !important;
+  border-color:var(--surface-border-strong) !important;
+  box-shadow:inset 0 0 0 1px var(--surface-border-strong) !important;
+}
+
+/* The 41-character library uses responsive portrait cards. */
+#app #character-library-screen .library-list {
+  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:11px !important;
+  align-content:start !important; padding:4px 2px 14px;
+}
+#app #character-library-screen .library-item {
+  min-width:0;min-height:0;aspect-ratio:.65/1;padding:9px !important;display:grid !important;
+  grid-template-rows:65% auto auto !important;gap:7px !important;align-content:stretch;
+  border-radius:17px !important;background:var(--surface-card) !important;border:1px solid var(--surface-border) !important;
+  color:var(--text-main) !important;text-align:center;box-shadow:none !important;
+}
+#app #character-library-screen .library-character-art {width:100% !important;height:auto !important;min-height:0;max-height:100% !important;aspect-ratio:1 / 1 !important;justify-self:center !important;align-self:center !important;border-radius:12px !important;}
+#app #character-library-screen .library-item b {min-width:0;width:100%;text-align:center;font-size:clamp(11px,2.7vw,14px);line-height:1.3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+#app #character-library-screen .library-item small {font-size:9px;color:var(--text-muted) !important;align-self:start;}
+
+@media (min-width:720px) {
+#app #character-library-screen .library-list {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+}
+@media (orientation:landscape) and (max-height:520px) {
+#app #character-library-screen .library-list {grid-template-columns:repeat(5,minmax(0,1fr)) !important;}
+}
+}
+
+@layer app-overrides {
+#character-library-screen .library-shell {
+    height:max-content !important; min-height:100%; overflow:visible !important;
+    padding-bottom:max(16px,var(--safe-bottom));
+  }
+@media (orientation:landscape) and (max-height:520px) {
+#character-library-screen .library-shell { overflow:visible !important; }
+}
+}
+
+@layer app-overrides {
+@media (min-width:700px) and (min-height:521px), (min-width:700px) and (orientation:portrait) {
+#app #character-library-screen .library-list { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+}
+}
+</style><style data-file="23-deck-manager-components.css">/* Deck Manager component overrides extracted from CSS14.
    Keep this stylesheet immediately after CSS14 in the manifest so subsequent
    component stylesheets retain their established cascade precedence.
    This file owns deck-list management and deck-detail presentation only. */

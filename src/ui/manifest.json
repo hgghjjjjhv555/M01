@@ -94,6 +94,12 @@
       "path": "src/ui/styles/14-legacy-consolidated-overrides.css"
     },
     {
+      "token": "<!-- MTG_ASSET:css:24 -->",
+      "tag": "style",
+      "attributes": "data-file=\"24-character-library-components.css\"",
+      "path": "src/ui/styles/24-character-library-components.css"
+    },
+    {
       "token": "<!-- MTG_ASSET:css:23 -->",
       "tag": "style",
       "attributes": "data-file=\"23-deck-manager-components.css\"",
