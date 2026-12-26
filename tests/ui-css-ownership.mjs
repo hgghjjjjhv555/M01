@@ -60,6 +60,29 @@ for (const asset of assets) {
       if (!rule.nodes?.length) emptyAtRules.push('@' + rule.name + ' ' + rule.params);
     });
     if (emptyAtRules.length) throw new Error('CSS14 must not retain empty at-rule placeholders: ' + JSON.stringify(emptyAtRules));
+    const protectedEmptyDuelShells = new Set([
+      '#app #duel-screen .duel-top',
+      '#app #duel-screen .duel-top .player-hud.opponent .player-info',
+      '#app #duel-screen .duel-top .player-hud.opponent .player-info b',
+      '#app #duel-screen .duel-top .player-hud.opponent .player-info small',
+      '#app #duel-screen .duel-top .player-hud.opponent .hud-meter',
+      '#app #duel-screen #context-orb',
+      '#app #duel-screen .duel-shell',
+      '#app #duel-screen .hand-row',
+      '#app #duel-screen .duel-bottom'
+    ]);
+    const emptyStyleRules = [];
+    root.walkRules(rule => {
+      if (!rule.nodes?.length) emptyStyleRules.push(normalized(rule.selector));
+    });
+    const unexpectedEmptyStyleRules = emptyStyleRules.filter(selector => !protectedEmptyDuelShells.has(selector));
+    const invalidProtectedShells = [...protectedEmptyDuelShells].filter(selector =>
+      emptyStyleRules.filter(candidate => candidate === selector).length !== 1
+    );
+    if (unexpectedEmptyStyleRules.length || invalidProtectedShells.length) {
+      throw new Error('CSS14 empty style rules must be limited to the nine preserved duel HUD/arena shells: ' +
+        JSON.stringify({unexpected:unexpectedEmptyStyleRules, protectedShells:invalidProtectedShells}));
+    }
   }
   let rules = 0, declarations = 0, important = 0, unlayeredRules = 0;
   root.walkRules(rule => {
@@ -1356,6 +1379,29 @@ if(screenMotionFrames.length!==4 || screenMotionFrames.some(item=>item.file!=='s
 const modalMotionFrames=records.filter(item=>(item.selector==='from'||item.selector==='to') && item.conditions==='@keyframes mtgDialogIn');
 if(modalMotionFrames.length!==4 || modalMotionFrames.some(item=>item.file!=='src/ui/styles/27-modal-backdrop-components.css' || item.layer!=='app-overrides')) {
   throw new Error('Modal entrance keyframes must belong to CSS27 app-overrides: '+JSON.stringify(modalMotionFrames));
+}
+
+const actionSheetAnimation=records.filter(item =>
+  item.selector==='#action-overlay .sheet' && item.property==='animation' &&
+  item.conditions==='' && item.file==='src/ui/styles/19-card-detail-overlay.css' &&
+  item.layer==='app-overrides' && item.value==='mtgActionSheetIn .2s cubic-bezier(.2,.8,.2,1) both'
+);
+if(actionSheetAnimation.length!==1) {
+  throw new Error('Card action sheet animation must have one CSS19 app-overrides declaration: '+JSON.stringify(actionSheetAnimation));
+}
+const actionSheetMotionFrames=records.filter(item=>(item.selector==='from'||item.selector==='to') && item.conditions==='@keyframes mtgActionSheetIn');
+const expectedActionSheetFrames=[
+  ['from','opacity','0'],
+  ['from','transform','translateY(12px) scale(.985)'],
+  ['to','opacity','1'],
+  ['to','transform','translateY(0) scale(1)']
+];
+if(actionSheetMotionFrames.length!==4 ||
+   actionSheetMotionFrames.some(item=>item.file!=='src/ui/styles/19-card-detail-overlay.css' || item.layer!=='app-overrides') ||
+   expectedActionSheetFrames.some(([selector,property,value]) =>
+     actionSheetMotionFrames.filter(item=>item.selector===selector && item.property===property && item.value===value).length!==1
+   )) {
+  throw new Error('Card action sheet keyframes must belong only to CSS19 app-overrides with unchanged endpoints: '+JSON.stringify(actionSheetMotionFrames));
 }
 
 const modalBackdropOwnersExpected = [

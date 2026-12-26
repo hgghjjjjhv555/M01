@@ -1793,7 +1793,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 
 @layer app-overrides {
 /* Neutral, genuinely dark surfaces without the former blue ambient wash. */
-  #app[data-theme="dark"] {        }
   #app[data-theme="dark"]::before { display:block !important; background:none !important; animation:appAmbientFade 28s ease-in-out infinite alternate !important; will-change:opacity; }
   html:has(#app[data-theme="dark"]) { background:#0b0c0e !important; }
   #app[data-theme="dark"] .screen:not(#duel-screen) { background:#0b0c0e !important; }
@@ -1851,7 +1850,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
    
   
   
-  @keyframes mtgActionSheetIn { from { opacity:0; transform:translateY(12px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 
 }
 
@@ -4012,6 +4010,13 @@ html[data-theme="amoled"] #action-overlay .sheet-action
   #detail-art { flex:0 0 clamp(70px, 12vw, 100px); width:clamp(70px, 12vw, 100px); height:auto; aspect-ratio:59/86; align-self:flex-start; overflow:hidden; }
   #detail-art img { display:block; width:100%; height:100%; object-fit:contain !important; }
   .detail-top .detail-copy { min-width:0; overflow-wrap:anywhere; }
+}
+
+@layer app-overrides {
+  @keyframes mtgActionSheetIn {
+    from {opacity:0;transform:translateY(12px) scale(.985);}
+    to {opacity:1;transform:translateY(0) scale(1);}
+  }
 }
 </style>
 <style data-file="20-compact-setup-character-rail.css">/* Compact landscape setup rail.

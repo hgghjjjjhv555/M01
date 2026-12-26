@@ -256,7 +256,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 
 @layer app-overrides {
 /* Neutral, genuinely dark surfaces without the former blue ambient wash. */
-  #app[data-theme="dark"] {        }
   #app[data-theme="dark"]::before { display:block !important; background:none !important; animation:appAmbientFade 28s ease-in-out infinite alternate !important; will-change:opacity; }
   html:has(#app[data-theme="dark"]) { background:#0b0c0e !important; }
   #app[data-theme="dark"] .screen:not(#duel-screen) { background:#0b0c0e !important; }
@@ -314,7 +313,6 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
    
   
   
-  @keyframes mtgActionSheetIn { from { opacity:0; transform:translateY(12px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 
 }
 

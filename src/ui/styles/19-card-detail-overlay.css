@@ -356,3 +356,10 @@ html[data-theme="amoled"] #action-overlay .sheet-action
   #detail-art img { display:block; width:100%; height:100%; object-fit:contain !important; }
   .detail-top .detail-copy { min-width:0; overflow-wrap:anywhere; }
 }
+
+@layer app-overrides {
+  @keyframes mtgActionSheetIn {
+    from {opacity:0;transform:translateY(12px) scale(.985);}
+    to {opacity:1;transform:translateY(0) scale(1);}
+  }
+}
