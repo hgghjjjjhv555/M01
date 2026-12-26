@@ -1562,12 +1562,12 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
   color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
 }
 #app .match-action { border-color:var(--surface-border-strong) !important; }
-#app .btn.primary, #app #new-character-deck {
+#app .btn.primary {
   color:#111315 !important; background:#f4f5f6 !important; border:1px solid #fff !important;
   box-shadow:0 4px 12px #0006 !important;
 }
 
-#app .btn.primary:hover, #app #new-character-deck:hover { background:#fff !important; }
+#app .btn.primary:hover { background:#fff !important; }
 
 #app #context-orb {
   color:var(--text-main) !important; border:2px solid var(--surface-border-strong) !important;
@@ -2066,6 +2066,16 @@ html:has(#app[data-theme="amoled"]) { background:#000 !important; }
 @media (min-width:700px) and (min-height:521px), (min-width:700px) and (orientation:portrait) {
 #app #character-library-screen .library-list { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
 }
+}
+
+
+@layer app-overrides {
+  /* Create action belongs to the Character Library page, not the shared primary-button fallback. */
+  #app #character-library-screen #new-character-deck {
+    color:#111315 !important; background:#f4f5f6 !important; border:1px solid #fff !important;
+    box-shadow:0 4px 12px #0006 !important;
+  }
+  #app #character-library-screen #new-character-deck:hover { background:#fff !important; }
 }
 </style>
 

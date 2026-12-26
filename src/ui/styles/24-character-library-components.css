@@ -51,3 +51,13 @@
 #app #character-library-screen .library-list { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
 }
 }
+
+
+@layer app-overrides {
+  /* Create action belongs to the Character Library page, not the shared primary-button fallback. */
+  #app #character-library-screen #new-character-deck {
+    color:#111315 !important; background:#f4f5f6 !important; border:1px solid #fff !important;
+    box-shadow:0 4px 12px #0006 !important;
+  }
+  #app #character-library-screen #new-character-deck:hover { background:#fff !important; }
+}

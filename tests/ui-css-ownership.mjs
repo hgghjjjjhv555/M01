@@ -2188,6 +2188,15 @@ for(const [selector,value,file,layer] of [
   ['html[data-theme="amoled"] #detail-overlay .detail-panel','#000','src/ui/styles/19-card-detail-overlay.css','base']
 ]) assertSoleOwner(selector,'background',file,layer,value,true);
 
+const legacyCharacterLibraryCreateAction=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  (item.selector==='#app #new-character-deck' || item.selector==='#app #new-character-deck:hover')
+);
+if(legacyCharacterLibraryCreateAction.length)throw new Error('The Character Library create action must be owned by CSS24, not CSS14: '+JSON.stringify(legacyCharacterLibraryCreateAction.slice(0,8)));
+for (const [property,value] of [
+  ['color','#111315'],['background','#f4f5f6'],['border','1px solid #fff'],['box-shadow','0 4px 12px #0006']
+]) assertSoleOwner('#app #character-library-screen #new-character-deck',property,'src/ui/styles/24-character-library-components.css','app-overrides',value,true);
+assertSoleOwner('#app #character-library-screen #new-character-deck:hover','background','src/ui/styles/24-character-library-components.css','app-overrides','#fff',true);
 const legacyFilterTabThemeRules = records.filter(item =>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
   (item.selector==='#app .filter-tab' || item.selector==='#app .subfilter-tab')
