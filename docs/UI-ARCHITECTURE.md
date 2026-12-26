@@ -1,4 +1,27 @@
-## Latest verified follow-up — Catalog and Settings group surfaces moved into page owners (26 December 2026, Runs #278–#280)
+## Latest verified follow-up — CSS14 theme ownership and obsolete-state cleanup (26 December 2026, Runs #283–#289)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Source changes covered by this record:
+  - `c89cc86f0dc54d9a642cd4e0eb50a44a35c5c76f` removes the Settings-only `#app .setting-row small` branch from CSS14. CSS25 already owns the more-specific Settings text color, and the ownership audit now prevents the shared CSS14 selector from returning.
+  - `e1f2db173943897862b86c41702863b3c1a2b30d` moves the shared focus-ring `outline-color` from CSS14 to CSS17 under `app-overrides`. CSS08 remains the owner of the actual focus outline and offset; selector, theme token and `!important` behavior are unchanged.
+  - `18e72b8e6f5f59c8bf4baceb3a9a8da10b9eab04` removes the generic active/inactive filter-tab surfaces from CSS14 while retaining the CSS14 dice selector at that point. CSS17 already owns the neutral active/inactive tab states; ownership checks require the CSS17 values and preserve the three dice-surface declarations until the subsequent Setup-specific review.
+  - `93f54cea76812784199edf5b8c031d86b388e9a6` removes the old normal-priority AMOLED inactive-tab background fallback. CSS17's more-specific important state declarations already win the cascade, so the fallback could not change the rendered color.
+  - `e30f482dc9867756e9937efab4fd9c991abed99c` removes the generic `#app .dice-btn` surface rule from CSS14. The only template instance is the Setup random-opponent control, whose transparent surface, text color and zero border are already owned by the stronger CSS20 `#app #setup-screen .opponent-row .dice-btn` rule. No button behavior, animation or sizing changed.
+  - `2c44d8b8d7e4c7467d7ec13ac7fe2248247be93d` removes the obsolete `.catalog-card.added` and `::after` rules. The current Catalog renderer creates `.catalog-card` and toggles `.is-selected`; the 11 application scripts, template and test files contain no use of the old `.added` state. The live selected-card surface remains owned by CSS11.
+- Validation history is retained rather than hidden:
+  - Run #282 stopped at the ownership test after the build and stylesheet parsing passed; a malformed arrow in the new Settings leak guard prevented Node from parsing the test file. Test-only commit `3b59370906765b01b0928419b21b14d2b76ccc4c` corrected that syntax, and [Run #283](https://github.com/hgghjjjjhv555/M01/actions/runs/51897084207) passed the complete workflow.
+  - [Run #284](https://github.com/hgghjjjjhv555/M01/actions/runs/51897286693) passed after the focus-ring owner move.
+  - [Run #285](https://github.com/hgghjjjjhv555/M01/actions/runs/51897519057) passed after the filter-tab selector split.
+  - [Run #286](https://github.com/hgghjjjjhv555/M01/actions/runs/51897733634) passed after removing the ineffective AMOLED fallback.
+  - Run #287 reached the ownership audit but failed because two stale test assertions still expected the removed dice background and border in CSS14. Test-only commit `81201978622f67b24af9e59d2f24a7c9b389b241` removed those assertions and retained the CSS20 owner checks; [Run #288](https://github.com/hgghjjjjhv555/M01/actions/runs/51898173727) passed the complete workflow.
+  - [Run #289](https://github.com/hgghjjjjhv555/M01/actions/runs/51898386421) passed on the catalog dead-state removal commit, including standalone build equality, all 28 CSS parses, ownership/repeated-declaration audit, Chromium portrait/landscape tests and artifact upload.
+- Run #289 reports 28 stylesheets, 234,766 total CSS characters, 1,629 rules, 7,119 selector-expanded declarations and 3,304 important declarations. Unlayered rules, conflicting selector/property groups and exact repeated groups are all zero.
+- CSS14 decreased from the Run #280 baseline of 19,872 characters, 92 rules, 494 declarations and 309 important declarations to 19,214 characters, 87 rules, 476 declarations and 293 important declarations. This is a net reduction of 658 characters, five rules and 18 declarations (16 important).
+- The generated standalone HTML was synchronized with each CSS14/CSS17 source change and passed byte-for-byte builder verification. No JavaScript, DOM markup, stored state, import/export flow, Settings behavior, or duel/arena CSS was modified by these follow-ups.
+- The current CSS14 boundary remains deliberate: its root theme tokens and genuinely shared panel/form surfaces stay cross-cutting; duel HUD, phase control, card zones and arena rules remain untouched. Physical Android-device QA remains outstanding; Chromium results are touch-emulation, not a device test.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No pull request or merge was created.
+
+## Previous verified follow-up — Catalog and Settings group surfaces moved into page owners (26 December 2026, Runs #278–#280)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Catalog surface migration: `5a0501fb4a7c9030a23f78081e89424d04e88c14`; Catalog ownership-test corrections: `125f4c9093da44dfcf9933cac09d3e3ae168766b` and `6437a8e101d6dc6bd9364aa0c2420c5978803648`.
