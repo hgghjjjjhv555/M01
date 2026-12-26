@@ -18,7 +18,7 @@ const supplementalCascadeOwnerCounts = new Map();
 const themeBackgroundCounts = new Map();
 const deckEmptySlotPropertyCounts = new Map();
 const newDeckSurfaceCounts = new Map();
-const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set(), settingsScreen:new Set(), catalogPage:new Set(), modalBackdrop:new Set() };
+const componentOwners = { customSelect:new Set(), gameMenuCard:new Set(), gameMenuRow:new Set(), gameMenuAction:new Set(), setupOpponentRail:new Set(), setupPlayerIdentity:new Set(), actionSheet:new Set(), deckManager:new Set(), settingsScreen:new Set(), catalogPage:new Set(), modalBackdrop:new Set(), cardDetail:new Set() };
 const characterGeometryRules = new Map();
 const characterLibraryListContexts = [];
 const characterGeometrySelectors = new Set([
@@ -118,6 +118,8 @@ for (const asset of assets) {
       if (selector.includes('#settings-screen')) componentOwners.settingsScreen.add(asset.path);
       if (selector.includes('#editor-screen')) componentOwners.catalogPage.add(asset.path);
       if (selector.includes('#modal-backdrop')) componentOwners.modalBackdrop.add(asset.path);
+      if (['#detail-art','#detail-art img','.detail-top .detail-copy'].includes(selector) ||
+          (selector.includes('#detail-overlay') && /(?:\.detail-panel|\.detail-top|\.detail-art|\.detail-copy)/.test(selector))) componentOwners.cardDetail.add(asset.path);
       if (/\.game-menu-card\b/.test(selector)) componentOwners.gameMenuCard.add(asset.path);
       if (/\.game-menu-row\b/.test(selector) && !/\.game-menu-row\s+(?:button)?\.toggle\b/.test(selector)) componentOwners.gameMenuRow.add(asset.path);
       if (/\.game-menu-action\b/.test(selector)) componentOwners.gameMenuAction.add(asset.path);
@@ -1284,6 +1286,26 @@ const settingsScreenOwnersActual = [...componentOwners.settingsScreen].sort();
 if (JSON.stringify(settingsScreenOwnersActual) !== JSON.stringify(settingsScreenOwnersExpected)) {
   throw new Error('Settings Screen component ownership changed: '+JSON.stringify(settingsScreenOwnersActual));
 }
+const cardDetailOwnersActual = [...componentOwners.cardDetail];
+const cardDetailOwnerExpected = 'src/ui/styles/19-card-detail-overlay.css';
+if(cardDetailOwnersActual.length!==1 || cardDetailOwnersActual[0]!==cardDetailOwnerExpected) {
+  throw new Error('Card Detail component ownership changed: '+cardDetailOwnersActual.join(', '));
+}
+const requiredCardDetailRules = {
+  '#detail-art':['flex','width','height','aspect-ratio','align-self','overflow'],
+  '#detail-art img':['display','width','height','object-fit'],
+  '.detail-top .detail-copy':['min-width','overflow-wrap']
+};
+for(const [selector,properties] of Object.entries(requiredCardDetailRules)) {
+  for(const property of properties) {
+    const matches=records.filter(item=>item.selector===selector && item.property===property);
+    if(matches.length!==1 || matches[0].file!==cardDetailOwnerExpected || matches[0].layer!=='app-overrides') {
+      throw new Error('Card Detail rule must retain one '+property+' declaration for '+selector+' in CSS19 app-overrides: '+JSON.stringify(matches));
+    }
+  }
+}
+const legacyCardDetailRules=records.filter(item=>item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && ['#detail-art','#detail-art img','.detail-top .detail-copy'].includes(item.selector));
+if(legacyCardDetailRules.length)throw new Error('Card Detail artwork rules must not remain in CSS14: '+JSON.stringify(legacyCardDetailRules.slice(0,10)));
 const modalBackdropOwnersExpected = [
   'src/ui/styles/22-deck-import-duel-polish.css',
   'src/ui/styles/27-modal-backdrop-components.css'

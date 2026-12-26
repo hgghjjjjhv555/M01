@@ -1432,9 +1432,9 @@ select[data-orient] { min-height: 44px; min-width: 132px; max-width: min(52cqw, 
 
 
 /* Full artwork in the card details, with no cropping or stretching. */
-#detail-art { flex:0 0 clamp(70px, 12vw, 100px); width:clamp(70px, 12vw, 100px); height:auto; aspect-ratio:59/86; align-self:flex-start; overflow:hidden; }
-#detail-art img { display:block; width:100%; height:100%; object-fit:contain !important; }
-.detail-top .detail-copy { min-width:0; overflow-wrap:anywhere; }
+
+
+
 /* Keep native select arrows clear of text in RTL. */
 .catalog-advanced-filters .advanced-select { max-width:none; padding-inline:10px 26px; direction:rtl; }
 /* Filter trigger geometry is owned by CSS13; only this icon glyph size is specific to the legacy override. */
@@ -3976,6 +3976,12 @@ html[data-theme="amoled"] #action-overlay .sheet-action
 }
 }
 
+@layer app-overrides {
+  /* Detail artwork aliases are grouped with the single Card Detail portal owner. */
+  #detail-art { flex:0 0 clamp(70px, 12vw, 100px); width:clamp(70px, 12vw, 100px); height:auto; aspect-ratio:59/86; align-self:flex-start; overflow:hidden; }
+  #detail-art img { display:block; width:100%; height:100%; object-fit:contain !important; }
+  .detail-top .detail-copy { min-width:0; overflow-wrap:anywhere; }
+}
 </style>
 <style data-file="20-compact-setup-character-rail.css">/* Compact landscape setup rail.
    Sole owner of opponent character cards in short landscape viewports. */
