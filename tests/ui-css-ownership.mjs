@@ -79,7 +79,7 @@ for (const asset of assets) {
         const key=[asset.path,normalizedSelector].join('\u001f');
         canonicalSurfaceRuleCounts.set(key,(canonicalSurfaceRuleCounts.get(key)||0)+1);
       }
-      if (asset.path === 'src/ui/styles/14-legacy-consolidated-overrides.css' &&
+      if (asset.path === 'src/ui/styles/26-card-catalog-page-components.css' &&
           ['#app .catalog-category-tabs button'].includes(normalizedSelector)) {
         themeSurfaceRuleCounts.set(normalizedSelector,(themeSurfaceRuleCounts.get(normalizedSelector)||0)+1);
       }
@@ -1582,7 +1582,7 @@ if (JSON.stringify(actualCharacterLibraryListContexts) !== JSON.stringify(expect
 
 for (const selector of ['#app .catalog-category-tabs button']) {
   const count=themeSurfaceRuleCounts.get(selector)||0;
-  if(count!==1)throw new Error('final theme surface selector must have one CSS14 rule: '+selector+' count='+count);
+  if(count!==1)throw new Error('final theme surface selector must have one CSS26 rule: '+selector+' count='+count);
 }
 
 for (const selector of ['#app .player-hud','#app .own-hud']) {
