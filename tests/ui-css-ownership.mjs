@@ -2199,6 +2199,26 @@ const legacyAmoledFilterTabFallbacks=records.filter(item=>
    item.selector==='#app[data-theme="amoled"] .subfilter-tab:not(.active)')
 );
 if(legacyAmoledFilterTabFallbacks.length)throw new Error('AMOLED inactive filter surfaces must use the important CSS17 state owner; stale normal-priority CSS14 fallback found: '+JSON.stringify(legacyAmoledFilterTabFallbacks.slice(0,10)));
+const legacySharedPanelSurfaceRules=records.filter(item=>
+  item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' &&
+  ['#app .you-panel','#app .opponent-panel','#app .deck-summary','#app .deck-overview-card',
+   '#app .active-deck-panel'].includes(item.selector)
+);
+if(legacySharedPanelSurfaceRules.length)throw new Error('Setup panels must be owned by CSS20 and unused deck panel names must stay out of CSS14: '+JSON.stringify(legacySharedPanelSurfaceRules.slice(0,12)));
+for (const [selector,property,value] of [
+  ['#setup-screen .you-panel','color','var(--text-main)'],
+  ['#setup-screen .you-panel','background','var(--surface-1)'],
+  ['#setup-screen .you-panel','border-color','var(--surface-border)'],
+  ['#setup-screen .you-panel','box-shadow','0 10px 28px #0006'],
+  ['#setup-screen .you-panel','backdrop-filter','none'],
+  ['#setup-screen .you-panel','-webkit-backdrop-filter','none'],
+  ['#setup-screen .opponent-panel','color','var(--text-main)'],
+  ['#setup-screen .opponent-panel','background','transparent'],
+  ['#setup-screen .opponent-panel','border','0'],
+  ['#setup-screen .opponent-panel','box-shadow','none'],
+  ['#setup-screen .opponent-panel','backdrop-filter','none'],
+  ['#setup-screen .opponent-panel','-webkit-backdrop-filter','none']
+]) assertSoleOwner(selector,property,'src/ui/styles/20-compact-setup-character-rail.css','app-overrides',value,true);
 const legacyDiceSurfaceRules=records.filter(item=>
   item.file==='src/ui/styles/14-legacy-consolidated-overrides.css' && item.selector==='#app .dice-btn'
 );

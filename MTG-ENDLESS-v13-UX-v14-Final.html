@@ -1557,15 +1557,6 @@ html[data-theme="amoled"], body:has(#app[data-theme="amoled"]) {
 #app[data-theme="dark"] .arena-mat { background-color:var(--surface-0) !important; }
 #app[data-theme="amoled"] .screen, #app[data-theme="amoled"] .duel-shell,
 #app[data-theme="amoled"] .arena-mat { background-color:#000 !important; }
-#app .you-panel,
-#app .opponent-panel,
-#app .deck-summary,
-#app .deck-overview-card,
-#app .active-deck-panel {
-  color:var(--text-main) !important; background:var(--surface-1) !important;
-  border-color:var(--surface-border) !important;
-  box-shadow:0 10px 28px #0006 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
-}
 #app .player-info small { color:var(--text-muted) !important; }
 #app .search-wrap, #app input:not([type=range]):not([type=file]), #app textarea {
   color:var(--text-main) !important; background:var(--surface-2) !important; border-color:var(--surface-border) !important;
@@ -4225,7 +4216,7 @@ html[data-theme="amoled"] #action-overlay .sheet-action
 
 /* Smaller, more deliberate duel setup blocks. */
 #setup-screen .opponent-panel
-{ min-height:0 !important; padding:5px 0 2px !important; border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+{ color:var(--text-main) !important; min-height:0 !important; padding:5px 0 2px !important; border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 }
 
 @layer app-overrides {
@@ -4324,6 +4315,9 @@ html[data-theme="amoled"] #action-overlay .sheet-action
   /* Player identity is a vertical stack: label, selected character portrait, deck name. */
   #setup-screen .you-panel
 {
+    color:var(--text-main) !important; background:var(--surface-1) !important;
+    border-color:var(--surface-border) !important; box-shadow:0 10px 28px #0006 !important;
+    backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
     display:grid !important; grid-template-columns:minmax(76px,94px) minmax(0,1fr) 46px !important;
     grid-template-areas:"identity deck library" !important; align-items:center !important; gap:10px !important;
     min-height:98px !important; padding:9px 11px !important;
