@@ -1,4 +1,16 @@
-## Latest verified follow-up — CSS14 shared panel ownership audit and test correction (26 December 2026, Run #309)
+## Latest verified follow-up — Dark Settings audio surface ownership moved into CSS25 (26 December 2026, Run #311)
+
+- Working branch: `ui/group-editor-and-duel-polish`.
+- Source commit: `09045768b952d7f75def36167ed255a6f2557672`.
+- Validation: [Run #311](https://github.com/hgghjjjjhv555/M01/actions/runs/51939247320) passed the complete workflow: generated standalone HTML equality (39 inline assets), parsing all 28 stylesheets, CSS ownership/repeated-declaration audit, Chromium portrait/landscape tests, and artifact upload. Artifact: [mtg-endless-ui-validation](https://github.com/hgghjjjjhv555/M01/actions/runs/51939247320/artifacts/17907529723).
+- The remaining Dark Settings rule in CSS14 grouped two selectors. The `#app[data-theme="dark"] .setting-row` branch was redundant for the Settings page: CSS25 already owns `#app #settings-screen .setting-row { background:transparent !important; }` in the same `app-overrides` layer, with higher ID specificity. That existing page rule therefore remains the sole row-surface owner.
+- The `.settings-audio` branch could not simply be dropped: its old Dark selector was more specific than the base CSS25 selector. Its exact `transparent !important` behavior is now owned in CSS25 by the page-scoped selector `#app[data-theme="dark"] #settings-screen .settings-audio`. The template has this audio panel inside `#settings-screen`; the move preserves the visual value and priority while preventing the legacy global rule from owning a Settings-only surface.
+- Ownership tests now require CSS14 to contain no Dark `.setting-row` / `.settings-audio` surface declarations, require the CSS25 row and Dark audio-panel owners exactly once with the expected value/layer/importance, and expect 84 CSS25 rules. The standalone HTML was synchronized and verified byte-for-byte.
+- Run #311 reports 28 stylesheets, 235,901 total CSS characters, 1,630 rules, 7,069 declarations, 3,254 important declarations, zero unlayered rules, zero conflicting selector/property groups, and zero exact repeated groups. CSS14 is now 16,026 characters, 71 rules, 320 declarations and 156 important declarations.
+- No JavaScript, template markup, control wiring, saved data, HUD, phase controls, arena geometry, card zones or board sizing changed in this pass. Chromium results are Playwright browser/touch emulation; physical Android-device QA remains outstanding.
+- `main` remains unchanged at `62401e3fc66746d013bb882c9df48ef0c519634d`. No pull request or merge was created.
+
+## Previous verified follow-up — CSS14 shared panel ownership audit and test correction (26 December 2026, Run #309)
 
 - Working branch: `ui/group-editor-and-duel-polish`.
 - Test commit: `9df0893bc106ab36afb2c6280e9e2abecd6950b1`.
